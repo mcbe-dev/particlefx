@@ -1,6 +1,7 @@
 """Measure recipes against the vanilla particle named in their REFERENCE and draw both side by side."""
 import argparse
 import json
+import math
 import re
 import statistics
 import sys
@@ -12,8 +13,9 @@ from fx import Recipe, frames_used, label, moments, save_gif, sprite_row, stack
 from sim import TICK, Scene, play, shade
 
 LIMITS = {
-    "frame size": 0.0, "frame count": 0.35, "opaque area": 0.10, "colors": 0.5, "palette": 9.0,
-    "lifetime": 0.25, "size start": 0.25, "size end": 0.25, "rise": 0.35, "spread": 0.35,
+    "frame width": 0.0, "frame height": 0.0, "frame count": 0.35, "colors": 0.5, "palette": 9.0,
+    "opaque area": 0.35, "area story": 0.10, "spawn rate": 0.25, "lifetime": 0.25, "width": 0.2, "height": 0.2,
+    "rise": 0.2, "spread": 0.3, "tint red": 0.15, "tint green": 0.15, "tint blue": 0.15, "tint alpha": 0.15,
 }
 COPY_LIMIT = 0.85
 COPY_MIN_PIXELS = 20
@@ -74,16 +76,20 @@ def pixels(image):
 
 
 def copied(first, second):
-    worst = 0.0
+    worst = shared = total = 0.0
     for a in first:
+        best = 0.0, 1
         for b in second:
             if a.size != b.size:
                 continue
             pairs = [(p, q) for p, q in zip(pixels(a), pixels(b)) if p[3] or q[3]]
+            same = sum(p[3] > 0 and q[3] > 0 and max(abs(m - n) for m, n in zip(p, q)) < 12 for p, q in pairs)
+            if pairs:
+                best = max(best, (same / len(pairs), len(pairs)))
             if len(pairs) >= COPY_MIN_PIXELS:
-                same = sum(p[3] > 0 and q[3] > 0 and max(abs(m - n) for m, n in zip(p, q)) < 12 for p, q in pairs)
                 worst = max(worst, same / len(pairs))
-    return worst
+        shared, total = shared + best[0] * best[1], total + best[1]
+    return max(worst, shared / max(total, 1))
 
 
 def motion(particle_file, preview, count=300):
@@ -91,16 +97,27 @@ def motion(particle_file, preview, count=300):
     while len(scene.born) < count and scene.time < 400:
         scene.step()
         for particle in scene.particles:
-            paths.setdefault(id(particle), (particle, []))[1].append((particle.position, particle.size[0]))
-    done = [(p, path) for p, path in paths.values() if p not in scene.particles] or list(paths.values())
-    mean = statistics.fmean
-    return {
-        "lifetime": mean(p.lifetime for p, _ in done),
-        "size start": mean(path[0][1] for _, path in done),
-        "size end": mean(path[-1][1] for _, path in done),
-        "rise": mean(path[-1][0][1] - path[0][0][1] for _, path in done),
-        "spread": mean(((path[-1][0][0] - path[0][0][0]) ** 2 + (path[-1][0][2] - path[0][0][2]) ** 2) ** 0.5
-                       for _, path in done),
+            paths.setdefault(particle, []).append((particle.position, particle.size, particle.color, particle.age))
+    alive = set(scene.particles)
+    done = [path for particle, path in paths.items() if particle not in alive] or list(paths.values())
+
+    def curve(read):
+        return [statistics.fmean(read(path[0], path[round(part * (len(path) - 1))]) for path in done)
+                for part in (0, 0.25, 0.5, 0.75, 1)]
+
+    material = particle_file["particle_effect"]["description"]["basic_render_parameters"]["material"]
+    tints = {f"tint {name}": (curve(lambda _, now: now[2][index]), 0.0) for index, name in enumerate(("red", "green", "blue"))}
+    if material in ("particles_blend", "particles_add"):
+        tints["tint alpha"] = curve(lambda _, now: now[2][3]), 0.0
+    else:
+        tints["tint alpha"] = [1.0] * 5, 0.0
+    return tints | {
+        "spawn rate": ([len(scene.born) / scene.time], 0.0),
+        "lifetime": ([statistics.fmean(path[-1][3] for path in done)], 0.02),
+        "width": (curve(lambda _, now: now[1][0]), 0.0),
+        "height": (curve(lambda _, now: now[1][1]), 0.0),
+        "rise": (curve(lambda first, now: now[0][1] - first[0][1])[1:], 0.02),
+        "spread": (curve(lambda first, now: math.hypot(now[0][0] - first[0][0], now[0][2] - first[0][2]))[1:], 0.02),
     }
 
 
@@ -120,17 +137,22 @@ def measure(recipe, reference, reference_texture):
     theirs_tinted = tinted(reference, reference_texture, recipe.preview, theirs)
     mine, vanilla = palette(ours_tinted), palette(theirs_tinted)
     rows = {
-        "frame size": (ours[0].width, theirs[0].width, abs(ours[0].width - theirs[0].width)),
+        "frame width": (ours[0].width, theirs[0].width, abs(ours[0].width - theirs[0].width)),
+        "frame height": (ours[0].height, theirs[0].height, abs(ours[0].height - theirs[0].height)),
         "frame count": (len(ours), len(theirs), relative(len(ours), len(theirs))),
         "colors": (len(mine), len(vanilla), relative(len(mine), len(vanilla)) if abs(len(mine) - len(vanilla)) > 2 else 0),
         "palette": ("", "", palette_distance(mine, vanilla)),
     }
     areas = area_curve(ours), area_curve(theirs)
-    rows["opaque area"] = (*map(statistics.fmean, areas), statistics.fmean(abs(a - b) for a, b in zip(*areas)))
+    mean_areas = [statistics.fmean(curve) for curve in areas]
+    rows["opaque area"] = (*mean_areas, relative(*mean_areas))
+    rows["area story"] = "", "", statistics.fmean(abs(a - b) for a, b in zip(*areas))
     moving, still = motion(recipe.particle, recipe.preview), motion(reference, recipe.preview)
-    for key in moving:
-        gap = 0.0 if abs(moving[key] - still[key]) < 0.02 else relative(moving[key], still[key])
-        rows[key] = moving[key], still[key], gap
+    for key, (values, floor) in moving.items():
+        targets = still[key][0]
+        gap = statistics.fmean(abs(a - b) for a, b in zip(values, targets))
+        scale = max(max(map(abs, targets)), 1e-6)
+        rows[key] = values[-1], targets[-1], 0.0 if gap < floor else gap / scale
     return rows, copied(ours, theirs), ours, theirs
 
 

@@ -78,11 +78,13 @@ class Parser:
         return None
 
     def program(self):
+        complex_expression = ";" in self.tokens or "=" in self.tokens
         body = self.statements(None)
 
         def run(env):
             try:
-                return body(env)
+                value = body(env)
+                return 0.0 if complex_expression else value
             except Return as result:
                 return result.args[0]
 
@@ -195,7 +197,7 @@ class Parser:
         if isinstance(token, float):
             return lambda env: token
         if token == "(":
-            value = self.ternary()
+            value = self.statement()
             self.take(")")
             return value
         if token == "{":

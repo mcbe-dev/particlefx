@@ -90,8 +90,6 @@ def problems(recipe):
         found.append(f"identifier {identifier!r} needs its own namespace")
     if recipe.material["material"] not in MATERIALS:
         found.append(f"unknown material {recipe.material['material']!r}")
-    for key in set(components) - SUPPORTED:
-        found.append(f"{key} is not simulated by the preview: check it in game")
     texture, uv = recipe.texture, components["particle_appearance_billboard"].get("uv", {})
     if (uv.get("texture_width"), uv.get("texture_height")) != texture.size:
         found.append(f"uv texture size {uv.get('texture_width')}x{uv.get('texture_height')} != image {texture.size}")
@@ -114,6 +112,20 @@ def problems(recipe):
     if alive > 400:
         found.append(f"{alive} particles alive at once")
     return found
+
+
+def preview_gaps(recipe):
+    effect = recipe.particle["particle_effect"]
+    components = {key.removeprefix("minecraft:"): value for key, value in effect["components"].items()}
+    gaps = [f"the preview does not simulate {key}" for key in sorted(set(components) - SUPPORTED)]
+    if effect.get("events"):
+        gaps.append("the preview does not run events")
+    if "plane_normal" in components.get("emitter_shape_disc", {}):
+        gaps.append("the preview keeps discs flat and ignores plane_normal")
+    facing = components["particle_appearance_billboard"].get("facing_camera_mode", "lookat_xyz")
+    if facing not in ("lookat_xyz", "rotate_xyz"):
+        gaps.append(f"the preview draws {facing} as if it faced the camera")
+    return gaps
 
 
 def fades(components):
@@ -172,6 +184,8 @@ def main():
             found = problems(recipe)
         except (MolangError, KeyError) as error:
             found = [f"{type(error).__name__}: {error}"]
+        for gap in preview_gaps(recipe):
+            print(f"{recipe.name}: warning: {gap}, so check it in game")
         print(f"{recipe.name}: {'ok' if not found else ''}", *found, sep="\n  " if found else "")
         failed |= bool(found)
         if arguments.command == "accept" and not found:

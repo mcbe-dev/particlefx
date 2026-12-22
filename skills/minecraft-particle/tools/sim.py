@@ -3,9 +3,9 @@ import math
 import random
 from dataclasses import dataclass, field
 
-from PIL import Image
+from PIL import Image, ImageChops
 
-from molang import Env, evaluate
+from molang import Env, MolangError, evaluate
 
 TICK = 1 / 30
 SUPPORTED = {
@@ -20,6 +20,8 @@ SUPPORTED = {
 
 def curve(spec):
     nodes = spec["nodes"]
+    if spec["type"] not in ("linear", "bezier", "catmull_rom"):
+        raise MolangError(f"curve type {spec['type']!r} is not supported by the preview")
 
     def value(env):
         span = evaluate(spec.get("horizontal_range", 1), env) or 1
@@ -42,6 +44,12 @@ def curve(spec):
 
 
 @dataclass
+class Emitter:
+    env: Env
+    carried: float = 0.0
+
+
+@dataclass(eq=False)
 class Particle:
     env: Env
     lifetime: float
@@ -96,12 +104,9 @@ class Scene:
         creation = self.get("emitter_initialization").get("creation_expression")
         if creation:
             self.value(creation, env)
-        if "emitter_rate_instant" in self.components:
-            for _ in range(int(self.value(self.get("emitter_rate_instant").get("num_particles", 10), env))):
-                self.spawn(env)
-        elif "emitter_rate_steady" in self.components:
-            self.emitters.append([env, 0.0])
-        else:
+        self.emitters.append(Emitter(env))
+        self.emit_instant(env)
+        if "emitter_rate_manual" in self.components:
             self.spawn(env)
 
     def shape(self, env):
@@ -168,18 +173,48 @@ class Scene:
             for _ in range(self.preview.burst):
                 self.start_emitter()
             self.next_burst = self.next_burst + self.preview.every if self.preview.every else math.inf
-        for record in self.emitters:
-            env, carried = record
-            env.values["variable.emitter_age"] += TICK
-            carried += self.value(self.get("emitter_rate_steady").get("spawn_rate", 1), env) * TICK
-            limit = self.value(self.get("emitter_rate_steady").get("max_particles", 50), env)
-            while carried >= 1:
-                carried -= 1
-                if len(self.particles) < limit:
-                    self.spawn(env)
-            record[1] = carried
+        self.emitters = [emitter for emitter in self.emitters if self.run_emitter(emitter)]
         self.particles = [particle for particle in self.particles if self.move(particle)]
         self.time += TICK
+
+    def run_emitter(self, emitter):
+        env = emitter.env
+        env.values["variable.emitter_age"] += TICK
+        update = self.get("emitter_initialization").get("per_update_expression")
+        if update:
+            self.value(update, env)
+        age, once = env.values["variable.emitter_age"], self.components.get("emitter_lifetime_once")
+        looping, expression = self.get("emitter_lifetime_looping"), self.get("emitter_lifetime_expression")
+        if once is not None and age > self.value(once.get("active_time", 10), env):
+            return False
+        if self.value(expression.get("expiration_expression", 0), env):
+            return False
+        if "emitter_lifetime_looping" in self.components:
+            active = self.value(looping.get("active_time", 10), env)
+            if age > active + self.value(looping.get("sleep_time", 0), env):
+                env.values["variable.emitter_age"] = age = 0.0
+                self.emit_instant(env)
+            if age > active:
+                return True
+        if not self.value(expression.get("activation_expression", 1), env):
+            return True
+        if "emitter_rate_steady" in self.components:
+            self.emit_steady(emitter)
+        return True
+
+    def emit_instant(self, env):
+        if "emitter_rate_instant" in self.components:
+            for _ in range(int(self.value(self.get("emitter_rate_instant").get("num_particles", 10), env))):
+                self.spawn(env)
+
+    def emit_steady(self, emitter):
+        rate = self.get("emitter_rate_steady")
+        emitter.carried += self.value(rate.get("spawn_rate", 1), emitter.env) * TICK
+        limit = self.value(rate.get("max_particles", 50), emitter.env)
+        while emitter.carried >= 1:
+            emitter.carried -= 1
+            if len(self.particles) < limit:
+                self.spawn(emitter.env)
 
     def move(self, particle):
         env = particle.env
@@ -322,7 +357,11 @@ def draw(scene, texture, particle_file, scale):
         y = round(origin[1] - particle.position[1] * scale - sprite.height / 2)
         layer = Image.new("RGBA", image.size)
         layer.paste(sprite, (x, y))
-        image.alpha_composite(layer)
+        if material == "particles_add":
+            light = Image.alpha_composite(Image.new("RGBA", image.size, (0, 0, 0, 255)), layer)
+            image = ImageChops.add(image, light)
+        else:
+            image.alpha_composite(layer)
     return image
 
 

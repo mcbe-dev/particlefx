@@ -19,7 +19,7 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 3. Copy the closest recipe to `candidates/<name>.py`. Change the identifier, the texture path, the sprite, then the motion. Keep sizes and lifetimes near the recipe's unless the request needs otherwise.
 4. Run `python tools/fx.py render candidates/<name>.py` and open `out/<name>.png`. The top row is the sprites, the bottom row is the particle over time on light and dark backgrounds.
 5. Fix the worst thing and render again. Do at least three rounds.
-6. Run `python tools/fx.py check candidates/<name>.py` until it says ok.
+6. Run `python tools/fx.py check candidates/<name>.py` until it says ok. A warning names something the preview does not show; pass it on to the user as untested.
 7. Run `python tools/fx.py export candidates/<name>.py --out <resource pack folder>`. It writes `particles/<name>.json` and the texture.
 8. Test in game when a Bedrock client is reachable: `/particle <identifier> ~ ~1 ~`. If it was not tested in game, say so. A particle that reads host variables such as `variable.direction` or `variable.color` needs them from the script or server that spawns it.
 

@@ -5,7 +5,7 @@ REFERENCE = "minecraft:cherry_leaves_particle"
 PREVIEW = {"every": 0.12, "width": 3.2, "height": 3.2, "floor": 2.0}
 SECONDS = 4.0
 SHAPES = [["ll.", "lad", ".ll"], [".ld", "lll", "al."], [".l.", "lld", "la."], ["dl.", "ll.", ".la"]]
-TONES = [("f7b8dc", "ee9fcb"), ("e792c0", "dd7fb2"), ("dd70aa", "cf5c9a")]
+TONES = [("fcc6dc", "f2a6c6"), ("ef9fc2", "e288b0"), ("e27fa8", "d2689a")]
 
 
 def texture():

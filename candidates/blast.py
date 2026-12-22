@@ -11,8 +11,8 @@ def texture():
     frames = []
     for index in range(FRAMES):
         grow = min(1, index / 7)
-        radius = 1.0 + 1.9 * grow + 0.17 * max(0, index - 7)
-        hole = 0.5 * max(0, index - 5)
+        radius = 1.0 + 1.6 * grow + 0.2 * max(0, index - 7)
+        hole = 0.55 * max(0, index - 5)
         shift = 3.7 - 0.16 * max(0, index - 5)
         outer, inner = disc(4, 4, radius), disc(shift, shift, hole)
         frame = {}
