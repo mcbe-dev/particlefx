@@ -40,19 +40,30 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 
 #sheet{width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:env(safe-area-inset-top,0px) 0 0;border:0;background:var(--ground);color:var(--ink);overflow:hidden}
 #sheet[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-#stage{position:relative;background:var(--stage);touch-action:pan-y;user-select:none}
+#stage{position:relative;container-type:inline-size;background:var(--stage);touch-action:pan-y;user-select:none}
 #stage.deep{touch-action:none;cursor:grab}
 #stage.deep:active{cursor:grabbing}
 #view{position:absolute;inset:0;width:100%;height:100%}
 #stage button{min-height:44px;padding:0 12px;background:var(--ground)}
-#close,#cameras{position:absolute;top:12px}
-#close{right:var(--right)}
+#tools,#cameras{position:absolute;top:12px}
+#tools{right:var(--right);display:flex;gap:6px;cursor:default}
+#tools #download,#tools #close{display:grid;place-items:center;width:44px;padding:0}
+#tools button svg{width:22px;height:22px;fill:currentColor}
+#tools #close svg{width:18px;height:18px}
+#download[aria-expanded=true],#formats button:hover{color:var(--spark);border-color:currentColor}
+#progress{font-size:11px;color:var(--spark)}
+#progress:empty,#download:has(#progress:not(:empty)) svg{display:none}
+#formats{position:absolute;top:calc(100% + 6px);right:0;display:flex;background:var(--ground);box-shadow:0 4px 12px #0004}
+#formats button{min-width:64px}
+#formats button+button{margin-left:-1px}
 #cameras{left:var(--left);display:flex}
 #cameras button+button{margin-left:-1px}
 #cameras [aria-pressed=true]{position:relative;color:var(--spark);border-color:currentColor}
 #stage.three{cursor:default}
 #stage.three #view{top:64px;height:calc(100% - 64px)}
-@media(max-width:360px){#stage button{padding:0 7px}}
+@container (max-width:360px){#cameras button{padding:0 7px}}
+@container (max-width:310px){#tools{right:6px;gap:2px}#cameras{left:6px}#cameras button{padding:0 4px}}
+@container (max-width:260px){#cameras{top:62px}#stage.three #view{top:110px;height:calc(100% - 110px)}}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
 .credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
 section .credit{padding-bottom:12px}
@@ -111,7 +122,7 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
   #sheet[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(320px,400px)}
   .panel{height:auto;padding-block:20px}
   .side{padding-left:24px}
-  #close{right:16px}
+  #tools{right:16px}
 }
 @media(orientation:landscape) and (max-height:520px){.title{padding-block:8px 0}.panel{padding-block:8px}}
 @media(min-width:820px) and (min-height:521px){.title{padding-block:24px 14px}.title h2{font-size:36px}.side{padding-inline:28px}.actions{padding-block:16px}}

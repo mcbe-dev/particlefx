@@ -239,6 +239,7 @@
 
   const visible = () => PARTICLES.filter((entry) => !entry.card.hidden);
   function select(entry) {
+    showFormats(false);
     item = entry;
     identifier = item.particle.particle_effect.description.identifier;
     fresh();
@@ -265,6 +266,7 @@
     const wanted = PARTICLES.find((entry) => slug(entry.name) === location.hash.slice(1));
     if (wanted) return select(wanted);
     if (!$("sheet").open) return;
+    showFormats(false);
     $("sheet").close();
     item.card.scrollIntoView({ block: "nearest" });
     item.card.focus({ preventScroll: true });
@@ -378,8 +380,19 @@
     return reel.finish(100 * seconds / count / options.pace, (done) => rest(0.5 + done / 2));
   }
 
+  function showFormats(open) {
+    $("formats").hidden = !open;
+    $("download").setAttribute("aria-expanded", String(open));
+  }
+
   async function downloadView(button, format) {
+    if (button.disabled) return;
     button.disabled = true;
+    const quick = button.closest("#formats");
+    if (quick) {
+      showFormats(false);
+      $("download").focus({ preventScroll: true });
+    }
     let shot;
     try {
       shot = capture(format);
@@ -387,15 +400,18 @@
         shot.render();
         save(shot.canvas.toDataURL(), format, shot.name);
       } else {
-        const blob = await record(shot, (done) => { button.textContent = `${Math.round(100 * done)}%`; });
+        const label = quick ? $("progress") : button;
+        const blob = await record(shot, (done) => { label.textContent = `${Math.round(100 * done)}%`; });
         keep(blob, format, shot.name);
       }
     } catch (error) {
       console.error(error);
       button.textContent = t(format);
+      if (quick) showFormats(true);
       say(button, "failed");
     } finally {
       shot?.release();
+      if (quick && format === "gif") $("progress").textContent = "";
       button.disabled = false;
       if (!button.dataset.busy) button.textContent = t(format);
     }
@@ -455,6 +471,10 @@
     $("cameras").onclick = ({ target }) => { if (target.dataset.mode) cameraMode(target.dataset.mode); };
     stage.addEventListener("pointerdown", (event) => {
       if (event.target.closest("button")) return;
+      if (!$("formats").hidden) {
+        showFormats(false);
+        return;
+      }
       if (!held.size) [moved, start] = [0, [event.clientX, event.clientY]];
       held.set(event.pointerId, [event.clientX, event.clientY]);
       if (deep) stage.setPointerCapture(event.pointerId);
@@ -524,7 +544,27 @@
       turn(TABS[(TABS.indexOf(tab) + by + TABS.length) % TABS.length]);
       $("tabs").querySelector("[aria-selected=true]").focus();
     });
+    $("download").onclick = () => showFormats($("formats").hidden);
+    $("formats").onclick = ({ target }) => {
+      if (target.dataset.format) downloadView(target, target.dataset.format);
+    };
+    $("sheet").addEventListener("click", ({ target }) => {
+      if (!target.closest("#downloads")) showFormats(false);
+    });
+    $("sheet").addEventListener("focusin", ({ target }) => {
+      if (!target.closest("#downloads")) showFormats(false);
+    });
     $("sheet").addEventListener("keydown", (event) => {
+      if (!$("formats").hidden) {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          showFormats(false);
+          $("download").focus({ preventScroll: true });
+        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          $("formats").querySelector(event.key === "ArrowLeft" ? "button:first-child" : "button:last-child").focus();
+        }
+        return;
+      }
       if (event.target.tagName === "INPUT") return;
       if (event.key === "ArrowLeft") step(-1);
       if (event.key === "ArrowRight") step(1);

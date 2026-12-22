@@ -20,7 +20,7 @@ python web/parity.py
 
 Choose **Free** to drag the camera, **Orbit** to circle the effect, or **3-view** to watch synchronized front, diagonal and overhead views. Pause freezes the camera and particles together. Dragging during Orbit switches to Free. Reset restores the initial camera.
 
-Under **Files → Download**, PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. The three views export side by side, even on narrow screens. Use **Files → texture** for the resource pack sprite sheet.
+Use the download icon next to **×** or open **Files → Download**. PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. The three views export side by side, even on narrow screens. Use **Files → texture** for the resource pack sprite sheet.
 
 ## Use a particle
 
