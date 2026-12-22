@@ -1,5 +1,5 @@
-"""Speed: leather boots that dash past the legs and leave white streaks."""
-from status import PREVIEW, SECONDS, drift, effect, film, paint
+"""Speed: leather boots that race around the legs and leave white streaks."""
+from status import PREVIEW, SECONDS, effect, film, orbit, paint
 
 FRAMES = film("""
 .......... ..nnnnn... wwnnnnn... .wnnnnn... ww........ w.........
@@ -18,6 +18,5 @@ def texture():
     return paint(FRAMES, {"w": "ffffff", "l": "c4705a", "r": "8c3a2e", "d": "5e221e", "n": "32100f"})
 
 
-PARTICLE = effect("effect_speed", FRAMES,
-                  drift([1, 0, 0], "Math.random(1.4, 2)", center=0.5, half=(0.7, 0.35, 0.5)), size=0.18,
-                  lifetime="Math.random(0.45, 0.7)", rate=9)
+PARTICLE = effect("effect_speed", FRAMES, orbit(0.65, -420, low=0.15, high=0.8), size=0.18,
+                  lifetime="Math.random(0.6, 0.9)", rate=7)
