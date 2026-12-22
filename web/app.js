@@ -279,7 +279,7 @@
     if (Object.hasOwn(SCENES, params.get("scenery"))) look.scenery = params.get("scenery");
     if (["true", "false"].includes(params.get("body"))) look.body = params.get("body") === "true";
     if (params.get("layout") === "split") look.layout = "split";
-    if (["orbit", "three"].includes(params.get("mode"))) look.mode = params.get("mode");
+    if (["orbit", "three", "four"].includes(params.get("mode"))) look.mode = params.get("mode");
     if (parts()["minecraft:particle_appearance_tinting"] && /^#[a-f0-9]{6}$/i.test(params.get("tint"))) settings.tint = params.get("tint");
     for (const code of item.palette) {
       const value = params.get(code.slice(1));
@@ -387,6 +387,8 @@
 
   // Keep a whole number of bursts in a turn, even for fast emitters.
   const orbitSeconds = (every) => every * Math.ceil(4 / every - 1e-9);
+  const multiView = mode => mode === "three" || mode === "four";
+
   function cameraMode(mode) {
     if (mode === "orbit" && look.mode !== mode) {
       look.phase = Math.acos(Math.max(-1, Math.min(1, (36 - look.pitch) / 26)));
@@ -394,7 +396,7 @@
     look.mode = mode;
     $("cameras").querySelector('[data-mode="three"]').title = look.layout === "row" ? "Switch to 1 + 2" : "Switch to 1 + 1 + 1";
     share();
-    $("stage").classList.toggle("three", mode === "three");
+    $("stage").classList.toggle("multi", multiView(mode));
     for (const button of $("cameras").children) button.setAttribute("aria-pressed", button.dataset.mode === mode);
   }
   function advanceCamera(view, turns) {
@@ -408,12 +410,13 @@
     fit(view);
     const file = tuned, sheet = texture, shown = scene.fork();
     const stem = file.particle_effect.description.identifier.split(":")[1];
-    const name = stem + "-" + (options.mode === "three" ? "3-view" : options.mode);
+    const name = stem + "-" + (({ three: "3-view", four: "4-view" })[options.mode] || options.mode);
     const canvas = document.createElement("canvas");
-    if (options.mode === "three") {
+    if (multiView(options.mode)) {
+      const grid = options.mode === "four" || options.layout === "split";
       const side = format === "gif" ? 360 : 720;
-      canvas.height = side * (options.layout === "split" ? 2 : 1);
-      canvas.width = side * (options.layout === "split" ? 2 : 3);
+      canvas.height = side * (grid ? 2 : 1);
+      canvas.width = side * (grid ? 2 : 3);
     } else {
       const scale = format === "gif" ? Math.min(1, GIF.side / Math.max(view.width, view.height)) : 1;
       canvas.width = Math.max(1, Math.round(view.width * scale));
@@ -432,7 +435,7 @@
     const every = shown.preview.every, orbiting = options.mode === "orbit";
     const seconds = orbiting ? orbitSeconds(every) : Math.ceil(GIF.shortest / every - 1e-9) * every;
     const seek = playback(shown, options.pace), start = shown.time;
-    const fps = options.mode === "three" && seconds <= 4 && options.pace <= 1 ? 30 : 15;
+    const fps = multiView(options.mode) && seconds <= 4 && options.pace <= 1 ? 30 : 15;
     const count = Math.round(seconds * fps);
     const { width, height } = canvas, copied = document.createElement("canvas");
     copied.width = width;
@@ -640,7 +643,7 @@
       if (moved >= 8) clearTimeout(hold);
       if (!deep) return;
       if (before) magnify(spread() / before);
-      else if (held.size === 1 && moved >= 8 && look.mode !== "three") {
+      else if (held.size === 1 && moved >= 8 && !multiView(look.mode)) {
         if (look.mode === "orbit") cameraMode("free");
         look.yaw = (look.yaw - x * 0.5) % 360;
         look.pitch = Math.max(0, Math.min(85, look.pitch + y * 0.4));

@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { Scene, tune } = require("./engine.js");
-const { axes, facesViewer, views, sampleBounds } = require("./stage.js");
+const { axes, facesViewer, views, camera, sampleBounds } = require("./stage.js");
 
 function makeScene(parts) {
   const components = Object.fromEntries(Object.entries(parts).map(([key, value]) => [`minecraft:${key}`, value]));
@@ -101,6 +101,28 @@ test("three cameras share the frame without gaps on wide and narrow canvases", (
       assert.equal(area, width * height);
     }
   }
+});
+
+test("4-view keeps the player in the top left and preserves the three exterior angles", () => {
+  for (const [w, h] of [[720, 720], [801, 413], [375, 487]]) {
+    const x = Math.floor(w / 2), y = Math.floor(h / 2);
+    for (const layout of ["row", "split"]) {
+      assert.deepEqual(views(w, h, { mode: "four", layout }), [
+        [0, y, x, h - y, 180, 0, true], [x, y, w - x, h - y, 0, 4],
+        [0, 0, x, y, 35, 22], [x, 0, w - x, y, 45, 64],
+      ]);
+    }
+  }
+});
+
+test("first person looks along positive Z from a fixed eye height regardless of zoom", () => {
+  const preview = { width: 4, height: 3 };
+  const first = camera(preview, 1, { player: true, zoom: 1 });
+  assert.deepEqual(first.eye, [0, 1.68, 0]);
+  assert.deepEqual(first, camera(preview, 1, { player: true, zoom: 3, yaw: 42, pitch: 18 }));
+  assert.equal(first.lens[11], 1);
+  assert.ok(first.lens[0] < 0);
+  assert.ok(Math.abs(first.lens[5] * 1.68 + first.lens[13]) < 1e-9);
 });
 
 test("recording starts from the live particles and advances its own emitter clocks", () => {

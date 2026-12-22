@@ -23,8 +23,9 @@ Choose a visual style or search for a name, identifier stem, description or tag.
 - Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and player reference. Copy the URL to share a preset. Changes update the current history entry.
 - Drag in **Free** or start **Orbit**. Dragging during Orbit switches to Free. Pause freezes the effect and camera together.
 - Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
+- Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body and keeps a fixed eye position. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
 - Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
-- **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected 3-view layout. Use **Texture** for the sprite sheet that goes into the pack.
+- **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
 ## Use in Bedrock
 

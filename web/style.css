@@ -62,11 +62,11 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 #cameras{left:var(--left);display:flex}
 #cameras button+button{margin-left:-1px}
 #cameras [aria-pressed=true]{position:relative;color:var(--spark);border-color:currentColor}
-#stage.three{cursor:default}
-#stage.three #view{top:64px;height:calc(100% - 64px)}
-@container (max-width:360px){#cameras button{padding:0 7px}}
-@container (max-width:310px){#stage #close{right:6px}#cameras{left:6px}#cameras button{padding:0 4px}}
-@container (max-width:260px){#cameras{top:62px}#stage.three #view{top:110px;height:calc(100% - 110px)}}
+#stage.multi{cursor:default}
+#stage.multi #view{top:64px;height:calc(100% - 64px)}
+@container (max-width:440px){#stage #cameras button{padding:0 7px}}
+@container (max-width:365px){#stage #close{right:6px}#cameras{left:6px}#stage #cameras button{padding:0 4px;font-size:12px}}
+@container (max-width:300px){#cameras{top:62px}#stage.multi #view{top:110px;height:calc(100% - 110px)}}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
 .credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
 .title .credit{flex:0 0 100%}

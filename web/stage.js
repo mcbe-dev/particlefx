@@ -21,10 +21,18 @@ const Stage = (() => {
   const unit = (a) => { const length = Math.hypot(...a) || 1; return a.map((axis) => axis / length); };
   const add = (a, b, by) => a.map((axis, i) => axis + b[i] * by);
 
-  function camera({ width, height }, aspect, { yaw, pitch, zoom }) {
+  function camera({ width, height }, aspect, { yaw, pitch, zoom, player = false }) {
+    if (player) {
+      // Bedrock yaw zero looks along +Z. Keep the eye fixed when the exterior views zoom.
+      return project([0, 1.68, 0], [0, 1.68, 1], aspect, Math.tan(35 * Math.PI / 180) / Math.min(aspect, 1));
+    }
     const [y, p] = [yaw, pitch].map((angle) => (angle * Math.PI) / 180), slope = Math.tan(FOV / 2);
     const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = [0, height * 0.36, 0];
     const eye = add(target, [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], distance);
+    return project(eye, target, aspect, slope);
+  }
+
+  function project(eye, target, aspect, slope) {
     const forward = unit(add(target, eye, -1)), right = unit(cross(forward, [0, 1, 0])), up = cross(right, forward);
     const rows = [[right, 1 / (slope * aspect)], [up, 1 / slope], [forward, (FAR + NEAR) / (FAR - NEAR)], [forward, 1]];
     const shift = rows.map(([axis, by]) => -dot(axis, eye) * by);
@@ -93,8 +101,14 @@ const Stage = (() => {
     return out;
   }
 
-  // WebGL viewports use a bottom-left origin. Wide exports always use one row.
+  // WebGL viewports use a bottom-left origin.
   function views(width, height, { mode, layout, yaw, pitch }) {
+    if (mode === "four") {
+      const x = Math.floor(width / 2), y = Math.floor(height / 2);
+      // WebGL starts at the bottom left. Only the upper-left panel hides the player.
+      return [[0, y, x, height - y, 180, 0, true], [x, y, width - x, height - y, 0, 4],
+        [0, 0, x, y, 35, 22], [x, 0, width - x, y, 45, 64]];
+    }
     if (mode !== "three") return [[0, 0, width, height, yaw, pitch]];
     if (layout !== "split") {
       const third = Math.floor(width / 3);
@@ -153,8 +167,8 @@ const Stage = (() => {
       gl.clearColor(...rgb(sky), 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const background = scenery(floor, figure);
-      for (const [x, y, width, height, azimuth, elevation] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
-        const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom });
+      for (const [x, y, width, height, azimuth, elevation, player] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
+        const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom, player });
         // Raise the two lower views without changing perspective or magnification.
         if (mode === "three" && layout === "split" && y === 0) {
           const lift = x === 0 ? 0.09 : 0.03;
@@ -164,7 +178,7 @@ const Stage = (() => {
         gl.disable(gl.BLEND);
         gl.depthMask(true);
         gl.uniformMatrix4fv(place.lens, false, lens);
-        render(background, SOLID);
+        render(player ? scenery(floor, []) : background, SOLID);
         if (!solid) {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
@@ -175,7 +189,7 @@ const Stage = (() => {
     };
   }
 
-  return { axes, facesViewer, views, sampleBounds, create };
+  return { axes, facesViewer, views, camera, sampleBounds, create };
 })();
 
 if (typeof module !== "undefined") module.exports = Stage;
