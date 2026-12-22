@@ -76,7 +76,7 @@ section .credit{padding-bottom:12px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .tabs button{min-height:44px;padding:0 4px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--quiet);background:none}
 .tabs [aria-selected=true]{color:var(--ink);border-color:var(--ink)}
-.panel{height:min(262px,36dvh);overflow-y:auto;overscroll-behavior:contain;padding-block:12px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.panel{container-type:inline-size;height:min(262px,36dvh);overflow-y:auto;overscroll-behavior:contain;padding-block:12px;padding-right:10px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .actions{display:grid;grid-template-columns:52px 1fr 1fr 1fr 52px;gap:6px;padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
 .actions button{min-height:48px;padding:0 4px}
 .actions svg{display:block;width:14px;height:14px;margin:auto;fill:currentColor}
@@ -100,8 +100,15 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
 .field>div{display:flex;gap:6px}
 .field button{flex:1;min-height:44px;padding:0 4px}
 .field input[type=text]{width:100%;height:44px;padding:0 10px;border:1px solid var(--line);background:var(--panel);font:400 16px/1 var(--mono)}
+.field [data-action=copyname]{flex:0 0 44px;display:grid;place-items:center}
+.field [data-action=copyname] svg{width:20px;height:20px;fill:currentColor}
 .field input[aria-invalid=true]{border-color:#ff6b6b}
 .field input[type=range]{grid-column:auto}
+.field [data-look=scenery]{flex-basis:auto}
+@container (max-width:355px){
+  .field:has([data-look=scenery]){grid-template-columns:1fr;gap:6px}
+  .field [data-look=scenery]{padding-inline:1px}
+}
 @media(hover:hover){
   button:hover{border-color:var(--quiet)}
   nav a:hover,.tabs button:hover{color:var(--ink)}

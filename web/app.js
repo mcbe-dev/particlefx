@@ -221,12 +221,18 @@
         + `<div class="field"><label for="zoom">${t("zoom")}</label>${range("zoom")}</div>`;
     },
     files() {
-      return `<div class="field"><label for="identifier">${t("identifier")}</label><input type="text" id="identifier" value="${identifier}" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}"></div>`
+      return `<div class="field"><label for="identifier">${t("identifier")}</label>
+        <div><input type="text" id="identifier" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}">
+          <button type="button" data-action="copyname" title="Copy name" aria-label="Copy name">
+            <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h4v1h2v1h1v9h-1v1H2v-1H1V2h1V1h2zM5 1v1h2V1zM2 2v9h8V2H9v2H3V2zM4 6h4v1H4zM4 8h3v1H4z"/></svg>
+          </button>
+        </div></div>`
         + fileActions();
     },
   };
   function panel() {
     $("panel").innerHTML = PANELS[tab]();
+    if (tab === "files") $("identifier").value = identifier;
   }
   function head() {
     const list = visible(), at = list.indexOf(item);
@@ -295,7 +301,7 @@
     noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 1500);
   }
   function say(button, key) {
-    if (button.closest("#canvas-files")) return notify(t(key));
+    if (button.closest("#canvas-files") || button.dataset.action === "copyname") return notify(t(key));
     const text = button.textContent;
     if (button.dataset.busy) return;
     button.dataset.busy = "1";
@@ -474,6 +480,7 @@
     }
   }
   const ACTIONS = {
+    copyname: (button) => copy($("identifier").value, button),
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
     savejson: () => keep(new Blob([json()], { type: "application/json" }), "json"),
@@ -607,7 +614,9 @@
       else colors.set(target.dataset.color, target.value);
       rebuild();
     });
-    $("panel").addEventListener("click", ({ target }) => {
+    $("panel").addEventListener("click", (event) => {
+      const target = event.target.closest("button");
+      if (!target) return;
       const { undo, look: key, value, action } = target.dataset;
       if (undo) {
         $(undo).value = baseOf(undo);
