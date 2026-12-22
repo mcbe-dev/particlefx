@@ -2,7 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ["trail", "glow"]
-PREVIEW = {"every": 1.39, "width": 6.9, "height": 3.75, "floor": 0, "body": True, "variables": {"yaw": -65}}
+PREVIEW = {"every": 1.39, "width": 6.9, "height": 3.75, "floor": 0, "body": True}
 SECONDS = 4.17
 SIDE = 32
 PALETTE = {"w": "fff5d9", "y": "edb34c", "o": "9d5430", "a": "99e8a8", "t": "3c9e79", "d": "324756"}

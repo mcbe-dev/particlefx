@@ -4,7 +4,7 @@ import math
 from pixels import sprite, strip
 
 TAGS = ["trail", "burst"]
-PREVIEW = {"every": 1.2, "width": 5.3, "height": 3.9, "floor": 0, "body": True, "variables": {"yaw": -65}}
+PREVIEW = {"every": 1.2, "width": 5.3, "height": 3.9, "floor": 0, "body": True}
 SECONDS = 3.6
 SIDE = 48
 PALETTE = {"w": "fff4b0", "y": "ffbf49", "o": "e96321", "r": "963526", "d": "5a3536"}
