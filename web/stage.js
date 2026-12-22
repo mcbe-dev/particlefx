@@ -79,9 +79,9 @@ const Stage = (() => {
   }
 
   // WebGL viewports use a bottom-left origin. Wide exports always use one row.
-  function views(width, height, { mode, yaw, pitch }) {
+  function views(width, height, { mode, layout, yaw, pitch }) {
     if (mode !== "three") return [[0, 0, width, height, yaw, pitch]];
-    if (width >= height * 1.5) {
+    if (layout !== "split") {
       const third = Math.floor(width / 3);
       return [[0, 0, third, height, 0, 4], [third, 0, width - third * 2, height, 35, 22],
         [width - third, 0, third, height, 45, 64]];
@@ -126,7 +126,7 @@ const Stage = (() => {
     canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
     canvas.addEventListener("webglcontextrestored", setup);
 
-    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom, mode }) {
+    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom, mode, layout }) {
       if (gl.isContextLost()) return;
       const effect = file.particle_effect, { material } = effect.description.basic_render_parameters;
       const { uv } = effect.components["minecraft:particle_appearance_billboard"], solid = material === "particles_alpha" || material === "particles_opaque";
@@ -138,7 +138,7 @@ const Stage = (() => {
       gl.clearColor(...rgb(sky), 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const background = scenery(floor, figure);
-      for (const [x, y, width, height, azimuth, elevation] of views(canvas.width, canvas.height, { mode, yaw, pitch })) {
+      for (const [x, y, width, height, azimuth, elevation] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
         const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom });
         gl.viewport(x, y, width, height);
         gl.disable(gl.BLEND);

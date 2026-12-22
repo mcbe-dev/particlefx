@@ -18,9 +18,9 @@ node --test web/renderer.test.js
 python web/parity.py
 ```
 
-Choose **Free** to drag the camera, **Orbit** to circle the effect, or **3-view** to watch synchronized front, diagonal and overhead views. Pause freezes the camera and particles together. Dragging during Orbit switches to Free. Reset restores the initial camera.
+Choose **Free** to drag the camera, **Orbit** to circle the effect, or **3-view** to watch synchronized front, diagonal and overhead views. Press **3-view** again to switch between a single row and one view above two. The layout stays selected on resize. Copy the URL to share Motion, Colors and View settings. Adjustments replace the current history entry. Pause freezes the camera and particles together. Dragging during Orbit switches to Free. Reset restores the initial camera.
 
-Right-click or long-press the canvas to access file actions. You can also focus it and press **Shift+F10**. The same PNG and GIF controls are available under **Files → Preview**. PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. The three views export side by side, even on narrow screens. Use **Files → texture** for the resource pack sprite sheet.
+Right-click or long-press the canvas to access file actions. You can also focus it and press **Shift+F10**. The same PNG and GIF controls are available under **Files → Preview**. PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. Three-view exports use the selected layout. Use **Files → texture** for the resource pack sprite sheet.
 
 ## Use a particle
 

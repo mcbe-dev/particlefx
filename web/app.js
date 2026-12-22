@@ -30,7 +30,8 @@
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
-  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, mode: "free", phase: 0, ...ANGLE };
+  const DEFAULT_VIEW = { layout: "row", pace: 1, scenery: "dusk", body: null, zoom: 1, mode: "free", phase: 0, ...ANGLE };
+  const look = { ...DEFAULT_VIEW };
   const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, last = 0;
 
@@ -245,11 +246,55 @@
   }
 
   const visible = () => PARTICLES.filter((entry) => !entry.card.hidden);
-  function select(entry) {
+  let pending;
+  function share() {
+    clearTimeout(pending);
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(settings)) {
+      if (value != null && value !== usual[key]) params.set(key, value);
+    }
+    for (const [key, code] of colors) params.set(key.slice(1), code.slice(1));
+    for (const [key, value] of Object.entries(look)) {
+      if (key === "phase" && look.mode !== "orbit") continue;
+      if (value !== DEFAULT_VIEW[key]) params.set(key, typeof value === "number" ? +value.toFixed(5) : value);
+    }
+    const hash = "#" + slug(item.name) + (params.size ? "?" + params : "");
+    if (location.hash !== hash) history.replaceState(history.state, "", hash);
+  }
+  // Coalesce continuous slider and wheel events to avoid browser history rate limits.
+  function changed() {
+    clearTimeout(pending);
+    pending = setTimeout(share, 90);
+  }
+  function restore(params) {
+    Object.assign(look, DEFAULT_VIEW);
+    function number(key, low, high, target) {
+      const raw = params.get(key);
+      if (raw?.trim() && +raw >= low && +raw <= high) target[key] = +raw;
+    }
+    for (const [key, low, high] of RANGES.values()) number(key, low, high, key === "zoom" ? look : settings);
+    number("yaw", -360, 360, look);
+    number("pitch", 0, 85, look);
+    number("phase", 0, 2 * Math.PI, look);
+    if ([0.25, 0.5, 1, 2].includes(+params.get("pace"))) look.pace = +params.get("pace");
+    if (Object.hasOwn(SCENES, params.get("scenery"))) look.scenery = params.get("scenery");
+    if (["true", "false"].includes(params.get("body"))) look.body = params.get("body") === "true";
+    if (params.get("layout") === "split") look.layout = "split";
+    if (["orbit", "three"].includes(params.get("mode"))) look.mode = params.get("mode");
+    if (parts()["minecraft:particle_appearance_tinting"] && /^#[a-f0-9]{6}$/i.test(params.get("tint"))) settings.tint = params.get("tint");
+    for (const code of item.palette) {
+      const value = params.get(code.slice(1));
+      if (/^[a-f0-9]{6}$/i.test(value)) colors.set(code, "#" + value);
+    }
+  }
+  function select(entry, params) {
     hideFiles();
     item = entry;
     identifier = item.particle.particle_effect.description.identifier;
     fresh();
+    if (params) restore(params);
+    $("stage").style.backgroundColor = SCENES[look.scenery][0];
+    cameraMode(look.mode);
     rebuild();
     head();
     panel();
@@ -261,7 +306,6 @@
   }
   function step(by) {
     const list = visible().includes(item) ? visible() : PARTICLES, entry = list[(list.indexOf(item) + by + list.length) % list.length];
-    history.replaceState(history.state, "", `#${slug(entry.name)}`);
     select(entry);
   }
   function close() {
@@ -270,8 +314,10 @@
     follow();
   }
   function follow() {
-    const wanted = PARTICLES.find((entry) => slug(entry.name) === location.hash.slice(1));
-    if (wanted) return select(wanted);
+    clearTimeout(pending);
+    const [id, query] = location.hash.slice(1).split("?");
+    const wanted = PARTICLES.find((entry) => slug(entry.name) === id);
+    if (wanted) return select(wanted, new URLSearchParams(query));
     if (!$("sheet").open) return;
     hideFiles();
     $("sheet").close();
@@ -339,6 +385,8 @@
       look.phase = Math.acos(Math.max(-1, Math.min(1, (36 - look.pitch) / 26)));
     }
     look.mode = mode;
+    $("cameras").querySelector('[data-mode="three"]').title = look.layout === "row" ? "Switch to 1 + 2" : "Switch to 1 + 1 + 1";
+    share();
     $("stage").classList.toggle("three", mode === "three");
     for (const button of $("cameras").children) button.setAttribute("aria-pressed", button.dataset.mode === mode);
   }
@@ -356,8 +404,9 @@
     const name = stem + "-" + (options.mode === "three" ? "3-view" : options.mode);
     const canvas = document.createElement("canvas");
     if (options.mode === "three") {
-      canvas.height = format === "gif" ? 360 : 720;
-      canvas.width = canvas.height * 3;
+      const side = format === "gif" ? 360 : 720;
+      canvas.height = side * (options.layout === "split" ? 2 : 1);
+      canvas.width = side * (options.layout === "split" ? 2 : 3);
     } else {
       const scale = format === "gif" ? Math.min(1, GIF.side / Math.max(view.width, view.height)) : 1;
       canvas.width = Math.max(1, Math.round(view.width * scale));
@@ -499,6 +548,7 @@
       row.classList.toggle("changed", valueOf(key) !== baseOf(key));
       row.querySelector("button").textContent = shownValue(key);
     }
+    changed();
     if (key === "zoom") return;
     if ($("swatches")) $("swatches").innerHTML = swatches();
     rebuild();
@@ -518,10 +568,12 @@
     if (parts()["minecraft:particle_appearance_tinting"]) settings.tint = hex(...fromHsl(between(0, 360), 0.8, 0.65));
     rebuild();
     panel();
+    share();
   }
   function magnify(by) {
     const [, low, high] = ZOOM;
     look.zoom = Math.round(100 * Math.max(low, Math.min(high, look.zoom * by))) / 100;
+    changed();
     if (!$("zoom")) return;
     $("zoom").value = look.zoom;
     $("zoom").style.setProperty("--at", filled("zoom"));
@@ -532,7 +584,12 @@
     const spread = () => { const [a, b] = [...held.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     stage.classList.toggle("deep", !!deep);
     $("cameras").hidden = !deep;
-    $("cameras").onclick = ({ target }) => { if (target.dataset.mode) cameraMode(target.dataset.mode); };
+    $("cameras").onclick = ({ target }) => {
+      const mode = target.dataset.mode;
+      if (!mode) return;
+      if (mode === "three" && look.mode === mode) look.layout = look.layout === "row" ? "split" : "row";
+      cameraMode(mode);
+    };
     const canvas = $("view");
     function context(x, y) {
       clearTimeout(hold);
@@ -587,6 +644,7 @@
       clearTimeout(hold);
       if (!held.delete(event.pointerId) || held.size) return;
       const x = event.clientX - start[0], y = event.clientY - start[1];
+      if (moved >= 8) share();
       if (moved < 8) toggle();
       else if (!deep && Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1);
     });
@@ -612,6 +670,7 @@
       }
       if (target.id === "tint") settings.tint = target.value;
       else colors.set(target.dataset.color, target.value);
+      changed();
       rebuild();
     });
     $("panel").addEventListener("click", (event) => {
@@ -624,6 +683,7 @@
       } else if (key) {
         if (key === "scenery") $("stage").style.backgroundColor = SCENES[value][0];
         look[key] = key === "pace" ? +value : key === "body" ? value === "on" : value;
+        share();
         panel();
         $("panel").querySelector(`[data-look="${key}"][data-value="${value}"]`).focus({ preventScroll: true });
       } else if (action) ACTIONS[action](target);
@@ -651,7 +711,7 @@
     $("next").onclick = () => step(1);
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
-    $("reset").onclick = () => { cameraMode("free"); Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
+    $("reset").onclick = () => { Object.assign(look, ANGLE, { zoom: 1, layout: "row" }); fresh(); cameraMode("free"); rebuild(); panel(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     $("groups").onclick = ({ target }) => {

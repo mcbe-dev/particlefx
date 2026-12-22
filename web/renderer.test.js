@@ -66,17 +66,20 @@ test("three cameras share the frame without gaps on wide and narrow canvases", (
   const single = { mode: "orbit", yaw: 23, pitch: 14 };
   assert.deepEqual(views(480, 320, single), [[0, 0, 480, 320, 23, 14]]);
   for (const [width, height] of [[1080, 360], [811, 421], [375, 411]]) {
-    const panels = views(width, height, { mode: "three" });
-    assert.deepEqual(panels.map((panel) => panel.slice(4)), [[0, 4], [35, 22], [45, 64]]);
-    let area = 0;
-    for (const [i, [x, y, w, h]] of panels.entries()) {
-      assert.ok(x >= 0 && y >= 0 && x + w <= width && y + h <= height);
-      area += w * h;
-      for (const [a, b, c, d] of panels.slice(0, i)) {
-        assert.ok(x + w <= a || a + c <= x || y + h <= b || b + d <= y);
+    for (const layout of ["row", "split"]) {
+      const panels = views(width, height, { mode: "three", layout });
+      assert.equal(panels[0][2], layout === "split" ? width : Math.floor(width / 3));
+      assert.deepEqual(panels.map((panel) => panel.slice(4)), [[0, 4], [35, 22], [45, 64]]);
+      let area = 0;
+      for (const [i, [x, y, w, h]] of panels.entries()) {
+        assert.ok(x >= 0 && y >= 0 && x + w <= width && y + h <= height);
+        area += w * h;
+        for (const [a, b, c, d] of panels.slice(0, i)) {
+          assert.ok(x + w <= a || a + c <= x || y + h <= b || b + d <= y);
+        }
       }
+      assert.equal(area, width * height);
     }
-    assert.equal(area, width * height);
   }
 });
 
