@@ -2,8 +2,8 @@
 from pixels import sprite, strip
 
 REFERENCE = "minecraft:basic_flame_particle"
-PREVIEW = {"every": 0.35, "width": 1.2, "height": 1.2, "floor": 0.4}
-SECONDS = 3.0
+PREVIEW = {"every": 1.4, "width": 1.2, "height": 1.2, "floor": 0.4}
+SECONDS = 4.2
 SIZE = "0.1 + variable.particle_random_1 * 0.1 - variable.particle_age * 0.1"
 
 

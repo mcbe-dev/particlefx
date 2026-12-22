@@ -28,6 +28,7 @@ Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
 - Motion carries most of the likeness, so take sizes, speeds and lifetimes from the closest recipe before inventing any.
 - Puffs and clouds stay at 8x8 even when they are 0.4 to 0.6 blocks wide. At 16x16 the pixels are too fine and the cloud reads as a bush.
 - A ring burst is about 1.5 blocks across (`frost_nova`). At 2.6 it is too big for one hit.
+- A particle that stays in one spot, such as a flame, is shown and spawned one at a time. Set `every` in `PREVIEW` to about its lifetime, because copies stacked on one spot turn into a smear.
 - An 8x8 sprite is best placed by hand as rows of letters. Use code for frames that grow, crumble or open (`smoke`, `blast`, `crit`).
 
 ## Numbers
