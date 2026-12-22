@@ -21,8 +21,8 @@ STORY = [LINK, LINK, LINK, GLINT, LINK, LINK, LINK, LINK]
 WIDTH, HEIGHT = len(LINK[0]), len(LINK)
 PALETTE = {"w": "eef2f8", "l": "b3bccb", "m": "747e92", "d": "3f465a"}
 
-LINKS = 14
-RATE = 22
+LINKS = 19
+RATE = 29
 TOTAL = 3.2
 BREAK = 2.7
 PIXEL = 0.030
@@ -42,7 +42,8 @@ LOOSE = f"Math.max(0, {CLOCK} - {BREAK})"
 WOUND = f"({CLOCK} < {BREAK} ? variable.radius : 0.54)"
 ANGLE = (f"(variable.emitter_random_1 * 360 + ({INDEX} - {LINKS / 2}) * {SPACING} / {WOUND} * 57.3"
          f" + Math.min({CLOCK}, 1) * 120)")
-RISE_STEP = 0.076
+BASE = 0.10
+RISE_STEP = (1.8 - 2 * BASE) / (LINKS - 1)
 SLOPE = RISE_STEP / SPACING
 # The narrow edge crosses the ring at 90 degrees. Both planes follow the helix tangent.
 PITCH = math.radians(45)
@@ -54,7 +55,7 @@ RADIAL = math.cos(PITCH)
 VERTICAL = f"{TWIST} * ({BACK} ? {-math.sin(PITCH)} : {math.sin(PITCH)})"
 TILT = math.degrees(math.asin(math.sin(math.atan(SLOPE)) / RADIAL))
 ROLL = f"({BACK} ? {TILT} : {-TILT})"
-RISE = f"(0.3 + {INDEX} * {RISE_STEP})"
+RISE = f"({BASE} + {INDEX} * {RISE_STEP})"
 FALL = f"{LOOSE} * (1.2 * Math.sin({INDEX} * 431) + 0.8) - {LOOSE} * {LOOSE} * 7"
 SCALE = f"Math.clamp(({CLOCK} - {INDEX} * 2 / {RATE}) * 14, 0, 1) * (1 - {LOOSE} * 1.3)"
 
