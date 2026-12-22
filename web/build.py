@@ -15,8 +15,9 @@ from fx import LIBRARY, Recipe
 
 
 def recipes():
-    paths = [*sorted((ROOT / "candidates").rglob("*.py")), *sorted(LIBRARY.glob("*.py"))]
-    return [Recipe(path) for path in paths]
+    paths = {path.stem: path for path in sorted(LIBRARY.glob("*.py"))}
+    paths.update((path.stem, path) for path in sorted((ROOT / "candidates").rglob("*.py")))
+    return [Recipe(path) for path in paths.values()]
 
 
 def entry(recipe):
@@ -24,6 +25,7 @@ def entry(recipe):
     recipe.texture.save(buffer, "PNG")
     return {
         "name": recipe.name,
+        "tags": recipe.tags or ["untagged"],
         "about": recipe.module.__doc__.strip().splitlines()[0],
         "credit": getattr(recipe.module, "CREDIT", None),
         "particle": recipe.particle,

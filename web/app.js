@@ -1,14 +1,14 @@
 {
   const TEXT = {
-    all: "all", good: "good", bad: "bad", simple: "simple", snowstorm: "snowstorm", general: "general", play: "play", pause: "pause", reset: "reset",
+    all: "all", play: "play", pause: "pause", reset: "reset",
     motion: "motion", colors: "colors", view: "view", files: "files",
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
     pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
     identifier: "name", json: "json", command: "command", texture: "texture", preview: "Preview", png: "PNG", gif: "GIF", failed: "failed", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
-  const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
-  const GROUPS = ["good", "bad", "simple", "snowstorm", "general"], PLAIN = ["snowstorm", "general"], TABS = ["motion", "colors", "view", "files"];
+  const GROUPS = [...new Set(PARTICLES.flatMap(entry => entry.tags))].sort();
+  const TABS = ["motion", "colors", "view", "files"];
   const MOTION = [["size", 0.25, 3, 0.05, 1], ["amount", 0.25, 4, 0.25, 1], ["life", 0.25, 3, 0.05, 1], ["speed", 0.25, 3, 0.05, 1],
     ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 10, 0.1, null]];
   const SHADES = [["hue", -180, 180, 5, 0], ["saturation", 0, 2, 0.05, 1], ["light", 0.4, 1.6, 0.05, 1]];
@@ -25,8 +25,7 @@
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
   const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const title = (item) => item.name.replace(/^(effect|simple|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
-  const groupOf = (name) => (name.startsWith("simple_") ? "simple" : name.startsWith("snowstorm_") ? "snowstorm" : !name.startsWith("effect_") ? "general" : GOOD.some((effect) => `${name}_`.startsWith(`effect_${effect}_`)) ? "good" : "bad");
+  const title = (item) => item.name.replace(/^(effect|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
@@ -328,16 +327,24 @@
   function filter() {
     const query = $("search").value.trim().toLowerCase();
     for (const entry of PARTICLES) {
-      const names = `${entry.name.replaceAll("_", " ")} ${entry.name} ${entry.about}`.toLowerCase();
-      entry.card.hidden = (group !== "all" && groupOf(entry.name) !== group) || !names.includes(query);
+      const names = `${entry.name.replaceAll("_", " ")} ${entry.name} ${entry.about} ${entry.tags.join(" ")}`.toLowerCase();
+      entry.card.hidden = (group !== "all" && !entry.tags.includes(group)) || !names.includes(query);
     }
-    for (const section of $("shelf").children) section.hidden = !section.querySelector(".tile:not([hidden])");
+    for (const section of $("shelf").children) {
+      section.hidden = !section.querySelector(".tile:not([hidden])");
+    }
     $("none").hidden = visible().length > 0;
   }
   function label() {
-    $("groups").innerHTML = ["all", ...GROUPS].map((key) => `<button type="button" data-group="${key}" aria-pressed="${key === group}">${t(key)}<span>${PARTICLES.filter(({ name }) => key === "all" || groupOf(name) === key).length}</span></button>`).join("");
-    for (const section of $("shelf").children) section.firstChild.textContent = PLAIN.includes(section.dataset.group) ? `${section.dataset.group}.` :`${section.dataset.group} effects.`;
-    for (const entry of PARTICLES) entry.card.lastChild.textContent = title(entry);
+    for (const key of ["all", ...GROUPS]) {
+      const chip = document.createElement("button"), count = document.createElement("span");
+      chip.type = "button";
+      chip.dataset.group = key;
+      chip.setAttribute("aria-pressed", key === group);
+      count.textContent = PARTICLES.filter(entry => key === "all" || entry.tags.includes(key)).length;
+      chip.append(key, count);
+      $("groups").append(chip);
+    }
   }
 
   let noticeTimer;
@@ -718,6 +725,11 @@
       const button = target.closest("button");
       if (!button) return;
       group = button.dataset.group;
+      for (const section of $("shelf").children) {
+        const key = section.dataset.group;
+        const cards = group === "all" ? PARTICLES.filter(entry => entry.tags[0] === key) : (key === group ? PARTICLES : []);
+        section.lastChild.replaceChildren(...cards.map(entry => entry.card));
+      }
       for (const chip of $("groups").children) chip.setAttribute("aria-pressed", chip === button);
       button.scrollIntoView({ block: "nearest", inline: "center" });
       filter();
@@ -746,7 +758,7 @@
     for (const entry of PARTICLES) {
       if (!entry.near) continue;
       if (!entry.scene.advance(calm ? 0 : passed) && entry.drawn) continue;
-      if (fit(entry.card.firstChild)) draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: PLAIN.includes(groupOf(entry.name)) ? 1 : 1.1 });
+      if (fit(entry.card.firstChild)) draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: entry.preview.body ? 1.1 : 1 });
       entry.drawn = true;
     }
   }
@@ -756,18 +768,16 @@
     entry.sheet = sheetOf(entry);
     entry.scene = playback(new Engine.Scene(entry.particle, entry.preview))(0.7);
     entry.card = document.createElement("button");
+    entry.card.title = entry.tags.join(" · ");
     entry.card.type = "button";
     entry.card.className = "tile";
-    entry.card.append(document.createElement("canvas"), document.createElement("span"));
+    const name = document.createElement("span"), tags = document.createElement("small");
+    name.textContent = title(entry);
+    tags.textContent = entry.tags.join(" · ");
+    entry.card.append(document.createElement("canvas"), name, tags);
     entry.card.onclick = () => open(entry);
     watcher.observe(entry.card);
     return entry.card;
-  }
-  function source() {
-    const line = document.createElement("p");
-    line.className = "credit";
-    line.innerHTML = `Sprites by JannisX11, from <a href="https://github.com/JannisX11/snowstorm" target="_blank" rel="noopener">Snowstorm</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Motion by particlefx.`;
-    return line;
   }
   async function start() {
     const watcher = new IntersectionObserver((seen) => {
@@ -781,14 +791,15 @@
       entry.image.src = entry.texture;
       return entry.image.decode();
     }));
-    PARTICLES.sort((a, b) => GROUPS.indexOf(groupOf(a.name)) - GROUPS.indexOf(groupOf(b.name)));
+    PARTICLES.sort((a, b) => a.tags[0].localeCompare(b.tags[0]));
     for (const key of GROUPS) {
       const section = document.createElement("section"), grid = document.createElement("div");
       section.dataset.group = key;
       grid.className = "grid";
-      grid.append(...PARTICLES.filter(({ name }) => groupOf(name) === key).map((entry) => shelve(entry, watcher)));
-      section.append(document.createElement("h2"), grid);
-      if (key === "snowstorm") section.firstChild.after(source());
+      grid.append(...PARTICLES.filter(entry => entry.tags[0] === key).map((entry) => shelve(entry, watcher)));
+      const heading = document.createElement("h2");
+      heading.textContent = key;
+      section.append(heading, grid);
       $("shelf").append(section);
     }
     label();

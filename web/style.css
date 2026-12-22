@@ -20,7 +20,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);
 
 .bar{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line)}
 .bar>div{display:flex;gap:8px;padding-block:8px}
-.chips{display:flex;flex:1 1 0;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips{display:flex;flex-wrap:wrap;flex:1 1 0;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 12px}
 .chips span{margin-left:7px;color:var(--quiet);font-weight:400;font-variant-numeric:tabular-nums}
@@ -32,9 +32,10 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);
 
 section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
-.tile{display:block;padding:0;border:0;text-align:left}
+.tile{white-space:normal;display:flex;flex-direction:column;padding:0;border:0;text-align:left}
 .tile canvas{display:block;width:100%;aspect-ratio:1;background:var(--stage)}
 .tile span{display:block;padding:8px 0 4px;font:500 14px/1.35 var(--text);overflow:hidden;text-overflow:ellipsis}
+.tile small{color:var(--quiet);font:400 12px/1.4 var(--text)}
 .tile:active canvas{opacity:.8}
 #none{padding-block:40px;color:var(--quiet)}
 
@@ -68,7 +69,6 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 @container (max-width:260px){#cameras{top:62px}#stage.three #view{top:110px;height:calc(100% - 110px)}}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
 .credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
-section .credit{padding-bottom:12px}
 .title .credit{flex:0 0 100%}
 .title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding-block:12px 10px}
 .title h2{flex:1 1 0;font:500 24px/1.3 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -121,6 +121,7 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   section h2{padding-block:18px 10px;font-size:22px}
   .bar>div{padding-inline:calc(var(--left) - 2px) calc(var(--right) - 2px)}
+  .chips{flex-wrap:nowrap}
   .chips button{padding:0 10px}
   #search{width:40px;padding-right:0;transition:width .18s ease-out}
   #search:not(:focus,:not(:placeholder-shown)){color:transparent;cursor:pointer}

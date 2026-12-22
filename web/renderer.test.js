@@ -149,3 +149,19 @@ test("slow startup frames do not skip directed faces on the first play", () => {
     for (let i = 0; i < 132; i++) scene.advance(1 / 60);
   }
 });
+
+test("style filters can overlap across recipe families without losing the primary shelf", () => {
+  const styles = require("../skills/minecraft-particle/tools/styles.json");
+  for (const [name, tags] of Object.entries(styles)) {
+    assert.ok(tags.length && tags.length === new Set(tags).size, name);
+    for (const tag of tags) {
+      assert.match(tag, /^[a-z]+$/);
+      assert.ok(!["all", "good", "bad", "simple", "general", "snowstorm"].includes(tag), name);
+    }
+  }
+  for (const name of ["simple_speed", "effect_speed_streaks"]) {
+    assert.ok(styles[name].includes("orbit"));
+    assert.ok(styles[name].includes("trail"));
+  }
+  assert.equal(styles.snowstorm_leaves[0], styles.petals[0]);
+});

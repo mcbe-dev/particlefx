@@ -13,6 +13,7 @@ from molang import MolangError
 from sim import SUPPORTED, TICK, Preview, Scene, crop, play
 
 LIBRARY = Path(__file__).resolve().parent.parent / "library"
+STYLES = json.loads(Path(__file__).with_name("styles.json").read_text(encoding="utf-8"))
 MATERIALS = {"particles_alpha", "particles_blend", "particles_add", "particles_opaque"}
 
 
@@ -26,6 +27,13 @@ class Recipe:
         self.path, self.name, self.module = path, path.stem, module
         self.particle, self.texture = module.PARTICLE, module.texture()
         self.preview = Preview(**getattr(module, "PREVIEW", {}))
+        self.tags = getattr(module, "TAGS", STYLES.get(self.name, []))
+        if (not isinstance(self.tags, (tuple, list)) or
+                any(not isinstance(tag, str) or not tag.isalpha() or not tag.islower() for tag in self.tags) or
+                len(set(self.tags)) != len(self.tags) or "all" in self.tags):
+            raise ValueError(f"{self.name}: use distinct lowercase style tags")
+        if not self.tags and path.resolve().parent == LIBRARY.resolve():
+            raise ValueError(f"{self.name}: library recipes need visual style tags")
         self.reference = getattr(module, "REFERENCE", None)
         self.seconds = getattr(module, "SECONDS", 3.0)
 
@@ -216,7 +224,8 @@ def main():
             command.add_argument("--panel", type=int, default=250, help="height or width of each still in pixels")
             command.add_argument("--seeds", type=int, default=3, help="how many random runs to show")
             command.add_argument("--stills", type=int, default=6, help="how many moments of each run to show, 2 or more")
-    commands.add_parser("list", help="list library recipes")
+    command = commands.add_parser("list", help="list library recipes")
+    command.add_argument("--tag", help="filter by visual style")
     command = commands.add_parser("gallery", help="animate the whole library in one GIF")
     command.add_argument("--out", type=Path, default=Path("out/gallery.gif"))
     arguments = parser.parse_args()
@@ -226,7 +235,10 @@ def main():
         return 0
     if arguments.command == "list":
         for path in sorted(LIBRARY.glob("*.py")):
-            print(f"{path.stem}: {Recipe(path).module.__doc__.strip().splitlines()[0]}")
+            recipe = Recipe(path)
+            if not arguments.tag or arguments.tag in recipe.tags:
+                tags = ", ".join(recipe.tags)
+                print(f"{path.stem} [{tags}]: {recipe.module.__doc__.strip().splitlines()[0]}")
         return 0
     failed = False
     for recipe in map(Recipe, arguments.recipes):
@@ -240,6 +252,8 @@ def main():
             found = problems(recipe)
         except (MolangError, KeyError) as error:
             found = [f"{type(error).__name__}: {error}"]
+        if arguments.command == "accept" and not recipe.tags:
+            found.append("assign visual TAGS before accepting")
         for gap in preview_gaps(recipe):
             print(f"{recipe.name}: warning: {gap}, so check it in game")
         print(f"{recipe.name}: {'ok' if not found else ''}", *found, sep="\n  " if found else "")
