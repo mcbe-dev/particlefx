@@ -71,7 +71,8 @@ class Particle:
 class Preview:
     """How a host would trigger the particle: `burst` emitters every `every` seconds, with `variables` set on each.
 
-    `floor` is how far the emitter is above the ground. `body` stands a player at the emitter."""
+    `floor` is how far the emitter is above the ground. `body` stands a player at the emitter.
+    `front` moves the emitter that many blocks toward the viewer in the playground's 3D view, for a hit on the body's surface."""
 
     every: float = 0.0
     burst: int = 1
@@ -80,6 +81,7 @@ class Preview:
     height: float = 2.0
     floor: float = 0.4
     body: bool = False
+    front: float = 0.0
 
 
 class Scene:

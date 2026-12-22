@@ -1,0 +1,129 @@
+const Stage = (() => {
+  const FOV = (36 * Math.PI) / 180, NEAR = 0.1, FAR = 120, STRIDE = 9, TILES = 4;
+  const SOLID = 0, CUT = 1, SOFT = 2;
+  const VERTEX = `attribute vec3 place; attribute vec2 spot; attribute vec4 tone; uniform mat4 lens; varying vec2 at; varying vec4 color;
+    void main() { gl_Position = lens * vec4(place, 1.0); at = spot; color = tone; }`;
+  const FRAGMENT = `precision mediump float; uniform sampler2D sheet; uniform int kind; varying vec2 at; varying vec4 color;
+    void main() {
+      vec4 pixel = color;
+      if (kind != ${SOLID}) pixel *= texture2D(sheet, at);
+      if (kind == ${CUT}) { if (pixel.a < 0.5) discard; pixel.a = 1.0; }
+      gl_FragColor = pixel;
+    }`;
+  const FACES = [
+    [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1], 1], [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0], 0.88],
+    [[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1], 0.76], [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0], 0.76],
+    [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0], 1.12], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1], 0.6],
+  ];
+  const rgb = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16) / 255);
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const unit = (a) => { const length = Math.hypot(...a) || 1; return a.map((axis) => axis / length); };
+  const add = (a, b, by) => a.map((axis, i) => axis + b[i] * by);
+
+  function camera({ width, height }, aspect, { yaw, pitch, zoom }) {
+    const [y, p] = [yaw, pitch].map((angle) => (angle * Math.PI) / 180), slope = Math.tan(FOV / 2);
+    const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = [0, height * 0.36, 0];
+    const eye = add(target, [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], distance);
+    const forward = unit(add(target, eye, -1)), right = unit(cross(forward, [0, 1, 0])), up = cross(right, forward);
+    const rows = [[right, 1 / (slope * aspect)], [up, 1 / slope], [forward, (FAR + NEAR) / (FAR - NEAR)], [forward, 1]];
+    const shift = rows.map(([axis, by]) => -dot(axis, eye) * by);
+    shift[2] -= (2 * FAR * NEAR) / (FAR - NEAR);
+    return { eye, lens: [0, 1, 2].flatMap((i) => rows.map(([axis, by]) => axis[i] * by)).concat(shift) };
+  }
+
+  function quad(out, corners, tone, [u, v, w, h] = [0, 0, 0, 0]) {
+    const spots = [[u, v + h], [u + w, v + h], [u + w, v], [u, v]];
+    for (const i of [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ...spots[i], ...tone);
+  }
+  function scenery(floor, figure) {
+    const out = [], base = rgb(floor), light = [...base.map((c) => Math.min(1, c * 1.09 + 0.012)), 1];
+    const flat = (x, z, size, y, tone) => quad(out, [[x, y, z + size], [x + size, y, z + size], [x + size, y, z], [x, y, z]], tone);
+    flat(-FAR * 4, -FAR * 4, FAR * 8, -0.004, [...base, 1]);
+    for (let x = -TILES; x < TILES; x++) for (let z = -TILES; z < TILES; z++) if ((x + z) % 2) flat(x, z, 1, 0, light);
+    for (const [x, y, w, h, color, d] of figure) {
+      for (const [a, b, c, e, shade] of FACES) {
+        const corners = [a, b, c, e].map(([i, j, k]) => [x + i * w, y + j * h, (k - 0.5) * d]);
+        quad(out, corners, [...rgb(color).map((channel) => Math.min(1, channel * shade)), 1]);
+      }
+    }
+    return out;
+  }
+  function billboards(shown, uv, eye, solid) {
+    const out = [], { floor, front = 0 } = shown.preview, far = (particle) => Math.hypot(...add(particle.place, eye, -1));
+    const placed = shown.particles.map(({ position: [x, y, z], ...rest }) => ({ ...rest, place: [x, y + floor, z + front] }));
+    for (const { place, size: [w, h], rotation, color, rect } of placed.sort((a, b) => far(b) - far(a))) {
+      const toward = unit(add(eye, place, -1)), side = unit(cross([0, 1, 0], toward)), rise = cross(toward, side), turn = (rotation * Math.PI) / 180;
+      const right = side.map((axis, i) => (axis * Math.cos(turn) + rise[i] * Math.sin(turn)) * w);
+      const up = rise.map((axis, i) => (axis * Math.cos(turn) - side[i] * Math.sin(turn)) * h);
+      const corner = (a, b) => add(add(place, right, a), up, b);
+      const [tw, th] = [uv.texture_width || 1, uv.texture_height || 1];
+      quad(out, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], solid ? [...color.slice(0, 3), 1] : color,
+        [rect[0] / tw, rect[1] / th, rect[2] / tw, rect[3] / th]);
+    }
+    return out;
+  }
+
+  function create(canvas, smooth) {
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: smooth });
+    if (!gl) return null;
+    let place, loaded;
+    function setup() {
+      const program = gl.createProgram();
+      for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        gl.attachShader(program, shader);
+      }
+      gl.linkProgram(program);
+      gl.useProgram(program);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      for (const [name, count, offset] of [["place", 3, 0], ["spot", 2, 3], ["tone", 4, 5]]) {
+        const slot = gl.getAttribLocation(program, name);
+        gl.enableVertexAttribArray(slot);
+        gl.vertexAttribPointer(slot, count, gl.FLOAT, false, STRIDE * 4, offset * 4);
+      }
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const key of ["TEXTURE_MIN_FILTER", "TEXTURE_MAG_FILTER"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.NEAREST);
+      for (const key of ["TEXTURE_WRAP_S", "TEXTURE_WRAP_T"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.CLAMP_TO_EDGE);
+      gl.enable(gl.DEPTH_TEST);
+      place = Object.fromEntries(["lens", "kind"].map((name) => [name, gl.getUniformLocation(program, name)]));
+      loaded = null;
+    }
+    function render(vertices, kind) {
+      gl.uniform1i(place.kind, kind);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.TRIANGLES, 0, vertices.length / STRIDE);
+    }
+    setup();
+    canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
+    canvas.addEventListener("webglcontextrestored", setup);
+
+    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom }) {
+      if (gl.isContextLost()) return;
+      const effect = file.particle_effect, { material } = effect.description.basic_render_parameters;
+      const { uv } = effect.components["minecraft:particle_appearance_billboard"], solid = material === "particles_alpha" || material === "particles_opaque";
+      const { eye, lens } = camera(shown.preview, canvas.width / canvas.height, { yaw, pitch, zoom });
+      if (loaded !== sheet) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet.canvas);
+        loaded = sheet;
+      }
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.disable(gl.BLEND);
+      gl.depthMask(true);
+      gl.clearColor(...rgb(sky), 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniformMatrix4fv(place.lens, false, lens);
+      render(scenery(floor, figure), SOLID);
+      if (!solid) {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+      }
+      render(billboards(shown, uv, eye, solid), solid ? CUT : SOFT);
+    };
+  }
+
+  return { create };
+})();

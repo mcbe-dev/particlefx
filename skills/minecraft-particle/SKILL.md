@@ -62,6 +62,6 @@ Mojang's files fall under the Minecraft EULA. Keep the checkout and `out/compare
 | docstring | One line shown by `fx.py list`: what it is and what it suits |
 | `texture()` | Returns the RGBA image, usually `strip(frames, width, height)` from `pixels.py` |
 | `PARTICLE` | The full particle JSON as a dict |
-| `PREVIEW` | How a host triggers it: `every` seconds, `burst` emitters, `variables`, view `width` and `height` in blocks, `floor` for the emitter's height above the ground, and `body: True` to stand a player at the emitter. The bottom fifth of `height` is ground |
+| `PREVIEW` | How a host triggers it: `every` seconds, `burst` emitters, `variables`, view `width` and `height` in blocks, `floor` for the emitter's height above the ground, `body: True` to stand a player at the emitter, and `front` for how many blocks before the body's center a hit lands in the playground's 3D view. The bottom fifth of `height` is ground |
 | `SECONDS` | Preview length. Two rounds of `every` show whether repeated spawns pile up |
 | `REFERENCE` | Vanilla identifier used by `compare.py` |

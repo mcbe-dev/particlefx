@@ -3,7 +3,7 @@ from PIL import Image
 
 from status import film, paint
 
-PREVIEW = {"every": 1.3, "width": 3.2, "height": 3.2, "floor": 0.9, "body": True}
+PREVIEW = {"every": 1.3, "width": 3.2, "height": 3.2, "floor": 0.9, "body": True, "front": 0.4}
 SECONDS = 2.6
 WIDTH, HEIGHT = 16, 24
 PALETTE = {"w": "ffffff", "y": "ffd83a", "o": "f0920f"}

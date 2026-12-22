@@ -37,6 +37,8 @@ def build():
     parts = {
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
+        "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
+        "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
         "/*DATA*/": json.dumps([entry(recipe) for recipe in recipes()], separators=(",", ":")).replace("</", "<\\/"),
         "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
     }

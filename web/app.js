@@ -5,7 +5,7 @@
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
     pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
-    identifier: "name", json: "json", command: "command", texture: "texture", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
+    identifier: "name", json: "json", command: "command", texture: "texture", gif: "gif", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
   const GROUPS = ["good", "bad", "simple", "snowstorm", "general"], PLAIN = ["snowstorm", "general"], TABS = ["motion", "colors", "view", "files"];
@@ -16,8 +16,10 @@
   const RANGES = new Map([...MOTION, ...SHADES, ZOOM].map((range) => [range[0], range]));
   const UNITS = { every: "s", hue: "", lift: "" };
   const SCENES = { dusk: ["#3b3f52", "#2b2e3d"], day: ["#8fc0f2", "#6fa03c"], night: ["#141a33", "#22301f"], cave: ["#26262a", "#3a3a3e"], white: ["#ffffff", "#e4e4e4"] };
-  const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad"], [-0.225, 0.675, 0.45, 0.675, "#8b8590"], [-0.45, 0.675, 0.225, 0.675, "#99939e"],
-    [0.225, 0.675, 0.225, 0.675, "#7b7580"], [-0.225, 0, 0.225, 0.675, "#77717c"], [0, 0, 0.225, 0.675, "#68626d"]];
+  const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad", 0.45], [-0.225, 0.675, 0.45, 0.675, "#8b8590", 0.225], [-0.45, 0.675, 0.225, 0.675, "#99939e", 0.225],
+    [0.225, 0.675, 0.225, 0.675, "#7b7580", 0.225], [-0.225, 0, 0.225, 0.675, "#77717c", 0.225], [0, 0, 0.225, 0.675, "#68626d", 0.225]];
+  const ANGLE = { yaw: 25, pitch: 12 };
+  const GIF = { side: 480, ticks: 2, warm: 6, shortest: 1.5 };
   const VALID = /^[a-z0-9_.-]+:[a-z0-9_.-]+$/;
   const $ = (id) => document.getElementById(id);
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
@@ -28,7 +30,8 @@
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
-  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1 };
+  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, ...ANGLE };
+  const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
 
   function toHsl(r, g, b) {
@@ -98,10 +101,17 @@
     return [sheet.tinted.get(key), [0, 0, rect[2], rect[3]], alpha, material];
   }
 
-  function draw(canvas, shown, sheet, file, { scenery = "dusk", body = false, zoom = 1 } = {}) {
+  function fit(canvas) {
     const ratio = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * ratio), height = Math.round(canvas.clientHeight * ratio);
-    if (!width || !height) return;
     if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
+    return width > 0 && height > 0;
+  }
+  function film(paint, canvas, shown, sheet, file, options) {
+    if (!paint) return draw(canvas, shown, sheet, file, options);
+    paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], figure: options.body ? BODY : [] });
+  }
+  function draw(canvas, shown, sheet, file, { scenery = "dusk", body = false, zoom = 1 } = {}) {
+    const { width, height } = canvas;
     const context = canvas.getContext("2d"), { preview } = shown, [sky, floor] = SCENES[scenery];
     const scale = Math.min(width / preview.width, height / preview.height) * zoom, ground = Math.round(height * 0.86);
     context.fillStyle = sky;
@@ -193,7 +203,7 @@
     },
     files() {
       return `<div class="field"><label for="identifier">${t("identifier")}</label><input type="text" id="identifier" value="${identifier}" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}"></div>`
-        + files("json", [["copyjson", "copy"], ["savejson", "save"]]) + files("command", [["copycommand", "copy"]]) + files("texture", [["savepng", "save"]]);
+        + files("json", [["copyjson", "copy"], ["savejson", "save"]]) + files("command", [["copycommand", "copy"]]) + files("save", [["savepng", "texture"], ["savegif", "gif"]]);
     },
   };
   function panel() {
@@ -268,22 +278,60 @@
     }, 1200);
   }
   const copy = (text, button) => navigator.clipboard.writeText(text).then(() => say(button, "copied"), () => say(button, "blocked"));
-  function save(url, extension) {
+  function save(url, extension, file = tuned) {
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${tuned.particle_effect.description.identifier.split(":")[1]}.${extension}`;
+    link.download = `${file.particle_effect.description.identifier.split(":")[1]}.${extension}`;
     link.click();
   }
+  function keep(blob, extension, file) {
+    const url = URL.createObjectURL(blob);
+    save(url, extension, file);
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
   const json = () => `${JSON.stringify(tuned, null, 2)}\n`;
+
+  async function record(progress) {
+    const file = tuned, sheet = texture, options = { ...look, body: wearing() }, preview = { ...item.preview, every: settings.every }, view = $("view");
+    const rounds = (seconds) => Math.ceil(seconds / preview.every - 1e-9) * preview.every;
+    const shown = warm(new Engine.Scene(file, preview), rounds(GIF.warm)), count = Math.round(rounds(GIF.shortest) / Engine.TICK / GIF.ticks);
+    const small = Math.min(1, GIF.side / Math.max(view.width, view.height)), source = document.createElement("canvas"), copied = document.createElement("canvas");
+    for (const canvas of [source, copied]) [canvas.width, canvas.height] = [Math.round(view.width * small), Math.round(view.height * small)];
+    const { width, height } = source, paint = deep && Stage.create(source, false), context = copied.getContext("2d", { willReadFrequently: true });
+    const reel = new Gif.Film(width, height);
+    let rested = performance.now();
+    const rest = async (done) => {
+      if (performance.now() - rested < 30) return;
+      progress(done);
+      await new Promise((go) => setTimeout(go));
+      rested = performance.now();
+    };
+    for (let i = 0; i < count; i++) {
+      for (let tick = 0; tick < GIF.ticks; tick++) shown.step();
+      film(paint, source, shown, sheet, file, options);
+      context.drawImage(source, 0, 0);
+      reel.add(context.getImageData(0, 0, width, height).data);
+      await rest((i + 1) / count / 2);
+    }
+    const blob = await reel.finish((100 * GIF.ticks * Engine.TICK) / options.pace, (done) => rest(0.5 + done / 2));
+    source.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
+    return [blob, file];
+  }
   const ACTIONS = {
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
-    savejson() {
-      const url = URL.createObjectURL(new Blob([json()], { type: "application/json" }));
-      save(url, "json");
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    },
+    savejson: () => keep(new Blob([json()], { type: "application/json" }), "json"),
     savepng: () => save(texture.canvas.toDataURL(), "png"),
+    async savegif(button) {
+      button.disabled = true;
+      try {
+        const [blob, file] = await record((done) => { button.textContent = `${Math.round(100 * done)}%`; });
+        keep(blob, "gif", file);
+      } finally {
+        button.disabled = false;
+        button.textContent = t("gif");
+      }
+    },
   };
 
   function slide(input) {
@@ -316,17 +364,48 @@
     rebuild();
     panel();
   }
-  function swipe() {
-    let from = null;
-    $("stage").addEventListener("pointerdown", (event) => { from = event.target.id === "close" ? null : [event.clientX, event.clientY]; });
-    $("stage").addEventListener("pointercancel", () => { from = null; });
-    $("stage").addEventListener("pointerup", (event) => {
-      if (!from) return;
-      const x = event.clientX - from[0], y = event.clientY - from[1];
-      from = null;
-      if (Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1);
-      else if (Math.hypot(x, y) < 8) toggle();
+  function magnify(by) {
+    const [, low, high] = ZOOM;
+    look.zoom = Math.round(100 * Math.max(low, Math.min(high, look.zoom * by))) / 100;
+    if (!$("zoom")) return;
+    $("zoom").value = look.zoom;
+    $("zoom").style.setProperty("--at", filled("zoom"));
+  }
+  function handle() {
+    const stage = $("stage"), held = new Map();
+    let moved = 0, start;
+    const spread = () => { const [a, b] = [...held.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
+    stage.classList.toggle("deep", !!deep);
+    stage.addEventListener("pointerdown", (event) => {
+      if (event.target.id === "close") return;
+      if (!held.size) [moved, start] = [0, [event.clientX, event.clientY]];
+      held.set(event.pointerId, [event.clientX, event.clientY]);
+      if (deep) stage.setPointerCapture(event.pointerId);
     });
+    stage.addEventListener("pointermove", (event) => {
+      const from = held.get(event.pointerId);
+      if (!from) return;
+      const x = event.clientX - from[0], y = event.clientY - from[1], before = held.size === 2 ? spread() : 0;
+      held.set(event.pointerId, [event.clientX, event.clientY]);
+      moved = Math.max(moved, held.size > 1 ? Infinity : Math.hypot(event.clientX - start[0], event.clientY - start[1]));
+      if (!deep) return;
+      if (before) magnify(spread() / before);
+      else if (held.size === 1 && moved >= 8) {
+        look.yaw = (look.yaw - x * 0.5) % 360;
+        look.pitch = Math.max(0, Math.min(85, look.pitch + y * 0.4));
+      }
+    });
+    stage.addEventListener("pointercancel", (event) => held.delete(event.pointerId));
+    stage.addEventListener("pointerup", (event) => {
+      if (!held.delete(event.pointerId) || held.size) return;
+      const x = event.clientX - start[0], y = event.clientY - start[1];
+      if (moved < 8) toggle();
+      else if (!deep && Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1);
+    });
+    stage.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      magnify(Math.exp(-event.deltaY * 0.0015));
+    }, { passive: false });
   }
   function turn(to) {
     tab = to;
@@ -380,7 +459,7 @@
     $("next").onclick = () => step(1);
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
-    $("reset").onclick = () => { fresh(); rebuild(); panel(); };
+    $("reset").onclick = () => { Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     $("groups").onclick = ({ target }) => {
@@ -394,7 +473,7 @@
       if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
     };
     addEventListener("popstate", follow);
-    swipe();
+    handle();
   }
 
   function frame(now) {
@@ -404,7 +483,7 @@
     if ($("sheet").open) {
       owed += playing ? passed * look.pace : 0;
       for (; owed >= Engine.TICK; owed -= Engine.TICK) scene.step();
-      draw($("view"), scene, texture, tuned, { ...look, body: wearing() });
+      if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, { ...look, body: wearing() });
       return;
     }
     for (const entry of PARTICLES) {
@@ -412,7 +491,7 @@
       entry.owed += calm ? 0 : passed;
       if (entry.owed < Engine.TICK && entry.drawn) continue;
       for (; entry.owed >= Engine.TICK; entry.owed -= Engine.TICK) entry.scene.step();
-      draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: PLAIN.includes(groupOf(entry.name)) ? 1 : 1.1 });
+      if (fit(entry.card.firstChild)) draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: PLAIN.includes(groupOf(entry.name)) ? 1 : 1.1 });
       entry.drawn = true;
     }
   }

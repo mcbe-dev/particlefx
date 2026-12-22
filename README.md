@@ -10,7 +10,7 @@ The images here come from the offline preview. The particles have not been teste
 
 ## Playground
 
-**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture.Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
+**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live in 3D, lets you turn the view and change size, amount, lifetime, motion and colors, and gives you the changed JSON, the texture and a GIF of the view. Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
 
 ```
 python web/build.py
