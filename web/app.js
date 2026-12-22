@@ -1,39 +1,11 @@
 {
   const TEXT = {
-    en: {
-      language: "한국어", groups: "Groups", search: "Search particles", none: "No matches", close: "close",
-      all: "all", good: "good effects", bad: "bad effects", library: "library",
-      play: "play", pause: "pause", shuffle: "random", reset: "reset", previous: "Previous particle", next: "Next particle",
-      motion: "motion", colors: "colors", view: "view", files: "files",
-      size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
-      hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
-      pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
-      identifier: "name", command: "command", texture: "texture", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
-    },
-    ko: {
-      language: "english", groups: "분류", search: "파티클 검색", none: "검색 결과 없음", close: "닫기",
-      all: "전체", good: "이로운 효과", bad: "해로운 효과", library: "기본",
-      play: "재생", pause: "멈춤", shuffle: "무작위", reset: "초기화", previous: "이전 파티클", next: "다음 파티클",
-      motion: "움직임", colors: "색", view: "보기", files: "파일",
-      size: "크기", amount: "양", life: "수명", speed: "속도", spread: "퍼짐", lift: "떠오름", every: "반복",
-      hue: "색상", saturation: "채도", light: "밝기", tint: "덧입힘",
-      pace: "속도", scenery: "배경", dusk: "기본", day: "낮", night: "밤", cave: "동굴", white: "흰색", body: "플레이어", on: "켬", off: "끔", zoom: "확대",
-      identifier: "이름", command: "명령어", texture: "텍스처", copy: "복사", save: "내려받기", copied: "복사됨", blocked: "복사 안 됨",
-    },
-  };
-  const KOREAN = {
-    blast: "폭발", crit: "치명타", curse_skull: "저주 해골", feathers: "깃털", flame: "불꽃", frost_nova: "서리 폭발", healing: "치유",
-    heart: "하트", heartbreak: "깨진 하트", mana_gather: "마나 모으기", petals: "꽃잎", poison_cloud: "독구름", smoke: "연기", soul: "영혼",
-    spell: "주문", star_twinkle: "반짝이는 별", void_flame: "공허의 불꽃", whirlwind: "회오리바람",
-    effect_speed: "속도", effect_slowness: "속도 감소", effect_haste: "성급함", effect_mining_fatigue: "채굴 피로", effect_strength: "힘",
-    effect_instant_health: "즉시 치유", effect_instant_damage: "즉시 피해", effect_jump_boost: "점프 강화", effect_nausea: "멀미",
-    effect_regeneration: "재생", effect_resistance: "저항", effect_fire_resistance: "화염 저항", effect_water_breathing: "수중 호흡",
-    effect_invisibility: "투명", effect_blindness: "실명", effect_night_vision: "야간 투시", effect_hunger: "허기", effect_weakness: "나약함",
-    effect_poison: "독", effect_fatal_poison: "치명적인 독", effect_wither: "시듦", effect_health_boost: "생명력 강화", effect_absorption: "흡수",
-    effect_saturation: "포화", effect_levitation: "공중 부양", effect_slow_falling: "느린 낙하", effect_conduit_power: "전달체의 힘",
-    effect_breath_of_the_nautilus: "앵무조개의 숨결", effect_bad_omen: "흉조", effect_raid_omen: "습격 징조", effect_trial_omen: "시련 징조",
-    effect_village_hero: "마을의 영웅", effect_darkness: "어둠", effect_wind_charged: "돌풍", effect_weaving: "방적", effect_oozing: "점액화",
-    effect_infested: "벌레 먹음", effect_freezing: "빙결",
+    all: "all", good: "good", bad: "bad", library: "library", play: "play", pause: "pause", reset: "reset",
+    motion: "motion", colors: "colors", view: "view", files: "files",
+    size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
+    hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
+    pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
+    identifier: "name", json: "json", command: "command", texture: "texture", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
   const GROUPS = ["good", "bad", "library"], TABS = ["motion", "colors", "view", "files"];
@@ -51,13 +23,12 @@
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
   const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const title = (item) => (language === "ko" && KOREAN[item.name]) || item.name.replace("effect_", "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
-  const groupOf = (name) => (!name.startsWith("effect_") ? "library" : GOOD.includes(name.slice(7)) ? "good" : "bad");
+  const title = (item) => item.name.replace("effect_", "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  const groupOf = (name) => (!name.startsWith("effect_") ? "library" : GOOD.some((effect) => `${name}_`.startsWith(`effect_${effect}_`)) ? "good" : "bad");
   const slug = (name) => name.replaceAll("_", "-");
-  const t = (key) => TEXT[language][key];
+  const t = (key) => TEXT[key];
 
   const look = { pace: 1, scenery: "dusk", body: null, zoom: 1 };
-  let language = navigator.language.startsWith("ko") ? "ko" : "en";
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
 
   function toHsl(r, g, b) {
@@ -201,7 +172,7 @@
   };
   const slider = (key) => `<div class="slider${valueOf(key) === baseOf(key) ? "" : " changed"}"><label for="${key}">${t(key)}</label><button type="button" data-undo="${key}" aria-label="${t(key)} ${t("reset")}">${shownValue(key)}</button>${range(key)}</div>`;
   const choices = (key, options) => `<div class="field"><span>${t(key)}</span><div role="group" aria-label="${t(key)}">${options.map(([value, text, on]) => `<button type="button" data-look="${key}" data-value="${value}" aria-pressed="${on}">${text}</button>`).join("")}</div></div>`;
-  const files = (key, actions) => `<div class="field"><span>${t(key) || key}</span><div>${actions.map(([action, text]) => `<button type="button" data-action="${action}">${t(text)}</button>`).join("")}</div></div>`;
+  const files = (key, actions) => `<div class="field"><span>${t(key)}</span><div>${actions.map(([action, text]) => `<button type="button" data-action="${action}">${t(text)}</button>`).join("")}</div></div>`;
   function swatches() {
     return item.palette.map((code) => `<input type="color" data-color="${code}" value="${colors.get(code) || shade(code)}" aria-label="${code}">`).join("");
   }
@@ -272,19 +243,15 @@
   function filter() {
     const query = $("search").value.trim().toLowerCase();
     for (const entry of PARTICLES) {
-      const names = `${entry.name.replaceAll("_", " ")} ${entry.name} ${KOREAN[entry.name] || ""} ${entry.about}`.toLowerCase();
+      const names = `${entry.name.replaceAll("_", " ")} ${entry.name} ${entry.about}`.toLowerCase();
       entry.card.hidden = (group !== "all" && groupOf(entry.name) !== group) || !names.includes(query);
     }
     for (const section of $("shelf").children) section.hidden = !section.querySelector(".tile:not([hidden])");
     $("none").hidden = visible().length > 0;
   }
-  function translate() {
-    document.documentElement.lang = language;
-    for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
-    for (const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label", t(node.dataset.label));
-    $("language").textContent = t("language");
+  function label() {
     $("groups").innerHTML = ["all", ...GROUPS].map((key) => `<button type="button" data-group="${key}" aria-pressed="${key === group}">${t(key)}<span>${PARTICLES.filter(({ name }) => key === "all" || groupOf(name) === key).length}</span></button>`).join("");
-    for (const section of $("shelf").children) section.firstChild.textContent = `${t(section.dataset.group)}.`;
+    for (const section of $("shelf").children) section.firstChild.textContent = section.dataset.group === "library" ? "library." : `${section.dataset.group} effects.`;
     for (const entry of PARTICLES) entry.card.lastChild.textContent = title(entry);
   }
 
@@ -412,7 +379,6 @@
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
     $("reset").onclick = () => { fresh(); rebuild(); panel(); };
-    $("language").onclick = () => { language = language === "ko" ? "en" : "ko"; translate(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     $("groups").onclick = ({ target }) => {
@@ -483,7 +449,7 @@
       section.append(document.createElement("h2"), grid);
       $("shelf").append(section);
     }
-    translate();
+    label();
     filter();
     bind();
     follow();

@@ -1,7 +1,5 @@
-@font-face{font-family:Galmuri11;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/galmuri@2/dist/Galmuri11-Bold.woff2) format("woff2");unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
 :root{color-scheme:dark;--ground:#000;--panel:#111;--stage:#3b3f52;--ink:#fff;--quiet:#9a9a9a;--line:#333;--spark:#3ee07a;
-  --display:Galmuri11,"Pixelify Sans",ui-monospace,monospace;--text:"Funnel Sans",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
-  --mono:"Red Hat Mono",ui-monospace,Menlo,"Apple SD Gothic Neo","Malgun Gothic",monospace;
+  --display:"Pixelify Sans",ui-monospace,monospace;--text:"Funnel Sans",system-ui,sans-serif;--mono:"Red Hat Mono",ui-monospace,Menlo,monospace;
   --left:max(16px,env(safe-area-inset-left,0px));--right:max(16px,env(safe-area-inset-right,0px))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
@@ -12,15 +10,13 @@ h1,h2,p,figure{margin:0}
 a{color:inherit}
 button,input{font:inherit;color:inherit;border-radius:0}
 button{background:none;border:1px solid var(--line);font:500 13px/1 var(--mono);cursor:pointer;white-space:nowrap;touch-action:manipulation}
-:lang(ko) button{word-spacing:-.28em}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
 .head,.bar>div,main,#none{max-width:1272px;margin-inline:auto;padding-inline:var(--left) var(--right)}
 .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px 16px}
 h1{display:flex;align-items:center;gap:14px;font:500 48px/1.1 var(--display)}
 h1 svg{width:35px;height:35px;flex:none}
-nav{display:flex;gap:20px}
-nav a,nav button{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;color:var(--quiet);text-decoration:none;font:500 13px/1 var(--mono)}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);text-decoration:none;font:500 13px/1 var(--mono)}
 
 .bar{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line)}
 .bar>div{display:flex;gap:8px;padding-block:8px}
@@ -38,7 +34,7 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:12px}
 .tile{display:block;padding:0;border:0;text-align:left}
 .tile canvas{display:block;width:100%;aspect-ratio:1;background:var(--stage)}
-.tile span{display:block;padding:8px 0 4px;font:500 14px/1.35 var(--text);word-spacing:0;overflow:hidden;text-overflow:ellipsis}
+.tile span{display:block;padding:8px 0 4px;font:500 14px/1.35 var(--text);overflow:hidden;text-overflow:ellipsis}
 .tile:active canvas{opacity:.8}
 #none{padding-block:40px;color:var(--quiet)}
 
@@ -82,7 +78,7 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
 .field input[type=range]{grid-column:auto}
 @media(hover:hover){
   button:hover{border-color:var(--quiet)}
-  nav a:hover,nav button:hover,.tabs button:hover{color:var(--ink)}
+  nav a:hover,.tabs button:hover{color:var(--ink)}
   .tile:hover canvas{outline:1px solid var(--quiet)}
 }
 @media(max-width:620px){

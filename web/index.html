@@ -15,26 +15,26 @@
 <body>
 <header class="head">
   <h1><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#3ee07a" d="M3 3h1v1H3z"/></svg>particlefx.</h1>
-  <nav><button id="language" type="button"></button><a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
+  <nav><a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
 </header>
 <div class="bar"><div>
-  <div class="chips" id="groups" role="toolbar" data-label="groups"></div>
-  <input id="search" type="search" placeholder=" " data-label="search" autocomplete="off" enterkeyhint="search">
+  <div class="chips" id="groups" role="toolbar" aria-label="Groups"></div>
+  <input id="search" type="search" placeholder=" " aria-label="Search particles" autocomplete="off" enterkeyhint="search">
 </div></div>
 <main id="shelf"></main>
-<p id="none" data-t="none" hidden></p>
+<p id="none" hidden>No matches</p>
 <dialog id="sheet" aria-labelledby="name">
-  <div id="stage"><canvas id="view"></canvas><button id="close" type="button" data-t="close"></button></div>
+  <div id="stage"><canvas id="view"></canvas><button id="close" type="button">close</button></div>
   <div class="side">
     <div class="title"><h2 id="name"></h2><span id="place"></span></div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="panel" id="panel" role="tabpanel"></div>
     <div class="actions">
-      <button id="previous" type="button" data-label="previous"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4z"/></svg></button>
+      <button id="previous" type="button" aria-label="Previous particle"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4z"/></svg></button>
       <button id="play" type="button"></button>
-      <button id="shuffle" type="button" data-t="shuffle"></button>
-      <button id="reset" type="button" data-t="reset"></button>
-      <button id="next" type="button" data-label="next"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1H2zM3 1h1v1H3zM4 2h1v1H4zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM2 6h1v1H2z"/></svg></button>
+      <button id="shuffle" type="button">random</button>
+      <button id="reset" type="button">reset</button>
+      <button id="next" type="button" aria-label="Next particle"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1H2zM3 1h1v1H3zM4 2h1v1H4zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM2 6h1v1H2z"/></svg></button>
     </div>
   </div>
 </dialog>
