@@ -1,24 +1,24 @@
 {
   const TEXT = {
     en: {
-      lead: "Pick a Minecraft Bedrock particle, change it, and take the files.", language: "한국어", restart: "Restart", play: "Play", stop: "Pause",
-      pace: "Playback speed", scenery: "Background", split: "Light and dark", day: "Day", night: "Night", cave: "Cave", white: "White", body: "Player",
-      motion: "Shape and motion", colors: "Colors", tint: "Tint over the sprite", shuffle: "Surprise me", reset: "Reset", take: "Take it",
-      identifier: "Identifier", copyjson: "Copy JSON", copycommand: "Copy command", savejson: "Download JSON", savepng: "Download texture",
-      search: "Search particles", none: "No particle matches.", copied: "Copied.", blocked: "The browser blocked copying.",
-      all: "All", library: "Library", good: "Good effects", bad: "Bad effects",
-      size: "Size", life: "Lifetime", speed: "Motion speed", amount: "Amount", spread: "Spread", lift: "Lift", every: "Repeat every", zoom: "Zoom",
-      hue: "Hue", saturation: "Saturation", light: "Brightness", badid: "Use the form namespace:name with lowercase letters, digits and _.",
+      language: "한국어", groups: "Groups", search: "Search particles", none: "No matches", close: "close",
+      all: "all", good: "good effects", bad: "bad effects", library: "library",
+      play: "play", pause: "pause", shuffle: "random", reset: "reset", previous: "Previous particle", next: "Next particle",
+      motion: "motion", colors: "colors", view: "view", files: "files",
+      size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
+      hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
+      pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
+      identifier: "name", command: "command", texture: "texture", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
     },
     ko: {
-      lead: "마인크래프트 베드락 파티클을 골라 바꿔 보고, 파일로 가져가세요.", language: "English", restart: "다시 재생", play: "재생", stop: "일시정지",
-      pace: "재생 속도", scenery: "배경", split: "밝음과 어두움", day: "낮", night: "밤", cave: "동굴", white: "흰색", body: "플레이어",
-      motion: "모양과 움직임", colors: "색", tint: "그림 위에 입히는 색", shuffle: "무작위로 바꾸기", reset: "초기화", take: "가져가기",
-      identifier: "식별자", copyjson: "JSON 복사", copycommand: "명령어 복사", savejson: "JSON 내려받기", savepng: "텍스처 내려받기",
-      search: "파티클 검색", none: "맞는 파티클이 없습니다.", copied: "복사했습니다.", blocked: "브라우저가 복사를 막았습니다.",
-      all: "전체", library: "라이브러리", good: "이로운 효과", bad: "해로운 효과",
-      size: "크기", life: "수명", speed: "움직임 속도", amount: "양", spread: "퍼짐", lift: "떠오르는 힘", every: "반복 간격", zoom: "확대",
-      hue: "색상", saturation: "채도", light: "밝기", badid: "namespace:name 형식으로, 영문 소문자와 숫자, _만 쓸 수 있습니다.",
+      language: "english", groups: "분류", search: "파티클 검색", none: "검색 결과 없음", close: "닫기",
+      all: "전체", good: "이로운 효과", bad: "해로운 효과", library: "기본",
+      play: "재생", pause: "멈춤", shuffle: "무작위", reset: "초기화", previous: "이전 파티클", next: "다음 파티클",
+      motion: "움직임", colors: "색", view: "보기", files: "파일",
+      size: "크기", amount: "양", life: "수명", speed: "속도", spread: "퍼짐", lift: "떠오름", every: "반복",
+      hue: "색상", saturation: "채도", light: "밝기", tint: "덧입힘",
+      pace: "속도", scenery: "배경", dusk: "기본", day: "낮", night: "밤", cave: "동굴", white: "흰색", body: "플레이어", on: "켬", off: "끔", zoom: "확대",
+      identifier: "이름", command: "명령어", texture: "텍스처", copy: "복사", save: "내려받기", copied: "복사됨", blocked: "복사 안 됨",
     },
   };
   const KOREAN = {
@@ -36,23 +36,29 @@
     effect_infested: "벌레 먹음", effect_freezing: "빙결",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
-  const SLIDERS = [["size", 0.25, 3, 0.05, 1], ["amount", 0.25, 4, 0.25, 1], ["life", 0.25, 3, 0.05, 1], ["speed", 0.25, 3, 0.05, 1],
-    ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 6, 0.1, null], ["zoom", 0.5, 3, 0.1, 1]];
+  const GROUPS = ["good", "bad", "library"], TABS = ["motion", "colors", "view", "files"];
+  const MOTION = [["size", 0.25, 3, 0.05, 1], ["amount", 0.25, 4, 0.25, 1], ["life", 0.25, 3, 0.05, 1], ["speed", 0.25, 3, 0.05, 1],
+    ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 6, 0.1, null]];
   const SHADES = [["hue", -180, 180, 5, 0], ["saturation", 0, 2, 0.05, 1], ["light", 0.4, 1.6, 0.05, 1]];
-  const SCENES = { day: ["#8fc0f2", "#6fa03c"], night: ["#141a33", "#22301f"], cave: ["#26262a", "#3a3a3e"], white: ["#ffffff", "#e4e4e4"] };
-  const LEFT = ["#688098", "#4e623e"], RIGHT = ["#343c48", "#283024"];
+  const ZOOM = ["zoom", 0.5, 3, 0.1, 1];
+  const RANGES = new Map([...MOTION, ...SHADES, ZOOM].map((range) => [range[0], range]));
+  const UNITS = { every: "s", hue: "", lift: "" };
+  const SCENES = { dusk: ["#3b3f52", "#2b2e3d"], day: ["#8fc0f2", "#6fa03c"], night: ["#141a33", "#22301f"], cave: ["#26262a", "#3a3a3e"], white: ["#ffffff", "#e4e4e4"] };
   const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad"], [-0.225, 0.675, 0.45, 0.675, "#8b8590"], [-0.45, 0.675, 0.225, 0.675, "#99939e"],
     [0.225, 0.675, 0.225, 0.675, "#7b7580"], [-0.225, 0, 0.225, 0.675, "#77717c"], [0, 0, 0.225, 0.675, "#68626d"]];
+  const VALID = /^[a-z0-9_.-]+:[a-z0-9_.-]+$/;
   const $ = (id) => document.getElementById(id);
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
   const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const title = (item) => (language === "ko" && KOREAN[item.name]) || item.name.replace("effect_", "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
   const groupOf = (name) => (!name.startsWith("effect_") ? "library" : GOOD.includes(name.slice(7)) ? "good" : "bad");
+  const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[language][key];
 
+  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1 };
   let language = navigator.language.startsWith("ko") ? "ko" : "en";
-  let group = "all", item, settings, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
+  let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
 
   function toHsl(r, g, b) {
     [r, g, b] = [r / 255, g / 255, b / 255];
@@ -121,19 +127,16 @@
     return [sheet.tinted.get(key), [0, 0, rect[2], rect[3]], alpha, material];
   }
 
-  function draw(canvas, shown, sheet, file, { scenery, body, zoom = 1 }) {
-    const context = canvas.getContext("2d"), { width, height } = canvas, { preview } = shown;
-    const scale = Math.min(width / preview.width, height / preview.height) * zoom, ground = Math.round(height * 0.82);
-    const backdrop = ([sky, floor], x, w) => {
-      context.fillStyle = sky;
-      context.fillRect(x, 0, w, ground);
-      context.fillStyle = floor;
-      context.fillRect(x, ground, w, height - ground);
-    };
-    if (scenery === "split") {
-      backdrop(LEFT, 0, width / 2);
-      backdrop(RIGHT, width / 2, width / 2);
-    } else backdrop(SCENES[scenery], 0, width);
+  function draw(canvas, shown, sheet, file, { scenery = "dusk", body = false, zoom = 1 } = {}) {
+    const ratio = Math.min(2, devicePixelRatio || 1), width = Math.round(canvas.clientWidth * ratio), height = Math.round(canvas.clientHeight * ratio);
+    if (!width || !height) return;
+    if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
+    const context = canvas.getContext("2d"), { preview } = shown, [sky, floor] = SCENES[scenery];
+    const scale = Math.min(width / preview.width, height / preview.height) * zoom, ground = Math.round(height * 0.86);
+    context.fillStyle = sky;
+    context.fillRect(0, 0, width, ground);
+    context.fillStyle = floor;
+    context.fillRect(0, ground, width, height - ground);
     context.imageSmoothingEnabled = false;
     const figure = () => {
       for (const [x, y, w, h, color] of BODY) {
@@ -164,190 +167,326 @@
     for (let i = 0; i < seconds / Engine.TICK; i++) shown.step();
     return shown;
   };
+  const parts = () => item.particle.particle_effect.components;
+  const wearing = () => look.body ?? groupOf(item.name) !== "library";
 
+  function name() {
+    const id = VALID.test(identifier) ? identifier : item.particle.particle_effect.description.identifier, [space, short] = id.split(":");
+    tuned.particle_effect.description.identifier = id;
+    tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${short}`;
+  }
   function rebuild() {
     tuned = Engine.tune(item.particle, settings);
-    const id = $("identifier").value.trim().toLowerCase(), valid = /^[a-z0-9_.-]+:[a-z0-9_.-]+$/.test(id);
-    const [space, name] = (valid ? id : item.particle.particle_effect.description.identifier).split(":");
-    tuned.particle_effect.description.identifier = `${space}:${name}`;
-    tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${name}`;
-    $("note").textContent = valid ? "" : t("badid");
+    name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
-    $("sheet").src = texture.canvas.toDataURL();
-    const wide = texture.canvas.width, tall = texture.canvas.height;
-    $("sheet").style.height = `${Math.min(320, tall * 4)}px`;
-    $("sheet").style.width = `${(Math.min(320, tall * 4) * wide) / tall}px`;
-    scene = warm(new Engine.Scene(tuned, { ...item.preview, every: settings.every }), calm ? 0.7 : 0);
-  }
-
-  function slider([key, min, max, step]) {
-    const off = (key === "amount" && item.particle.particle_effect.components["minecraft:emitter_rate_manual"]) ||
-      (key === "lift" && item.particle.particle_effect.components["minecraft:particle_motion_parametric"]?.relative_position);
-    const unit = key === "every" ? " s" : key === "hue" || key === "lift" ? "" : "x";
-    return `<label class="slider${off ? " off" : ""}"><span>${t(key)}<output id="${key}-out">${settings[key]}${unit}</output></span><input type="range" id="${key}" min="${min}" max="${max}" step="${step}" value="${settings[key]}" data-unit="${unit}"${off ? " disabled" : ""}></label>`;
-  }
-  function swatches() {
-    $("palette").innerHTML = item.palette.map((code) => `<input type="color" id="color-${code.slice(1)}" value="${colors.get(code) || shade(code)}" aria-label="${code}" title="${code}">`).join("");
-  }
-  function panel() {
-    $("name").textContent = title(item);
-    $("about").textContent = language === "en" ? item.about : "";
-    $("sliders").innerHTML = SLIDERS.map(slider).join("");
-    $("shades").innerHTML = SHADES.map(slider).join("");
-    $("tintrow").hidden = !item.particle.particle_effect.components["minecraft:particle_appearance_tinting"];
-    $("tint").value = settings.tint || "#ffffff";
-    swatches();
+    scene = warm(new Engine.Scene(tuned, { ...item.preview, every: settings.every }), 0.5);
   }
   function fresh() {
-    settings = Object.fromEntries([...SLIDERS, ...SHADES].map(([key, , , , base]) => [key, base]));
-    settings.every = Math.round((item.preview.every || item.seconds) * 10) / 10;
-    settings.tint = null;
+    usual = Object.fromEntries([...MOTION, ...SHADES].map(([key, , , , base]) => [key, base]));
+    usual.every = Math.round((item.preview.every || item.seconds) * 10) / 10;
+    settings = { ...usual, tint: null };
     colors = new Map();
   }
+
+  const valueOf = (key) => (key === "zoom" ? look.zoom : settings[key]);
+  const baseOf = (key) => (key === "zoom" ? 1 : usual[key]);
+  const shownValue = (key) => `${valueOf(key)}${UNITS[key] ?? "x"}`;
+  const filled = (key) => {
+    const [, min, max] = RANGES.get(key);
+    return `${((valueOf(key) - min) / (max - min)) * 100}%`;
+  };
+  const range = (key) => {
+    const [, min, max, step] = RANGES.get(key);
+    return `<input type="range" id="${key}" min="${min}" max="${max}" step="${step}" value="${valueOf(key)}" style="--at:${filled(key)}">`;
+  };
+  const slider = (key) => `<div class="slider${valueOf(key) === baseOf(key) ? "" : " changed"}"><label for="${key}">${t(key)}</label><button type="button" data-undo="${key}" aria-label="${t(key)} ${t("reset")}">${shownValue(key)}</button>${range(key)}</div>`;
+  const choices = (key, options) => `<div class="field"><span>${t(key)}</span><div role="group" aria-label="${t(key)}">${options.map(([value, text, on]) => `<button type="button" data-look="${key}" data-value="${value}" aria-pressed="${on}">${text}</button>`).join("")}</div></div>`;
+  const files = (key, actions) => `<div class="field"><span>${t(key) || key}</span><div>${actions.map(([action, text]) => `<button type="button" data-action="${action}">${t(text)}</button>`).join("")}</div></div>`;
+  function swatches() {
+    return item.palette.map((code) => `<input type="color" data-color="${code}" value="${colors.get(code) || shade(code)}" aria-label="${code}">`).join("");
+  }
+  const PANELS = {
+    motion() {
+      const fixed = { amount: parts()["minecraft:emitter_rate_manual"], lift: parts()["minecraft:particle_motion_parametric"]?.relative_position };
+      return `<div class="pair">${MOTION.filter(([key]) => !fixed[key]).map(([key]) => slider(key)).join("")}</div>`;
+    },
+    colors() {
+      const tint = parts()["minecraft:particle_appearance_tinting"] ? `<div class="slider"><label for="tint">${t("tint")}</label><input type="color" id="tint" value="${settings.tint || "#ffffff"}"></div>` : "";
+      return `<div class="pair">${SHADES.map(([key]) => slider(key)).join("")}${tint}</div><div class="swatches" id="swatches">${swatches()}</div>`;
+    },
+    view() {
+      return choices("pace", [0.25, 0.5, 1, 2].map((pace) => [pace, `${pace}x`, pace === look.pace]))
+        + choices("scenery", Object.keys(SCENES).map((key) => [key, t(key), key === look.scenery]))
+        + choices("body", [["on", t("on"), wearing()], ["off", t("off"), !wearing()]])
+        + `<div class="field"><label for="zoom">${t("zoom")}</label>${range("zoom")}</div>`;
+    },
+    files() {
+      return `<div class="field"><label for="identifier">${t("identifier")}</label><input type="text" id="identifier" value="${identifier}" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}"></div>`
+        + files("json", [["copyjson", "copy"], ["savejson", "save"]]) + files("command", [["copycommand", "copy"]]) + files("texture", [["savepng", "save"]]);
+    },
+  };
+  function panel() {
+    $("panel").innerHTML = PANELS[tab]();
+  }
+  function head() {
+    const list = visible(), at = list.indexOf(item);
+    $("name").textContent = title(item);
+    $("place").textContent = at < 0 ? "" : `${at + 1}/${list.length}`;
+    $("tabs").innerHTML = TABS.map((key) => `<button type="button" role="tab" data-tab="${key}" aria-selected="${key === tab}" tabindex="${key === tab ? 0 : -1}">${t(key)}</button>`).join("");
+    $("play").textContent = t(playing ? "pause" : "play");
+  }
+
+  const visible = () => PARTICLES.filter((entry) => !entry.card.hidden);
   function select(entry) {
     item = entry;
+    identifier = item.particle.particle_effect.description.identifier;
     fresh();
-    $("identifier").value = item.particle.particle_effect.description.identifier;
-    $("body").checked = groupOf(item.name) !== "library";
-    panel();
     rebuild();
-    for (const card of $("grid").children) card.setAttribute("aria-pressed", card.dataset.name === item.name);
-    history.replaceState(null, "", `#${item.name.replaceAll("_", "-")}`);
+    head();
+    panel();
+    if (!$("sheet").open) $("sheet").showModal();
+  }
+  function open(entry) {
+    history.pushState({ opened: true }, "", `#${slug(entry.name)}`);
+    select(entry);
+  }
+  function step(by) {
+    const list = visible().includes(item) ? visible() : PARTICLES, entry = list[(list.indexOf(item) + by + list.length) % list.length];
+    history.replaceState(history.state, "", `#${slug(entry.name)}`);
+    select(entry);
+  }
+  function close() {
+    if (history.state?.opened) return history.back();
+    history.replaceState(null, "", location.pathname + location.search);
+    follow();
+  }
+  function follow() {
+    const wanted = PARTICLES.find((entry) => slug(entry.name) === location.hash.slice(1));
+    if (wanted) return select(wanted);
+    if (!$("sheet").open) return;
+    $("sheet").close();
+    item.card.scrollIntoView({ block: "nearest" });
+    item.card.focus({ preventScroll: true });
   }
 
   function filter() {
     const query = $("search").value.trim().toLowerCase();
-    let shown = 0;
     for (const entry of PARTICLES) {
-      const match = (group === "all" || groupOf(entry.name) === group) && `${entry.name} ${title(entry)} ${entry.about}`.toLowerCase().includes(query);
-      entry.card.hidden = !match;
-      shown += match;
+      const names = `${entry.name.replaceAll("_", " ")} ${entry.name} ${KOREAN[entry.name] || ""} ${entry.about}`.toLowerCase();
+      entry.card.hidden = (group !== "all" && groupOf(entry.name) !== group) || !names.includes(query);
     }
-    $("none").hidden = shown > 0;
+    for (const section of $("shelf").children) section.hidden = !section.querySelector(".tile:not([hidden])");
+    $("none").hidden = visible().length > 0;
   }
   function translate() {
     document.documentElement.lang = language;
     for (const node of document.querySelectorAll("[data-t]")) node.textContent = t(node.dataset.t);
     for (const node of document.querySelectorAll("[data-label]")) node.setAttribute("aria-label", t(node.dataset.label));
-    $("search").placeholder = t("search");
     $("language").textContent = t("language");
-    $("pause").textContent = t(playing ? "stop" : "play");
-    $("groups").innerHTML = ["all", "good", "bad", "library"].map((key) => `<button type="button" id="group-${key}" data-group="${key}" aria-pressed="${key === group}">${t(key)}</button>`).join("");
+    $("groups").innerHTML = ["all", ...GROUPS].map((key) => `<button type="button" data-group="${key}" aria-pressed="${key === group}">${t(key)}<span>${PARTICLES.filter(({ name }) => key === "all" || groupOf(name) === key).length}</span></button>`).join("");
+    for (const section of $("shelf").children) section.firstChild.textContent = `${t(section.dataset.group)}.`;
     for (const entry of PARTICLES) entry.card.lastChild.textContent = title(entry);
-    if (item) panel();
-    filter();
   }
 
-  async function copy(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      $("note").textContent = t("copied");
-    } catch {
-      $("note").textContent = t("blocked");
-    }
+  function say(button, key) {
+    const text = button.textContent;
+    if (button.dataset.busy) return;
+    button.dataset.busy = "1";
+    button.textContent = t(key);
+    setTimeout(() => {
+      button.textContent = text;
+      delete button.dataset.busy;
+    }, 1200);
   }
-  function save(url, name) {
+  const copy = (text, button) => navigator.clipboard.writeText(text).then(() => say(button, "copied"), () => say(button, "blocked"));
+  function save(url, extension) {
     const link = document.createElement("a");
     link.href = url;
-    link.download = name;
+    link.download = `${tuned.particle_effect.description.identifier.split(":")[1]}.${extension}`;
     link.click();
   }
-
   const json = () => `${JSON.stringify(tuned, null, 2)}\n`;
-  const file = () => tuned.particle_effect.description.identifier.split(":")[1];
-  const between = (low, high) => low + (high - low) * Math.random();
+  const ACTIONS = {
+    copyjson: (button) => copy(json(), button),
+    copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~1 ~`, button),
+    savejson() {
+      const url = URL.createObjectURL(new Blob([json()], { type: "application/json" }));
+      save(url, "json");
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    },
+    savepng: () => save(texture.canvas.toDataURL(), "png"),
+  };
+
+  function slide(input) {
+    const key = input.id;
+    if (key === "zoom") look.zoom = +input.value;
+    else settings[key] = +input.value;
+    input.style.setProperty("--at", filled(key));
+    const row = input.closest(".slider");
+    if (row) {
+      row.classList.toggle("changed", valueOf(key) !== baseOf(key));
+      row.querySelector("button").textContent = shownValue(key);
+    }
+    if (key === "zoom") return;
+    if ($("swatches")) $("swatches").innerHTML = swatches();
+    rebuild();
+  }
+  function toggle() {
+    playing = !playing;
+    head();
+  }
+  function shuffle() {
+    const between = (low, high) => low + (high - low) * Math.random();
+    fresh();
+    for (const [key, low, high] of [["size", 0.7, 1.6], ["amount", 0.5, 2.5], ["life", 0.7, 1.6], ["speed", 0.6, 1.8], ["spread", 0.6, 1.6]]) {
+      settings[key] = Math.round(between(low, high) * 20) / 20;
+    }
+    if (parts()["minecraft:emitter_rate_manual"]) settings.amount = 1;
+    settings.hue = Math.round(between(-180, 180) / 5) * 5;
+    if (parts()["minecraft:particle_appearance_tinting"]) settings.tint = hex(...fromHsl(between(0, 360), 0.8, 0.65));
+    rebuild();
+    panel();
+  }
+  function swipe() {
+    let from = null;
+    $("stage").addEventListener("pointerdown", (event) => { from = event.target.id === "close" ? null : [event.clientX, event.clientY]; });
+    $("stage").addEventListener("pointercancel", () => { from = null; });
+    $("stage").addEventListener("pointerup", (event) => {
+      if (!from) return;
+      const x = event.clientX - from[0], y = event.clientY - from[1];
+      from = null;
+      if (Math.abs(x) > 40 && Math.abs(x) > 1.5 * Math.abs(y)) step(x < 0 ? 1 : -1);
+      else if (Math.hypot(x, y) < 8) toggle();
+    });
+  }
+  function turn(to) {
+    tab = to;
+    head();
+    panel();
+    $("panel").scrollTop = 0;
+  }
 
   function bind() {
-    $("controls").addEventListener("input", ({ target }) => {
-      if (target.type === "range") {
-        settings[target.id] = +target.value;
-        $(`${target.id}-out`).textContent = target.value + target.dataset.unit;
-        if (target.id === "zoom") return;
-        if (SHADES.some(([key]) => key === target.id)) swatches();
-      } else if (target.id === "tint") settings.tint = target.value;
-      else if (target.type === "color") colors.set(`#${target.id.slice(6)}`, target.value);
+    $("panel").addEventListener("input", ({ target }) => {
+      if (target.type === "range") return slide(target);
+      if (target.id === "identifier") {
+        identifier = target.value.trim().toLowerCase();
+        target.setAttribute("aria-invalid", !VALID.test(identifier));
+        return name();
+      }
+      if (target.id === "tint") settings.tint = target.value;
+      else colors.set(target.dataset.color, target.value);
       rebuild();
     });
-    $("reset").onclick = () => { fresh(); panel(); rebuild(); };
-    $("shuffle").onclick = () => {
-      fresh();
-      for (const [key, low, high] of [["size", 0.7, 1.6], ["amount", 0.5, 2.5], ["life", 0.7, 1.6], ["speed", 0.6, 1.8], ["spread", 0.6, 1.6]]) {
-        if (!$(key).disabled) settings[key] = Math.round(between(low, high) * 20) / 20;
-      }
-      settings.hue = Math.round(between(-180, 180) / 5) * 5;
-      if (!$("tintrow").hidden) settings.tint = hex(...fromHsl(between(0, 360), 0.8, 0.65));
-      panel();
-      rebuild();
-    };
-    $("pause").onclick = () => { playing = !playing; $("pause").textContent = t(playing ? "stop" : "play"); };
-    $("restart").onclick = () => { rebuild(); playing = true; $("pause").textContent = t("stop"); };
+    $("panel").addEventListener("click", ({ target }) => {
+      const { undo, look: key, value, action } = target.dataset;
+      if (undo) {
+        $(undo).value = baseOf(undo);
+        slide($(undo));
+      } else if (key) {
+        look[key] = key === "pace" ? +value : key === "body" ? value === "on" : value;
+        panel();
+        $("panel").querySelector(`[data-look="${key}"][data-value="${value}"]`).focus({ preventScroll: true });
+      } else if (action) ACTIONS[action](target);
+    });
+    $("tabs").addEventListener("click", ({ target }) => { if (target.dataset.tab) turn(target.dataset.tab); });
+    $("tabs").addEventListener("keydown", (event) => {
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (!by) return;
+      event.stopPropagation();
+      turn(TABS[(TABS.indexOf(tab) + by + TABS.length) % TABS.length]);
+      $("tabs").querySelector("[aria-selected=true]").focus();
+    });
+    $("sheet").addEventListener("keydown", (event) => {
+      if (event.target.tagName === "INPUT") return;
+      if (event.key === "ArrowLeft") step(-1);
+      if (event.key === "ArrowRight") step(1);
+    });
+    $("sheet").addEventListener("cancel", (event) => {
+      event.preventDefault();
+      close();
+    });
+    $("close").onclick = close;
+    $("previous").onclick = () => step(-1);
+    $("next").onclick = () => step(1);
+    $("play").onclick = toggle;
+    $("shuffle").onclick = shuffle;
+    $("reset").onclick = () => { fresh(); rebuild(); panel(); };
     $("language").onclick = () => { language = language === "ko" ? "en" : "ko"; translate(); };
     $("search").addEventListener("input", filter);
-    $("groups").onclick = ({ target }) => { if (target.dataset.group) { group = target.dataset.group; translate(); } };
-    $("copyjson").onclick = () => copy(json());
-    $("copycommand").onclick = () => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~1 ~`);
-    $("savejson").onclick = () => {
-      const url = URL.createObjectURL(new Blob([json()], { type: "application/json" }));
-      save(url, `${file()}.json`);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
+    $("groups").onclick = ({ target }) => {
+      const button = target.closest("button");
+      if (!button) return;
+      group = button.dataset.group;
+      for (const chip of $("groups").children) chip.setAttribute("aria-pressed", chip === button);
+      button.scrollIntoView({ block: "nearest", inline: "center" });
+      filter();
+      const bar = document.querySelector(".bar");
+      if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
     };
-    $("savepng").onclick = () => save(texture.canvas.toDataURL(), `${file()}.png`);
-    addEventListener("hashchange", pick);
-  }
-  function pick() {
-    const name = location.hash.slice(1).replaceAll("-", "_");
-    select(PARTICLES.find((entry) => entry.name === name) || PARTICLES.find((entry) => entry.name === "effect_regeneration") || PARTICLES[0]);
+    addEventListener("popstate", follow);
+    swipe();
   }
 
   function frame(now) {
     const passed = Math.min(0.1, (now - last) / 1000);
     last = now;
-    owed += playing ? passed * +$("pace").value : 0;
-    for (; owed >= Engine.TICK; owed -= Engine.TICK) scene.step();
-    const view = $("view"), ratio = devicePixelRatio || 1, width = Math.round(view.clientWidth * ratio), height = Math.round(view.clientHeight * ratio);
-    if (view.width !== width || view.height !== height) [view.width, view.height] = [width, height];
-    draw(view, scene, texture, tuned, { scenery: $("scenery").value, body: $("body").checked, zoom: settings.zoom });
+    requestAnimationFrame(frame);
+    if ($("sheet").open) {
+      owed += playing ? passed * look.pace : 0;
+      for (; owed >= Engine.TICK; owed -= Engine.TICK) scene.step();
+      draw($("view"), scene, texture, tuned, { ...look, body: wearing() });
+      return;
+    }
     for (const entry of PARTICLES) {
       if (!entry.near) continue;
       entry.owed += calm ? 0 : passed;
       if (entry.owed < Engine.TICK && entry.drawn) continue;
       for (; entry.owed >= Engine.TICK; entry.owed -= Engine.TICK) entry.scene.step();
-      draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { scenery: "split" });
+      draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: groupOf(entry.name) === "library" ? 1 : 1.1 });
       entry.drawn = true;
     }
-    requestAnimationFrame(frame);
   }
 
+  function shelve(entry, watcher) {
+    entry.palette = paletteOf(entry);
+    entry.sheet = sheetOf(entry);
+    entry.scene = warm(new Engine.Scene(entry.particle, entry.preview), 0.7);
+    entry.owed = 0;
+    entry.card = document.createElement("button");
+    entry.card.type = "button";
+    entry.card.className = "tile";
+    entry.card.append(document.createElement("canvas"), document.createElement("span"));
+    entry.card.onclick = () => open(entry);
+    watcher.observe(entry.card);
+    return entry.card;
+  }
   async function start() {
     const watcher = new IntersectionObserver((seen) => {
-      for (const { target, isIntersecting } of seen) PARTICLES.find((entry) => entry.card === target).near = isIntersecting;
+      for (const { target, isIntersecting } of seen) {
+        const entry = PARTICLES.find(({ card }) => card === target);
+        [entry.near, entry.drawn] = [isIntersecting, false];
+      }
     }, { rootMargin: "100px" });
     await Promise.all(PARTICLES.map((entry) => {
       entry.image = new Image();
       entry.image.src = entry.texture;
       return entry.image.decode();
     }));
-    for (const entry of PARTICLES) {
-      entry.palette = paletteOf(entry);
-      entry.sheet = sheetOf(entry);
-      entry.scene = warm(new Engine.Scene(entry.particle, entry.preview), 0.7);
-      entry.owed = 0;
-      entry.card = document.createElement("button");
-      entry.card.type = "button";
-      entry.card.dataset.name = entry.name;
-      const canvas = document.createElement("canvas");
-      canvas.width = canvas.height = 160;
-      entry.card.append(canvas, document.createElement("span"));
-      entry.card.onclick = () => {
-        select(entry);
-        if (innerWidth < 860) $("bench").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-      };
-      $("grid").append(entry.card);
-      watcher.observe(entry.card);
+    PARTICLES.sort((a, b) => GROUPS.indexOf(groupOf(a.name)) - GROUPS.indexOf(groupOf(b.name)));
+    for (const key of GROUPS) {
+      const section = document.createElement("section"), grid = document.createElement("div");
+      section.dataset.group = key;
+      grid.className = "grid";
+      grid.append(...PARTICLES.filter(({ name }) => groupOf(name) === key).map((entry) => shelve(entry, watcher)));
+      section.append(document.createElement("h2"), grid);
+      $("shelf").append(section);
     }
     translate();
-    pick();
+    filter();
     bind();
+    follow();
     requestAnimationFrame(frame);
   }
   start();
