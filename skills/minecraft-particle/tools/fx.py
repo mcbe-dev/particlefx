@@ -177,12 +177,13 @@ def render(recipe, out, panel=250, seeds=3, stills=6):
     return out / f"{recipe.name}.png"
 
 
-def gallery(recipes, path, columns=10, panel=160):
+def gallery(recipes, path, columns=10, panel=160, longest=6.4):
     plays = []
     for recipe in recipes:
         scale = panel / max(recipe.preview.width, recipe.preview.height)
         preview = replace(recipe.preview, body=False)
-        plays.append((recipe.name, play(recipe.particle, recipe.texture, preview, recipe.seconds, scale)[0]))
+        seconds = min(recipe.seconds, longest)
+        plays.append((recipe.name, play(recipe.particle, recipe.texture, preview, seconds, scale)[0]))
     sheets = []
     for index in range(max(len(frames) for _, frames in plays)):
         sheet = Image.new("RGBA", (columns * (panel + 8), -(-len(plays) // columns) * (panel + 22)), (30, 34, 40, 255))
