@@ -17,6 +17,8 @@ python web/build.py
 python web/parity.py
 ```
 
+In a 3D preview, turn on **auto orbit** to circle the effect from low and high angles. Pause freezes the camera and particles together. Drag to take over, or reset to return to the starting view. With auto orbit on, a GIF download captures one full turn.
+
 ## Use a particle
 
 You need Python 3.10 or newer and Pillow (`pip install pillow`).

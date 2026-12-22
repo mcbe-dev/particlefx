@@ -24,7 +24,11 @@
 <main id="shelf"></main>
 <p id="none" hidden>No matches</p>
 <dialog id="sheet" aria-labelledby="name">
-  <div id="stage"><canvas id="view"></canvas><button id="close" type="button">close</button></div>
+  <div id="stage">
+    <canvas id="view"></canvas>
+    <button id="orbit" type="button" aria-pressed="false" hidden>auto orbit</button>
+    <button id="close" type="button">close</button>
+  </div>
   <div class="side">
     <div class="title"><h2 id="name"></h2><span id="place"></span><a id="credit" class="credit" target="_blank" rel="noopener" hidden></a></div>
     <div class="tabs" id="tabs" role="tablist"></div>

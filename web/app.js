@@ -30,7 +30,7 @@
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
-  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, ...ANGLE };
+  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, orbit: false, phase: 0, ...ANGLE };
   const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
 
@@ -291,10 +291,24 @@
   }
   const json = () => `${JSON.stringify(tuned, null, 2)}\n`;
 
+  // Keep a whole number of bursts in a turn, even for fast emitters.
+  const orbitSeconds = (every) => every * Math.ceil(4 / every - 1e-9);
+  function orbit(enabled) {
+    look.orbit = enabled;
+    $("orbit").setAttribute("aria-pressed", enabled);
+    if (enabled) look.phase = Math.acos(Math.max(-1, Math.min(1, (36 - look.pitch) / 26)));
+  }
+  function advanceCamera(view, turns) {
+    view.yaw = (view.yaw + 360 * turns) % 360;
+    view.phase = (view.phase + 2 * Math.PI * turns) % (2 * Math.PI);
+    view.pitch = 36 - 26 * Math.cos(view.phase);
+  }
+
   async function record(progress) {
     const file = tuned, sheet = texture, options = { ...look, body: wearing() }, preview = { ...item.preview, every: settings.every }, view = $("view");
     const rounds = (seconds) => Math.ceil(seconds / preview.every - 1e-9) * preview.every;
-    const shown = warm(new Engine.Scene(file, preview), rounds(GIF.warm)), count = Math.round(rounds(GIF.shortest) / Engine.TICK / GIF.ticks);
+    const seconds = options.orbit ? orbitSeconds(preview.every) : rounds(GIF.shortest);
+    const shown = warm(new Engine.Scene(file, preview), rounds(GIF.warm)), count = Math.round(seconds / Engine.TICK / GIF.ticks);
     const small = Math.min(1, GIF.side / Math.max(view.width, view.height)), source = document.createElement("canvas"), copied = document.createElement("canvas");
     for (const canvas of [source, copied]) [canvas.width, canvas.height] = [Math.round(view.width * small), Math.round(view.height * small)];
     const { width, height } = source, paint = deep && Stage.create(source, false), context = copied.getContext("2d", { willReadFrequently: true });
@@ -309,6 +323,7 @@
     for (let i = 0; i < count; i++) {
       for (let tick = 0; tick < GIF.ticks; tick++) shown.step();
       film(paint, source, shown, sheet, file, options);
+      if (options.orbit) advanceCamera(options, 1 / count);
       context.drawImage(source, 0, 0);
       reel.add(context.getImageData(0, 0, width, height).data);
       await rest((i + 1) / count / 2);
@@ -376,8 +391,10 @@
     let moved = 0, start;
     const spread = () => { const [a, b] = [...held.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     stage.classList.toggle("deep", !!deep);
+    $("orbit").hidden = !deep;
+    $("orbit").onclick = () => orbit(!look.orbit);
     stage.addEventListener("pointerdown", (event) => {
-      if (event.target.id === "close") return;
+      if (event.target.closest("button")) return;
       if (!held.size) [moved, start] = [0, [event.clientX, event.clientY]];
       held.set(event.pointerId, [event.clientX, event.clientY]);
       if (deep) stage.setPointerCapture(event.pointerId);
@@ -391,6 +408,7 @@
       if (!deep) return;
       if (before) magnify(spread() / before);
       else if (held.size === 1 && moved >= 8) {
+        if (look.orbit) orbit(false);
         look.yaw = (look.yaw - x * 0.5) % 360;
         look.pitch = Math.max(0, Math.min(85, look.pitch + y * 0.4));
       }
@@ -459,7 +477,7 @@
     $("next").onclick = () => step(1);
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
-    $("reset").onclick = () => { Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
+    $("reset").onclick = () => { orbit(false); Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     $("groups").onclick = ({ target }) => {
@@ -481,7 +499,9 @@
     last = now;
     requestAnimationFrame(frame);
     if ($("sheet").open) {
-      owed += playing ? passed * look.pace : 0;
+      const elapsed = playing ? passed * look.pace : 0;
+      if (look.orbit) advanceCamera(look, elapsed / orbitSeconds(settings.every));
+      owed += elapsed;
       for (; owed >= Engine.TICK; owed -= Engine.TICK) scene.step();
       if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, { ...look, body: wearing() });
       return;
