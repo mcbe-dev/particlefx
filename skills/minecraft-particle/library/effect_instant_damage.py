@@ -1,7 +1,7 @@
 """Instant damage: dark red slashes that cut across the body and split apart."""
 from status import effect, film, hover, paint
 
-PREVIEW = {"every": 1.3, "width": 2.2, "height": 2.6, "floor": 0.05}
+PREVIEW = {"every": 1.3, "width": 2.2, "height": 2.6, "floor": 0.05, "body": True}
 SECONDS = 3.9
 
 FRAMES = film("""

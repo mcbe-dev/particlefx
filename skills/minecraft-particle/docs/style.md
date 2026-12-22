@@ -34,6 +34,16 @@ Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
 - A slash or other hit mark on a body is about 0.3 blocks long. At 0.6 it covers the body.
 - An 8x8 sprite is best placed by hand as rows of letters. Use code for frames that grow, crumble or open (`smoke`, `blast`, `crit`).
 
+## Effects without a vanilla model
+
+- Lightning is long straight strokes with sharp reversals: a steep stroke one way, a short flatter one back, repeated. Thin curly lines that spread from the center read as roots or a splat, whatever their color.
+- A strike has one main bolt that ends in a small star at the hit point. It flashes white with a colored edge, dims for a frame or two, strikes again along another path, then leaves short arcs that jump outward. The whole thing takes about 0.5 s.
+- When the parts of a short effect must line up, draw the whole effect into one large sprite and spawn one particle, as `frost_nova` does. Put three or four variants side by side in the texture and pick a column with `variable.particle_random_1` in `base_UV`. Loose particles at random angles land in a different, often bad, layout each time.
+- Two kinds of sprite in one emitter go in two texture columns, picked the same way. A random pick cannot promise how many of each appear.
+- Ambient life such as fireflies, dust or spores needs few particles in a wide space: about 8 to 10 alive over 4x4 blocks, 0.15 to 0.3 blocks per second, 4 to 7 s each. Let them wander with sine and cosine in `linear_acceleration`, each with its own rate from the random values.
+- A blink is drawn in the frames: bright, dim, one dark pixel, and again. Two blinks in one strip keep the rhythm from looking like a single fade.
+- Around a head, the ring sits about 2 blocks above the feet with a radius of 0.5. The body is 1.8 blocks tall. Keep the ring clear of eye height, about 1.6, so it does not cover the first person view.
+
 ## Numbers
 
 | Kind | `size` (half width, blocks) | Lifetime (s) | Motion |

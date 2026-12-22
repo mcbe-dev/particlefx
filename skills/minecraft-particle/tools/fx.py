@@ -4,6 +4,7 @@ import importlib.util
 import json
 import shutil
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -145,14 +146,34 @@ def export(recipe, pack):
     return particle, texture
 
 
-def render(recipe, out):
+def sprite_rows(frames, width=1520):
+    cell = max(72, 2 * max(frames[0].size))
+    count = max(1, width // (cell + 4))
+    return [sprite_row(frames[start:start + count], cell) for start in range(0, len(frames), count)]
+
+
+def first_run(recipe, seed):
+    scene, alive = Scene(recipe.particle, recipe.preview, seed), []
+    for tick in range(round(min(recipe.seconds, recipe.preview.every or recipe.seconds) / TICK)):
+        scene.step()
+        if scene.particles:
+            alive.append(tick)
+    return (alive[0], alive[-1]) if alive else (0, 1)
+
+
+def render(recipe, out, panel=250, seeds=3):
     out.mkdir(parents=True, exist_ok=True)
-    frames, _ = play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds)
+    scale = panel / max(recipe.preview.width, recipe.preview.height)
     sprites = frames_used(recipe.particle, recipe.texture, recipe.preview)
-    sheet = stack([label(sprite_row(sprites[:16]), f"{recipe.name}: sprites"),
-                   label(moments(frames), f"{recipe.name}: {recipe.seconds} s, left to right")])
-    sheet.save(out / f"{recipe.name}.png")
-    save_gif(frames, out / f"{recipe.name}.gif")
+    rows = [label(row, f"{recipe.name}: sprites, {len(sprites)} in all") for row in sprite_rows(sprites)]
+    for seed in range(1, seeds + 1):
+        start, end = first_run(recipe, seed)
+        frames, _ = play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds, scale, every=1, seed=seed)
+        row = moments(frames[start:end + 1], count=6)
+        rows.append(label(row, f"seed {seed}: {start * TICK:.2f} to {end * TICK:.2f} s, left to right"))
+        if seed == 1:
+            save_gif(frames[::2], out / f"{recipe.name}.gif")
+    stack(rows).save(out / f"{recipe.name}.png")
     return out / f"{recipe.name}.png"
 
 
@@ -160,7 +181,8 @@ def gallery(recipes, path, columns=10, panel=160):
     plays = []
     for recipe in recipes:
         scale = panel / max(recipe.preview.width, recipe.preview.height)
-        plays.append((recipe.name, play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds, scale)[0]))
+        preview = replace(recipe.preview, body=False)
+        plays.append((recipe.name, play(recipe.particle, recipe.texture, preview, recipe.seconds, scale)[0]))
     sheets = []
     for index in range(max(len(frames) for _, frames in plays)):
         sheet = Image.new("RGBA", (columns * (panel + 8), -(-len(plays) // columns) * (panel + 22)), (30, 34, 40, 255))
@@ -182,6 +204,9 @@ def main():
         command.add_argument("recipes", nargs="+", help="recipe .py paths, or names from the library")
         if name in ("render", "export"):
             command.add_argument("--out", type=Path, default=Path("out" if name == "render" else "resource_pack"))
+        if name == "render":
+            command.add_argument("--panel", type=int, default=250, help="height or width of each still in pixels")
+            command.add_argument("--seeds", type=int, default=3, help="how many random runs to show")
     commands.add_parser("list", help="list library recipes")
     command = commands.add_parser("gallery", help="animate the whole library in one GIF")
     command.add_argument("--out", type=Path, default=Path("out/gallery.gif"))
@@ -197,7 +222,7 @@ def main():
     failed = False
     for recipe in map(Recipe, arguments.recipes):
         if arguments.command == "render":
-            print(render(recipe, arguments.out))
+            print(render(recipe, arguments.out, arguments.panel, arguments.seeds))
             continue
         if arguments.command == "export":
             print(*export(recipe, arguments.out), sep="\n")

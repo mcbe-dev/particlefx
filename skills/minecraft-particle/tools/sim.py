@@ -8,6 +8,9 @@ from PIL import Image, ImageChops
 from molang import Env, MolangError, evaluate
 
 TICK = 1 / 30
+BODY = [(-0.225, 1.35, 0.45, 0.45, "#a9a3ad"), (-0.225, 0.675, 0.45, 0.675, "#8b8590"),
+        (-0.45, 0.675, 0.225, 0.675, "#99939e"), (0.225, 0.675, 0.225, 0.675, "#7b7580"),
+        (-0.225, 0, 0.225, 0.675, "#77717c"), (0, 0, 0.225, 0.675, "#68626d")]
 SUPPORTED = {
     "emitter_initialization", "emitter_lifetime_once", "emitter_lifetime_looping", "emitter_lifetime_expression",
     "emitter_rate_instant", "emitter_rate_steady", "emitter_rate_manual", "emitter_shape_point", "emitter_shape_sphere",
@@ -66,7 +69,9 @@ class Particle:
 
 @dataclass
 class Preview:
-    """How a host would trigger the particle: `burst` emitters every `every` seconds, with `variables` set on each."""
+    """How a host would trigger the particle: `burst` emitters every `every` seconds, with `variables` set on each.
+
+    `floor` is how far the emitter is above the ground. `body` stands a player at the emitter."""
 
     every: float = 0.0
     burst: int = 1
@@ -74,6 +79,7 @@ class Preview:
     width: float = 2.0
     height: float = 2.0
     floor: float = 0.4
+    body: bool = False
 
 
 class Scene:
@@ -341,13 +347,22 @@ def backdrop(preview, scale):
     return image
 
 
+def stand(image, ground, scale):
+    for x, y, width, height, color in BODY:
+        left, top = round(image.width / 2 + x * scale), round(ground - (y + height) * scale)
+        image.paste(color, (left, top, left + math.ceil(width * scale), top + math.ceil(height * scale)))
+
+
 def draw(scene, texture, particle_file, scale):
     preview = scene.preview
     material = particle_file["particle_effect"]["description"]["basic_render_parameters"]["material"]
     image = backdrop(preview, scale)
     ground = image.height - round(preview.height * 0.2 * scale)
     origin = image.width / 2, ground - preview.floor * scale
-    for particle in sorted(scene.particles, key=lambda p: p.position[2]):
+    behind = [particle for particle in scene.particles if particle.position[2] < 0]
+    if preview.body and not behind:
+        stand(image, ground, scale)
+    for index, particle in enumerate(sorted(scene.particles, key=lambda p: p.position[2]), 1):
         width, height = (max(1, round(2 * axis * scale)) for axis in particle.size)
         sprite = shade(crop(texture, particle_file, particle.rect), particle.color, material)
         sprite = sprite.resize((width, height), Image.Resampling.NEAREST)
@@ -362,6 +377,8 @@ def draw(scene, texture, particle_file, scale):
             image = ImageChops.add(image, light)
         else:
             image.alpha_composite(layer)
+        if preview.body and index == len(behind):
+            stand(image, ground, scale)
     return image
 
 

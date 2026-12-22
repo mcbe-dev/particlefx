@@ -10,7 +10,7 @@
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
   const GROUPS = ["good", "bad", "simple", "snowstorm", "general"], PLAIN = ["snowstorm", "general"], TABS = ["motion", "colors", "view", "files"];
   const MOTION = [["size", 0.25, 3, 0.05, 1], ["amount", 0.25, 4, 0.25, 1], ["life", 0.25, 3, 0.05, 1], ["speed", 0.25, 3, 0.05, 1],
-    ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 6, 0.1, null]];
+    ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 10, 0.1, null]];
   const SHADES = [["hue", -180, 180, 5, 0], ["saturation", 0, 2, 0.05, 1], ["light", 0.4, 1.6, 0.05, 1]];
   const ZOOM = ["zoom", 0.5, 3, 0.1, 1];
   const RANGES = new Map([...MOTION, ...SHADES, ZOOM].map((range) => [range[0], range]));
@@ -139,7 +139,7 @@
     return shown;
   };
   const parts = () => item.particle.particle_effect.components;
-  const wearing = () => look.body ?? !PLAIN.includes(groupOf(item.name));
+  const wearing = () => look.body ?? item.preview.body;
 
   function name() {
     const id = VALID.test(identifier) ? identifier : item.particle.particle_effect.description.identifier, [space, short] = id.split(":");
@@ -277,7 +277,7 @@
   const json = () => `${JSON.stringify(tuned, null, 2)}\n`;
   const ACTIONS = {
     copyjson: (button) => copy(json(), button),
-    copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~1 ~`, button),
+    copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
     savejson() {
       const url = URL.createObjectURL(new Blob([json()], { type: "application/json" }));
       save(url, "json");

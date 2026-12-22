@@ -1,7 +1,7 @@
 """Builder for status effect particles: small sprites that live around a body 0.6 blocks wide and 1.8 tall."""
 from pixels import sprite, strip
 
-PREVIEW = {"every": 2.2, "width": 2.2, "height": 2.6, "floor": 0.05}
+PREVIEW = {"every": 2.2, "width": 2.2, "height": 2.6, "floor": 0.05, "body": True}
 SECONDS = 4.4
 SPOT = ["(variable.particle_random_2 - 0.5) * 1.2", "0.2 + variable.particle_random_3 * 1.4",
         "(variable.particle_random_4 - 0.5) * 1.2"]
