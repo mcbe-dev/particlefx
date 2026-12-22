@@ -42,7 +42,7 @@ PARTICLE = {
             "minecraft:particle_initial_speed": 0,
             "minecraft:particle_lifetime_expression": {"max_lifetime": 0.55},
             "minecraft:particle_appearance_billboard": {
-                "size": [1.3, 1.3],
+                "size": [0.75, 0.75],
                 "facing_camera_mode": "lookat_xyz",
                 "uv": {
                     "texture_width": 24, "texture_height": 192,

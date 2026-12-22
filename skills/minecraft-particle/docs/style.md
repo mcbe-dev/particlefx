@@ -26,6 +26,8 @@ Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
 - Hard pixels in two greys pass for a soft vanilla explosion (`blast`). Partial alpha is not needed for a puff.
 - A sprite may have its own silhouette and still look vanilla when its frame size, filled area, color steps and frame story match (`soul`, `spell`, `heart`).
 - Motion carries most of the likeness, so take sizes, speeds and lifetimes from the closest recipe before inventing any.
+- Puffs and clouds stay at 8x8 even when they are 0.4 to 0.6 blocks wide. At 16x16 the pixels are too fine and the cloud reads as a bush.
+- A ring burst is about 1.5 blocks across (`frost_nova`). At 2.6 it is too big for one hit.
 - An 8x8 sprite is best placed by hand as rows of letters. Use code for frames that grow, crumble or open (`smoke`, `blast`, `crit`).
 
 ## Numbers

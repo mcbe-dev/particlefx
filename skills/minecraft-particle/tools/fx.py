@@ -156,6 +156,22 @@ def render(recipe, out):
     return out / f"{recipe.name}.png"
 
 
+def gallery(recipes, path, columns=6, panel=160):
+    plays = []
+    for recipe in recipes:
+        scale = panel / max(recipe.preview.width, recipe.preview.height)
+        plays.append((recipe.name, play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds, scale)[0]))
+    sheets = []
+    for index in range(max(len(frames) for _, frames in plays)):
+        sheet = Image.new("RGBA", (columns * (panel + 8), -(-len(plays) // columns) * (panel + 22)), (30, 34, 40, 255))
+        for slot, (name, frames) in enumerate(plays):
+            cell = label(frames[index % len(frames)], name)
+            sheet.paste(cell, (slot % columns * (panel + 8) + (panel - cell.width) // 2, slot // columns * (panel + 22)))
+        sheets.append(sheet)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    save_gif(sheets, path)
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -167,7 +183,13 @@ def main():
         if name in ("render", "export"):
             command.add_argument("--out", type=Path, default=Path("out" if name == "render" else "resource_pack"))
     commands.add_parser("list", help="list library recipes")
+    command = commands.add_parser("gallery", help="animate the whole library in one GIF")
+    command.add_argument("--out", type=Path, default=Path("out/gallery.gif"))
     arguments = parser.parse_args()
+    if arguments.command == "gallery":
+        gallery([Recipe(path) for path in sorted(LIBRARY.glob("*.py"))], arguments.out)
+        print(arguments.out)
+        return 0
     if arguments.command == "list":
         for path in sorted(LIBRARY.glob("*.py")):
             print(f"{path.stem}: {Recipe(path).module.__doc__.strip().splitlines()[0]}")
