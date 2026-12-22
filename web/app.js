@@ -153,8 +153,8 @@
   // must not change which particles share a birth time.
   const cadence = [];
   function playback(shown, pace = 1) {
-    const steps = shown.parts.emitter_rate_steady && cadence.length
-      ? cadence.map((dt) => dt * pace) : [Engine.TICK];
+    const steps = !shown.previewStep && cadence.length
+      ? cadence.map((dt) => dt * pace) : [shown.previewStep || Engine.TICK];
     let index = 0;
     return (until) => {
       while (shown.time + steps[index] <= until + 1e-9) {

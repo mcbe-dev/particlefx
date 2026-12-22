@@ -283,16 +283,23 @@ const Engine = (() => {
       this.particles.push(particle);
     }
 
-    // Steady emission is frame-sensitive. Keep fixed integration for other effects.
+    // Directed meshes assign faces by birth time. A slow browser frame can
+    // otherwise collapse multiple faces into one, especially on first paint.
+    get previewStep() {
+      if (!this.parts.emitter_rate_steady) return TICK;
+      return this.parts.particle_appearance_billboard?.facing_camera_mode === "direction_z" ? 1 / 60 : 0;
+    }
+
     advance(elapsed) {
       if (!(elapsed > 0) || !Number.isFinite(elapsed)) return false;
-      if (this.parts.emitter_rate_steady) {
+      const dt = this.previewStep;
+      if (!dt) {
         this.step(elapsed);
         return true;
       }
       this.owed += elapsed;
-      if (this.owed < TICK) return false;
-      for (; this.owed >= TICK; this.owed -= TICK) this.step();
+      if (this.owed < dt) return false;
+      for (; this.owed >= dt; this.owed -= dt) this.step(dt);
       return true;
     }
 

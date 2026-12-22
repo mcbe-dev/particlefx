@@ -130,3 +130,22 @@ test("atlas samples stay inside the selected sprite even at antialiased edges", 
   assert.deepEqual(sampleBounds([16, 160, -16, -16], 16, 208), limits);
   assert.deepEqual(sampleBounds([1, 2, 1, 1], 8, 8), [1.5 / 8, 2.5 / 8, 1.5 / 8, 2.5 / 8]);
 });
+
+test("slow startup frames do not skip directed faces on the first play", () => {
+  const scene = makeScene({
+    emitter_rate_steady: { spawn_rate: 40, max_particles: 118 },
+    emitter_lifetime_once: { active_time: 2.91 },
+    particle_lifetime_expression: { max_lifetime: "4 - v.emitter_age" },
+    particle_motion_parametric: {
+      relative_position: ["Math.floor((4 - v.particle_lifetime) * 20 - 0.001)", 0, 0],
+    },
+    particle_appearance_billboard: { size: [0.2, 0.2], facing_camera_mode: "direction_z" },
+  });
+  scene.preview.every = 4.2;
+  for (const dt of [0.1, 1 / 60]) {
+    for (let i = 0; i < Math.round(2 / dt); i++) scene.advance(dt);
+    const slots = new Set(scene.particles.map(p => p.position[0]));
+    for (let i = 0; i < 22; i++) assert.ok(slots.has(i), "missing face " + i);
+    for (let i = 0; i < 132; i++) scene.advance(1 / 60);
+  }
+});

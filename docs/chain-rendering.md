@@ -34,8 +34,10 @@ image we counted a pixel as foreground if its largest RGB channel exceeded
 | Fixed geometry | Front, 22° and 64° elevation | 44.3–52.0% | 92.1–93.8% |
 | Three timing runs | 22° and 64° per run | 40.0–51.8% | 91.7–92.7% |
 
-The timing comparison replayed the observed emission times. Normal playback
-uses the browser's frame intervals for steady emitters. GIF export samples
-recent intervals when available. A different frame rate or random seed can
+The timing comparison replayed the observed emission times. The web preview uses
+60 Hz simulation steps for steady emitters with directed billboards
+(`direction_z`), including warm-up and GIF export. This keeps slow browser
+frames from skipping faces. Other steady emitters use browser frame intervals
+and GIF export samples recent intervals when available. A different frame rate or random seed can
 change which links coincide. Fixed-step Python parity checks simulation
 values only. They do not validate camera facing, lighting or GPU output.
