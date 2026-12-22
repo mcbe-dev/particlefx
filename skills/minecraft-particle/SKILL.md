@@ -25,7 +25,7 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 
 For a particle that marks a status effect or a state on a body, first look at the game's own icon for it (`resource_pack/textures/ui/*_effect.png` in Mojang/bedrock-samples, cloned to a temp folder) and draw the same subject in your own pixels. Then build `PARTICLE` with `tools/status.py`: `film()` reads frames drawn side by side as text, `drift`, `hover` and `orbit` give the motion around a body, and `effect()` returns the JSON. For a small plain version, draw one sprite of 5 to 9 pixels in two to four colors, pass it to `bloom()`, which adds the small first frame and the faded last frame, and use `simple()` in place of `effect()`.
 
-Seven CC0 sprites by JannisX11 from Snowstorm are in `sprites/snowstorm/` (ball, dirt, dust, leaves, magic, smoke, sparkle). To use one, build the recipe with `load()` and `particle()` from `tools/snowstorm.py`, import `CREDIT`, and name the source in the docstring. `SOURCE.md` there has the origin and license. Add another third-party sprite only when its license allows it, with the same record.
+Four CC0 sprites by JannisX11 from Snowstorm are in `sprites/snowstorm/` (ball, dirt, leaves, magic). To use one, build the recipe with `load()` and `particle()` from `tools/snowstorm.py`, import `CREDIT`, and name the source in the docstring. `SOURCE.md` there has the origin and license. Add another third-party sprite only when its license allows it, with the same record.
 
 What to look for:
 
