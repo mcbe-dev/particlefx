@@ -14,7 +14,7 @@ FRAMES = film("""
 
 
 def texture():
-    return paint(FRAMES, {"w": "f2ffff", "l": "9eeeee", "m": "4fb2dc"})
+    return paint(FRAMES, {"w": "f2ffff", "l": "7ce0f6", "m": "2c70d0"})
 
 
 PARTICLE = effect("effect_freezing", FRAMES,

@@ -8,7 +8,11 @@ SPOT = ["(variable.particle_random_2 - 0.5) * 1.2", "0.2 + variable.particle_ran
 
 
 def film(text):
-    return [list(rows) for rows in zip(*(line.split() for line in text.strip().splitlines()))]
+    lines = [line.split() for line in text.strip().splitlines()]
+    for number, line in enumerate(lines, 1):
+        if [len(row) for row in line] != [len(lines[0][0])] * len(lines[0]):
+            raise ValueError(f"film row {number} does not match the size of the first row: {' '.join(line)}")
+    return [list(rows) for rows in zip(*lines)]
 
 
 def paint(frames, palette):

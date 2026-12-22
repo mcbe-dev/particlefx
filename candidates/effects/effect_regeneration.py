@@ -1,4 +1,4 @@
-"""Regeneration: small pink hearts that beat twice while they rise."""
+"""Regeneration: small red hearts that beat twice while they rise."""
 from status import PREVIEW, SECONDS, drift, effect, film, paint
 
 FRAMES = film("""
@@ -14,7 +14,7 @@ FRAMES = film("""
 
 
 def texture():
-    return paint(FRAMES, {"h": "ffe6f6", "l": "ff9bdc", "m": "e05cb8", "d": "8f2c78"})
+    return paint(FRAMES, {"h": "ffd6d2", "l": "ff5a52", "m": "f01418", "d": "8e0a18"})
 
 
 PARTICLE = effect("effect_regeneration", FRAMES, drift([0, 1, 0], "Math.random(0.4, 0.7)", center=0.7), size=0.14)

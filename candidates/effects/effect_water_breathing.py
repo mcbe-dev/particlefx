@@ -1,4 +1,4 @@
-"""Water breathing: mint bubbles that leave the mouth, grow, wobble up and pop."""
+"""Water breathing: light blue bubbles that leave the mouth, grow, wobble up and pop."""
 from status import PREVIEW, SECONDS, drift, effect, film, paint
 
 FRAMES = film("""
@@ -14,7 +14,7 @@ FRAMES = film("""
 
 
 def texture():
-    return paint(FRAMES, {"w": "ffffff", "l": "d2fbe8", "m": "86dcbc", "d": "4aa58c"})
+    return paint(FRAMES, {"w": "ffffff", "l": "c4ecff", "m": "7cc6ea", "d": "4688b4"})
 
 
 PARTICLE = effect("effect_water_breathing", FRAMES,

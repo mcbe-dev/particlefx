@@ -1,4 +1,4 @@
-"""Hunger: rotten drumsticks that are gnawed to the bone as they fall."""
+"""Hunger: half-raw drumsticks that are gnawed to the bone as they fall."""
 from status import PREVIEW, SECONDS, drift, effect, film, paint
 
 FRAMES = film("""
@@ -14,7 +14,7 @@ www..... www..... www..... www..... www..... .w......
 
 
 def texture():
-    return paint(FRAMES, {"w": "e9e2c6", "l": "b08a4c", "m": "7d6238", "d": "4a3a24", "g": "6f9a52"})
+    return paint(FRAMES, {"w": "e9e2c6", "l": "b8683a", "m": "8c4a26", "d": "4e2614", "g": "b8281e"})
 
 
 PARTICLE = effect("effect_hunger", FRAMES, drift([0, -1, 0], 0.1, acceleration=(0, -0.5, 0), center=1.1,

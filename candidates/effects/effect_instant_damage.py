@@ -21,4 +21,4 @@ def texture():
 
 
 PARTICLE = effect("effect_instant_damage", FRAMES, hover(rotation="variable.particle_random_1 * 70 - 35"),
-                  size=0.3, lifetime="Math.random(0.3, 0.45)", rate=12, active=0.6)
+                  size=0.16, lifetime="Math.random(0.3, 0.45)", rate=12, active=0.6)
