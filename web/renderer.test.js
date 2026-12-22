@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { Scene } = require("./engine.js");
+const { Scene, tune } = require("./engine.js");
 const { axes, facesViewer, views } = require("./stage.js");
 
 function makeScene(parts) {
@@ -21,6 +21,26 @@ test("custom direction is evaluated per particle and follows its age", () => {
     const [p] = scene.particles;
     assert.deepEqual(p.normal, [p.age, 0, 1]);
   }
+});
+
+test("speed tuning keeps a directed arrow tangent to its orbit", () => {
+  const angle = "(variable.particle_age * -420)";
+  const radial = [`Math.cos(${angle})`, 0, `Math.sin(${angle})`];
+  const file = { particle_effect: { components: {
+    "minecraft:emitter_rate_instant": { num_particles: 1 },
+    "minecraft:particle_motion_parametric": { relative_position: [...radial] },
+    "minecraft:particle_appearance_billboard": {
+      size: [0.14, 0.09], facing_camera_mode: "direction_z",
+      direction: { mode: "custom", custom_direction: radial },
+    },
+  } } };
+  const scene = new Scene(tune(file, { speed: 2 }), { every: 8 }, () => 0.3);
+  scene.step();
+  scene.step();
+  const [p] = scene.particles;
+  const { right } = axes(p.normal, 0);
+  assert.ok(Math.abs(right[0] - p.position[2]) < 1e-6);
+  assert.ok(Math.abs(right[2] + p.position[0]) < 1e-6);
 });
 
 test("a directed link is only visible from its front", () => {

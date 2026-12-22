@@ -451,6 +451,10 @@ const Engine = (() => {
     }
     if (path) {
       if (path.relative_position) path.relative_position = path.relative_position.map((axis, i) => (i === 1 ? faster(axis, speed) : scaled(faster(axis, speed), spread)));
+      const direction = billboard.direction;
+      if (direction?.mode === "custom" && direction.custom_direction) {
+        direction.custom_direction = direction.custom_direction.map((axis) => faster(axis, speed));
+      }
       if (path.rotation !== undefined) path.rotation = faster(path.rotation, speed);
     }
     if (lift && !path?.relative_position) {
