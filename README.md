@@ -41,7 +41,7 @@ Copy `skills/minecraft-particle` into `~/.claude/skills/`, then ask for what you
 | `fx.py gallery` | Animates the whole library in one GIF |
 | `compare.py <recipe>` | Measures a recipe against a vanilla particle |
 
-Drafts waiting for approval are in `candidates/`. [SKILL.md](skills/minecraft-particle/SKILL.md) has the full workflow and [style.md](skills/minecraft-particle/docs/style.md) has the measured vanilla style.
+Keep drafts in `candidates/` until they are approved. [SKILL.md](skills/minecraft-particle/SKILL.md) has the full workflow and [style.md](skills/minecraft-particle/docs/style.md) has the measured vanilla style.
 
 ## Credits
 
