@@ -21,6 +21,13 @@ Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
 - Soul: a brown husk burns from below with a cyan edge, then a white spirit leaves through the top.
 - 85 of 194 files use a flipbook. In the ones studied here it has `stretch_to_lifetime`, so every particle plays the full story whatever its lifetime.
 
+## What approved recipes show
+
+- Hard pixels in two greys pass for a soft vanilla explosion (`blast`). Partial alpha is not needed for a puff.
+- A sprite may have its own silhouette and still look vanilla when its frame size, filled area, color steps and frame story match (`soul`, `spell`, `heart`).
+- Motion carries most of the likeness, so take sizes, speeds and lifetimes from the closest recipe before inventing any.
+- An 8x8 sprite is best placed by hand as rows of letters. Use code for frames that grow, crumble or open (`smoke`, `blast`, `crit`).
+
 ## Numbers
 
 | Kind | `size` (half width, blocks) | Lifetime (s) | Motion |

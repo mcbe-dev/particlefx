@@ -15,7 +15,7 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 ## Make a particle
 
 1. Describe it in one line: shape, colors, how it is born, moves and dies, and what triggers it in game.
-2. Run `python tools/fx.py list` and read the one to three closest recipes. If the library is empty or nothing is close, say so, then work from `docs/style.md`.
+2. Run `python tools/fx.py list` and read the one to three closest recipes. Take the sprite technique from one and the motion from another when that fits. If nothing is close, say so, then work from `docs/style.md`.
 3. Copy the closest recipe to `candidates/<name>.py`. Change the identifier, the texture path, the sprite, then the motion. Keep sizes and lifetimes near the recipe's unless the request needs otherwise.
 4. Run `python tools/fx.py render candidates/<name>.py` and open `out/<name>.png`. The top row is the sprites, the bottom row is the particle over time on light and dark backgrounds.
 5. Fix the worst thing and render again. Do at least three rounds.
