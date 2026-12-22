@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { Scene, tune } = require("./engine.js");
-const { axes, facesViewer, views } = require("./stage.js");
+const { axes, facesViewer, views, sampleBounds } = require("./stage.js");
 
 function makeScene(parts) {
   const components = Object.fromEntries(Object.entries(parts).map(([key, value]) => [`minecraft:${key}`, value]));
@@ -122,4 +122,11 @@ test("recording starts from the live particles and advances its own emitter cloc
   assert.equal(live.particles.length, 2);
   assert.equal(movie.particles.length, 4);
   assert.notDeepEqual(movie.particles[0].position, live.particles[0].position);
+});
+
+test("atlas samples stay inside the selected sprite even at antialiased edges", () => {
+  const limits = [0.5 / 16, 144.5 / 208, 15.5 / 16, 159.5 / 208];
+  assert.deepEqual(sampleBounds([0, 144, 16, 16], 16, 208), limits);
+  assert.deepEqual(sampleBounds([16, 160, -16, -16], 16, 208), limits);
+  assert.deepEqual(sampleBounds([1, 2, 1, 1], 8, 8), [1.5 / 8, 2.5 / 8, 1.5 / 8, 2.5 / 8]);
 });

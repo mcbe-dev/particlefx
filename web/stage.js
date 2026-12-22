@@ -1,12 +1,12 @@
 const Stage = (() => {
-  const FOV = (36 * Math.PI) / 180, NEAR = 0.1, FAR = 120, STRIDE = 9, TILES = 4;
+  const FOV = (36 * Math.PI) / 180, NEAR = 0.1, FAR = 120, STRIDE = 13, TILES = 4;
   const SOLID = 0, CUT = 1, SOFT = 2;
-  const VERTEX = `attribute vec3 place; attribute vec2 spot; attribute vec4 tone; uniform mat4 lens; varying vec2 at; varying vec4 color;
-    void main() { gl_Position = lens * vec4(place, 1.0); at = spot; color = tone; }`;
-  const FRAGMENT = `precision mediump float; uniform sampler2D sheet; uniform int kind; varying vec2 at; varying vec4 color;
+  const VERTEX = `attribute vec3 place; attribute vec2 spot; attribute vec4 tone; attribute vec4 bounds; uniform mat4 lens; varying vec2 at; varying vec4 color; varying vec4 limits;
+    void main() { gl_Position = lens * vec4(place, 1.0); at = spot; color = tone; limits = bounds; }`;
+  const FRAGMENT = `precision mediump float; uniform sampler2D sheet; uniform int kind; varying vec2 at; varying vec4 color; varying vec4 limits;
     void main() {
       vec4 pixel = color;
-      if (kind != ${SOLID}) pixel *= texture2D(sheet, at);
+      if (kind != ${SOLID}) pixel *= texture2D(sheet, clamp(at, limits.xy, limits.zw));
       if (kind == ${CUT}) { if (pixel.a < 0.5) discard; pixel.a = 1.0; }
       gl_FragColor = pixel;
     }`;
@@ -32,9 +32,17 @@ const Stage = (() => {
     return { eye, lens: [0, 1, 2].flatMap((i) => rows.map(([axis, by]) => axis[i] * by)).concat(shift) };
   }
 
-  function quad(out, corners, tone, [u, v, w, h] = [0, 0, 0, 0]) {
+  // MSAA can interpolate at a pixel center outside a covered triangle.
+  // Clamp sampling to the edge texel centers without shrinking the sprite.
+  function sampleBounds([x, y, w, h], width, height) {
+    const dx = Math.min(0.5, Math.abs(w) / 2), dy = Math.min(0.5, Math.abs(h) / 2);
+    return [(Math.min(x, x + w) + dx) / width, (Math.min(y, y + h) + dy) / height,
+      (Math.max(x, x + w) - dx) / width, (Math.max(y, y + h) - dy) / height];
+  }
+
+  function quad(out, corners, tone, [u, v, w, h] = [0, 0, 0, 0], bounds = [0, 0, 1, 1]) {
     const spots = [[u, v + h], [u + w, v + h], [u + w, v], [u, v]];
-    for (const i of [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ...spots[i], ...tone);
+    for (const i of [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ...spots[i], ...tone, ...bounds);
   }
   function scenery(floor, figure) {
     const out = [], base = rgb(floor), light = [...base.map((c) => Math.min(1, c * 1.09 + 0.012)), 1];
@@ -73,7 +81,7 @@ const Stage = (() => {
       const corner = (a, b) => add(add(place, right, a * w), up, b * h);
       const [tw, th] = [uv.texture_width || 1, uv.texture_height || 1];
       quad(out, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], solid ? [...color.slice(0, 3), 1] : color,
-        [rect[0] / tw, rect[1] / th, rect[2] / tw, rect[3] / th]);
+        [rect[0] / tw, rect[1] / th, rect[2] / tw, rect[3] / th], sampleBounds(rect, tw, th));
     }
     return out;
   }
@@ -105,7 +113,7 @@ const Stage = (() => {
       gl.linkProgram(program);
       gl.useProgram(program);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      for (const [name, count, offset] of [["place", 3, 0], ["spot", 2, 3], ["tone", 4, 5]]) {
+      for (const [name, count, offset] of [["place", 3, 0], ["spot", 2, 3], ["tone", 4, 5], ["bounds", 4, 9]]) {
         const slot = gl.getAttribLocation(program, name);
         gl.enableVertexAttribArray(slot);
         gl.vertexAttribPointer(slot, count, gl.FLOAT, false, STRIDE * 4, offset * 4);
@@ -155,7 +163,7 @@ const Stage = (() => {
     };
   }
 
-  return { axes, facesViewer, views, create };
+  return { axes, facesViewer, views, sampleBounds, create };
 })();
 
 if (typeof module !== "undefined") module.exports = Stage;
