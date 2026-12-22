@@ -26,7 +26,11 @@
 <dialog id="sheet" aria-labelledby="name">
   <div id="stage">
     <canvas id="view"></canvas>
-    <button id="orbit" type="button" aria-pressed="false" hidden>auto orbit</button>
+    <div id="cameras" role="group" aria-label="Camera mode" hidden>
+      <button type="button" data-mode="free" aria-pressed="true">Free</button>
+      <button type="button" data-mode="orbit" aria-pressed="false">Orbit</button>
+      <button type="button" data-mode="three" aria-pressed="false">3-view</button>
+    </div>
     <button id="close" type="button">close</button>
   </div>
   <div class="side">

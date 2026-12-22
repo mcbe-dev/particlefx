@@ -5,7 +5,7 @@
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
     pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
-    identifier: "name", json: "json", command: "command", texture: "texture", gif: "gif", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
+    identifier: "name", json: "json", command: "command", texture: "texture", download: "Download", png: "PNG", gif: "GIF", failed: "failed", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
   const GROUPS = ["good", "bad", "simple", "snowstorm", "general"], PLAIN = ["snowstorm", "general"], TABS = ["motion", "colors", "view", "files"];
@@ -19,7 +19,7 @@
   const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad", 0.45], [-0.225, 0.675, 0.45, 0.675, "#8b8590", 0.225], [-0.45, 0.675, 0.225, 0.675, "#99939e", 0.225],
     [0.225, 0.675, 0.225, 0.675, "#7b7580", 0.225], [-0.225, 0, 0.225, 0.675, "#77717c", 0.225], [0, 0, 0.225, 0.675, "#68626d", 0.225]];
   const ANGLE = { yaw: 25, pitch: 12 };
-  const GIF = { side: 480, ticks: 2, warm: 6, shortest: 1.5 };
+  const GIF = { side: 480, shortest: 1.5 };
   const VALID = /^[a-z0-9_.-]+:[a-z0-9_.-]+$/;
   const $ = (id) => document.getElementById(id);
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
@@ -30,7 +30,7 @@
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
-  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, orbit: false, phase: 0, ...ANGLE };
+  const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, mode: "free", phase: 0, ...ANGLE };
   const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, last = 0;
 
@@ -218,7 +218,10 @@
     },
     files() {
       return `<div class="field"><label for="identifier">${t("identifier")}</label><input type="text" id="identifier" value="${identifier}" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}"></div>`
-        + files("json", [["copyjson", "copy"], ["savejson", "save"]]) + files("command", [["copycommand", "copy"]]) + files("save", [["savepng", "texture"], ["savegif", "gif"]]);
+        + files("download", [["savepng", "png"], ["savegif", "gif"]])
+        + files("json", [["copyjson", "copy"], ["savejson", "save"]])
+        + files("command", [["copycommand", "copy"]])
+        + files("texture", [["savetexture", "save"]]);
     },
   };
   function panel() {
@@ -293,25 +296,28 @@
     }, 1200);
   }
   const copy = (text, button) => navigator.clipboard.writeText(text).then(() => say(button, "copied"), () => say(button, "blocked"));
-  function save(url, extension, file = tuned) {
+  function save(url, extension, stem = tuned.particle_effect.description.identifier.split(":")[1]) {
     const link = document.createElement("a");
     link.href = url;
-    link.download = `${file.particle_effect.description.identifier.split(":")[1]}.${extension}`;
+    link.download = `${stem}.${extension}`;
     link.click();
   }
-  function keep(blob, extension, file) {
+  function keep(blob, extension, stem) {
     const url = URL.createObjectURL(blob);
-    save(url, extension, file);
+    save(url, extension, stem);
     setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
   const json = () => `${JSON.stringify(tuned, null, 2)}\n`;
 
   // Keep a whole number of bursts in a turn, even for fast emitters.
   const orbitSeconds = (every) => every * Math.ceil(4 / every - 1e-9);
-  function orbit(enabled) {
-    look.orbit = enabled;
-    $("orbit").setAttribute("aria-pressed", enabled);
-    if (enabled) look.phase = Math.acos(Math.max(-1, Math.min(1, (36 - look.pitch) / 26)));
+  function cameraMode(mode) {
+    if (mode === "orbit" && look.mode !== mode) {
+      look.phase = Math.acos(Math.max(-1, Math.min(1, (36 - look.pitch) / 26)));
+    }
+    look.mode = mode;
+    $("stage").classList.toggle("three", mode === "three");
+    for (const button of $("cameras").children) button.setAttribute("aria-pressed", button.dataset.mode === mode);
   }
   function advanceCamera(view, turns) {
     view.yaw = (view.yaw + 360 * turns) % 360;
@@ -319,15 +325,40 @@
     view.pitch = 36 - 26 * Math.cos(view.phase);
   }
 
-  async function record(progress) {
-    const file = tuned, sheet = texture, options = { ...look, body: wearing() }, preview = { ...item.preview, every: settings.every }, view = $("view");
-    const rounds = (seconds) => Math.ceil(seconds / preview.every - 1e-9) * preview.every;
-    const seconds = options.orbit ? orbitSeconds(preview.every) : rounds(GIF.shortest);
-    const seek = playback(new Engine.Scene(file, preview), options.pace);
-    const start = rounds(GIF.warm), count = Math.round(seconds / Engine.TICK / GIF.ticks);
-    const small = Math.min(1, GIF.side / Math.max(view.width, view.height)), source = document.createElement("canvas"), copied = document.createElement("canvas");
-    for (const canvas of [source, copied]) [canvas.width, canvas.height] = [Math.round(view.width * small), Math.round(view.height * small)];
-    const { width, height } = source, paint = deep && Stage.create(source, false), context = copied.getContext("2d", { willReadFrequently: true });
+  function capture(format) {
+    const view = $("view"), options = { ...look, body: wearing() };
+    fit(view);
+    const file = tuned, sheet = texture, shown = scene.fork();
+    const stem = file.particle_effect.description.identifier.split(":")[1];
+    const name = stem + "-" + (options.mode === "three" ? "3-view" : options.mode);
+    const canvas = document.createElement("canvas");
+    if (options.mode === "three") {
+      canvas.height = format === "gif" ? 360 : 720;
+      canvas.width = canvas.height * 3;
+    } else {
+      const scale = format === "gif" ? Math.min(1, GIF.side / Math.max(view.width, view.height)) : 1;
+      canvas.width = Math.max(1, Math.round(view.width * scale));
+      canvas.height = Math.max(1, Math.round(view.height * scale));
+    }
+    const paint = deep && Stage.create(canvas, format === "png");
+    if (deep && !paint) throw new Error("Could not create a WebGL export context");
+    return {
+      canvas, name, options, shown,
+      render: () => film(paint, canvas, shown, sheet, file, options),
+      release: () => { if (paint) canvas.getContext("webgl").getExtension("WEBGL_lose_context")?.loseContext(); },
+    };
+  }
+
+  async function record({ options, shown, canvas, render }, progress) {
+    const every = shown.preview.every, orbiting = options.mode === "orbit";
+    const seconds = orbiting ? orbitSeconds(every) : Math.ceil(GIF.shortest / every - 1e-9) * every;
+    const seek = playback(shown, options.pace), start = shown.time;
+    const fps = options.mode === "three" && seconds <= 4 && options.pace <= 1 ? 30 : 15;
+    const count = Math.round(seconds * fps);
+    const { width, height } = canvas, copied = document.createElement("canvas");
+    copied.width = width;
+    copied.height = height;
+    const context = copied.getContext("2d", { willReadFrequently: true });
     const reel = new Gif.Film(width, height);
     let rested = performance.now();
     const rest = async (done) => {
@@ -337,32 +368,45 @@
       rested = performance.now();
     };
     for (let i = 0; i < count; i++) {
-      const shown = seek(start + (i + 1) * Engine.TICK * GIF.ticks);
-      film(paint, source, shown, sheet, file, options);
-      if (options.orbit) advanceCamera(options, 1 / count);
-      context.drawImage(source, 0, 0);
+      seek(start + i * seconds / count);
+      render();
+      context.drawImage(canvas, 0, 0);
       reel.add(context.getImageData(0, 0, width, height).data);
+      if (orbiting) advanceCamera(options, 1 / count);
       await rest((i + 1) / count / 2);
     }
-    const blob = await reel.finish((100 * GIF.ticks * Engine.TICK) / options.pace, (done) => rest(0.5 + done / 2));
-    source.getContext("webgl")?.getExtension("WEBGL_lose_context")?.loseContext();
-    return [blob, file];
+    return reel.finish(100 * seconds / count / options.pace, (done) => rest(0.5 + done / 2));
+  }
+
+  async function downloadView(button, format) {
+    button.disabled = true;
+    let shot;
+    try {
+      shot = capture(format);
+      if (format === "png") {
+        shot.render();
+        save(shot.canvas.toDataURL(), format, shot.name);
+      } else {
+        const blob = await record(shot, (done) => { button.textContent = `${Math.round(100 * done)}%`; });
+        keep(blob, format, shot.name);
+      }
+    } catch (error) {
+      console.error(error);
+      button.textContent = t(format);
+      say(button, "failed");
+    } finally {
+      shot?.release();
+      button.disabled = false;
+      if (!button.dataset.busy) button.textContent = t(format);
+    }
   }
   const ACTIONS = {
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
     savejson: () => keep(new Blob([json()], { type: "application/json" }), "json"),
-    savepng: () => save(texture.canvas.toDataURL(), "png"),
-    async savegif(button) {
-      button.disabled = true;
-      try {
-        const [blob, file] = await record((done) => { button.textContent = `${Math.round(100 * done)}%`; });
-        keep(blob, "gif", file);
-      } finally {
-        button.disabled = false;
-        button.textContent = t("gif");
-      }
-    },
+    savetexture: () => save(texture.canvas.toDataURL(), "png"),
+    savepng: (button) => downloadView(button, "png"),
+    savegif: (button) => downloadView(button, "gif"),
   };
 
   function slide(input) {
@@ -407,8 +451,8 @@
     let moved = 0, start;
     const spread = () => { const [a, b] = [...held.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     stage.classList.toggle("deep", !!deep);
-    $("orbit").hidden = !deep;
-    $("orbit").onclick = () => orbit(!look.orbit);
+    $("cameras").hidden = !deep;
+    $("cameras").onclick = ({ target }) => { if (target.dataset.mode) cameraMode(target.dataset.mode); };
     stage.addEventListener("pointerdown", (event) => {
       if (event.target.closest("button")) return;
       if (!held.size) [moved, start] = [0, [event.clientX, event.clientY]];
@@ -423,8 +467,8 @@
       moved = Math.max(moved, held.size > 1 ? Infinity : Math.hypot(event.clientX - start[0], event.clientY - start[1]));
       if (!deep) return;
       if (before) magnify(spread() / before);
-      else if (held.size === 1 && moved >= 8) {
-        if (look.orbit) orbit(false);
+      else if (held.size === 1 && moved >= 8 && look.mode !== "three") {
+        if (look.mode === "orbit") cameraMode("free");
         look.yaw = (look.yaw - x * 0.5) % 360;
         look.pitch = Math.max(0, Math.min(85, look.pitch + y * 0.4));
       }
@@ -466,6 +510,7 @@
         $(undo).value = baseOf(undo);
         slide($(undo));
       } else if (key) {
+        if (key === "scenery") $("stage").style.backgroundColor = SCENES[value][0];
         look[key] = key === "pace" ? +value : key === "body" ? value === "on" : value;
         panel();
         $("panel").querySelector(`[data-look="${key}"][data-value="${value}"]`).focus({ preventScroll: true });
@@ -493,7 +538,7 @@
     $("next").onclick = () => step(1);
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
-    $("reset").onclick = () => { orbit(false); Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
+    $("reset").onclick = () => { cameraMode("free"); Object.assign(look, ANGLE, { zoom: 1 }); fresh(); rebuild(); panel(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     $("groups").onclick = ({ target }) => {
@@ -520,7 +565,7 @@
     requestAnimationFrame(frame);
     if ($("sheet").open) {
       const elapsed = playing ? passed * look.pace : 0;
-      if (look.orbit) advanceCamera(look, elapsed / orbitSeconds(settings.every));
+      if (look.mode === "orbit") advanceCamera(look, elapsed / orbitSeconds(settings.every));
       scene.advance(elapsed);
       if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, { ...look, body: wearing() });
       return;

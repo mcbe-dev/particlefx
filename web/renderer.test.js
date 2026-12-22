@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { Scene } = require("./engine.js");
-const { axes, facesViewer } = require("./stage.js");
+const { axes, facesViewer, views } = require("./stage.js");
 
 function makeScene(parts) {
   const components = Object.fromEntries(Object.entries(parts).map(([key, value]) => [`minecraft:${key}`, value]));
@@ -60,4 +60,43 @@ test("a tilted link keeps its plane and size when rolled", () => {
       assert.ok(Math.abs(dot(right, up)) < 1e-9);
     }
   }
+});
+
+test("three cameras share the frame without gaps on wide and narrow canvases", () => {
+  const single = { mode: "orbit", yaw: 23, pitch: 14 };
+  assert.deepEqual(views(480, 320, single), [[0, 0, 480, 320, 23, 14]]);
+  for (const [width, height] of [[1080, 360], [811, 421], [375, 411]]) {
+    const panels = views(width, height, { mode: "three" });
+    assert.deepEqual(panels.map((panel) => panel.slice(4)), [[0, 4], [35, 22], [45, 64]]);
+    let area = 0;
+    for (const [i, [x, y, w, h]] of panels.entries()) {
+      assert.ok(x >= 0 && y >= 0 && x + w <= width && y + h <= height);
+      area += w * h;
+      for (const [a, b, c, d] of panels.slice(0, i)) {
+        assert.ok(x + w <= a || a + c <= x || y + h <= b || b + d <= y);
+      }
+    }
+    assert.equal(area, width * height);
+  }
+});
+
+test("recording starts from the live particles and advances its own emitter clocks", () => {
+  const live = makeScene({
+    emitter_rate_steady: { spawn_rate: 20, max_particles: 20 },
+    emitter_lifetime_once: { active_time: 1 },
+    particle_lifetime_expression: { max_lifetime: 2 },
+    particle_motion_parametric: { relative_position: ["variable.particle_age", 0, 0] },
+    particle_appearance_billboard: { size: [0.1, 0.1] },
+  });
+  live.advance(0.13);
+  const movie = live.fork();
+  assert.deepEqual(movie.particles, live.particles);
+  assert.equal(movie.particles[0].env.parent, movie.emitters[0].env);
+  movie.advance(0.1);
+  assert.equal(live.time, 0.13);
+  assert.equal(live.emitters[0].env.get("variable.emitter_age"), 0.13);
+  assert.equal(live.particles[0].env.get("variable.particle_age"), 0.13);
+  assert.equal(live.particles.length, 2);
+  assert.equal(movie.particles.length, 4);
+  assert.notDeepEqual(movie.particles[0].position, live.particles[0].position);
 });

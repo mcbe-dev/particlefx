@@ -44,12 +44,15 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 #stage.deep{touch-action:none;cursor:grab}
 #stage.deep:active{cursor:grabbing}
 #view{position:absolute;inset:0;width:100%;height:100%}
-#stage button{position:absolute;top:12px;min-height:44px;padding:0 14px;background:var(--ground)}
+#stage button{min-height:44px;padding:0 12px;background:var(--ground)}
+#close,#cameras{position:absolute;top:12px}
 #close{right:var(--right)}
-#orbit{left:var(--left)}
-#orbit::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;border:1px solid currentColor;border-radius:50%}
-#orbit[aria-pressed=true]{color:var(--spark);border-color:currentColor}
-#orbit[aria-pressed=true]::before{background:currentColor}
+#cameras{left:var(--left);display:flex}
+#cameras button+button{margin-left:-1px}
+#cameras [aria-pressed=true]{position:relative;color:var(--spark);border-color:currentColor}
+#stage.three{cursor:default}
+#stage.three #view{top:64px;height:calc(100% - 64px)}
+@media(max-width:360px){#stage button{padding:0 7px}}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
 .credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
 section .credit{padding-bottom:12px}

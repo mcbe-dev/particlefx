@@ -189,6 +189,25 @@ const Engine = (() => {
         [`variable.${key.split(".").slice(1).join(".").toLowerCase()}`, curve(spec)]));
       Object.assign(this, { preview, random, owed: 0, time: 0, next: 0, particles: [], emitters: [] });
     }
+    // Keep particle and emitter clocks at the displayed frame while recording independently.
+    fork() {
+      const copy = Object.assign(Object.create(Scene.prototype), this);
+      const environments = new Map();
+      function clone(env) {
+        if (!env) return;
+        if (!environments.has(env)) {
+          const result = new Env(env.random, env.curves, clone(env.parent));
+          result.values = { ...env.values };
+          environments.set(env, result);
+        }
+        return environments.get(env);
+      }
+      copy.emitters = this.emitters.map((e) => ({ ...e, env: clone(e.env) }));
+      copy.particles = this.particles.map((p) => ({
+        ...p, env: clone(p.env), position: p.position.slice(), velocity: p.velocity.slice(),
+      }));
+      return copy;
+    }
     part(name) { return this.parts[name] || {}; }
     vector(expressions, env) { return expressions.map((expression) => evaluate(expression, env)); }
     between(low, high) { return low + (high - low) * this.random(); }

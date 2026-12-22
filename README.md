@@ -10,7 +10,7 @@ The images here come from the offline preview. [Chain tests on Bedrock for Windo
 
 ## Playground
 
-**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live in 3D, lets you turn the view and change size, amount, lifetime, motion and colors, and gives you the changed JSON, the texture and a GIF of the view. Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
+**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live in 3D, lets you turn the view and change size, amount, lifetime, motion and colors, and gives you the changed JSON, the texture and PNG or GIF exports of the view. Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
 
 ```
 python web/build.py
@@ -18,7 +18,9 @@ node --test web/renderer.test.js
 python web/parity.py
 ```
 
-In a 3D preview, turn on **auto orbit** to circle the effect from low and high angles. Pause freezes the camera and particles together. Drag to take over, or reset to return to the starting view. With auto orbit on, a GIF download captures one full turn.
+Choose **Free** to drag the camera, **Orbit** to circle the effect, or **3-view** to watch synchronized front, diagonal and overhead views. Pause freezes the camera and particles together. Dragging during Orbit switches to Free. Reset restores the initial camera.
+
+Under **Files → Download**, PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. The three views export side by side, even on narrow screens. Use **Files → texture** for the resource pack sprite sheet.
 
 ## Use a particle
 

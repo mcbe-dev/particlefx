@@ -78,6 +78,18 @@ const Stage = (() => {
     return out;
   }
 
+  // WebGL viewports use a bottom-left origin. Wide exports always use one row.
+  function views(width, height, { mode, yaw, pitch }) {
+    if (mode !== "three") return [[0, 0, width, height, yaw, pitch]];
+    if (width >= height * 1.5) {
+      const third = Math.floor(width / 3);
+      return [[0, 0, third, height, 0, 4], [third, 0, width - third * 2, height, 35, 22],
+        [width - third, 0, third, height, 45, 64]];
+    }
+    const x = Math.floor(width / 2), y = Math.floor(height / 2);
+    return [[0, y, width, height - y, 0, 4], [0, 0, x, y, 35, 22], [x, 0, width - x, y, 45, 64]];
+  }
+
   function create(canvas, smooth) {
     const gl = canvas.getContext("webgl", { alpha: false, antialias: smooth });
     if (!gl) return null;
@@ -114,32 +126,36 @@ const Stage = (() => {
     canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
     canvas.addEventListener("webglcontextrestored", setup);
 
-    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom }) {
+    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom, mode }) {
       if (gl.isContextLost()) return;
       const effect = file.particle_effect, { material } = effect.description.basic_render_parameters;
       const { uv } = effect.components["minecraft:particle_appearance_billboard"], solid = material === "particles_alpha" || material === "particles_opaque";
-      const { eye, lens } = camera(shown.preview, canvas.width / canvas.height, { yaw, pitch, zoom });
       if (loaded !== sheet) {
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet.canvas);
         loaded = sheet;
       }
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.disable(gl.BLEND);
       gl.depthMask(true);
       gl.clearColor(...rgb(sky), 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniformMatrix4fv(place.lens, false, lens);
-      render(scenery(floor, figure), SOLID);
-      if (!solid) {
-        gl.enable(gl.BLEND);
-        gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
-        gl.depthMask(false);
+      const background = scenery(floor, figure);
+      for (const [x, y, width, height, azimuth, elevation] of views(canvas.width, canvas.height, { mode, yaw, pitch })) {
+        const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom });
+        gl.viewport(x, y, width, height);
+        gl.disable(gl.BLEND);
+        gl.depthMask(true);
+        gl.uniformMatrix4fv(place.lens, false, lens);
+        render(background, SOLID);
+        if (!solid) {
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);
+          gl.depthMask(false);
+        }
+        render(billboards(shown, uv, eye, solid), solid ? CUT : SOFT);
       }
-      render(billboards(shown, uv, eye, solid), solid ? CUT : SOFT);
     };
   }
 
-  return { axes, facesViewer, create };
+  return { axes, facesViewer, views, create };
 })();
 
 if (typeof module !== "undefined") module.exports = Stage;
