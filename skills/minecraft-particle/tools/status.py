@@ -15,6 +15,18 @@ def film(text):
     return [list(rows) for rows in zip(*lines)]
 
 
+def bloom(text):
+    full = film(text)[0]
+    width, height = len(full[0]), len(full)
+    small = [["."] * width for _ in full]
+    for y in range(height // 2 + 1):
+        for x in range(width // 2 + 1):
+            row, column = min(height - 1, 2 * y), min(width - 1, 2 * x)
+            small[y + height // 4][x + width // 4] = full[row][column]
+    faded = [[key if (x + 2 * y) % 3 == 0 else "." for x, key in enumerate(row)] for y, row in enumerate(full)]
+    return [["".join(row) for row in small], full, full, full, ["".join(row) for row in faded]]
+
+
 def paint(frames, palette):
     return strip([sprite(rows, palette) for rows in frames], len(frames[0][0]), len(frames[0]))
 
@@ -53,6 +65,11 @@ def orbit(radius, turn, rise=0, low=0.2, high=1.6):
                                   f"{low} + variable.particle_random_3 * {high - low} + variable.particle_age * {rise}",
                                   f"Math.sin({angle}) * {radius}"]},
     }
+
+
+def simple(name, frames, motion=None, lifetime="Math.random(0.9, 1.3)", rate=6):
+    motion = motion or drift([0, 1, 0], "Math.random(0.25, 0.5)", center=0.8)
+    return effect(name, frames, motion, size=round(len(frames[0][0]) / 56, 3), lifetime=lifetime, rate=rate)
 
 
 def effect(name, frames, motion, size=0.15, lifetime="Math.random(1, 1.4)", rate=6, active=1.2, burst=None, lit=False):
