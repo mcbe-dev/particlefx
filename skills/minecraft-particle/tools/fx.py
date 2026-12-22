@@ -161,7 +161,7 @@ def first_run(recipe, seed):
     return (alive[0], alive[-1]) if alive else (0, 1)
 
 
-def render(recipe, out, panel=250, seeds=3):
+def render(recipe, out, panel=250, seeds=3, stills=6):
     out.mkdir(parents=True, exist_ok=True)
     scale = panel / max(recipe.preview.width, recipe.preview.height)
     sprites = frames_used(recipe.particle, recipe.texture, recipe.preview)
@@ -169,7 +169,7 @@ def render(recipe, out, panel=250, seeds=3):
     for seed in range(1, seeds + 1):
         start, end = first_run(recipe, seed)
         frames, _ = play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds, scale, every=1, seed=seed)
-        row = moments(frames[start:end + 1], count=6)
+        row = moments(frames[start:end + 1], count=stills)
         rows.append(label(row, f"seed {seed}: {start * TICK:.2f} to {end * TICK:.2f} s, left to right"))
         if seed == 1:
             save_gif(frames[::2], out / f"{recipe.name}.gif")
@@ -207,6 +207,7 @@ def main():
         if name == "render":
             command.add_argument("--panel", type=int, default=250, help="height or width of each still in pixels")
             command.add_argument("--seeds", type=int, default=3, help="how many random runs to show")
+            command.add_argument("--stills", type=int, default=6, help="how many moments of each run to show, 2 or more")
     commands.add_parser("list", help="list library recipes")
     command = commands.add_parser("gallery", help="animate the whole library in one GIF")
     command.add_argument("--out", type=Path, default=Path("out/gallery.gif"))
@@ -222,7 +223,7 @@ def main():
     failed = False
     for recipe in map(Recipe, arguments.recipes):
         if arguments.command == "render":
-            print(render(recipe, arguments.out, arguments.panel, arguments.seeds))
+            print(render(recipe, arguments.out, arguments.panel, arguments.seeds, arguments.stills))
             continue
         if arguments.command == "export":
             print(*export(recipe, arguments.out), sep="\n")
