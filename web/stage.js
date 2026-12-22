@@ -45,10 +45,17 @@ const Stage = (() => {
     for (const i of [0, 1, 2, 0, 2, 3]) out.push(...corners[i], ...spots[i], ...tone, ...bounds);
   }
   function scenery(floor, figure) {
-    const out = [], base = rgb(floor), light = [...base.map((c) => Math.min(1, c * 1.09 + 0.012)), 1];
-    const flat = (x, z, size, y, tone) => quad(out, [[x, y, z + size], [x + size, y, z + size], [x + size, y, z], [x, y, z]], tone);
-    flat(-FAR * 4, -FAR * 4, FAR * 8, -0.004, [...base, 1]);
-    for (let x = -TILES; x < TILES; x++) for (let z = -TILES; z < TILES; z++) if ((x + z) % 2) flat(x, z, 1, 0, light);
+    const out = [], base = rgb(floor), dark = [...base, 1], light = [...base.map((c) => Math.min(1, c * 1.09 + 0.012)), 1];
+    // Adjacent rectangles share edges, so distant floor geometry cannot occlude the checkerboard.
+    const y0 = -0.004, edge = FAR * 4;
+    const flat = (x, z, x1, z1, tone) => quad(out, [[x, y0, z1], [x1, y0, z1], [x1, y0, z], [x, y0, z]], tone);
+    flat(-edge, -edge, edge, -TILES, dark);
+    flat(-edge, TILES, edge, edge, dark);
+    flat(-edge, -TILES, -TILES, TILES, dark);
+    flat(TILES, -TILES, edge, TILES, dark);
+    for (let x = -TILES; x < TILES; x++) {
+      for (let z = -TILES; z < TILES; z++) flat(x, z, x + 1, z + 1, (x + z) % 2 ? light : dark);
+    }
     for (const [x, y, w, h, color, d] of figure) {
       for (const [a, b, c, e, shade] of FACES) {
         const corners = [a, b, c, e].map(([i, j, k]) => [x + i * w, y + j * h, (k - 0.5) * d]);
@@ -148,6 +155,11 @@ const Stage = (() => {
       const background = scenery(floor, figure);
       for (const [x, y, width, height, azimuth, elevation] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
         const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom });
+        // Raise the two lower views without changing perspective or magnification.
+        if (mode === "three" && layout === "split" && y === 0) {
+          const lift = x === 0 ? 0.09 : 0.03;
+          for (let j = 1; j < lens.length; j += 4) lens[j] += 2 * lift * lens[j + 2];
+        }
         gl.viewport(x, y, width, height);
         gl.disable(gl.BLEND);
         gl.depthMask(true);
