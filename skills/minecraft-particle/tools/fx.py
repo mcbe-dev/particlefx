@@ -1,0 +1,185 @@
+"""Render, check and export particle recipes. Run `python fx.py --help`."""
+import argparse
+import importlib.util
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from molang import MolangError
+from sim import SUPPORTED, TICK, Preview, Scene, crop, play
+
+LIBRARY = Path(__file__).resolve().parent.parent / "library"
+MATERIALS = {"particles_alpha", "particles_blend", "particles_add", "particles_opaque"}
+
+
+class Recipe:
+    def __init__(self, path):
+        path = Path(path)
+        path = path if path.suffix == ".py" else LIBRARY / f"{path}.py"
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.path, self.name, self.module = path, path.stem, module
+        self.particle, self.texture = module.PARTICLE, module.texture()
+        self.preview = Preview(**getattr(module, "PREVIEW", {}))
+        self.reference = getattr(module, "REFERENCE", None)
+        self.seconds = getattr(module, "SECONDS", 3.0)
+
+    @property
+    def material(self):
+        return self.particle["particle_effect"]["description"]["basic_render_parameters"]
+
+
+def frames_used(particle_file, texture, preview, seconds=6):
+    scene, seen = Scene(particle_file, preview, 7), {}
+    for _ in range(round(seconds / TICK)):
+        scene.step()
+        for particle in scene.particles:
+            seen.setdefault((particle.frame, particle.rect), None)
+    return [crop(texture, particle_file, rect) for _, rect in sorted(seen)]
+
+
+def sprite_row(frames, cell=72):
+    row = Image.new("RGBA", (max(1, len(frames)) * (cell + 4), cell), (70, 86, 104, 255))
+    for index, frame in enumerate(frames):
+        zoom = cell / max(frame.size)
+        size = max(1, round(frame.width * zoom)), max(1, round(frame.height * zoom))
+        row.alpha_composite(frame.resize(size, Image.Resampling.NEAREST), (index * (cell + 4), 0))
+    return row
+
+
+def stack(rows, gap=8):
+    sheet = Image.new("RGBA", (max(row.width for row in rows), sum(row.height + gap for row in rows)), (30, 34, 40, 255))
+    y = 0
+    for row in rows:
+        sheet.paste(row, (0, y))
+        y += row.height + gap
+    return sheet
+
+
+def moments(frames, count=8):
+    picks = [frames[round(i * (len(frames) - 1) / (count - 1))] for i in range(count)]
+    row = Image.new("RGBA", (sum(f.width + 4 for f in picks), picks[0].height), (30, 34, 40, 255))
+    x = 0
+    for frame in picks:
+        row.paste(frame, (x, 0))
+        x += frame.width + 4
+    return row
+
+
+def label(image, text):
+    out = Image.new("RGBA", (image.width, image.height + 14), (30, 34, 40, 255))
+    out.paste(image, (0, 14))
+    ImageDraw.Draw(out).text((2, 1), text, fill="white")
+    return out
+
+
+def save_gif(frames, path):
+    frames[0].convert("RGB").save(path, save_all=True, append_images=[f.convert("RGB") for f in frames[1:]],
+                                  duration=round(2000 * TICK), loop=0)
+
+
+def problems(recipe):
+    found, effect = [], recipe.particle["particle_effect"]
+    components = {key.removeprefix("minecraft:"): value for key, value in effect["components"].items()}
+    identifier = effect["description"]["identifier"]
+    if ":" not in identifier or identifier.startswith("minecraft:"):
+        found.append(f"identifier {identifier!r} needs its own namespace")
+    if recipe.material["material"] not in MATERIALS:
+        found.append(f"unknown material {recipe.material['material']!r}")
+    for key in set(components) - SUPPORTED:
+        found.append(f"{key} is not simulated by the preview: check it in game")
+    texture, uv = recipe.texture, components["particle_appearance_billboard"].get("uv", {})
+    if (uv.get("texture_width"), uv.get("texture_height")) != texture.size:
+        found.append(f"uv texture size {uv.get('texture_width')}x{uv.get('texture_height')} != image {texture.size}")
+    if recipe.material["material"] == "particles_alpha":
+        soft = {a for _, (_, _, _, a) in texture.getcolors(1 << 20) if 0 < a < 255}
+        if soft:
+            found.append("particles_alpha previews partial alpha as a cutout: use particles_blend for soft pixels")
+        if fades(components):
+            found.append("particles_alpha ignores tint alpha in the preview: use particles_blend to fade")
+    scene, alive = Scene(recipe.particle, recipe.preview, 3), 0
+    for _ in range(round(recipe.seconds / TICK)):
+        scene.step()
+        alive = max(alive, len(scene.particles))
+        for particle in scene.particles:
+            u, v, w, h = particle.rect
+            if u < 0 or v < 0 or u + w > texture.width or v + h > texture.height:
+                return found + [f"uv rect {particle.rect} leaves the {texture.size} texture"]
+    if not alive:
+        found.append("nothing was spawned")
+    if alive > 400:
+        found.append(f"{alive} particles alive at once")
+    return found
+
+
+def fades(components):
+    color = components.get("particle_appearance_tinting", {}).get("color")
+    stops = color["gradient"] if isinstance(color, dict) else [color or []]
+    values = stops.values() if isinstance(stops, dict) else stops
+    return any(isinstance(stop, list) and len(stop) == 4 and stop[3] != 1 for stop in values)
+
+
+def export(recipe, pack):
+    texture = Path(pack) / f"{recipe.material['texture']}.png"
+    particle = Path(pack) / "particles" / f"{recipe.name}.json"
+    for path in (texture, particle):
+        path.parent.mkdir(parents=True, exist_ok=True)
+    recipe.texture.save(texture)
+    particle.write_text(json.dumps(recipe.particle, indent=2) + "\n", encoding="utf-8")
+    return particle, texture
+
+
+def render(recipe, out):
+    out.mkdir(parents=True, exist_ok=True)
+    frames, _ = play(recipe.particle, recipe.texture, recipe.preview, recipe.seconds)
+    sprites = frames_used(recipe.particle, recipe.texture, recipe.preview)
+    sheet = stack([label(sprite_row(sprites[:16]), f"{recipe.name}: sprites"),
+                   label(moments(frames), f"{recipe.name}: {recipe.seconds} s, left to right")])
+    sheet.save(out / f"{recipe.name}.png")
+    save_gif(frames, out / f"{recipe.name}.gif")
+    return out / f"{recipe.name}.png"
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name, text in (("render", "write <name>.png (contact sheet) and <name>.gif"),
+                       ("check", "validate recipes"), ("export", "write resource pack files"),
+                       ("accept", "copy approved recipes into the library")):
+        command = commands.add_parser(name, help=text)
+        command.add_argument("recipes", nargs="+", help="recipe .py paths, or names from the library")
+        if name in ("render", "export"):
+            command.add_argument("--out", type=Path, default=Path("out" if name == "render" else "resource_pack"))
+    commands.add_parser("list", help="list library recipes")
+    arguments = parser.parse_args()
+    if arguments.command == "list":
+        for path in sorted(LIBRARY.glob("*.py")):
+            print(f"{path.stem}: {Recipe(path).module.__doc__.strip().splitlines()[0]}")
+        return 0
+    failed = False
+    for recipe in map(Recipe, arguments.recipes):
+        if arguments.command == "render":
+            print(render(recipe, arguments.out))
+            continue
+        if arguments.command == "export":
+            print(*export(recipe, arguments.out), sep="\n")
+            continue
+        try:
+            found = problems(recipe)
+        except (MolangError, KeyError) as error:
+            found = [f"{type(error).__name__}: {error}"]
+        print(f"{recipe.name}: {'ok' if not found else ''}", *found, sep="\n  " if found else "")
+        failed |= bool(found)
+        if arguments.command == "accept" and not found:
+            LIBRARY.mkdir(exist_ok=True)
+            shutil.copyfile(recipe.path, LIBRARY / recipe.path.name)
+            print(f"accepted into {LIBRARY / recipe.path.name}")
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

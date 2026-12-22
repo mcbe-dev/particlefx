@@ -1,0 +1,61 @@
+---
+name: minecraft-particle
+description: Make Minecraft Bedrock particles (pixel texture plus particle JSON) in code that look like vanilla ones, using a library of approved recipes and a render, look, refine loop. Use when someone wants a Minecraft particle or resource pack effect ("a blue soul flame", "falling autumn leaves", "a healing sparkle"), wants an existing Bedrock particle to look more vanilla, or wants to calibrate a new recipe against Mojang/bedrock-samples and add it to the library.
+compatibility: Python 3.10 or newer with Pillow 9.1 or newer. Tested on Python 3.15 with Pillow 13.0.
+---
+
+# Minecraft particle
+
+A particle is one recipe file: `texture()` draws the sprite strip in code and `PARTICLE` is the Bedrock particle JSON. Everything in `library/` was compared with a vanilla particle and approved by the user, so start from it.
+
+Read `docs/style.md` before drawing or choosing numbers. It has the measured vanilla style and the JSON rules.
+
+Commands below use `tools/` for this skill's own `tools` folder. Work in the user's project and keep drafts in `candidates/`.
+
+## Make a particle
+
+1. Describe it in one line: shape, colors, how it is born, moves and dies, and what triggers it in game.
+2. Run `python tools/fx.py list` and read the one to three closest recipes. If the library is empty or nothing is close, say so, then work from `docs/style.md`.
+3. Copy the closest recipe to `candidates/<name>.py`. Change the identifier, the texture path, the sprite, then the motion. Keep sizes and lifetimes near the recipe's unless the request needs otherwise.
+4. Run `python tools/fx.py render candidates/<name>.py` and open `out/<name>.png`. The top row is the sprites, the bottom row is the particle over time on light and dark backgrounds.
+5. Fix the worst thing and render again. Do at least three rounds.
+6. Run `python tools/fx.py check candidates/<name>.py` until it says ok.
+7. Run `python tools/fx.py export candidates/<name>.py --out <resource pack folder>`. It writes `particles/<name>.json` and the texture.
+8. Test in game when a Bedrock client is reachable: `/particle <identifier> ~ ~1 ~`. If it was not tested in game, say so. A particle that reads host variables such as `variable.direction` or `variable.color` needs them from the script or server that spawns it.
+
+What to look for:
+
+| You see | Fix |
+|---|---|
+| Blurry or vector look | Fewer colors, hard steps, opaque or empty pixels only |
+| A solid blob | Break the outline, open holes, drop a few pixels |
+| It looks bigger than vanilla | `size` is half the width in blocks: 0.1 is a sprite 0.2 blocks wide |
+| Copies move in step | Vary size, lifetime and speed with `variable.particle_random_1` to `_4` |
+| It pops out of existence | Shrink it, or let the last frames crumble to one or two pixels |
+| It vanishes on one half of the preview | Add a darker or lighter step at the edge |
+
+## Grow the library
+
+Do this when the user wants a new kind of particle calibrated.
+
+1. Get the reference: `gh repo clone Mojang/bedrock-samples <temp folder> -- --depth 1 --filter=blob:none --sparse`, then in it `git sparse-checkout set resource_pack/particles resource_pack/textures`.
+2. Pick the target and set `REFERENCE = "minecraft:<identifier>"` in the candidate. Set `PREVIEW` to match how the game triggers it.
+3. Study the target's silhouette, color steps, frame story and numbers. Draw your own sprite with the same traits. Never copy its pixels, read its PNG into the recipe, or trace it.
+4. Run `python tools/compare.py candidates/<name>.py --samples <temp folder>`. It prints each measurement with its limit and writes `out/compare/<name>.png`, `<name>.gif` and `board.gif` with vanilla on the left.
+5. Open the PNG after every run. The numbers catch wrong size, color, area and motion. They do not see an ugly sprite, so your eyes and the user decide.
+6. Show the user the comparison and ask for a verdict on each candidate. Passing the limits is not approval.
+7. For each one the user passes, run `python tools/fx.py accept candidates/<name>.py`. For each one they reject, change what they named and compare again.
+8. When a verdict teaches something general, add it to `docs/style.md` as a present-tense rule.
+
+Mojang's files fall under the Minecraft EULA. Keep the checkout and `out/compare/` out of commits and out of anything published.
+
+## Recipe format
+
+| Name | Meaning |
+|---|---|
+| docstring | One line shown by `fx.py list`: what it is and what it suits |
+| `texture()` | Returns the RGBA image, usually `strip(frames, width, height)` from `pixels.py` |
+| `PARTICLE` | The full particle JSON as a dict |
+| `PREVIEW` | How a host triggers it: `every` seconds, `burst` emitters, `variables`, view `width`, `height` and `floor` in blocks |
+| `SECONDS` | Preview length |
+| `REFERENCE` | Vanilla identifier used by `compare.py` |

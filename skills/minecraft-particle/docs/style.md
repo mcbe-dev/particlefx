@@ -1,0 +1,47 @@
+# Vanilla particle style
+
+Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
+
+## Sprites
+
+- 8x8 is the default frame. Use 16x16 when the sprite has a face or a story (soul, campfire smoke, sculk), 32x32 for shockwaves (gust, sonic explosion) and 3x3 for petals.
+- Pixels are opaque or empty. The large explosion and the round glow in the shared sheet are exceptions.
+- Most dedicated textures have 2 to 11 colors, counting transparent. An 8x8 sprite has 3 to 5.
+- Colored sprites go from a pale core to a saturated edge, with the darkest or reddest step at the tip or the lower right. Light comes from the top left.
+- Sprites meant for tinting are white with one or two light greys. The color comes from `particle_appearance_tinting`.
+- Outlines are uneven. Smoke and dust have holes and loose pixels. Hearts, flames and drops have none.
+- Lines are one pixel thick with no doubled corners. Turns of a spiral leave one empty pixel between them.
+
+## Frame stories
+
+- Smoke: a ragged puff loses pixels until one is left. The sprite size stays constant.
+- Explosion: a dot swells to a disc, a hole opens off centre, and a crescent thins out.
+- Spell: an arc winds into a spiral, then the outer end is eaten until a curl is left.
+- Spark: a small cross grows into an X, then flickers.
+- Soul: a brown husk burns from below with a cyan edge, then a white spirit leaves through the top.
+- 85 of 194 files use a flipbook. In the ones studied here it has `stretch_to_lifetime`, so every particle plays the full story whatever its lifetime.
+
+## Numbers
+
+| Kind | `size` (half width, blocks) | Lifetime (s) | Motion |
+|---|---|---|---|
+| Flame | 0.1 to 0.2, shrinking 0.1 per second | 0.6 to 2 | none |
+| Smoke | 0.1 | 0.4 to 1.4 | up at 1, acceleration 0.4 |
+| Heart | 0.2 to 0.3 | 0.2 to 1.5 | up at 2.5, drag 5 |
+| Crit | 0.1 to 0.15 | 0.2 to 0.5 | speed 2, gravity -10, drag 10 |
+| Spell | 0.125 | 0.85 to 1.35 | up at 0.55 to 1.65, sideways pull grows with age |
+| Soul | 0.1 to 0.2, growing 0.2 per second | 0.6 to 2.2 | up at 0.5 to 1, acceleration 0.4 |
+| Petals | 0.05 or 0.075 | 15, or until landing | gravity -0.3, slow spin, drift grows with age |
+| Explosion | 1 | 0.3 to 0.5 | none |
+
+Fast start with high drag gives a pop. Low gravity with growing drift gives a leaf.
+
+## JSON rules
+
+- Use your own namespace in `identifier`, never `minecraft:`.
+- Materials: 167 files use `particles_alpha`, 26 `particles_blend`, 1 `particles_opaque`. The preview follows Wintersky: `particles_alpha` cuts pixels at half alpha and ignores tint alpha, so use `particles_blend` to fade. How the game treats soft pixels in `particles_alpha` has not been tested here.
+- `facing_camera_mode` is `lookat_xyz` in 176 files.
+- `particle_appearance_lighting` is in 140 files. Leave it out for things that glow, such as fire and souls.
+- `texture_width` and `texture_height` match the image, so `uv` values are in pixels.
+- A one-shot uses `emitter_lifetime_once` with `emitter_rate_instant`. A particle the game emits one at a time uses `emitter_rate_manual`. For a particle spawned by a script or `/particle`, prefer `emitter_rate_instant`, which states its own count.
+- MoLang angles are in degrees. `Math.random` is rolled again on every evaluation, so use `variable.particle_random_1` to `_4` for a value that stays fixed for one particle.
