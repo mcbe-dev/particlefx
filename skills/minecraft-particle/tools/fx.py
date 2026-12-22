@@ -156,7 +156,7 @@ def render(recipe, out):
     return out / f"{recipe.name}.png"
 
 
-def gallery(recipes, path, columns=6, panel=160):
+def gallery(recipes, path, columns=10, panel=160):
     plays = []
     for recipe in recipes:
         scale = panel / max(recipe.preview.width, recipe.preview.height)

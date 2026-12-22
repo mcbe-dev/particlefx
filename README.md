@@ -4,14 +4,13 @@ Minecraft Bedrock particles made in code, with a Claude Code skill to make your 
 
 ![Every particle in the library](docs/gallery.gif)
 
-Each particle is one Python file that makes its pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. Ten more are built from those. The four named `snowstorm_*` use CC0 sprites by JannisX11 from [Snowstorm](https://github.com/JannisX11/snowstorm), with motion made here.
+Each particle is one Python file that makes its pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. Ten more are built from those. The `effect_*` particles cover 38 status effects, some of them in two versions, and the `simple_*` ones are small, plain takes on 13 effects with other motifs. The four named `snowstorm_*` use CC0 sprites by JannisX11 from [Snowstorm](https://github.com/JannisX11/snowstorm), with motion made here.
 
 The images here come from the offline preview. The particles have not been tested in game yet.
 
 ## Playground
 
-**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture. It also has drafts for 38 status effects from `candidates/effects/`, some of them in two versions, and small, simple drafts with other motifs from `candidates/simple/`.
-Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
+**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture.Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
 
 ```
 python web/build.py
