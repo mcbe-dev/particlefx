@@ -187,7 +187,7 @@ const Engine = (() => {
       this.parts = Object.fromEntries(Object.entries(effect.components).map(([key, value]) => [key.replace("minecraft:", ""), value]));
       this.curves = Object.fromEntries(Object.entries(effect.curves || {}).map(([key, spec]) =>
         [`variable.${key.split(".").slice(1).join(".").toLowerCase()}`, curve(spec)]));
-      Object.assign(this, { preview, random, time: 0, next: 0, particles: [], emitters: [] });
+      Object.assign(this, { preview, random, owed: 0, time: 0, next: 0, particles: [], emitters: [] });
     }
     part(name) { return this.parts[name] || {}; }
     vector(expressions, env) { return expressions.map((expression) => evaluate(expression, env)); }
@@ -264,19 +264,33 @@ const Engine = (() => {
       this.particles.push(particle);
     }
 
-    step() {
+    // Steady emission is frame-sensitive. Keep fixed integration for other effects.
+    advance(elapsed) {
+      if (!(elapsed > 0) || !Number.isFinite(elapsed)) return false;
+      if (this.parts.emitter_rate_steady) {
+        this.step(elapsed);
+        return true;
+      }
+      this.owed += elapsed;
+      if (this.owed < TICK) return false;
+      for (; this.owed >= TICK; this.owed -= TICK) this.step();
+      return true;
+    }
+
+    step(dt = TICK) {
+      if (!(dt > 0) || !Number.isFinite(dt)) return;
       while (this.time + 1e-9 >= this.next) {
         for (let i = 0; i < (this.preview.burst || 1); i++) this.startEmitter();
         this.next = this.preview.every ? this.next + this.preview.every : Infinity;
       }
-      this.emitters = this.emitters.filter((emitter) => this.runEmitter(emitter));
-      this.particles = this.particles.filter((particle) => this.move(particle));
-      this.time += TICK;
+      this.emitters = this.emitters.filter((emitter) => this.runEmitter(emitter, dt));
+      this.particles = this.particles.filter((particle) => this.move(particle, dt));
+      this.time += dt;
     }
 
-    runEmitter(emitter) {
+    runEmitter(emitter, dt) {
       const { env } = emitter, once = this.parts.emitter_lifetime_once, looping = this.parts.emitter_lifetime_looping;
-      env.values["variable.emitter_age"] += TICK;
+      env.values["variable.emitter_age"] += dt;
       const update = this.part("emitter_initialization").per_update_expression;
       if (update) evaluate(update, env);
       let age = env.values["variable.emitter_age"];
@@ -294,7 +308,8 @@ const Engine = (() => {
       if (!evaluate(life.activation_expression ?? 1, env)) return true;
       const steady = this.parts.emitter_rate_steady;
       if (steady) {
-        emitter.carried += evaluate(steady.spawn_rate ?? 1, env) * TICK;
+        // A frame can emit several particles. They read the same emitter_age.
+        emitter.carried += evaluate(steady.spawn_rate ?? 1, env) * dt;
         const limit = evaluate(steady.max_particles ?? 50, env);
         while (emitter.carried >= 1) {
           emitter.carried -= 1;
@@ -310,9 +325,9 @@ const Engine = (() => {
       for (let i = Math.trunc(evaluate(instant.num_particles ?? 10, env)); i > 0; i--) this.spawn(env);
     }
 
-    move(particle) {
+    move(particle, dt) {
       const { env } = particle;
-      particle.age += TICK;
+      particle.age += dt;
       env.values["variable.particle_age"] = particle.age;
       if (particle.age > particle.lifetime) return false;
       const update = this.part("particle_initialization").per_update_expression;
@@ -324,28 +339,28 @@ const Engine = (() => {
       else {
         const drag = evaluate(dynamic.linear_drag_coefficient ?? 0, env);
         const push = this.vector(dynamic.linear_acceleration || [0, 0, 0], env);
-        particle.velocity = particle.velocity.map((v, i) => v + (push[i] - drag * v) * TICK);
-        particle.position = particle.position.map((p, i) => p + particle.velocity[i] * TICK);
+        particle.velocity = particle.velocity.map((v, i) => v + (push[i] - drag * v) * dt);
+        particle.position = particle.position.map((p, i) => p + particle.velocity[i] * dt);
       }
       if (parametric.rotation !== undefined) particle.rotation = evaluate(parametric.rotation, env);
       else {
         const drag = evaluate(dynamic.rotation_drag_coefficient ?? 0, env);
-        particle.spin += (evaluate(dynamic.rotation_acceleration ?? 0, env) - drag * particle.spin) * TICK;
-        particle.rotation += particle.spin * TICK;
+        particle.spin += (evaluate(dynamic.rotation_acceleration ?? 0, env) - drag * particle.spin) * dt;
+        particle.rotation += particle.spin * dt;
       }
-      if (!this.collide(particle)) return false;
+      if (!this.collide(particle, dt)) return false;
       this.look(particle);
       return true;
     }
 
-    collide(particle) {
+    collide(particle, dt) {
       const spec = this.parts.particle_motion_collision, floor = -this.preview.floor;
       if (!spec || !evaluate(spec.enabled ?? 1, particle.env)) return true;
       const radius = Math.max(spec.collision_radius || 0, 1e-4);
       if (particle.position[1] - radius > floor) return true;
       if (spec.expire_on_contact) return false;
       particle.position[1] = floor + radius;
-      const slow = evaluate(spec.collision_drag ?? 0, particle.env) * TICK, [x, y, z] = particle.velocity;
+      const slow = evaluate(spec.collision_drag ?? 0, particle.env) * dt, [x, y, z] = particle.velocity;
       const brake = (v) => Math.sign(v) * Math.max(Math.abs(v) - slow, 0);
       particle.velocity = [brake(x), Math.abs(y) * (spec.coefficient_of_restitution || 0), brake(z)];
       return true;
@@ -356,6 +371,10 @@ const Engine = (() => {
       const render = this.part("particle_initialization").per_render_expression;
       if (render) evaluate(render, env);
       particle.size = this.vector(billboard.size, env).map((axis) => Math.max(0, axis));
+      if (billboard.facing_camera_mode === "direction_z" && billboard.direction?.mode === "custom") {
+        const normal = this.vector(billboard.direction.custom_direction, env);
+        particle.normal = Math.hypot(...normal) > 0 ? normal : null;
+      }
       if (book) {
         const count = Math.max(1, Math.trunc(evaluate(book.max_frame ?? 1, env)));
         const rate = book.stretch_to_lifetime ? count / particle.lifetime : book.frames_per_second ?? 8;

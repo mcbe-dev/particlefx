@@ -49,14 +49,28 @@ const Stage = (() => {
     }
     return out;
   }
+  // Project the same local X/Y axes in the 3D stage and the front-view thumbnails.
+  function axes(normal, rotation) {
+    const toward = unit(normal);
+    const vertical = Math.abs(toward[1]) > 0.99999;
+    const side = unit(cross(vertical ? [0, 0, 1] : [0, 1, 0], toward)), rise = cross(toward, side);
+    const turn = rotation * Math.PI / 180, cos = Math.cos(turn), sin = Math.sin(turn);
+    return {
+      right: side.map((axis, i) => axis * cos + rise[i] * sin),
+      up: rise.map((axis, i) => rise[i] * cos - side[i] * sin),
+    };
+  }
+  function facesViewer(normal, view = [0, 0, 1]) {
+    return !normal || dot(normal, view) > 0;
+  }
   function billboards(shown, uv, eye, solid) {
     const out = [], { floor, front = 0 } = shown.preview, far = (particle) => Math.hypot(...add(particle.place, eye, -1));
     const placed = shown.particles.map(({ position: [x, y, z], ...rest }) => ({ ...rest, place: [x, y + floor, z + front] }));
-    for (const { place, size: [w, h], rotation, color, rect } of placed.sort((a, b) => far(b) - far(a))) {
-      const toward = unit(add(eye, place, -1)), side = unit(cross([0, 1, 0], toward)), rise = cross(toward, side), turn = (rotation * Math.PI) / 180;
-      const right = side.map((axis, i) => (axis * Math.cos(turn) + rise[i] * Math.sin(turn)) * w);
-      const up = rise.map((axis, i) => (axis * Math.cos(turn) - side[i] * Math.sin(turn)) * h);
-      const corner = (a, b) => add(add(place, right, a), up, b);
+    for (const { place, size: [w, h], rotation, color, rect, normal } of placed.sort((a, b) => far(b) - far(a))) {
+      const view = add(eye, place, -1);
+      if (!facesViewer(normal, view)) continue;
+      const { right, up } = axes(normal || view, rotation);
+      const corner = (a, b) => add(add(place, right, a * w), up, b * h);
       const [tw, th] = [uv.texture_width || 1, uv.texture_height || 1];
       quad(out, [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)], solid ? [...color.slice(0, 3), 1] : color,
         [rect[0] / tw, rect[1] / th, rect[2] / tw, rect[3] / th]);
@@ -125,5 +139,7 @@ const Stage = (() => {
     };
   }
 
-  return { create };
+  return { axes, facesViewer, create };
 })();
+
+if (typeof module !== "undefined") module.exports = Stage;

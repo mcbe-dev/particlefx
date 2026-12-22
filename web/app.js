@@ -32,7 +32,7 @@
 
   const look = { pace: 1, scenery: "dusk", body: null, zoom: 1, orbit: false, phase: 0, ...ANGLE };
   const deep = Stage.create($("view"), true);
-  let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, owed = 0, last = 0;
+  let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, last = 0;
 
   function toHsl(r, g, b) {
     [r, g, b] = [r / 255, g / 255, b / 255];
@@ -131,11 +131,15 @@
         figure();
         standing = false;
       }
+      if (!Stage.facesViewer(particle.normal)) continue;
       const [source, rect, alpha, material] = sprite(sheet, particle, file), w = 2 * particle.size[0] * scale, h = 2 * particle.size[1] * scale;
       if (w < 0.5 || h < 0.5) continue;
       context.save();
       context.translate(Math.round(width / 2 + particle.position[0] * scale), Math.round(ground - (preview.floor + particle.position[1]) * scale));
-      if (particle.rotation) context.rotate((-particle.rotation * Math.PI) / 180);
+      if (particle.normal) {
+        const { right, up } = Stage.axes(particle.normal, particle.rotation);
+        context.transform(right[0], -right[1], -up[0], up[1], 0, 0);
+      } else if (particle.rotation) context.rotate((-particle.rotation * Math.PI) / 180);
       context.globalAlpha = alpha;
       if (material === "particles_add") context.globalCompositeOperation = "lighter";
       context.drawImage(source, ...rect, Math.round(-w / 2), Math.round(-h / 2), Math.round(w), Math.round(h));
@@ -144,10 +148,21 @@
     if (standing) figure();
   }
 
-  const warm = (shown, seconds) => {
-    for (let i = 0; i < seconds / Engine.TICK; i++) shown.step();
-    return shown;
-  };
+  // Sample recent frame durations for warm-up and export. GIF encoding time
+  // must not change which particles share a birth time.
+  const cadence = [];
+  function playback(shown, pace = 1) {
+    const steps = shown.parts.emitter_rate_steady && cadence.length
+      ? cadence.map((dt) => dt * pace) : [Engine.TICK];
+    let index = 0;
+    return (until) => {
+      while (shown.time + steps[index] <= until + 1e-9) {
+        shown.step(steps[index]);
+        index = (index + 1) % steps.length;
+      }
+      return shown;
+    };
+  }
   const parts = () => item.particle.particle_effect.components;
   const wearing = () => look.body ?? item.preview.body;
 
@@ -160,7 +175,7 @@
     tuned = Engine.tune(item.particle, settings);
     name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
-    scene = warm(new Engine.Scene(tuned, { ...item.preview, every: settings.every }), 0.5);
+    scene = playback(new Engine.Scene(tuned, { ...item.preview, every: settings.every }), look.pace)(0.5);
   }
   function fresh() {
     usual = Object.fromEntries([...MOTION, ...SHADES].map(([key, , , , base]) => [key, base]));
@@ -308,7 +323,8 @@
     const file = tuned, sheet = texture, options = { ...look, body: wearing() }, preview = { ...item.preview, every: settings.every }, view = $("view");
     const rounds = (seconds) => Math.ceil(seconds / preview.every - 1e-9) * preview.every;
     const seconds = options.orbit ? orbitSeconds(preview.every) : rounds(GIF.shortest);
-    const shown = warm(new Engine.Scene(file, preview), rounds(GIF.warm)), count = Math.round(seconds / Engine.TICK / GIF.ticks);
+    const seek = playback(new Engine.Scene(file, preview), options.pace);
+    const start = rounds(GIF.warm), count = Math.round(seconds / Engine.TICK / GIF.ticks);
     const small = Math.min(1, GIF.side / Math.max(view.width, view.height)), source = document.createElement("canvas"), copied = document.createElement("canvas");
     for (const canvas of [source, copied]) [canvas.width, canvas.height] = [Math.round(view.width * small), Math.round(view.height * small)];
     const { width, height } = source, paint = deep && Stage.create(source, false), context = copied.getContext("2d", { willReadFrequently: true });
@@ -321,7 +337,7 @@
       rested = performance.now();
     };
     for (let i = 0; i < count; i++) {
-      for (let tick = 0; tick < GIF.ticks; tick++) shown.step();
+      const shown = seek(start + (i + 1) * Engine.TICK * GIF.ticks);
       film(paint, source, shown, sheet, file, options);
       if (options.orbit) advanceCamera(options, 1 / count);
       context.drawImage(source, 0, 0);
@@ -495,22 +511,23 @@
   }
 
   function frame(now) {
-    const passed = Math.min(0.1, (now - last) / 1000);
+    const passed = last ? Math.min(0.1, (now - last) / 1000) : 0;
+    if (last && passed > 0 && passed < 0.1) {
+      cadence.push(passed);
+      if (cadence.length > 120) cadence.shift();
+    }
     last = now;
     requestAnimationFrame(frame);
     if ($("sheet").open) {
       const elapsed = playing ? passed * look.pace : 0;
       if (look.orbit) advanceCamera(look, elapsed / orbitSeconds(settings.every));
-      owed += elapsed;
-      for (; owed >= Engine.TICK; owed -= Engine.TICK) scene.step();
+      scene.advance(elapsed);
       if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, { ...look, body: wearing() });
       return;
     }
     for (const entry of PARTICLES) {
       if (!entry.near) continue;
-      entry.owed += calm ? 0 : passed;
-      if (entry.owed < Engine.TICK && entry.drawn) continue;
-      for (; entry.owed >= Engine.TICK; entry.owed -= Engine.TICK) entry.scene.step();
+      if (!entry.scene.advance(calm ? 0 : passed) && entry.drawn) continue;
       if (fit(entry.card.firstChild)) draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: PLAIN.includes(groupOf(entry.name)) ? 1 : 1.1 });
       entry.drawn = true;
     }
@@ -519,8 +536,7 @@
   function shelve(entry, watcher) {
     entry.palette = paletteOf(entry);
     entry.sheet = sheetOf(entry);
-    entry.scene = warm(new Engine.Scene(entry.particle, entry.preview), 0.7);
-    entry.owed = 0;
+    entry.scene = playback(new Engine.Scene(entry.particle, entry.preview))(0.7);
     entry.card = document.createElement("button");
     entry.card.type = "button";
     entry.card.className = "tile";

@@ -91,7 +91,14 @@ def problems(recipe):
         found.append(f"identifier {identifier!r} needs its own namespace")
     if recipe.material["material"] not in MATERIALS:
         found.append(f"unknown material {recipe.material['material']!r}")
-    texture, uv = recipe.texture, components["particle_appearance_billboard"].get("uv", {})
+    billboard = components["particle_appearance_billboard"]
+    direction = billboard.get("direction", {})
+    if direction.get("mode") == "custom_direction":
+        found.append("use direction.mode = custom and store the vector in direction.custom_direction")
+    vector = direction.get("custom_direction")
+    if direction.get("mode") == "custom" and (not isinstance(vector, (list, tuple)) or len(vector) != 3):
+        found.append("custom_direction needs three components")
+    texture, uv = recipe.texture, billboard.get("uv", {})
     if (uv.get("texture_width"), uv.get("texture_height")) != texture.size:
         found.append(f"uv texture size {uv.get('texture_width')}x{uv.get('texture_height')} != image {texture.size}")
     if recipe.material["material"] == "particles_alpha":

@@ -6,7 +6,7 @@ Minecraft Bedrock particles made in code, with a Claude Code skill to make your 
 
 Each particle is one Python file that makes its pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. Ten more are built from those. The `effect_*` particles cover 38 status effects, some of them in two versions, and the `simple_*` ones are small, plain takes on 13 effects with other motifs. The four named `snowstorm_*` use CC0 sprites by JannisX11 from [Snowstorm](https://github.com/JannisX11/snowstorm), with motion made here.
 
-The images here come from the offline preview. The particles have not been tested in game yet.
+The images here come from the offline preview. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) cover directed billboards and steady emission. The full library has not been tested in game.
 
 ## Playground
 
@@ -14,6 +14,7 @@ The images here come from the offline preview. The particles have not been teste
 
 ```
 python web/build.py
+node --test web/renderer.test.js
 python web/parity.py
 ```
 
