@@ -2,8 +2,8 @@
 from pixels import coverage, disc, grid, rgb, strip
 
 REFERENCE = "minecraft:large_explosion"
-PREVIEW = {"every": 0.12, "burst": 1, "width": 2.6, "height": 2.6, "floor": 1.05}
-SECONDS = 2.4
+PREVIEW = {"every": 1.0, "width": 3.2, "height": 3.2, "floor": 1.2}
+SECONDS = 3.0
 FRAMES = 16
 
 

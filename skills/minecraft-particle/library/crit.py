@@ -2,10 +2,10 @@
 from pixels import rgb, strip
 
 REFERENCE = "minecraft:basic_crit_particle"
-PREVIEW = {"every": 0.35, "burst": 5, "width": 1.6, "height": 1.6, "floor": 0.6,
+PREVIEW = {"every": 0.9, "burst": 3, "width": 1.6, "height": 1.6, "floor": 0.6,
            "variables": {"direction.x": "Math.random(-1, 1)", "direction.y": "Math.random(-0.4, 1)",
                          "direction.z": "Math.random(-1, 1)"}}
-SECONDS = 2.8
+SECONDS = 3.6
 ARMS = [0, 1, 2, 2, 3, 3, 3, 3]
 FILL = [1, 2, 0, 2, 2, 1, 2, 1]
 

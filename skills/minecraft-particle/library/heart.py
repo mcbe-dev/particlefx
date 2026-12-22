@@ -2,8 +2,8 @@
 from pixels import sprite, strip
 
 REFERENCE = "minecraft:heart_particle"
-PREVIEW = {"every": 0.3, "width": 1.6, "height": 1.8, "floor": 0.3}
-SECONDS = 3.0
+PREVIEW = {"every": 1.3, "width": 1.6, "height": 1.8, "floor": 0.3}
+SECONDS = 3.9
 SIZE = "0.2 + variable.particle_random_1 * 0.1"
 
 
