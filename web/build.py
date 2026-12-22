@@ -25,6 +25,7 @@ def entry(recipe):
     return {
         "name": recipe.name,
         "about": recipe.module.__doc__.strip().splitlines()[0],
+        "credit": getattr(recipe.module, "CREDIT", None),
         "particle": recipe.particle,
         "preview": asdict(recipe.preview),
         "seconds": recipe.seconds,

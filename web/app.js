@@ -1,6 +1,6 @@
 {
   const TEXT = {
-    all: "all", good: "good", bad: "bad", simple: "simple", library: "library", play: "play", pause: "pause", reset: "reset",
+    all: "all", good: "good", bad: "bad", simple: "simple", snowstorm: "snowstorm", library: "library", play: "play", pause: "pause", reset: "reset",
     motion: "motion", colors: "colors", view: "view", files: "files",
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
@@ -8,7 +8,7 @@
     identifier: "name", json: "json", command: "command", texture: "texture", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
-  const GROUPS = ["good", "bad", "simple", "library"], TABS = ["motion", "colors", "view", "files"];
+  const GROUPS = ["good", "bad", "simple", "snowstorm", "library"], PLAIN = ["snowstorm", "library"], TABS = ["motion", "colors", "view", "files"];
   const MOTION = [["size", 0.25, 3, 0.05, 1], ["amount", 0.25, 4, 0.25, 1], ["life", 0.25, 3, 0.05, 1], ["speed", 0.25, 3, 0.05, 1],
     ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 6, 0.1, null]];
   const SHADES = [["hue", -180, 180, 5, 0], ["saturation", 0, 2, 0.05, 1], ["light", 0.4, 1.6, 0.05, 1]];
@@ -23,8 +23,8 @@
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
   const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const title = (item) => item.name.replace(/^(effect|simple)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
-  const groupOf = (name) => (name.startsWith("simple_") ? "simple" : !name.startsWith("effect_") ? "library" : GOOD.some((effect) => `${name}_`.startsWith(`effect_${effect}_`)) ? "good" : "bad");
+  const title = (item) => item.name.replace(/^(effect|simple|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  const groupOf = (name) => (name.startsWith("simple_") ? "simple" : name.startsWith("snowstorm_") ? "snowstorm" : !name.startsWith("effect_") ? "library" : GOOD.some((effect) => `${name}_`.startsWith(`effect_${effect}_`)) ? "good" : "bad");
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
@@ -139,7 +139,7 @@
     return shown;
   };
   const parts = () => item.particle.particle_effect.components;
-  const wearing = () => look.body ?? groupOf(item.name) !== "library";
+  const wearing = () => look.body ?? !PLAIN.includes(groupOf(item.name));
 
   function name() {
     const id = VALID.test(identifier) ? identifier : item.particle.particle_effect.description.identifier, [space, short] = id.split(":");
@@ -203,6 +203,8 @@
     const list = visible(), at = list.indexOf(item);
     $("name").textContent = title(item);
     $("place").textContent = at < 0 ? "" : `${at + 1}/${list.length}`;
+    $("credit").hidden = !item.credit;
+    if (item.credit) [$("credit").textContent, $("credit").href] = [item.credit.text, item.credit.url];
     $("tabs").innerHTML = TABS.map((key) => `<button type="button" role="tab" data-tab="${key}" aria-selected="${key === tab}" tabindex="${key === tab ? 0 : -1}">${t(key)}</button>`).join("");
     $("play").textContent = t(playing ? "pause" : "play");
   }
@@ -251,7 +253,7 @@
   }
   function label() {
     $("groups").innerHTML = ["all", ...GROUPS].map((key) => `<button type="button" data-group="${key}" aria-pressed="${key === group}">${t(key)}<span>${PARTICLES.filter(({ name }) => key === "all" || groupOf(name) === key).length}</span></button>`).join("");
-    for (const section of $("shelf").children) section.firstChild.textContent = section.dataset.group === "library" ? "library." : `${section.dataset.group} effects.`;
+    for (const section of $("shelf").children) section.firstChild.textContent = PLAIN.includes(section.dataset.group) ? `${section.dataset.group}.` :`${section.dataset.group} effects.`;
     for (const entry of PARTICLES) entry.card.lastChild.textContent = title(entry);
   }
 
@@ -410,7 +412,7 @@
       entry.owed += calm ? 0 : passed;
       if (entry.owed < Engine.TICK && entry.drawn) continue;
       for (; entry.owed >= Engine.TICK; entry.owed -= Engine.TICK) entry.scene.step();
-      draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: groupOf(entry.name) === "library" ? 1 : 1.1 });
+      draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: PLAIN.includes(groupOf(entry.name)) ? 1 : 1.1 });
       entry.drawn = true;
     }
   }
@@ -427,6 +429,12 @@
     entry.card.onclick = () => open(entry);
     watcher.observe(entry.card);
     return entry.card;
+  }
+  function source() {
+    const line = document.createElement("p");
+    line.className = "credit";
+    line.innerHTML = `Sprites by JannisX11, from <a href="https://github.com/JannisX11/snowstorm" target="_blank" rel="noopener">Snowstorm</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>. Motion by particlefx.`;
+    return line;
   }
   async function start() {
     const watcher = new IntersectionObserver((seen) => {
@@ -447,6 +455,7 @@
       grid.className = "grid";
       grid.append(...PARTICLES.filter(({ name }) => groupOf(name) === key).map((entry) => shelve(entry, watcher)));
       section.append(document.createElement("h2"), grid);
+      if (key === "snowstorm") section.firstChild.after(source());
       $("shelf").append(section);
     }
     label();

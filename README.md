@@ -4,13 +4,13 @@ Minecraft Bedrock particles made in code, with a Claude Code skill to make your 
 
 ![Every particle in the library](docs/gallery.gif)
 
-Each particle is one Python file that draws its own pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. The rest are built from those.
+Each particle in the library is one Python file that draws its own pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. The rest are built from those.
 
 The images here come from the offline preview. The particles have not been tested in game yet.
 
 ## Playground
 
-**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture. It also has drafts for 38 status effects from `candidates/effects/`, some of them in two versions, and small, simple drafts with other motifs from `candidates/simple/`.
+**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture. It also has drafts for 38 status effects from `candidates/effects/`, some of them in two versions, and small, simple drafts with other motifs from `candidates/simple/`. The seven drafts in `candidates/snowstorm/` use CC0 sprites from Snowstorm, credited below.
 
 Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
 
@@ -58,10 +58,11 @@ Keep drafts in `candidates/` until they are approved. [SKILL.md](skills/minecraf
 
 - [pixelfx](https://github.com/patch-gg/pixelfx) for the draft, render, look, refine method.
 - [Wintersky](https://github.com/JannisX11/wintersky) for the particle behavior the preview follows.
+- [Snowstorm](https://github.com/JannisX11/snowstorm) by JannisX11 for the ball, dirt, dust, leaves, magic, smoke and sparkle sprites, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The files are unmodified and their motion is made here. [SOURCE.md](skills/minecraft-particle/sprites/snowstorm/SOURCE.md) has the exact files and the license statement.
 - [Mojang/bedrock-samples](https://github.com/Mojang/bedrock-samples) as the measuring stick. No Mojang files are included here.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the sprites in `skills/minecraft-particle/sprites/snowstorm/`, which are CC0 1.0.

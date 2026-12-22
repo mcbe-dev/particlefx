@@ -44,8 +44,11 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 #view{position:absolute;inset:0;width:100%;height:100%}
 #close{position:absolute;top:12px;right:var(--right);min-height:44px;padding:0 14px;background:var(--ground)}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
-.title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-block:12px 10px}
-.title h2{font:500 24px/1.3 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
+section .credit{padding-bottom:12px}
+.title .credit{flex:0 0 100%}
+.title{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding-block:12px 10px}
+.title h2{flex:1 1 0;font:500 24px/1.3 var(--display);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #place{flex:none;color:var(--quiet);font:400 12px/1 var(--mono);font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
 .tabs button{min-height:44px;padding:0 4px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--quiet);background:none}
