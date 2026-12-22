@@ -75,3 +75,43 @@ Fast start with high drag gives a pop. Low gravity with growing drift gives a le
 - `texture_width` and `texture_height` match the image, so `uv` values are in pixels.
 - A one-shot uses `emitter_lifetime_once` with `emitter_rate_instant`. A particle the game emits one at a time uses `emitter_rate_manual`. For a particle spawned by a script or `/particle`, prefer `emitter_rate_instant`, which states its own count.
 - MoLang angles are in degrees. `Math.random` is rolled again on every evaluation, so use `variable.particle_random_1` to `_4` for a value that stays fixed for one particle.
+
+## Review in the playground
+
+### Design for the game camera
+
+- Sketch the footprint and working height in blocks before choosing sprite dimensions. A player wrap should cover its intended span, such as the full 1.8 blocks for Chain Bind. Check both shoulders, the legs, the closing seam and the speed of the first wrap. A one-block trap should stop at one block.
+- Use camera-facing sprites for loose sparks, smoke and drops. A ground mark, sword path, chain or cube has a world orientation. Check it from the front, diagonal, above and behind. The silhouette should change with the viewpoint. A lightning cage needs legible corners and edges from above.
+- Sweep a sword around the vertical axis. Inspect the caster at eye level, another player at the same height, and an elevated observer. For a first-person approximation place the camera at the caster's eye, hide the body and document eye height and field of view. A rear orbit view is a separate test.
+- Start with a continuous stepped arc. Try a small pitch adjustment if it disappears edge-on. A chain of overlapping round sprites loses the pixel outline. Intersecting rim panels can draw bright straight cuts across the arc. Check the reverse view before adding more geometry. A fixed plane can still become edge-on.
+- For directed faces use `direction_z`, `direction.mode = "custom"` and a three-component `custom_direction`. Check the back face and mirror asymmetric art when reversing the basis. For arrows, compare each tip with its displacement on both the near and far halves of the path. For tracks, check toe direction, left/right alternation and the order of appearance.
+
+### Draw at the final scale
+
+- Match the texel density across axes at full extension. Draw a tall ice slab or spike at its finished aspect ratio. Reveal rows or draw growth frames so the tip, bevel and highlights keep their thickness.
+- Work at normal viewing size. For a book, separate the binding, paper edges, cover and clasp into small color clusters. For a bat, check warm and dark palette steps against the backdrop before changing its silhouette. Extra resolution alone cannot fix material or palette.
+- Keep one readable focal shape. Avoid unrelated trim. Use isolated one-pixel accents where they support the silhouette. Compare day, dusk and dark backgrounds.
+
+### Give each phase a purpose
+
+- Check anticipation, contact, hold and release separately. A fast bind should read quickly and still hold long enough to identify. Synchronize related parts with a shared clock. Let independent fragments vary.
+- Reverse growth for retracting briars or ice. Close a flower by layer, with all petals in a layer moving together. For a scorched footprint, grow and erase cracks pixel by pixel from the center while the footprint stays fixed. Reserve uniform shrinkage for things that really contract.
+- Test a cold start and at least two loops, including slow startup frames. Compare the first complete cube or chain with the second. Verify the last face can spawn before it becomes visible. Inspect gaps, stray links and lingering fragments at the loop boundary.
+- Inspect thin lines at the reported camera and frame. Isolate intersecting faces first. For atlas bleed, check texture dimensions and UV bounds at every frame, leave transparent gutters around small sprites, and inspect the exported texture. Check ground coplanarity separately. Recheck both the live canvas and the GIF.
+
+### Style vocabulary
+
+Choose tags from what viewers see. Use the first for the dominant impression. A secondary tag should help someone find another effect with that trait.
+
+| Style | Visible trait |
+|---|---|
+| burst | A sudden impact, ejection or break |
+| cloud | Overlapping puffs, bubbles or haze |
+| creature | A recognizable moving animal or spirit |
+| drift | Loose pieces rising, falling or floating |
+| glow | Bright cores, glints or light pulses |
+| icon | A readable symbol, item or face |
+| magic | Runes, enchantment or supernatural transformations |
+| orbit | A circular, spiral or wrapping path |
+| structure | A coordinated shape with edges, layers or faces |
+| trail | A directional path, streak or sequence of marks |

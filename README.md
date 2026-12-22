@@ -1,61 +1,68 @@
 # particlefx
 
-Minecraft Bedrock particles made in code, with a Claude Code skill to make your own.
+[Open the 3D playground](https://mcbe-dev.github.io/particlefx/) · [Browse the recipes](skills/minecraft-particle/library/) · [Make a particle](skills/minecraft-particle/SKILL.md)
 
-![Every particle in the library](docs/gallery.gif)
+A library of 120 approved Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
 
-Each particle is one Python file that makes its pixel texture and holds its particle JSON. The first eight were tuned against vanilla particles until size, color, timing and motion matched. Ten more are built from those. The `effect_*` particles cover 38 status effects, some of them in two versions, and the `simple_*` ones are small, plain takes on 13 effects with other motifs. The four named `snowstorm_*` use CC0 sprites by JannisX11 from [Snowstorm](https://github.com/JannisX11/snowstorm), with motion made here.
+[![Gale Cut sweeping across the player in front, diagonal and overhead views](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
 
-The images here come from the offline preview. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) cover directed billboards and steady emission. The full library has not been tested in game.
+## Find an effect
 
-## Playground
+Choose a visual style or search for a name, identifier stem, description or tag. Each effect appears once under its primary style in **All**. It also appears under each matching filter, so tag counts overlap.
 
-**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live in 3D, lets you turn the view and change size, amount, lifetime, motion and colors, and gives you the changed JSON, the texture and PNG or GIF exports of the view. Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
+| Look for | Tags | Examples |
+|---|---|---|
+| Hits and movement | `burst`, `trail` | [Heavy Landing](https://mcbe-dev.github.io/particlefx/#heavy-landing), [Ember Rush](https://mcbe-dev.github.io/particlefx/#ember-rush) |
+| Formations and wraps | `structure`, `orbit` | [Chain Bind](https://mcbe-dev.github.io/particlefx/#chain-bind), [Storm Lock](https://mcbe-dev.github.io/particlefx/#storm-lock) |
+| Atmosphere | `cloud`, `drift` | [Shade Shift](https://mcbe-dev.github.io/particlefx/#shade-shift), [Petals](https://mcbe-dev.github.io/particlefx/#petals) |
+| Spell effects | `magic`, `glow` | [Frost Shatter](https://mcbe-dev.github.io/particlefx/#frost-shatter), [Crystal Relay Cube](https://mcbe-dev.github.io/particlefx/#crystal-relay-cube) |
+| Recognizable subjects | `icon`, `creature` | [Quest Ping](https://mcbe-dev.github.io/particlefx/#quest-ping), [Night Flock](https://mcbe-dev.github.io/particlefx/#night-flock) |
 
+## Preview and share
+
+- Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and player reference. Copy the URL to share a preset. Changes update the current history entry.
+- Drag in **Free** or start **Orbit**. Dragging during Orbit switches to Free. Pause freezes the effect and camera together.
+- Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
+- Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
+- **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected 3-view layout. Use **Texture** for the sprite sheet that goes into the pack.
+
+## Use in Bedrock
+
+For batch export, install Python 3.10+ and Pillow 9.1+.
+
+```sh
+git clone https://github.com/mcbe-dev/particlefx
+cd particlefx
+python -m pip install "Pillow>=9.1"
+python skills/minecraft-particle/tools/fx.py list --tag trail
+python skills/minecraft-particle/tools/fx.py export gale_cut heavy_landing --out path/to/resource_pack
 ```
+
+Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` into an existing resource pack. Activate the pack in your world and trigger the effect at the intended origin.
+
+```mcfunction
+/particle mcfx:gale_cut ~ ~ ~
+```
+
+Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particular facing, supply `variable.yaw` in degrees from the caller. Check each recipe for its origin and inputs. Effects such as `crit`, `soul` and `spell` use host variables for direction or color. The particle files provide visuals. The caller handles targeting, damage and other gameplay.
+
+## Author and verify
+
+Start with [the particle skill](skills/minecraft-particle/SKILL.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer.
+
+1. Put a recipe in `candidates/<name>.py`. Add an ordered `TAGS` list. The existing catalog uses [styles.json](skills/minecraft-particle/tools/styles.json). A local draft with the same name takes precedence in the playground.
+2. Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`. Use `render` with the same path for offline sprite and timing checks.
+3. Build the playground and open `dist/index.html`. Review the first play and repeats from multiple angles. Use Node.js for the tests below.
+
+```sh
 python web/build.py
 node --test web/renderer.test.js
 python web/parity.py
 ```
 
-Choose **Free** to drag the camera, **Orbit** to circle the effect, or **3-view** to watch synchronized front, diagonal and overhead views. Press **3-view** again to switch between a single row and one view above two. The layout stays selected on resize. Copy the URL to share Motion, Colors and View settings. Adjustments replace the current history entry. Pause freezes the camera and particles together. Dragging during Orbit switches to Free. Reset restores the initial camera.
+The tests cover renderer behavior and compare simulation values across Python and JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The full catalog has not been verified in game.
 
-Right-click or long-press the canvas to access file actions. You can also focus it and press **Shift+F10**. The same PNG and GIF controls are available under **Files → Preview**. PNG captures the current frame and GIF starts at that frame. Orbit records one full turn from the selected angle. Three-view exports use the selected layout. Use **Files → texture** for the resource pack sprite sheet.
-
-## Use a particle
-
-You need Python 3.10 or newer and Pillow (`pip install pillow`).
-
-```
-git clone https://github.com/mcbe-dev/particlefx
-cd particlefx
-python skills/minecraft-particle/tools/fx.py list
-python skills/minecraft-particle/tools/fx.py export frost_nova healing --out path/to/resource_pack
-```
-
-This writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` into the resource pack. In game, run:
-
-```
-/particle mcfx:frost_nova ~ ~1 ~
-```
-
-`crit`, `soul` and `spell` read variables such as `variable.direction` or `variable.color`, so spawn them from a script or server that sets those.
-
-## Make your own with Claude Code
-
-Copy `skills/minecraft-particle` into `~/.claude/skills/`, then ask for what you want: "a blue soul flame", "falling autumn leaves", "a poison cloud". The skill picks the closest recipes, writes a new one, renders it, looks at the result and refines it.
-
-| Command | What it does |
-|---|---|
-| `fx.py list` | Lists the library |
-| `fx.py render <recipe>` | Writes a contact sheet and a GIF |
-| `fx.py check <recipe>` | Finds broken UVs, expressions and materials |
-| `fx.py export <recipe>` | Writes resource pack files |
-| `fx.py accept <recipe>` | Adds an approved recipe to the library |
-| `fx.py gallery` | Animates the whole library in one GIF |
-| `compare.py <recipe>` | Measures a recipe against a vanilla particle |
-
-Keep drafts in `candidates/` until they are approved. [SKILL.md](skills/minecraft-particle/SKILL.md) has the full workflow and [style.md](skills/minecraft-particle/docs/style.md) has the measured vanilla style.
+After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe into the library. Remove the identical draft after verifying the copy. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
 
 ## Credits
 

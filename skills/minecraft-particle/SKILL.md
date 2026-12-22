@@ -14,14 +14,14 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 
 ## Make a particle
 
-1. Describe it in one line: shape, colors, how it is born, moves and dies, and what triggers it in game.
-2. Run `python tools/fx.py list` and read the one to three closest recipes. Take the sprite technique from one and the motion from another when that fits. If nothing is close, say so, then work from `docs/style.md`.
-3. Copy the closest recipe to `candidates/<name>.py`. Change the identifier, the texture path, the sprite, then the motion. Keep sizes and lifetimes near the recipe's unless the request needs otherwise.
-4. Run `python tools/fx.py render candidates/<name>.py` and open `out/<name>.png`. The top rows are all the sprites. Each row under them is one random run from first to last particle, on light and dark backgrounds. `--panel 400` makes the stills larger, `--seeds 5` shows more runs, `--stills 12` shows more moments when a short beat falls between two stills.
-5. Say what a stranger would call the stills without knowing the request. If the answer is not the subject, redraw the silhouette before touching anything else. Then fix the worst thing and render again. Do at least three rounds, and look at every run, because a random layout can be good in one and bad in the next.
-6. Run `python tools/fx.py check candidates/<name>.py` until it says ok. A warning names something the preview does not show; pass it on to the user as untested.
-7. Run `python tools/fx.py export candidates/<name>.py --out <resource pack folder>`. It writes `particles/<name>.json` and the texture.
-8. Test in game when a Bedrock client is reachable: `/particle <identifier> ~ ~ ~` when the recipe's heights start at the ground or the feet, `~ ~1 ~` when it is centered on the emitter. If it was not tested in game, say so. A particle that reads host variables such as `variable.direction` or `variable.color` needs them from the script or server that spawns it.
+1. State the trigger, emitter origin, scale in blocks, direction and duration. Identify who needs to read the effect. For a collection, vary the use cases across ground marks, hits, movement, projectiles and body effects.
+2. Find references by visual style with `python tools/fx.py list --tag trail`. Read the closest recipes and their textures. See [the review checklist](docs/style.md#review-in-the-playground) before choosing the camera mode or drawing the first frame.
+3. Work in `candidates/<name>.py`. Set the identifier, texture path, `PREVIEW` and `TAGS`. Describe the visible result with one primary style followed by any other matching styles. Source, prefix, age and approval state stay out of the tags. Keep sprite credits intact.
+4. Run `python tools/fx.py check candidates/<name>.py`. Use `python tools/fx.py render candidates/<name>.py --seeds 5 --stills 12` for the sprite sheet and random layouts. The offline preview simplifies directed faces. Check these in the web renderer.
+5. In the particlefx repository run `python web/build.py` from its root. Open `dist/index.html`, select the draft and inspect the first play, repeats and disappearance. Use both 3-view and Free. Compare against the user's exact camera settings when fixing a report. If using a standalone skill without the web project, state which views remain unverified.
+6. Fix the most visible problem, render again and compare the same moment and angle. Keep previously approved details stable. When asked to adjust just one property, preserve the rest. For a batch, number each proposal, show synchronized 3-view GIFs from **Files → Preview** and offer an interactive review. Include eye-level views when relevant. State the renderer used and any limitations.
+7. Use web review for these proposals. For requested in-game checks use bedrock-mcp, export with `python tools/fx.py export candidates/<name>.py --out <resource pack folder>` and compare the same effect, scale, time and camera. Spawn foot-based effects at `~ ~ ~`. Supply host variables through the caller when needed. Record what was actually tested.
+8. Keep pending variants separate. Only after explicit approval, run `python tools/fx.py accept candidates/<name>.py`, verify the library copy and remove the identical draft. Test and integrate only the approved files. A successful build or a preview without feedback does not imply approval.
 
 For a particle that marks a status effect or a state on a body, first look at the game's own icon for it (`resource_pack/textures/ui/*_effect.png` in Mojang/bedrock-samples, cloned to a temp folder) and draw the same subject in your own pixels. When the game has no icon for the state, pick the one object people link with it (a beer mug for drunk) and give it a small story. Then build `PARTICLE` with `tools/status.py`: `film()` reads frames drawn side by side as text, `drift`, `hover` and `orbit` give the motion around a body, and `effect()` returns the JSON. For a small plain version, draw one sprite of 5 to 9 pixels in two to four colors, pass it to `bloom()`, which adds the small first frame and the faded last frame, and use `simple()` in place of `effect()`.
 
@@ -35,14 +35,14 @@ What to look for:
 | A solid blob | Break the outline, open holes, drop a few pixels |
 | It looks bigger than vanilla | `size` is half the width in blocks: 0.1 is a sprite 0.2 blocks wide |
 | Copies move in step | Vary size, lifetime and speed with `variable.particle_random_1` to `_4` |
-| It pops out of existence | Shrink it, or let the last frames crumble to one or two pixels |
+| It pops out of existence | Choose a release that fits the material. See the review checklist |
 | Right color, but nobody could name it | The outline has to say it alone. Draw one large clear shape, then add small bits around it |
 | Copies pile up on each other | Spawn fewer, or raise `every` until one round ends as the next begins |
 | It vanishes on one half of the preview | Add a darker or lighter step at the edge |
 
-## Grow the library
+## Calibrate against vanilla
 
-Do this when the user wants a new kind of particle calibrated.
+Use this optional workflow when the user asks for a vanilla match.
 
 1. Get the reference: `gh repo clone Mojang/bedrock-samples <temp folder> -- --depth 1 --filter=blob:none --sparse`, then in it `git sparse-checkout set resource_pack/particles resource_pack/textures`.
 2. Pick the target and set `REFERENCE = "minecraft:<identifier>"` in the candidate. Set `PREVIEW` to match how the game triggers it.
@@ -60,6 +60,7 @@ Mojang's files fall under the Minecraft EULA. Keep the checkout and `out/compare
 | Name | Meaning |
 |---|---|
 | docstring | One line shown by `fx.py list`: what it is and what it suits |
+| `TAGS` | Ordered list of styles, for example `["trail", "burst", "glow"]`. The first sets the shelf in All. Existing recipes also have a shared index in `tools/styles.json`. |
 | `texture()` | Returns the RGBA image, usually `strip(frames, width, height)` from `pixels.py` |
 | `PARTICLE` | The full particle JSON as a dict |
 | `PREVIEW` | How a host triggers it: `every` seconds, `burst` emitters, `variables`, view `width` and `height` in blocks, `floor` for the emitter's height above the ground, `body: True` to stand a player at the emitter, and `front` for how many blocks before the body's center a hit lands in the playground's 3D view. The bottom fifth of `height` is ground |
