@@ -37,8 +37,12 @@ Counts come from the 194 particle files in Mojang/bedrock-samples v1.26.70.3.
 ## Effects without a vanilla model
 
 - Lightning is long straight strokes with sharp reversals: a steep stroke one way, a short flatter one back, repeated. Thin curly lines that spread from the center read as roots or a splat, whatever their color.
+- Vanilla has no lightning texture or particle to copy. Its electric spark is one 8x8 white plus with grey ends, 0.2 to 0.4 blocks wide, and the bolts in its storm icon are one-pixel white stair steps.
+- A large composed sprite keeps large pixels: one pixel is 1/16 block, the same as on a block face. A bolt one block wide and 1.5 tall is 16x24 (`lightning_hit`). At 48x64 over the same area the pixels are too fine to look like Minecraft.
+- At that size a stroke is two white pixels plus one colored pixel on the lower side, and each stroke moves one pixel sideways per row. Place it by hand as rows of letters. A generated line comes out lumpy.
+- Small arcs are three to five pixels with one jog, without an outline. Draw each by hand, because a rotated or mirrored template looks like letters or brackets.
 - A strike has one main bolt that ends in a small star at the hit point. It flashes white with a colored edge, dims for a frame or two, strikes again along another path, then leaves short arcs that jump outward. The whole thing takes about 0.5 s.
-- When the parts of a short effect must line up, draw the whole effect into one large sprite and spawn one particle, as `frost_nova` does. Put three or four variants side by side in the texture and pick a column with `variable.particle_random_1` in `base_UV`. Loose particles at random angles land in a different, often bad, layout each time.
+- When the parts of a short effect must line up, draw the whole effect into one large sprite and spawn one particle, as `frost_nova` does. Put two to four variants side by side in the texture and pick a column with `variable.particle_random_1` in `base_UV`. Loose particles at random angles land in a different, often bad, layout each time.
 - Two kinds of sprite in one emitter go in two texture columns, picked the same way. A random pick cannot promise how many of each appear.
 - Ambient life such as fireflies, dust or spores needs few particles in a wide space: about 8 to 10 alive over 4x4 blocks, 0.15 to 0.3 blocks per second, 4 to 7 s each. Let them wander with sine and cosine in `linear_acceleration`, each with its own rate from the random values.
 - A blink is drawn in the frames: bright, dim, one dark pixel, and again. Two blinks in one strip keep the rhythm from looking like a single fade.
