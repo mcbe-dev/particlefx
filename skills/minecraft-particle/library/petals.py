@@ -29,13 +29,13 @@ PARTICLE = {
         "components": {
             "minecraft:emitter_lifetime_expression": {},
             "minecraft:emitter_rate_manual": {"max_particles": 500},
-            "minecraft:emitter_shape_box": {"half_dimensions": [0.5, 0, 0.5], "offset": [0.5, -0.075, 0.5]},
+            "minecraft:emitter_shape_box": {"half_dimensions": [0.5, 0, 0.5], "offset": [0, -0.075, 0]},
             "minecraft:particle_initial_speed": 0,
             "minecraft:particle_initial_spin": {"rotation": "Math.random(0, 360)", "rotation_rate": "Math.random(-30, 30)"},
             "minecraft:particle_lifetime_expression": {"max_lifetime": 15},
             "minecraft:particle_motion_dynamic": {
-                "linear_acceleration": [f"Math.cos(variable.particle_random_3 * 60) * {DRIFT}", -0.3,
-                                        f"Math.sin(variable.particle_random_3 * 60) * {DRIFT}"],
+                "linear_acceleration": [f"Math.cos(variable.particle_random_3 * 360) * {DRIFT}", -0.3,
+                                        f"Math.sin(variable.particle_random_3 * 360) * {DRIFT}"],
                 "rotation_acceleration": "variable.particle_random_4 > 0.5 ? -5 : 5"},
             "minecraft:particle_motion_collision": {"collision_radius": 0.075, "collision_drag": 10, "expire_on_contact": True},
             "minecraft:particle_appearance_billboard": {
