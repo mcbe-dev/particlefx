@@ -1,0 +1,54 @@
+"""Build the playground into one HTML file: `python web/build.py [--out dist/index.html]`."""
+import argparse
+import base64
+import io
+import json
+import sys
+from dataclasses import asdict
+from pathlib import Path
+
+WEB = Path(__file__).resolve().parent
+ROOT = WEB.parent
+sys.path.insert(0, str(ROOT / "skills" / "minecraft-particle" / "tools"))
+
+from fx import LIBRARY, Recipe
+
+
+def recipes():
+    paths = [*sorted((ROOT / "candidates").rglob("*.py")), *sorted(LIBRARY.glob("*.py"))]
+    return [Recipe(path) for path in paths]
+
+
+def entry(recipe):
+    buffer = io.BytesIO()
+    recipe.texture.save(buffer, "PNG")
+    return {
+        "name": recipe.name,
+        "about": recipe.module.__doc__.strip().splitlines()[0],
+        "particle": recipe.particle,
+        "preview": asdict(recipe.preview),
+        "seconds": recipe.seconds,
+        "texture": "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode(),
+    }
+
+
+def build():
+    parts = {
+        "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
+        "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
+        "/*DATA*/": json.dumps([entry(recipe) for recipe in recipes()], separators=(",", ":")).replace("</", "<\\/"),
+        "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
+    }
+    page = (WEB / "index.html").read_text(encoding="utf-8")
+    for mark, text in parts.items():
+        page = page.replace(mark, text)
+    return page
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "index.html")
+    arguments = parser.parse_args()
+    arguments.out.parent.mkdir(parents=True, exist_ok=True)
+    arguments.out.write_text(build(),encoding="utf-8", newline="\n")
+    print(arguments.out, arguments.out.stat().st_size)

@@ -8,6 +8,17 @@ Each particle is one Python file that draws its own pixel texture and holds its 
 
 The images here come from the offline preview. The particles have not been tested in game yet.
 
+## Playground
+
+**[Open the playground](https://mcbe-dev.github.io/particlefx/)**. It plays every particle live, lets you change size, amount, lifetime, motion and colors, and gives you the changed JSON and texture. It also has drafts for 38 status effects from `candidates/effects/`.
+
+Every push to `main` publishes it. To build it into `dist/index.html` yourself and check that it matches the Python preview:
+
+```
+python web/build.py
+python web/parity.py
+```
+
 ## Use a particle
 
 You need Python 3.10 or newer and Pillow (`pip install pillow`).

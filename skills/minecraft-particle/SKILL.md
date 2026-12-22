@@ -23,6 +23,8 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 7. Run `python tools/fx.py export candidates/<name>.py --out <resource pack folder>`. It writes `particles/<name>.json` and the texture.
 8. Test in game when a Bedrock client is reachable: `/particle <identifier> ~ ~1 ~`. If it was not tested in game, say so. A particle that reads host variables such as `variable.direction` or `variable.color` needs them from the script or server that spawns it.
 
+For a particle that marks a status effect or a state on a body, build `PARTICLE` with `tools/status.py`: `film()` reads frames drawn side by side as text, `drift`, `hover` and `orbit` give the motion around a body, and `effect()` returns the JSON.
+
 What to look for:
 
 | You see | Fix |

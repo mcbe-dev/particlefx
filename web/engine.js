@@ -1,0 +1,443 @@
+const Engine = (() => {
+  const TICK = 1 / 30;
+  const RAD = Math.PI / 180;
+  const ALIASES = { v: "variable", t: "temp", q: "query", c: "context" };
+  const FUNCTIONS = {
+    abs: Math.abs, ceil: Math.ceil, exp: Math.exp, floor: Math.floor, ln: Math.log, max: Math.max, min: Math.min,
+    pow: Math.pow, sqrt: Math.sqrt, trunc: Math.trunc,
+    clamp: (x, low, high) => Math.max(low, Math.min(high, x)),
+    cos: (x) => Math.cos(x * RAD),
+    sin: (x) => Math.sin(x * RAD),
+    inverse_lerp: (a, b, x) => (x - a) / (b - a),
+    lerp: (a, b, t) => a + (b - a) * t,
+    mod: (a, b) => a % b,
+    round: (x) => Math.floor(x + 0.5),
+  };
+  const OPERATORS = {
+    "+": (a, b) => a + b, "-": (a, b) => a - b, "*": (a, b) => a * b, "/": (a, b) => a / (b || Infinity),
+    "<": (a, b) => +(a < b), ">": (a, b) => +(a > b), "<=": (a, b) => +(a <= b), ">=": (a, b) => +(a >= b),
+    "==": (a, b) => +(a === b), "!=": (a, b) => +(a !== b),
+    "&&": (a, b) => +(!!a && !!b), "||": (a, b) => +(!!a || !!b),
+  };
+  const LEVELS = [["||"], ["&&"], ["<", ">", "<=", ">=", "==", "!="], ["+", "-"], ["*", "/"]];
+  const TOKEN = /\s*(?:(\d+\.?\d*(?:e[+-]?\d+)?|\.\d+)f?|([a-z_][\w.]*)|(\?\?|&&|\|\||[<>=!]=|[-+*/(){}?:;,<>=!]))/y;
+
+  class Leave {
+    constructor(value) { this.value = value; }
+  }
+
+  function tokenize(source) {
+    const text = source.toLowerCase().trimEnd(), tokens = [];
+    TOKEN.lastIndex = 0;
+    while (TOKEN.lastIndex < text.length) {
+      const match = TOKEN.exec(text);
+      if (!match) throw new Error(`Cannot read expression: ${source}`);
+      const [, number, name, symbol] = match;
+      if (number) tokens.push(parseFloat(number));
+      else if (name) {
+        const [head, ...tail] = name.split(".");
+        tokens.push(tail.length ? `${ALIASES[head] || head}.${tail.join(".")}` : head);
+      } else tokens.push(symbol);
+    }
+    return tokens;
+  }
+
+  function parse(source) {
+    const tokens = tokenize(source);
+    let at = 0;
+    const accept = (...symbols) => (at < tokens.length && symbols.includes(tokens[at]) ? tokens[at++] : null);
+    const take = (symbol) => {
+      if (tokens[at] !== symbol) throw new Error(`Expected ${symbol} in ${source}`);
+      at++;
+    };
+
+    function binary(level) {
+      if (level === LEVELS.length) return unary();
+      let left = binary(level + 1), symbol;
+      while ((symbol = accept(...LEVELS[level]))) {
+        const apply = OPERATORS[symbol], a = left, b = binary(level + 1);
+        left = (env) => apply(a(env), b(env));
+      }
+      return left;
+    }
+    function coalesce() {
+      let left = binary(0);
+      while (accept("??")) {
+        const a = left, b = binary(0);
+        left = (env) => { try { return a(env); } catch { return b(env); } };
+      }
+      return left;
+    }
+    function ternary() {
+      const condition = coalesce();
+      if (!accept("?")) return condition;
+      const yes = ternary(), no = accept(":") ? ternary() : () => 0;
+      return (env) => (condition(env) ? yes(env) : no(env));
+    }
+    function statement() {
+      if (accept("return")) {
+        const value = ternary();
+        return (env) => { throw new Leave(value(env)); };
+      }
+      if (tokens[at + 1] === "=") {
+        const name = tokens[at];
+        at += 2;
+        const value = ternary();
+        return (env) => { env.values[name] = value(env); return 0; };
+      }
+      return ternary();
+    }
+    function statements(end) {
+      const parsed = [];
+      while (at < tokens.length && tokens[at] !== end) {
+        if (accept(";")) continue;
+        parsed.push(statement());
+        if (at < tokens.length && tokens[at] !== end) take(";");
+      }
+      return (env) => parsed.reduce((_, run) => run(env), 0);
+    }
+    function unary() {
+      if (accept("-")) { const value = unary(); return (env) => -value(env); }
+      if (accept("!")) { const value = unary(); return (env) => +!value(env); }
+      return atom();
+    }
+    function atom() {
+      const token = tokens[at++];
+      if (typeof token === "number") return () => token;
+      if (token === "(") { const value = statement(); take(")"); return value; }
+      if (token === "{") { const body = statements("}"); take("}"); return body; }
+      if (token === "true" || token === "false") return () => +(token === "true");
+      if (token && token.startsWith("math.")) return call(token.slice(5));
+      if (!token || !/^[a-z]/.test(token)) throw new Error(`Unexpected ${token} in ${source}`);
+      return (env) => env.get(token);
+    }
+    function call(name) {
+      if (name === "pi") return () => Math.PI;
+      take("(");
+      const args = [ternary()];
+      while (accept(",")) args.push(ternary());
+      take(")");
+      const [low, high] = args;
+      if (name === "random") return (env) => low(env) + (high(env) - low(env)) * env.random();
+      if (name === "random_integer") {
+        return (env) => {
+          const from = Math.trunc(low(env)), to = Math.trunc(high(env));
+          return from + Math.floor(env.random() * (to - from + 1));
+        };
+      }
+      const apply = FUNCTIONS[name];
+      if (!apply) throw new Error(`math.${name} is not supported`);
+      return (env) => apply(...args.map((argument) => argument(env)));
+    }
+
+    const complex = tokens.includes(";") || tokens.includes("="), body = statements(undefined);
+    return (env) => {
+      try {
+        const value = body(env);
+        return complex ? 0 : value;
+      } catch (error) {
+        if (error instanceof Leave) return error.value;
+        throw error;
+      }
+    };
+  }
+
+  const cache = new Map();
+  function evaluate(value, env) {
+    if (typeof value !== "string" && typeof value !== "object") return +value;
+    const source = typeof value === "object" ? value.expression : value;
+    if (!cache.has(source)) cache.set(source, parse(source));
+    return +cache.get(source)(env);
+  }
+
+  class Env {
+    constructor(random, curves, parent) {
+      Object.assign(this, { random, curves, parent, values: {} });
+    }
+    get(name) {
+      if (name in this.values) return this.values[name];
+      if (name in this.curves) return this.curves[name](this);
+      if (this.parent) return this.parent.get(name);
+      throw new Error(`${name} is not set`);
+    }
+  }
+
+  function curve(spec) {
+    return (env) => {
+      const span = evaluate(spec.horizontal_range ?? 1, env) || 1;
+      const t = Math.max(0, Math.min(1, evaluate(spec.input, env) / span));
+      const points = spec.nodes.map((node) => evaluate(node, env));
+      if (spec.type === "bezier") {
+        const [a, b, c, d] = points, u = 1 - t;
+        return a * u ** 3 + 3 * b * t * u * u + 3 * c * t * t * u + d * t ** 3;
+      }
+      if (spec.type === "catmull_rom") {
+        const position = t * (points.length - 3), index = Math.min(Math.trunc(position), points.length - 4);
+        const f = position - index, [a, b, c, d] = points.slice(index, index + 4);
+        return 0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3);
+      }
+      const position = t * (points.length - 1), index = Math.min(Math.trunc(position), points.length - 2);
+      return points[index] + (points[index + 1] - points[index]) * (position - index);
+    };
+  }
+
+  class Scene {
+    constructor(file, preview, random = Math.random) {
+      const effect = file.particle_effect;
+      this.parts = Object.fromEntries(Object.entries(effect.components).map(([key, value]) => [key.replace("minecraft:", ""), value]));
+      this.curves = Object.fromEntries(Object.entries(effect.curves || {}).map(([key, spec]) =>
+        [`variable.${key.split(".").slice(1).join(".").toLowerCase()}`, curve(spec)]));
+      Object.assign(this, { preview, random, time: 0, next: 0, particles: [], emitters: [] });
+    }
+    part(name) { return this.parts[name] || {}; }
+    vector(expressions, env) { return expressions.map((expression) => evaluate(expression, env)); }
+    between(low, high) { return low + (high - low) * this.random(); }
+
+    startEmitter() {
+      const env = new Env(this.random, this.curves);
+      for (let i = 1; i < 5; i++) env.values[`variable.emitter_random_${i}`] = this.random();
+      env.values["variable.emitter_age"] = 0;
+      for (const [name, value] of Object.entries(this.preview.variables || {})) env.values[`variable.${name}`] = evaluate(value, env);
+      const creation = this.part("emitter_initialization").creation_expression;
+      if (creation) evaluate(creation, env);
+      this.emitters.push({ env, carried: 0 });
+      this.emitInstant(env);
+      if (this.parts.emitter_rate_manual) this.spawn(env);
+    }
+
+    direction() {
+      const z = this.between(-1, 1), angle = this.between(0, 2 * Math.PI), ring = Math.sqrt(1 - z * z);
+      return [ring * Math.cos(angle), z, ring * Math.sin(angle)];
+    }
+
+    place(env) {
+      const name = Object.keys(this.parts).find((key) => key.startsWith("emitter_shape_"));
+      const spec = name ? this.parts[name] : {}, surface = spec.surface_only;
+      let position = [0, 0, 0], heading;
+      if (name === "emitter_shape_sphere") {
+        const radius = evaluate(spec.radius ?? 1, env) * (surface ? 1 : Math.cbrt(this.random()));
+        position = this.direction().map((axis) => axis * radius);
+      } else if (name === "emitter_shape_box" || name === "emitter_shape_entity_aabb") {
+        const half = this.vector(spec.half_dimensions || [0.5, 1, 0.5], env);
+        position = half.map((h) => this.between(-h, h));
+        if (surface) {
+          const axis = Math.floor(this.random() * 3);
+          position[axis] = half[axis] * (this.random() < 0.5 ? -1 : 1);
+        }
+      } else if (name === "emitter_shape_disc") {
+        const radius = evaluate(spec.radius ?? 1, env) * (surface ? 1 : Math.sqrt(this.random()));
+        const angle = this.between(0, 2 * Math.PI);
+        position = [radius * Math.cos(angle), 0, radius * Math.sin(angle)];
+      }
+      const aim = spec.direction || "outwards";
+      if (typeof aim === "string") {
+        const length = Math.hypot(...position);
+        heading = length > 1e-9 ? position.map((axis) => axis / length) : this.direction();
+        if (aim === "inwards") heading = heading.map((axis) => -axis);
+      } else {
+        heading = this.vector(aim, env);
+        const length = Math.hypot(...heading);
+        heading = heading.map((axis) => (length > 1e-9 ? axis / length : 0));
+      }
+      const offset = this.vector(spec.offset || [0, 0, 0], env);
+      return [position.map((axis, i) => axis + offset[i]), heading];
+    }
+
+    spawn(parent) {
+      const env = new Env(this.random, this.curves, parent);
+      for (let i = 1; i < 5; i++) env.values[`variable.particle_random_${i}`] = this.random();
+      env.values["variable.particle_age"] = 0;
+      const lifetime = evaluate(this.part("particle_lifetime_expression").max_lifetime ?? 1, env);
+      env.values["variable.particle_lifetime"] = lifetime;
+      const setup = this.part("particle_initialization").per_update_expression;
+      if (setup) evaluate(setup, env);
+      const [position, heading] = this.place(env), speed = this.parts.particle_initial_speed ?? 0;
+      let velocity;
+      if (Array.isArray(speed)) velocity = this.vector(speed, env);
+      else {
+        const pace = evaluate(speed, env);
+        velocity = heading.map((axis) => axis * pace);
+      }
+      const spin = this.part("particle_initial_spin");
+      const particle = { env, lifetime, position, velocity, age: 0, rotation: evaluate(spin.rotation ?? 0, env), spin: evaluate(spin.rotation_rate ?? 0, env) };
+      this.look(particle);
+      this.particles.push(particle);
+    }
+
+    step() {
+      while (this.time + 1e-9 >= this.next) {
+        for (let i = 0; i < (this.preview.burst || 1); i++) this.startEmitter();
+        this.next = this.preview.every ? this.next + this.preview.every : Infinity;
+      }
+      this.emitters = this.emitters.filter((emitter) => this.runEmitter(emitter));
+      this.particles = this.particles.filter((particle) => this.move(particle));
+      this.time += TICK;
+    }
+
+    runEmitter(emitter) {
+      const { env } = emitter, once = this.parts.emitter_lifetime_once, looping = this.parts.emitter_lifetime_looping;
+      env.values["variable.emitter_age"] += TICK;
+      const update = this.part("emitter_initialization").per_update_expression;
+      if (update) evaluate(update, env);
+      let age = env.values["variable.emitter_age"];
+      const life = this.part("emitter_lifetime_expression");
+      if (once && age > evaluate(once.active_time ?? 10, env)) return false;
+      if (evaluate(life.expiration_expression ?? 0, env)) return false;
+      if (looping) {
+        const active = evaluate(looping.active_time ?? 10, env);
+        if (age > active + evaluate(looping.sleep_time ?? 0, env)) {
+          env.values["variable.emitter_age"] = age = 0;
+          this.emitInstant(env);
+        }
+        if (age > active) return true;
+      }
+      if (!evaluate(life.activation_expression ?? 1, env)) return true;
+      const steady = this.parts.emitter_rate_steady;
+      if (steady) {
+        emitter.carried += evaluate(steady.spawn_rate ?? 1, env) * TICK;
+        const limit = evaluate(steady.max_particles ?? 50, env);
+        while (emitter.carried >= 1) {
+          emitter.carried -= 1;
+          if (this.particles.length < limit) this.spawn(env);
+        }
+      }
+      return true;
+    }
+
+    emitInstant(env) {
+      const instant = this.parts.emitter_rate_instant;
+      if (!instant) return;
+      for (let i = Math.trunc(evaluate(instant.num_particles ?? 10, env)); i > 0; i--) this.spawn(env);
+    }
+
+    move(particle) {
+      const { env } = particle;
+      particle.age += TICK;
+      env.values["variable.particle_age"] = particle.age;
+      if (particle.age > particle.lifetime) return false;
+      const update = this.part("particle_initialization").per_update_expression;
+      if (update) evaluate(update, env);
+      const expiration = this.part("particle_lifetime_expression").expiration_expression;
+      if (expiration && evaluate(expiration, env)) return false;
+      const dynamic = this.part("particle_motion_dynamic"), parametric = this.part("particle_motion_parametric");
+      if (parametric.relative_position) particle.position = this.vector(parametric.relative_position, env);
+      else {
+        const drag = evaluate(dynamic.linear_drag_coefficient ?? 0, env);
+        const push = this.vector(dynamic.linear_acceleration || [0, 0, 0], env);
+        particle.velocity = particle.velocity.map((v, i) => v + (push[i] - drag * v) * TICK);
+        particle.position = particle.position.map((p, i) => p + particle.velocity[i] * TICK);
+      }
+      if (parametric.rotation !== undefined) particle.rotation = evaluate(parametric.rotation, env);
+      else {
+        const drag = evaluate(dynamic.rotation_drag_coefficient ?? 0, env);
+        particle.spin += (evaluate(dynamic.rotation_acceleration ?? 0, env) - drag * particle.spin) * TICK;
+        particle.rotation += particle.spin * TICK;
+      }
+      if (!this.collide(particle)) return false;
+      this.look(particle);
+      return true;
+    }
+
+    collide(particle) {
+      const spec = this.parts.particle_motion_collision, floor = -this.preview.floor;
+      if (!spec || !evaluate(spec.enabled ?? 1, particle.env)) return true;
+      const radius = Math.max(spec.collision_radius || 0, 1e-4);
+      if (particle.position[1] - radius > floor) return true;
+      if (spec.expire_on_contact) return false;
+      particle.position[1] = floor + radius;
+      const slow = evaluate(spec.collision_drag ?? 0, particle.env) * TICK, [x, y, z] = particle.velocity;
+      const brake = (v) => Math.sign(v) * Math.max(Math.abs(v) - slow, 0);
+      particle.velocity = [brake(x), Math.abs(y) * (spec.coefficient_of_restitution || 0), brake(z)];
+      return true;
+    }
+
+    look(particle) {
+      const { env } = particle, billboard = this.part("particle_appearance_billboard"), uv = billboard.uv || {}, book = uv.flipbook;
+      const render = this.part("particle_initialization").per_render_expression;
+      if (render) evaluate(render, env);
+      particle.size = this.vector(billboard.size, env).map((axis) => Math.max(0, axis));
+      if (book) {
+        const count = Math.max(1, Math.trunc(evaluate(book.max_frame ?? 1, env)));
+        const rate = book.stretch_to_lifetime ? count / particle.lifetime : book.frames_per_second ?? 8;
+        const frame = Math.trunc(particle.age * rate + 1e-6);
+        particle.frame = book.loop ? frame % count : Math.min(frame, count - 1);
+        const [u, v] = this.vector(book.base_UV, env), [du, dv] = book.step_UV || [0, 0];
+        particle.rect = [u + du * particle.frame, v + dv * particle.frame, ...(book.size_UV || uv.uv_size || [1, 1])];
+      } else {
+        particle.frame = 0;
+        particle.rect = [...this.vector(uv.uv || [0, 0], env), ...this.vector(uv.uv_size || [1, 1], env)];
+      }
+      particle.color = this.tint(env);
+    }
+
+    tint(env) {
+      const spec = this.part("particle_appearance_tinting").color;
+      if (!spec) return [1, 1, 1, 1];
+      let color;
+      if (spec.gradient) {
+        const list = Array.isArray(spec.gradient) ? spec.gradient.map((stop, i, all) => [i / Math.max(1, all.length - 1), stop]) : Object.entries(spec.gradient);
+        const stops = list.map(([at, stop]) => [+at, this.channels(stop, env)]).sort((a, b) => a[0] - b[0]);
+        const at = evaluate(spec.interpolant ?? 0, env);
+        const low = stops.filter((stop) => stop[0] <= at).pop() || stops[0], high = stops.find((stop) => stop[0] > at) || low;
+        const mix = high[0] > low[0] ? (at - low[0]) / (high[0] - low[0]) : 0;
+        color = low[1].map((channel, i) => channel + (high[1][i] - channel) * mix);
+      } else color = this.channels(spec, env);
+      return color.map((channel) => Math.max(0, Math.min(1, channel)));
+    }
+
+    channels(color, env) {
+      if (typeof color === "string") {
+        const values = color.replace("#", "").match(/../g).map((pair) => parseInt(pair, 16) / 255);
+        return values.length === 4 ? [...values.slice(1), values[0]] : [...values, 1];
+      }
+      const values = this.vector(color, env);
+      return values.length === 4 ? values : [...values, 1];
+    }
+  }
+
+  const scaled = (value, by) => (by === 1 ? value : typeof value === "number" ? +(value * by).toFixed(4) : `(${value}) * ${by}`);
+  const faster = (value, by) => (typeof value === "string" && by !== 1 ? value.replaceAll("variable.particle_age", `(variable.particle_age * ${by})`) : value);
+
+  function tune(file, { size = 1, life = 1, speed = 1, amount = 1, spread = 1, lift = 0, tint = null }) {
+    const copy = structuredClone(file), parts = copy.particle_effect.components, part = (name) => parts[`minecraft:${name}`];
+    const billboard = part("particle_appearance_billboard"), lifetime = part("particle_lifetime_expression");
+    billboard.size = billboard.size.map((axis) => scaled(axis, size));
+    if (lifetime) lifetime.max_lifetime = scaled(lifetime.max_lifetime ?? 1, life);
+    const pace = parts["minecraft:particle_initial_speed"];
+    if (pace !== undefined) parts["minecraft:particle_initial_speed"] = Array.isArray(pace) ? pace.map((axis) => scaled(axis, speed)) : scaled(pace, speed);
+    const spin = part("particle_initial_spin"), dynamic = part("particle_motion_dynamic"), path = part("particle_motion_parametric");
+    if (spin?.rotation_rate) spin.rotation_rate = scaled(spin.rotation_rate, speed);
+    if (dynamic) {
+      if (dynamic.linear_acceleration) dynamic.linear_acceleration = dynamic.linear_acceleration.map((axis) => scaled(axis, +(speed * speed).toFixed(4)));
+      if (dynamic.linear_drag_coefficient) dynamic.linear_drag_coefficient = scaled(dynamic.linear_drag_coefficient, speed);
+    }
+    if (path) {
+      if (path.relative_position) path.relative_position = path.relative_position.map((axis, i) => (i === 1 ? faster(axis, speed) : scaled(faster(axis, speed), spread)));
+      if (path.rotation !== undefined) path.rotation = faster(path.rotation, speed);
+    }
+    if (lift && !path?.relative_position) {
+      const motion = (parts["minecraft:particle_motion_dynamic"] ||= {}), push = (motion.linear_acceleration ||= [0, 0, 0]);
+      push[1] = typeof push[1] === "number" ? +(push[1] + lift).toFixed(4) : `(${push[1]}) + ${lift}`;
+    }
+    for (const [key, shape] of Object.entries(parts)) {
+      if (!key.startsWith("minecraft:emitter_shape_")) continue;
+      if (shape.radius !== undefined) shape.radius = scaled(shape.radius, spread);
+      if (shape.half_dimensions) shape.half_dimensions = shape.half_dimensions.map((axis, i) => (i === 1 ? axis : scaled(axis, spread)));
+    }
+    const steady = part("emitter_rate_steady"), instant = part("emitter_rate_instant");
+    if (steady) {
+      steady.spawn_rate = scaled(steady.spawn_rate ?? 1, amount);
+      steady.max_particles = typeof steady.max_particles === "number" ? Math.ceil(steady.max_particles * Math.max(1, amount)) : scaled(steady.max_particles ?? 50, Math.max(1, amount));
+    }
+    if (instant && amount !== 1) {
+      const count = instant.num_particles ?? 10;
+      instant.num_particles = typeof count === "number" ? Math.max(1, Math.round(count * amount)) : `Math.max(1, Math.round((${count}) * ${amount}))`;
+    }
+    if (tint) parts["minecraft:particle_appearance_tinting"] = { color: tint };
+    return copy;
+  }
+
+  return { TICK, Scene, evaluate, tune };
+})();
+
+if (typeof module !== "undefined") module.exports = Engine;

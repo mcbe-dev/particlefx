@@ -1,0 +1,23 @@
+"""Hero of the village: emeralds tossed up like confetti that glint as they turn."""
+from status import PREVIEW, SECONDS, drift, effect, film, paint
+
+FRAMES = film("""
+........ ...ll... ...ll... ...lm... ...ll... ...ll... ........
+...ll... ..lhmm.. ..lhm... ...lm... ..lhm... ..lhmm.. ...w....
+..lhmm.. .lhhmmd. ..lhmd.. ...lm... ..lhmd.. .lhwwmd. ...w....
+..lhmd.. .lhhmmd. ..lhmd.. ...lm... ..lhmd.. .lwwmmd. .wwwww..
+..lhmd.. .lhhmmd. ..lhmd.. ...md... ..lhmd.. .wwhmmd. ...w....
+..mmdd.. .lhmmmd. ..lmmd.. ...md... ..lmmd.. .whmmmd. ...w....
+...dd... ..mmdd.. ..mmd... ...md... ..mmd... ..mmdd.. ........
+........ ...dd... ...dd... ...md... ...dd... ...dd... ........
+""")
+
+
+def texture():
+    return paint(FRAMES, {"w": "ffffff", "l": "b6ffc0", "h": "5cf57c", "m": "1fc95a", "d": "0c7a3c"})
+
+
+PARTICLE = effect("effect_village_hero", FRAMES,
+                  drift([0, 1, 0], "Math.random(2.4, 3.4)", acceleration=("(variable.particle_random_2 - 0.5) * 2", -3.6, 0),
+                        drag=0.6, center=0.6, half=(0.4, 0.2, 0.4)),
+                  size=0.14, lifetime="Math.random(1, 1.3)", rate=7)

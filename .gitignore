@@ -1,4 +1,6 @@
+.claude/
+.superlite/
+__pycache__/
+dist/
 out/
 resource_pack/
-__pycache__/
-.superlite/

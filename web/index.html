@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>particlefx playground</title>
+<meta name="description" content="Play Minecraft Bedrock particles live, change their colors, size, speed and amount, and take the particle JSON and texture.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header>
+  <h1>particlefx</h1>
+  <p data-t="lead"></p>
+  <nav><button id="language" type="button"></button><a href="https://github.com/mcbe-dev/particlefx">GitHub</a></nav>
+</header>
+<main>
+  <section id="bench">
+    <div id="stage"><canvas id="view"></canvas>
+      <div id="transport">
+        <button id="pause" type="button"></button>
+        <button id="restart" type="button" data-t="restart"></button>
+        <select id="pace" data-label="pace"><option value="0.25">x0.25</option><option value="0.5">x0.5</option><option value="1" selected>x1</option><option value="2">x2</option></select>
+        <select id="scenery" data-label="scenery"><option value="split" data-t="split"></option><option value="day" data-t="day"></option><option value="night" data-t="night"></option><option value="cave" data-t="cave"></option><option value="white" data-t="white"></option></select>
+        <label class="check"><input id="body" type="checkbox"><span data-t="body"></span></label>
+      </div>
+    </div>
+    <div id="title"><h2 id="name"></h2><p id="about"></p></div>
+    <div id="controls">
+      <fieldset><legend data-t="motion"></legend><div id="sliders"></div></fieldset>
+      <fieldset><legend data-t="colors"></legend><div id="shades"></div><div id="palette"></div><label id="tintrow" class="check"><input id="tint" type="color" value="#ffffff"><span data-t="tint"></span></label></fieldset>
+      <p id="buttons"><button id="shuffle" type="button" data-t="shuffle"></button><button id="reset" type="button" data-t="reset"></button></p>
+      <fieldset><legend data-t="take"></legend>
+        <label id="idrow"><span data-t="identifier"></span><input id="identifier" type="text" spellcheck="false" autocomplete="off"></label>
+        <p class="row"><button id="copyjson" type="button" data-t="copyjson"></button><button id="copycommand" type="button" data-t="copycommand"></button><button id="savejson" class="save" type="button" data-t="savejson"></button><button id="savepng" class="save" type="button" data-t="savepng"></button></p>
+        <img id="sheet" alt=""><p id="note" role="status"></p>
+      </fieldset>
+    </div>
+  </section>
+  <section id="shelf">
+    <div id="filter"><input id="search" type="search" data-label="search" autocomplete="off"><div id="groups"></div></div>
+    <div id="grid"></div>
+    <p id="none" data-t="none" hidden></p>
+  </section>
+</main>
+<script>/*ENGINE*/</script>
+<script>const PARTICLES = /*DATA*/;</script>
+<script>/*APP*/</script>
+</body>
+</html>
