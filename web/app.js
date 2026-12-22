@@ -5,7 +5,7 @@
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
     pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", body: "player", on: "on", off: "off", zoom: "zoom",
-    identifier: "name", json: "json", command: "command", texture: "texture", download: "Download", png: "PNG", gif: "GIF", failed: "failed", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
+    identifier: "name", json: "json", command: "command", texture: "texture", preview: "Preview", png: "PNG", gif: "GIF", failed: "failed", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GOOD = "speed haste strength instant_health jump_boost regeneration resistance fire_resistance water_breathing invisibility night_vision health_boost absorption saturation slow_falling conduit_power breath_of_the_nautilus village_hero".split(" ");
   const GROUPS = ["good", "bad", "simple", "snowstorm", "general"], PLAIN = ["snowstorm", "general"], TABS = ["motion", "colors", "view", "files"];
@@ -197,7 +197,11 @@
   };
   const slider = (key) => `<div class="slider${valueOf(key) === baseOf(key) ? "" : " changed"}"><label for="${key}">${t(key)}</label><button type="button" data-undo="${key}" aria-label="${t(key)} ${t("reset")}">${shownValue(key)}</button>${range(key)}</div>`;
   const choices = (key, options) => `<div class="field"><span>${t(key)}</span><div role="group" aria-label="${t(key)}">${options.map(([value, text, on]) => `<button type="button" data-look="${key}" data-value="${value}" aria-pressed="${on}">${text}</button>`).join("")}</div></div>`;
-  const files = (key, actions) => `<div class="field"><span>${t(key)}</span><div>${actions.map(([action, text]) => `<button type="button" data-action="${action}">${t(text)}</button>`).join("")}</div></div>`;
+  const files = (key, actions) => `<div class="field"><span>${t(key)}</span><div role="group" aria-label="${t(key)}">${actions.map(([action, text]) => `<button type="button" data-action="${action}">${t(text)}</button>`).join("")}</div></div>`;
+  const fileActions = () => files("preview", [["savepng", "png"], ["savegif", "gif"]])
+    + files("json", [["copyjson", "copy"], ["savejson", "save"]])
+    + files("command", [["copycommand", "copy"]])
+    + files("texture", [["savetexture", "save"]]);
   function swatches() {
     return item.palette.map((code) => `<input type="color" data-color="${code}" value="${colors.get(code) || shade(code)}" aria-label="${code}">`).join("");
   }
@@ -218,10 +222,7 @@
     },
     files() {
       return `<div class="field"><label for="identifier">${t("identifier")}</label><input type="text" id="identifier" value="${identifier}" spellcheck="false" autocapitalize="none" autocomplete="off" aria-invalid="${!VALID.test(identifier)}"></div>`
-        + files("download", [["savepng", "png"], ["savegif", "gif"]])
-        + files("json", [["copyjson", "copy"], ["savejson", "save"]])
-        + files("command", [["copycommand", "copy"]])
-        + files("texture", [["savetexture", "save"]]);
+        + fileActions();
     },
   };
   function panel() {
@@ -239,7 +240,7 @@
 
   const visible = () => PARTICLES.filter((entry) => !entry.card.hidden);
   function select(entry) {
-    showFormats(false);
+    hideFiles();
     item = entry;
     identifier = item.particle.particle_effect.description.identifier;
     fresh();
@@ -266,7 +267,7 @@
     const wanted = PARTICLES.find((entry) => slug(entry.name) === location.hash.slice(1));
     if (wanted) return select(wanted);
     if (!$("sheet").open) return;
-    showFormats(false);
+    hideFiles();
     $("sheet").close();
     item.card.scrollIntoView({ block: "nearest" });
     item.card.focus({ preventScroll: true });
@@ -287,7 +288,14 @@
     for (const entry of PARTICLES) entry.card.lastChild.textContent = title(entry);
   }
 
+  let noticeTimer;
+  function notify(text) {
+    clearTimeout(noticeTimer);
+    $("notice").textContent = text;
+    noticeTimer = setTimeout(() => { $("notice").textContent = ""; }, 1500);
+  }
   function say(button, key) {
+    if (button.closest("#canvas-files")) return notify(t(key));
     const text = button.textContent;
     if (button.dataset.busy) return;
     button.dataset.busy = "1";
@@ -297,7 +305,14 @@
       delete button.dataset.busy;
     }, 1200);
   }
-  const copy = (text, button) => navigator.clipboard.writeText(text).then(() => say(button, "copied"), () => say(button, "blocked"));
+  async function copy(text, button) {
+    try {
+      await navigator.clipboard.writeText(text);
+      say(button, "copied");
+    } catch {
+      say(button, "blocked");
+    }
+  }
   function save(url, extension, stem = tuned.particle_effect.description.identifier.split(":")[1]) {
     const link = document.createElement("a");
     link.href = url;
@@ -380,19 +395,62 @@
     return reel.finish(100 * seconds / count / options.pace, (done) => rest(0.5 + done / 2));
   }
 
-  function showFormats(open) {
-    $("formats").hidden = !open;
-    $("download").setAttribute("aria-expanded", String(open));
+  function hideFiles() {
+    $("canvas-files").hidden = true;
+  }
+
+  function openFiles(x, y) {
+    const menu = $("canvas-files");
+    menu.querySelector(".edit span").textContent = identifier;
+    menu.hidden = false;
+    menu.style.left = Math.max(8, Math.min(x, $("sheet").clientWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(8, Math.min(y, $("sheet").clientHeight - menu.offsetHeight - 8)) + "px";
+    menu.scrollTop = 0;
+    menu.querySelector("button").focus({ preventScroll: true });
+  }
+
+  function bindFiles() {
+    const menu = $("canvas-files"), canvas = $("view");
+    menu.innerHTML = '<button class="edit" type="button" data-action="edit"><span></span>edit</button>' + fileActions();
+    menu.onclick = ({ target }) => {
+      const button = target.closest("button");
+      if (!button) return;
+      hideFiles();
+      if (button.dataset.action === "edit") {
+        turn("files");
+        $("identifier").focus();
+        $("identifier").select();
+      } else {
+        canvas.focus({ preventScroll: true });
+        ACTIONS[button.dataset.action](button);
+      }
+    };
+    menu.onkeydown = (event) => {
+      const buttons = [...menu.querySelectorAll("button:enabled")];
+      const by = { ArrowDown: 1, ArrowUp: -1, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (event.key === "Escape") {
+        event.preventDefault();
+        hideFiles();
+        canvas.focus({ preventScroll: true });
+      } else if (by) {
+        event.preventDefault();
+        buttons[(buttons.indexOf(event.target) + by + buttons.length) % buttons.length].focus();
+      }
+      event.stopPropagation();
+    };
+    $("sheet").addEventListener("focusin", ({ target }) => {
+      if (!menu.contains(target)) hideFiles();
+    });
+    $("sheet").addEventListener("pointerdown", ({ target }) => {
+      if (!menu.contains(target)) hideFiles();
+    });
+    addEventListener("resize", hideFiles);
   }
 
   async function downloadView(button, format) {
     if (button.disabled) return;
     button.disabled = true;
-    const quick = button.closest("#formats");
-    if (quick) {
-      showFormats(false);
-      $("download").focus({ preventScroll: true });
-    }
+    const quick = button.closest("#canvas-files");
     let shot;
     try {
       shot = capture(format);
@@ -400,18 +458,17 @@
         shot.render();
         save(shot.canvas.toDataURL(), format, shot.name);
       } else {
-        const label = quick ? $("progress") : button;
+        const label = quick ? $("notice") : button;
         const blob = await record(shot, (done) => { label.textContent = `${Math.round(100 * done)}%`; });
         keep(blob, format, shot.name);
       }
     } catch (error) {
       console.error(error);
       button.textContent = t(format);
-      if (quick) showFormats(true);
       say(button, "failed");
     } finally {
       shot?.release();
-      if (quick && format === "gif") $("progress").textContent = "";
+      if (quick && format === "gif" && $("notice").textContent.endsWith("%")) $("notice").textContent = "";
       button.disabled = false;
       if (!button.dataset.busy) button.textContent = t(format);
     }
@@ -464,16 +521,40 @@
   }
   function handle() {
     const stage = $("stage"), held = new Map();
-    let moved = 0, start;
+    let moved = 0, start, hold;
     const spread = () => { const [a, b] = [...held.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
     stage.classList.toggle("deep", !!deep);
     $("cameras").hidden = !deep;
     $("cameras").onclick = ({ target }) => { if (target.dataset.mode) cameraMode(target.dataset.mode); };
+    const canvas = $("view");
+    function context(x, y) {
+      clearTimeout(hold);
+      held.clear();
+      openFiles(x, y);
+    }
+    // A long press may synthesize a mouse click on the menu just opened under the finger.
+    canvas.addEventListener("touchend", (event) => {
+      if (!$("canvas-files").hidden && event.cancelable) event.preventDefault();
+    }, { passive: false });
+    canvas.oncontextmenu = (event) => {
+      event.preventDefault();
+      context(event.clientX, event.clientY);
+    };
+    canvas.onkeydown = (event) => {
+      if (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10")) return;
+      event.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      context(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    };
     stage.addEventListener("pointerdown", (event) => {
-      if (event.target.closest("button")) return;
-      if (!$("formats").hidden) {
-        showFormats(false);
+      if (event.target.closest("button") || event.button !== 0) return;
+      if (!$("canvas-files").hidden) {
+        hideFiles();
         return;
+      }
+      clearTimeout(hold);
+      if (event.target === canvas && event.pointerType === "touch" && !held.size) {
+        hold = setTimeout(() => context(event.clientX, event.clientY), 550);
       }
       if (!held.size) [moved, start] = [0, [event.clientX, event.clientY]];
       held.set(event.pointerId, [event.clientX, event.clientY]);
@@ -485,6 +566,7 @@
       const x = event.clientX - from[0], y = event.clientY - from[1], before = held.size === 2 ? spread() : 0;
       held.set(event.pointerId, [event.clientX, event.clientY]);
       moved = Math.max(moved, held.size > 1 ? Infinity : Math.hypot(event.clientX - start[0], event.clientY - start[1]));
+      if (moved >= 8) clearTimeout(hold);
       if (!deep) return;
       if (before) magnify(spread() / before);
       else if (held.size === 1 && moved >= 8 && look.mode !== "three") {
@@ -493,8 +575,9 @@
         look.pitch = Math.max(0, Math.min(85, look.pitch + y * 0.4));
       }
     });
-    stage.addEventListener("pointercancel", (event) => held.delete(event.pointerId));
+    stage.addEventListener("pointercancel", (event) => { clearTimeout(hold); held.delete(event.pointerId); });
     stage.addEventListener("pointerup", (event) => {
+      clearTimeout(hold);
       if (!held.delete(event.pointerId) || held.size) return;
       const x = event.clientX - start[0], y = event.clientY - start[1];
       if (moved < 8) toggle();
@@ -544,27 +627,8 @@
       turn(TABS[(TABS.indexOf(tab) + by + TABS.length) % TABS.length]);
       $("tabs").querySelector("[aria-selected=true]").focus();
     });
-    $("download").onclick = () => showFormats($("formats").hidden);
-    $("formats").onclick = ({ target }) => {
-      if (target.dataset.format) downloadView(target, target.dataset.format);
-    };
-    $("sheet").addEventListener("click", ({ target }) => {
-      if (!target.closest("#downloads")) showFormats(false);
-    });
-    $("sheet").addEventListener("focusin", ({ target }) => {
-      if (!target.closest("#downloads")) showFormats(false);
-    });
+    bindFiles();
     $("sheet").addEventListener("keydown", (event) => {
-      if (!$("formats").hidden) {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          showFormats(false);
-          $("download").focus({ preventScroll: true });
-        } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-          $("formats").querySelector(event.key === "ArrowLeft" ? "button:first-child" : "button:last-child").focus();
-        }
-        return;
-      }
       if (event.target.tagName === "INPUT") return;
       if (event.key === "ArrowLeft") step(-1);
       if (event.key === "ArrowRight") step(1);

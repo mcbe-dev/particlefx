@@ -45,24 +45,26 @@ section h2{padding-block:28px 12px;font:500 24px/1.25 var(--display)}
 #stage.deep:active{cursor:grabbing}
 #view{position:absolute;inset:0;width:100%;height:100%}
 #stage button{min-height:44px;padding:0 12px;background:var(--ground)}
-#tools,#cameras{position:absolute;top:12px}
-#tools{right:var(--right);display:flex;gap:6px;cursor:default}
-#tools #download,#tools #close{display:grid;place-items:center;width:44px;padding:0}
-#tools button svg{width:22px;height:22px;fill:currentColor}
-#tools #close svg{width:18px;height:18px}
-#download[aria-expanded=true],#formats button:hover{color:var(--spark);border-color:currentColor}
-#progress{font-size:11px;color:var(--spark)}
-#progress:empty,#download:has(#progress:not(:empty)) svg{display:none}
-#formats{position:absolute;top:calc(100% + 6px);right:0;display:flex;background:var(--ground);box-shadow:0 4px 12px #0004}
-#formats button{min-width:64px}
-#formats button+button{margin-left:-1px}
+#close,#cameras{position:absolute;top:12px}
+#stage #close{right:var(--right);display:grid;place-items:center;width:44px;padding:0}
+#close svg{width:18px;height:18px;fill:currentColor}
+#notice{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);pointer-events:none;
+  background:var(--ground);color:var(--spark);padding:6px 12px;font:13px var(--mono)}
+#notice:empty{display:none}
+#canvas-files{position:fixed;z-index:2;width:min(288px,100% - 16px);max-height:calc(100dvh - 16px);
+  overflow:auto;overscroll-behavior:contain;padding:10px;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px #0006}
+#canvas-files .field:last-child{padding-bottom:0}
+#canvas-files .edit{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:38px;border:0;border-bottom:1px solid var(--line);margin-bottom:10px;color:var(--spark)}
+#canvas-files .edit span{overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+#view{-webkit-touch-callout:none}
 #cameras{left:var(--left);display:flex}
 #cameras button+button{margin-left:-1px}
 #cameras [aria-pressed=true]{position:relative;color:var(--spark);border-color:currentColor}
 #stage.three{cursor:default}
 #stage.three #view{top:64px;height:calc(100% - 64px)}
 @container (max-width:360px){#cameras button{padding:0 7px}}
-@container (max-width:310px){#tools{right:6px;gap:2px}#cameras{left:6px}#cameras button{padding:0 4px}}
+@container (max-width:310px){#stage #close{right:6px}#cameras{left:6px}#cameras button{padding:0 4px}}
 @container (max-width:260px){#cameras{top:62px}#stage.three #view{top:110px;height:calc(100% - 110px)}}
 .side{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;padding-inline:var(--left) var(--right)}
 .credit{color:var(--quiet);font:400 13px/1.5 var(--text)}
@@ -122,7 +124,7 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
   #sheet[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) minmax(320px,400px)}
   .panel{height:auto;padding-block:20px}
   .side{padding-left:24px}
-  #tools{right:16px}
+  #stage #close{right:16px}
 }
 @media(orientation:landscape) and (max-height:520px){.title{padding-block:8px 0}.panel{padding-block:8px}}
 @media(min-width:820px) and (min-height:521px){.title{padding-block:24px 14px}.title h2{font-size:36px}.side{padding-inline:28px}.actions{padding-block:16px}}
