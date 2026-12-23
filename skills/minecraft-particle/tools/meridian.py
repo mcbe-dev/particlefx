@@ -103,9 +103,9 @@ def draw(kind, frame, width, height):
 ..bbbbbbbbbbbbc..c...
 ..............b..b...
 """)
-    elif kind in ("lens","rose"):
+    elif kind in ("seal","lens","rose"):
         r = (X-1)//2
-        n = dict(lens=6,rose=8)[kind]
+        n = dict(seal=8,lens=6,rose=8)[kind]
         for i in range(n):
             a = i*360//n
             gap = 6 if r<20 else 4
@@ -179,7 +179,9 @@ def draw(kind, frame, width, height):
                 for i in range(9,width,37):
                     cy=y+(-1 if i%2 else 1)*(height//3)
                     diamond(i+frame*3,cy,2,"gyw")
-    elif kind=="flare":
+    elif kind in ("flame","flare"):
+        burnout = frame-3 if kind=="flame" else 0
+        frame %= 4
         # Offset the tongues independently rather than stretching the whole flame.
         for a,w,h,lean in [(2,18,30,-8),(17,18,54,7),(27,23,42,-5),
                            (39,27,89,4),(57,15,59,10),(70,23,41,-6),(88,12,26,5)]:
@@ -198,6 +200,16 @@ def draw(kind, frame, width, height):
                 diamond(cx+1,Y-ht-3,1,"aj")
         for a,b in ((9,45),(35,70),(68,78),(85,58)):
             point(a*X//100,Y-(b*Y//100)-frame,"j")
+        if burnout>0:
+            # Break the trailing edge into little clumps as the heat rises.
+            for i,j in list(ink_pixels(im)):
+                edge=height*burnout/13 + 2*math.sin(i*.65) + (i*7%5)
+                depth=Y-j-edge
+                fleck=(i*13+j*7+i*j)%17
+                if depth < -6 or (depth<2 and fleck<13):
+                    im.putpixel((i,j),(0,0,0,0))
+                elif depth<3:
+                    point(i,j,"fj"[i%2])
     elif kind in ("star","seal_flash","spark"):
         if width<15:
             line([(0,y),(X,y)],"j")
@@ -216,6 +228,43 @@ def draw(kind, frame, width, height):
                 ring(x*.58,"g",angle-14,angle+14)
                 diamond(*polar(angle,x*.6),max(1,x//8),"gyw")
             diamond(x,y,max(1,x//6),"f")
+    elif kind=="ember":
+        stamp(x,y,("""
+...a.
+..aj.
+a.ja.
+ajfja
+.jfj.
+..j..
+""","""
+.a...
+.ja..
+.ja.a
+ajfja
+.jfj.
+..a..
+""","""
+..a..
+..j..
+.aja.
+.jfj.
+..j..
+.....
+""","""
+.....
+..j..
+..f..
+.....
+.....
+.....
+""","""
+.....
+..a..
+.....
+.....
+.....
+.....
+""")[frame])
     elif kind in ("sabre","ink"):
         # As in gale_cut, the origin is the hand pivot, +texture Y is forward.
         head = min(84,-86+frame*24)
@@ -267,9 +316,9 @@ def transition(art, src, tick, radial=False):
             if a>=0:
                 pen.polygon([(x-a,y),(x,y-a),(x+a,y),(x,y+a)],C[c])
 
-    if art in ("lens","rose"):
+    if art in ("seal","lens","rose"):
         # Engrave the spokes outwards, then connect opposing arc segments.
-        n={"lens":6,"rose":8}[art]
+        n={"seal":8,"lens":6,"rose":8}[art]
         radius=cx-1
         end=radius*min(1,tick/5)
         sweep=max(0,(tick-3)/5)
@@ -315,7 +364,7 @@ def transition(art, src, tick, radial=False):
         for sign in ((-1,1) if twin else (1,)):
             x=round(cx+sign*cx*t if twin else w*t)
             glint(x,h//2,min(5,h//3))
-    elif art=="flare":
+    elif art in ("flame","flare"):
         # Build each tongue or fracture separately, with a new cap on each pose.
         for k in range(7):
             l,r=round(w*k/7),round(w*(k+1)/7)
@@ -368,7 +417,7 @@ class Cast:
         tw = pixels(size)
         th = pixels(height)
         tile = len(self.tiles)
-        steps = 0 if art in ("sabre","ink") else 7
+        steps = 0 if art in ("sabre","ink","ember") else 7
         sprites = [draw(art,i,tw,th) for i in range(frames)]
         self.tiles.append(Image.new("RGBA",(tw,th)))
         self.tiles.extend(transition(art,sprites[0],tick,radial) for tick in range(1,steps+1))
