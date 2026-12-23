@@ -3,6 +3,7 @@ import argparse
 import base64
 import io
 import json
+import shutil
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -46,7 +47,23 @@ def catalog():
         yield item
 
 
-def build():
+def copy_codecs(target):
+    target.mkdir(parents=True, exist_ok=True)
+    modules = WEB / "node_modules"
+    for source, name in [
+        (WEB / "optimizer.js", "optimizer.js"),
+        (WEB / "codecs.txt", "NOTICE.txt"),
+        (modules / "@jsquash/oxipng/LICENSE", "oxipng-license.txt"),
+        (modules / "@jsquash/oxipng/codec/pkg/squoosh_oxipng.js", "squoosh_oxipng.js"),
+        (modules / "@jsquash/oxipng/codec/pkg/squoosh_oxipng_bg.wasm", "squoosh_oxipng_bg.wasm"),
+        (modules / "gifsicle-wasm-browser/LICENSE", "gifsicle-wrapper-license.txt"),
+        (modules / "gifsicle-wasm-browser/dist/gifsicle.min.js", "gifsicle.min.js"),
+        (modules / "omggif/omggif.js", "omggif.js"),
+    ]:
+        shutil.copyfile(source, target / name)
+
+
+def build(with_codecs=False):
     parts = {
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
@@ -54,6 +71,7 @@ def build():
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
         "/*DATA*/": json.dumps(list(catalog()), separators=(",", ":")).replace("</", "<\\/"),
         "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
+        "/*CODECS*/false": json.dumps(with_codecs),
     }
     page = (WEB / "index.html").read_text(encoding="utf-8")
     for mark, text in parts.items():
@@ -63,8 +81,11 @@ def build():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--with-codecs", action="store_true", help="Copy browser optimizers installed by npm ci --prefix web")
     parser.add_argument("--out", type=Path, default=ROOT / "dist" / "index.html")
     arguments = parser.parse_args()
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
-    arguments.out.write_text(build(),encoding="utf-8", newline="\n")
+    if arguments.with_codecs:
+        copy_codecs(arguments.out.parent / "codecs")
+    arguments.out.write_text(build(arguments.with_codecs),encoding="utf-8", newline="\n")
     print(arguments.out, arguments.out.stat().st_size)

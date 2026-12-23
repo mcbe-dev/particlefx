@@ -532,30 +532,66 @@
     addEventListener("resize", hideFiles);
   }
 
-  async function downloadView(button, format) {
+  const codecs = /*CODECS*/false;
+  let optimizing = false;
+  async function smaller(original, label) {
+    if (!codecs || optimizing || location.protocol === "file:" || !window.Worker || !window.WebAssembly) return original;
+    let worker, timer;
+    optimizing = true;
+    label.textContent = "Optimizing…";
+    try {
+      worker = new Worker("./codecs/optimizer.js");
+      const result = await new Promise((resolve) => {
+        timer = setTimeout(() => resolve(null), 30000);
+        worker.onmessage = ({ data }) => resolve(data);
+        worker.onerror = worker.onmessageerror = (event) => {
+          event.preventDefault();
+          resolve(null);
+        };
+        worker.postMessage(original);
+      });
+      if (result instanceof Blob && result.type === original.type && result.size && result.size < original.size) return result;
+    } catch {
+      // Workers or WebAssembly may be unavailable under a restrictive browser policy.
+    } finally {
+      clearTimeout(timer);
+      worker?.terminate();
+      optimizing = false;
+      if (label === $("notice") && label.textContent === "Optimizing…") label.textContent = "";
+    }
+    return original;
+  }
+
+  async function downloadView(button, format, textureOnly = false) {
     if (button.disabled) return;
     button.disabled = true;
     const quick = button.closest("#canvas-files");
+    const label = quick ? $("notice") : button, title = button.textContent;
     let shot;
     try {
-      shot = capture(format);
+      if (!textureOnly) shot = capture(format);
+      const stem = shot?.name ?? tuned.particle_effect.description.identifier.split(":")[1];
+      let blob;
       if (format === "png") {
-        shot.render();
-        save(shot.canvas.toDataURL(), format, shot.name);
+        shot?.render();
+        const canvas = textureOnly ? layerImage(item, 0) : shot.canvas;
+        blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob) return save(canvas.toDataURL(), format, stem);
       } else {
-        const label = quick ? $("notice") : button;
-        const blob = await record(shot, (done) => { label.textContent = `${Math.round(100 * done)}%`; });
-        keep(blob, format, shot.name);
+        blob = await record(shot, (done) => { label.textContent = `${Math.round(100 * done)}%`; });
       }
+      shot?.release();
+      shot = null;
+      keep(await smaller(blob, label), format, stem);
     } catch (error) {
       console.error(error);
-      button.textContent = t(format);
+      button.textContent = title;
       say(button, "failed");
     } finally {
       shot?.release();
       if (quick && format === "gif" && $("notice").textContent.endsWith("%")) $("notice").textContent = "";
       button.disabled = false;
-      if (!button.dataset.busy) button.textContent = t(format);
+      if (!button.dataset.busy) button.textContent = title;
     }
   }
   function layerImage(entry, offset) {
@@ -606,7 +642,7 @@
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
     savejson: () => keep(new Blob([json()], { type: "application/json" }), "json"),
-    savetexture: () => save(layerImage(item, 0).toDataURL(), "png"),
+    savetexture: (button) => downloadView(button, "png", true),
     bundle: () => saveBundle(),
     savepng: (button) => downloadView(button, "png"),
     savegif: (button) => downloadView(button, "gif"),

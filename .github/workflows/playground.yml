@@ -22,9 +22,10 @@ jobs:
         with:
           node-version: 24
       - run: pip install pillow
-      - run: node --test web/renderer.test.js
+      - run: npm ci --prefix web --ignore-scripts --no-audit --no-fund
+      - run: node --test web/renderer.test.js web/optimizer.test.js
       - run: python web/parity.py
-      - run: python web/build.py
+      - run: python web/build.py --with-codecs
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

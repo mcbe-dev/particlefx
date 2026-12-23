@@ -26,6 +26,7 @@ Choose a visual style or search for a name, identifier stem, description or tag.
 - Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body and keeps a fixed eye position. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
 - Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
 - For linked effects, use **All effects → ZIP** and extract both directories into your resource pack. Trigger the parent once. Individual JSON and texture buttons save only the parent.
+- On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP contents are unchanged.
 - **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
 ## Use in Bedrock
@@ -59,10 +60,14 @@ Start with [the particle skill](skills/minecraft-particle/SKILL.md) and [pixel a
 3. Build the playground and open `dist/index.html`. Review the first play and repeats from multiple angles. Use Node.js for the tests below.
 
 ```sh
-python web/build.py
-node --test web/renderer.test.js
+npm ci --prefix web --ignore-scripts
+python web/build.py --with-codecs
+node --test web/renderer.test.js web/optimizer.test.js
 python web/parity.py
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
+
+Visit http://127.0.0.1:8000/ to test the worker. For the original standalone HTML build without npm dependencies, run `python web/build.py`. Opening the file directly uses unoptimized downloads.
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
 

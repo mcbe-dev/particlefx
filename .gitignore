@@ -4,3 +4,4 @@ __pycache__/
 dist/
 out/
 resource_pack/
+web/node_modules/
