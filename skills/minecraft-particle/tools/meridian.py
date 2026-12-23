@@ -1,0 +1,348 @@
+"""Vault sprites are rasterized on the block grid at their full deployed span."""
+import math
+from PIL import Image, ImageDraw
+
+DENSITY = 16
+PAD = 2
+C = dict(b="#693c2c", c="#b17037", g="#e7a648", y="#ffda83", w="#fff1c2",
+         n="#281c2c", s="#25435a", p="#d3b983", d="#132436", t="#006878", a="#0eb4ad", j="#5cead6", f="#d5fff1")
+
+
+def pixels(half_extent):
+    return max(1, math.floor(2 * half_extent * DENSITY + .5))
+
+
+def draw(kind, frame, width, height):
+    """Draw at native resolution. Coordinates below refer to individual texels."""
+    im = Image.new("RGBA", (width, height))
+    pen = ImageDraw.Draw(im)
+    X, Y = width-1, height-1
+    x, y = width//2, height//2
+
+    def point(i, j, color):
+        pen.point((i,j), C[color])
+
+    def line(points, color, weight=1):
+        pen.line(points, C[color], width=weight)
+
+    def box(a, b, c, e, color):
+        pen.rectangle((a,b,c,e), C[color])
+
+    def poly(points, color):
+        pen.polygon(points, C[color])
+
+    def diamond(cx, cy, r, colors):
+        for k, color in enumerate(colors):
+            a = r-k
+            if a >= 0:
+                poly([(cx-a,cy),(cx,cy-a),(cx+a,cy),(cx,cy+a)],color)
+
+    def polar(angle, r):
+        a = math.radians(angle)
+        return round(X/2+r*math.cos(a)), round(Y/2+r*math.sin(a))
+
+    def ring(r, color, start=0, end=360, weight=1):
+        line([polar(a,r) for a in range(start,end+1)],color,weight)
+
+    def jewel(cx,cy,r):
+        # Facets meet off centre. A bronze seat casts a dark lower lip.
+        if r < 3:
+            diamond(cx,cy,r,"tjf")
+            return
+        diamond(cx,cy,r,"nbta")
+        q=r-2
+        for j in range(-q,q+1):
+            for i in range(abs(j)-q,q-abs(j)+1):
+                shade = ("j" if i<0 else "a") if j<=0 else ("a" if i<0 else "t")
+                if i+j < -q*.53:
+                    shade="f"
+                elif abs(i)+abs(j)<q*.55:
+                    shade="j"
+                point(cx+i,cy+j,shade)
+        point(cx-1,cy-1,"f")
+        point(cx,cy-r+1,"y")
+
+    if kind=="lens":
+        r = (X-1)//2
+        n = 6
+        for i in range(n):
+            a = i*360//n
+            gap = 6 if r<20 else 4
+            ring(r-1,"y" if i%3==0 else "g",a+gap,a+360//n-gap)
+            if r>=16:
+                ring(r-3,"c",a+gap+2,a+360//n-gap-2)
+                ring(r-5,"j",a+gap+4,a+gap+9)
+            if r>=22:
+                ring(r-2,"y",a+gap+2,a+360//n-gap-2)
+            radius = r*.25 if i%2==0 else r*.45
+            pts = [polar(a,radius),polar(a-13,r*.54),polar(a,r*.85),polar(a+13,r*.54)]
+            if r>10:
+                line(pts+[pts[0]],"a" if i%2 else "j",2 if r>27 else 1)
+                line([polar(a,r*.55),polar(a,r*.7)],"g",2)
+            diamond(*polar(a,r-1),max(1,r//9),"gyj")
+        jewel(x,y,max(1,r//5))
+    elif kind=="rail":
+        for side in (0,1):
+            j = 1 if not side else Y-1
+            sign = 1 if not side else -1
+            for i in range(0,width,16):
+                line([(i,j),(i+12,j)],"g")
+                line([(i+6,j+sign),(i+12,j+sign)],"c")
+                if i%32==0:
+                    diamond(i+3,j+sign*2,2,"gyw")
+                line([(i,j+sign),(i+5,j+sign)],"y")
+                line([(i,j),(i,j+3*sign)],"g")
+        for i in range(5,width-2,16):
+            for k,c in [(0,"t"),(1,"a"),(2,"j")]:
+                line([(i-4+k,y-4),(i+k,y),(i-4+k,y+4)],c)
+            line([(i+3,y),(i+6,y)],"f")
+    elif kind in ("bolt","fork"):
+        # A continuous hot centre, broken streaks and pockets of open air.
+        if height<=5:
+            for i in range(width):
+                point(i,y,"w")
+                if i%12<8:
+                    point(i,y-1,"g")
+                if i%17<7:
+                    point(i,y+1,"a")
+        else:
+            shades = "fjat" if kind=="bolt" else "wygc"
+            for side in (-1,1):
+                for i in range(width):
+                    n = (i+frame*5+13*side)%41
+                    r = int(height*(.10+.09*max(0,1-abs(n-15)/10)))
+                    for j in range(r+1):
+                        point(i,y+side*j,shades[min(3,j*4//(r+1))])
+                for a,b,dy,drop in [(0,13,3,1),(19,25,6,-2),(34,60,4,-3),
+                                    (44,49,9,1),(64,80,5,2),(86,96,8,-2),
+                                    (103,128,4,2),(131,139,8,-3),(143,158,5,1)]:
+                    offset=side*frame*3+(7 if side>0 else 0)
+                    j=y+side*round((dy+3)*height/32)
+                    for k in range(a,b):
+                        t=(k-a)/(b-a)
+                        q=j+side*round(t*drop)
+                        point(k+offset,q,shades[1] if t<.58 else shades[2])
+                        if .24<t<.65 and b-a>10:
+                            point(k+offset,q+side,"g" if kind=="bolt" else "w")
+            if height>=15:
+                for i in range(9,width,37):
+                    cy=y+(-1 if i%2 else 1)*(height//3)
+                    diamond(i+frame*3,cy,2,"gyw")
+    elif kind in ("star","spark"):
+        if width<15:
+            line([(0,y),(X,y)],"j")
+            line([(x,0),(x,Y)],"j")
+            diamond(x,y,width//4,"jf")
+        else:
+            # Four tapering steps, plus the corners of a broken gold setting.
+            for sign in (-1,1):
+                for i in range(x):
+                    r=int(x*.42*(1-i/x)**3)
+                    for j in range(-r,r+1):
+                        shade="f" if abs(j)<max(1,r*.6) and i<x*.75 else ("j" if abs(j)<r else "a")
+                        point(x+i*sign,y+j,shade)
+                        point(x+j,y+i*sign,shade)
+            for angle in range(45,360,90):
+                ring(x*.58,"g",angle-14,angle+14)
+                diamond(*polar(angle,x*.6),max(1,x//8),"gyw")
+            diamond(x,y,max(1,x//6),"f")
+    else:
+        raise ValueError(kind)
+    return im
+
+
+
+def ramp(start, length, t="v.time"):
+    return f"Math.clamp(({t}-({start}))/({length}),0,1)"
+
+
+def gate(start, end, rise=.12, fall=.2):
+    return f"({ramp(start,rise)}*{ramp('v.time',fall,str(end))})"
+
+
+def beat(at, duration=.46):
+    return f"({gate(round(at-.055,3),round(at+duration,3),.055,round(duration*.65,3))})"
+
+
+def transition(art, src, tick):
+    """Draw seven approach poses on the same grid as the intact eighth pose."""
+    w,h=src.size
+    cx,cy=(w-1)/2,(h-1)/2
+    out=Image.new("RGBA",src.size)
+    pen=ImageDraw.Draw(out)
+    t=tick/8
+    def glint(x,y,r):
+        x,y=round(x),round(y)
+        for k,c in enumerate("gyw"):
+            a=r-k
+            if a>=0:
+                pen.polygon([(x-a,y),(x,y-a),(x+a,y),(x,y+a)],C[c])
+
+    if art=="lens":
+        n=6
+        radius=cx-1
+        end=radius*min(1,tick/5)
+        sweep=max(0,(tick-3)/5)
+        for i,j in ink_pixels(src):
+            x,y=i-cx,j-cy
+            r=math.hypot(x,y)
+            sector=(math.atan2(y,x)*n/math.tau+.5)%1-.5
+            if (r<radius*.75 and r<=end) or (r>=radius*.75 and abs(sector)<sweep*.5):
+                out.putpixel((i,j),src.getpixel((i,j)))
+        for i in range(n):
+            a=math.tau*i/n
+            if tick<=4 and (i%2==0 or tick>2):
+                glint(cx+end*math.cos(a),cy+end*math.sin(a),max(1,w//32))
+            if tick>=5:
+                for side in (-1,1):
+                    p=a+side*sweep*math.pi/n
+                    glint(cx+(radius-2)*math.cos(p),cy+(radius-2)*math.sin(p),1)
+    elif art=="rail":
+        # Whole sixteen-pixel chevrons land behind a pair of moving guide teeth.
+        count=w//16
+        for k in range(count):
+            stage=tick-k*7/count
+            if stage<=0:
+                continue
+            left=k*16
+            if stage>=1:
+                out.paste(src.crop((left,0,left+16,h)),(left,0))
+            else:
+                sign=1
+                for off,col in enumerate("tajfw"):
+                    x=left+8+sign*(off-2)
+                    pen.line([(x-sign*5,h//2-5),(x,h//2),(x-sign*5,h//2+5)],C[col])
+                for j in (3,h-4):
+                    glint(left+7,j,2)
+    elif art in ("bolt","fork"):
+        # The lance gains a spearhead. The cross lights from its intersection.
+        twin=w==128
+        for i,j in ink_pixels(src):
+            distance=abs(i-cx)*2 if twin else i
+            if distance<w*t-abs(j-cy)*.7:
+                out.putpixel((i,j),src.getpixel((i,j)))
+        for sign in ((-1,1) if twin else (1,)):
+            x=round(cx+sign*cx*t if twin else w*t)
+            glint(x,h//2,min(5,h//3))
+    else:
+        # Light the core before the rays reach their deployed length.
+        for i,j in ink_pixels(src):
+            if abs(i-cx)+abs(j-cy)<=max(1,(cx+cy)*t*.8):
+                out.putpixel((i,j),src.getpixel((i,j)))
+        if w>=12 and tick<5:
+            glint(cx,cy,min(3,tick))
+    return out
+
+
+def ink_pixels(src):
+    return ((i,j) for j in range(src.height) for i in range(src.width) if src.getpixel((i,j))[3])
+
+
+class Cast:
+    """One emitter with indexed roles. Each upright face has a mirrored back."""
+    def __init__(self, name, duration, setup="", slots_per_second=20):
+        self.rate=slots_per_second
+        self.name, self.duration, self.setup = name, duration, setup
+        self.layers, self.frames, self.tiles = [], [], []
+
+    def add(self, art, size, phase, *, x=0, y=.028, z=0, angle=0, roll=0,
+            flat=False, count=1, anim=0, frames=1, tilt=0, height=None, release_at=None):
+        slot = sum(n for n,_ in self.layers)
+        copies = 1 if flat else 2
+        # Bedrock sizes are half-extents. Never resize a texel during a cast.
+        height = size if height is None else height
+        tw = pixels(size)
+        th = pixels(height)
+        tile = len(self.tiles)
+        steps = 7
+        sprites = [draw(art,i,tw,th) for i in range(frames)]
+        self.tiles.append(Image.new("RGBA",(tw,th)))
+        self.tiles.extend(transition(art,sprites[0],tick) for tick in range(1,steps+1))
+        self.tiles.extend(sprites)
+        if release_at is not None:
+            # The back edge travels in the same direction as the leading edge.
+            # Each phase bank shares the original full frame and blank tile.
+            release=len(self.tiles)
+            self.tiles.append(self.tiles[tile])
+            for tick in range(1,steps+1):
+                tail=sprites[tick%frames].copy()
+                edge=round(tw*(1-tick/(steps+1)))
+                for j in range(th):
+                    cut=edge if art=="rail" else edge+round(abs(j-th/2)*.65)
+                    tail.paste((0,0,0,0),(0,j,min(tw,cut),j+1))
+                self.tiles.append(tail)
+            self.tiles.extend(sprites)
+            tile=f"v.time>={release_at}?{release}:{tile}"
+        self.frames.extend((art,i,tw,th) for i in range(frames))
+        index = f"Math.floor((v.slot-{slot})/{copies})"
+        normal = f"(v.heading+({angle}))"
+        if flat:
+            dx,dy,dz,rotation = 0,-1,0,f"({roll})-v.heading"
+        else:
+            dx,dy,dz = f"-v.sign*Math.sin({normal})",f"v.sign*({tilt})",f"v.sign*Math.cos({normal})"
+            rotation = f"v.sign*({roll})"
+        self.layers.append((count*copies,dict(
+            j=index, px=x, py=y, pz=z, nx=dx, ny=dy, nz=dz, rot=rotation,
+            phase=phase, base=tile, steps=steps, w=size, h=height,
+            frame=f"Math.floor(Math.clamp({anim},0,{frames-1}))" if frames>1 else 0,
+            tw=tw, th=th, flip=0 if flat else "v.sign<0")))
+
+    @property
+    def stride(self):
+        return max(h for _,_,_,h in self.frames) + 2*PAD
+
+    @property
+    def column(self):
+        return max(w for _,_,w,_ in self.frames) + 2*PAD
+
+    def texture(self):
+        im = Image.new("RGBA", (6*self.column,self.stride*((len(self.tiles)+2)//3)))
+        for i,tile in enumerate(self.tiles):
+            left = i%3*2*self.column
+            top = i//3*self.stride+PAD
+            im.paste(tile,(left+PAD,top))
+            im.paste(tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT),(left+self.column+PAD,top))
+        return im
+
+    def file(self):
+        # Three samples per role. End the stream before the held pose.
+        slots = sum(n for n,_ in self.layers)
+        def choose(key):
+            cursor, groups = 0, []
+            for n,fields in self.layers:
+                cursor += n
+                value = str(fields[key])
+                if groups and groups[-1][1] == value:
+                    groups.pop()
+                groups.append((cursor,value))
+            return "".join(f"v.slot<{limit}?({value}):" for limit,value in groups[:-1])+f"({groups[-1][1]})"
+        life=self.duration
+        update = (f"v.birth={life}-v.particle_lifetime;v.time=v.birth+v.particle_age;"
+                  f"v.slot=Math.clamp(Math.floor(v.birth*{self.rate}-0.001),0,{slots-1});"
+                  "v.heading=v.yaw??0;v.sign=Math.mod(v.slot,2)==0?1:-1;")
+        for key in self.layers[0][1]:
+            update += f"v.{key}={choose(key)};"
+            if key=="j":
+                update += self.setup
+        update += ("v.tile=v.base+(v.phase<=0.001?0:1+(v.phase<0.999&&v.steps>0?"
+                   "Math.floor(v.phase*v.steps):v.steps+v.frame));")
+        name=self.name
+        return {"format_version":"1.10.0","particle_effect":{
+            "description":{"identifier":"mcfx:"+name,"basic_render_parameters":{
+                "material":"particles_alpha","texture":"textures/particle/mcfx/"+name}},
+            "components":{
+                "minecraft:emitter_lifetime_once":{"active_time":round(slots/self.rate+.005,3)},
+                "minecraft:emitter_rate_steady":{"spawn_rate":self.rate*3,"max_particles":slots*3+1},
+                "minecraft:emitter_shape_point":{},
+                "minecraft:particle_lifetime_expression":{"max_lifetime":f"{life}-v.emitter_age"},
+                "minecraft:particle_initialization":{"per_update_expression":update},
+                "minecraft:particle_motion_parametric":{
+                    "relative_position":["v.px*Math.cos(v.heading)-v.pz*Math.sin(v.heading)",
+                                         "v.py","v.px*Math.sin(v.heading)+v.pz*Math.cos(v.heading)"],
+                    "rotation":"v.rot"},
+                "minecraft:particle_appearance_billboard":{
+                    "size":["v.w","v.h"], "facing_camera_mode":"direction_z",
+                    "direction":{"mode":"custom","custom_direction":["v.nx","v.ny","v.nz"]},
+                    "uv":{"texture_width":6*self.column,"texture_height":self.stride*((len(self.tiles)+2)//3),
+                          "uv":[f"{2*self.column}*Math.mod(v.tile,3)+{PAD}+v.flip*{self.column}",f"{self.stride}*Math.floor(v.tile/3)+{PAD}"],"uv_size":["v.tw","v.th"]}}
+            }}}
