@@ -103,9 +103,9 @@ def draw(kind, frame, width, height):
 ..bbbbbbbbbbbbc..c...
 ..............b..b...
 """)
-    elif kind in ("seal","lens","rose"):
+    elif kind in ("dial","seal","lens","rose"):
         r = (X-1)//2
-        n = dict(seal=8,lens=6,rose=8)[kind]
+        n = dict(dial=12,seal=8,lens=6,rose=8)[kind]
         for i in range(n):
             a = i*360//n
             gap = 6 if r<20 else 4
@@ -115,13 +115,34 @@ def draw(kind, frame, width, height):
                 ring(r-5,"j",a+gap+4,a+gap+9)
             if r>=22:
                 ring(r-2,"y",a+gap+2,a+360//n-gap-2)
-            radius = r*.25 if i%2==0 else r*.45
-            pts = [polar(a,radius),polar(a-13,r*.54),polar(a,r*.85),polar(a+13,r*.54)]
-            if r>10:
-                line(pts+[pts[0]],"a" if i%2 else "j",2 if r>27 else 1)
-                line([polar(a,r*.55),polar(a,r*.7)],"g",2)
-            diamond(*polar(a,r-1),max(1,r//9),"gyj")
-        jewel(x,y,max(1,r//5))
+            if kind=="dial":
+                line([polar(a,r-7),polar(a,r)],"y",2)
+                for delta in (10,20):
+                    line([polar(a+delta,r-5),polar(a+delta,r-4)],"g")
+                if i%3==0:
+                    jewel(*polar(a,r-3),4)
+            elif kind in ("rose","lens","seal"):
+                radius = r*.25 if i%2==0 else r*.45
+                pts = [polar(a,radius),polar(a-13,r*.54),polar(a,r*.85),polar(a+13,r*.54)]
+                if r>10:
+                    line(pts+[pts[0]],"a" if i%2 else "j",2 if r>27 else 1)
+                    line([polar(a,r*.55),polar(a,r*.7)],"g",2)
+                diamond(*polar(a,r-1),max(1,r//9),"gyj")
+            else:
+                line([polar(a,r-4),polar(a,r)],"j",2)
+        if kind=="dial":
+            ring(r-12,"t")
+            for i in range(4):
+                a=i*90
+                poly([polar(a,r-10),polar(a-13,r-20),polar(a,r-17),polar(a+13,r-20)],"y")
+            for angle,length in ((220,22),(335,30)):
+                poly([polar(angle-90,3),polar(angle,length),polar(angle+90,3)],"a")
+                line([(x,y),polar(angle,length)],"f",2)
+            for a in range(45,360,90):
+                jewel(*polar(a,29),3)
+            jewel(x,y,6)
+        else:
+            jewel(x,y,max(1,r//5))
     elif kind=="rail":
         for side in (0,1):
             j = 1 if not side else Y-1
@@ -179,6 +200,33 @@ def draw(kind, frame, width, height):
                 for i in range(9,width,37):
                     cy=y+(-1 if i%2 else 1)*(height//3)
                     diamond(i+frame*3,cy,2,"gyw")
+    elif kind=="blast":
+        # A flash breaks into overlapping, square-edged clouds and drifting flecks.
+        # Each lobe has its own ignition, hot rim, hollow centre and burnout.
+        for dx,dy,delay in ((0,0,0),(-5,2,1),(4,1,2),(2,-5,1),(-4,-3,0)):
+            age=frame-delay
+            if age<0 or age>=10:
+                continue
+            r=(1,2,4,4,4,4,4,3,3,2)[age]
+            cx=x+round(dx*min(1,age/4))
+            cy=y+round(dy*min(1,age/4))-max(0,age-5)//2
+            for j in range(-r,r+1):
+                for i in range(-r,r+1):
+                    dist=max(abs(i),abs(j),round(.7*(abs(i)+abs(j))))
+                    if dist>r or dist<age-2:
+                        continue
+                    if age>3 and (i//2*3+j//2*2+dx+age)%9<age-2:
+                        continue
+                    palette=("yww","ywf","wyf","ypw","gwy","ywp","pwy","ypp","ppp","ppp")[age]
+                    shade=0 if dist==r else (1 if i+j>0 else 2)
+                    point(cx+i,cy+j,palette[shade])
+        if frame>1:
+            for k in range(6):
+                i,j=polar(60*k+21,frame+1)
+                if frame+k%3<12:
+                    point(i,j,"y" if k%2 else "j")
+                    if frame<8:
+                        line([(i,j),polar(60*k+21,frame+4)],"w",2)
     elif kind in ("flame","flare"):
         burnout = frame-3 if kind=="flame" else 0
         frame %= 4
@@ -316,9 +364,9 @@ def transition(art, src, tick, radial=False):
             if a>=0:
                 pen.polygon([(x-a,y),(x,y-a),(x+a,y),(x,y+a)],C[c])
 
-    if art in ("seal","lens","rose"):
+    if art in ("dial","seal","lens","rose"):
         # Engrave the spokes outwards, then connect opposing arc segments.
-        n={"seal":8,"lens":6,"rose":8}[art]
+        n={"dial":12,"seal":8,"lens":6,"rose":8}[art]
         radius=cx-1
         end=radius*min(1,tick/5)
         sweep=max(0,(tick-3)/5)
@@ -417,7 +465,7 @@ class Cast:
         tw = pixels(size)
         th = pixels(height)
         tile = len(self.tiles)
-        steps = 0 if art in ("sabre","ink","ember") else 7
+        steps = 0 if art in ("sabre","ink","ember","blast") else 7
         sprites = [draw(art,i,tw,th) for i in range(frames)]
         self.tiles.append(Image.new("RGBA",(tw,th)))
         self.tiles.extend(transition(art,sprites[0],tick,radial) for tick in range(1,steps+1))
