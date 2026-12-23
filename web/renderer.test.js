@@ -187,3 +187,47 @@ test("style filters can overlap across recipe families without losing the primar
   }
   assert.equal(styles.snowstorm_leaves[0], styles.petals[0]);
 });
+
+test("per-update variables can resolve to the last particle at draw time, temps stay local", () => {
+  const scene = makeScene({
+    emitter_rate_steady: { spawn_rate: 30, max_particles: 2 },
+    particle_initialization: { per_update_expression: "v.width = v.particle_age;" },
+    particle_motion_parametric: { relative_position: ["v.width", 0, 0] },
+    particle_appearance_billboard: {
+      size: ["v.width", "t.width = v.particle_age;return t.width;"],
+      uv: { uv: ["t.width ?? 42", 0] },
+    },
+  });
+  scene.step();
+  scene.step();
+  const [older, newer] = scene.particles;
+  assert.deepEqual(older.size, [newer.age, older.age]);
+  assert.equal(older.position[0], older.age);
+  assert.equal(older.rect[0], 42);
+});
+
+test("size tuning scales only the result of a compiled billboard expression", () => {
+  const file = { particle_effect: { components: {
+    "minecraft:emitter_rate_instant": { num_particles: 1 },
+    "minecraft:particle_appearance_billboard": { size: ["t.w=2;return t.w + 1;", 1] },
+  } } };
+  const scene = new Scene(tune(file, { size: 2 }), {}, () => 0.3);
+  scene.step();
+  assert.deepEqual(scene.particles[0].size, [6, 2]);
+});
+
+test("only exactly vertical direction_z normals reverse their Y facing", () => {
+  for (const z of [0, 0.1, 0.7, 1.5]) {
+    for (const y of [1, -1]) {
+      const scene = makeScene({
+        emitter_rate_instant: { num_particles: 1 },
+        particle_appearance_billboard: {
+          size: [1, 1], facing_camera_mode: "direction_z",
+          direction: { mode: "custom", custom_direction: [0, y, z] },
+        },
+      });
+      scene.step();
+      assert.equal(facesViewer(scene.particles[0].normal, [1, 3, 1]), z === 0 ? y < 0 : y > 0);
+    }
+  }
+});

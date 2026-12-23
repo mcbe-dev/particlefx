@@ -61,7 +61,9 @@ node --test web/renderer.test.js
 python web/parity.py
 ```
 
-The tests cover renderer behavior and compare simulation values across Python and JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The full catalog has not been verified in game.
+Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
+
+The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The full catalog has not been verified in game.
 
 After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe into the library. Remove the identical draft after verifying the copy. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
 

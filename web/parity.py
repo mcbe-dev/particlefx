@@ -15,7 +15,7 @@ console.log(JSON.stringify(cases.map(({ particle, preview, steps }) => {
   const scene = new Engine.Scene(particle, preview, () => 0.4), seen = [];
   for (let i = 0; i < steps; i++) {
     scene.step();
-    seen.push(scene.particles.map((p) => [...p.position, ...p.size, p.rotation, ...p.rect, ...p.color]));
+    seen.push(scene.particles.map((p) => [...p.position, ...p.size, p.rotation, ...p.rect, ...p.color, ...(p.normal || [])]));
   }
   return seen;
 })));
@@ -40,11 +40,23 @@ class Fixed:
 
 
 def python_run(recipe):
-    scene, seen = Scene(recipe.particle, recipe.preview), []
+    # Use the authored expressions as the reference for the compiled browser JSON.
+    scene, seen = Scene(recipe.module.PARTICLE, recipe.preview), []
+    billboard = scene.get("particle_appearance_billboard")
+
+    def normal(particle):
+        direction = billboard.get("direction", {})
+        if billboard.get("facing_camera_mode") != "direction_z" or direction.get("mode") != "custom":
+            return []
+        x, y, z = scene.vector(direction["custom_direction"], particle.env)
+        if x == z == 0:
+            return [x, -y, z] if y else []
+        return [x, y, z]
+
     scene.rng = Fixed()
     for _ in range(STEPS):
         scene.step()
-        seen.append([[*p.position, *p.size, p.rotation, *p.rect, *p.color] for p in scene.particles])
+        seen.append([[*p.position, *p.size, p.rotation, *p.rect, *p.color, *normal(p)] for p in scene.particles])
     return seen
 
 

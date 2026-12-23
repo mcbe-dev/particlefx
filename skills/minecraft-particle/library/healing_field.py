@@ -103,7 +103,7 @@ PARTICLE = {
                 "facing_camera_mode": "direction_z",
                 "direction": {
                     "mode": "custom",
-                    "custom_direction": ["v.floor ? 0 : Math.cos(v.a)", "v.floor ? 1 : 0.46", "v.floor ? 0 : Math.sin(v.a)"],
+                    "custom_direction": ["v.floor ? 0 : Math.cos(v.a)", "v.floor ? -1 : 0.46", "v.floor ? 0 : Math.sin(v.a)"],
                 },
                 "uv": {
                     "texture_width": SIDE, "texture_height": SIDE * 12,

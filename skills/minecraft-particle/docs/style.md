@@ -86,6 +86,14 @@ Fast start with high drag gives a pop. Low gravity with growing drift gives a le
 - Start with a continuous stepped arc. Try a small pitch adjustment if it disappears edge-on. A chain of overlapping round sprites loses the pixel outline. Intersecting rim panels can draw bright straight cuts across the arc. Check the reverse view before adding more geometry. A fixed plane can still become edge-on.
 - For directed faces use `direction_z`, `direction.mode = "custom"` and a three-component `custom_direction`. Check the back face and mirror asymmetric art when reversing the basis. For arrows, compare each tip with its displacement on both the near and far halves of the path. For tracks, check toe direction, left/right alternation and the order of appearance.
 
+### Bedrock billboard expressions
+
+- Use simple ordered `v.name = expression;` statements in `particle_initialization.per_update_expression`. Keep inputs deterministic. Use the built-in particle random values for stable variation. Avoid state carried over from the previous update, fresh random calls and branches with side effects in values needed at draw time.
+- Bedrock can draw several particles using the last update's values. The recipe loader follows dependencies backward and emits a separate `t.*` calculation ending in `return` for each affected size, UV or direction component. A temporary is local to one expression. Keep host inputs such as `v.yaw ?? 0` distinct from assigned names. Inspect the exported JSON when testing a new formula.
+- On Windows Bedrock 1.26.71, a horizontal `direction_z` face visible from above uses `[0, -1, 0]`. Use the opposite sign for the underside. Keep geometric offsets and the facing sign independent. Tilted normals follow the ordinary facing rule. Check both sides, especially for floors, lids and rotating boxes.
+- Leave transparent rows between unrelated atlas tiles when a moving glint samples the edge of a solid tile. Include the padding in the texture height and UV stride and keep the sampled rectangle at its original size.
+- Check the first cast and a repeat. A steady emitter can give multiple particles the same birth time. For indexed geometry, inspect every face at the hold and allow multiple births per slot. Recheck the particle budget after increasing the rate.
+
 ### Draw at the final scale
 
 - Match the texel density across axes at full extension. Draw a tall ice slab or spike at its finished aspect ratio. Reveal rows or draw growth frames so the tip, bevel and highlights keep their thickness.

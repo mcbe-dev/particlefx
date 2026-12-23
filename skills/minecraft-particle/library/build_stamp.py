@@ -59,7 +59,7 @@ PARTICLE = {
             "minecraft:particle_appearance_billboard": {
                 "size": ["v.span", "v.wall ? 0.5 * v.h : v.span"],
                 "facing_camera_mode": "direction_z",
-                "direction": {"mode": "custom", "custom_direction": ["v.wall ? v.face * Math.cos(v.a) : 0", "v.wall ? 0 : 1", "v.wall ? v.face * Math.sin(v.a) : 0"]},
+                "direction": {"mode": "custom", "custom_direction": ["v.wall ? v.face * Math.cos(v.a) : 0", "v.wall ? 0 : -1", "v.wall ? v.face * Math.sin(v.a) : 0"]},
                 "uv": {
                     "texture_width": 24, "texture_height": 24 * COUNT,
                     "uv": [0, "24 * (v.wall ? 0 : 1 + v.i)"], "uv_size": [24, 24],

@@ -120,7 +120,8 @@ class Parser:
             value = self.ternary()
 
             def assign(env):
-                env.values[name] = value(env)
+                target = env.temps if name.startswith("temp.") else env.values
+                target[name] = value(env)
                 return 0.0
 
             return assign
@@ -237,9 +238,12 @@ class Env:
     """Variables visible to one expression. Lookups fall through to curves, then to the parent emitter."""
 
     def __init__(self, rng, parent=None, curves=None):
+        self.temps = {}
         self.rng, self.parent, self.curves, self.values = rng, parent, curves or {}, {}
 
     def __getitem__(self, name):
+        if name.startswith("temp."):
+            return self.temps[name]
         if name in self.values:
             return self.values[name]
         if name in self.curves:
@@ -260,5 +264,12 @@ def evaluate(value, env):
     if isinstance(value, dict):
         value = value["expression"]
     if value not in _cache:
-        _cache[value] = Parser(value).program()
-    return float(_cache[value](env))
+        _cache[value] = Parser(value).program(), bool(re.search(r"\b(?:t|temp)\.", value, re.I))
+    run, uses_temps = _cache[value]
+    if not uses_temps:
+        return float(run(env))
+    previous, env.temps = env.temps, {}
+    try:
+        return float(run(env))
+    finally:
+        env.temps = previous

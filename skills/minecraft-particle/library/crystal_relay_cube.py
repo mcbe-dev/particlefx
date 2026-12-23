@@ -43,7 +43,8 @@ def texture():
     frames.append(sprite(stand, PALETTE))
     lid = ["".join("lkgkn"[min(x, y, 15-x, 15-y, 4)] for x in range(16)) for y in range(16)]
     frames.append(sprite(lid, PALETTE))
-    return strip(frames, 16, 16)
+    # Two clear rows on each edge keep the stand out of the moving glints.
+    return strip([{(x, y + 2): c for (x, y), c in frame.items()} for frame in frames], 16, 20)
 
 
 # Alternate left and right. First five faces per pedestal, then all six per cube.
@@ -88,7 +89,7 @@ PARTICLE = {
         },
         "components": {
             "minecraft:emitter_lifetime_once": {"active_time": 2.91},
-            "minecraft:emitter_rate_steady": {"spawn_rate": 40, "max_particles": 118},
+            "minecraft:emitter_rate_steady": {"spawn_rate": 60, "max_particles": 175},
             "minecraft:emitter_shape_point": {},
             "minecraft:particle_lifetime_expression": {"max_lifetime": "4 - v.emitter_age"},
             "minecraft:particle_initialization": {"per_update_expression": UPDATE},
@@ -107,13 +108,13 @@ PARTICLE = {
                     "mode": "custom",
                     "custom_direction": [
                         "v.anchor ? v.nx : 0",
-                        "v.anchor ? v.ny : 0.68",
+                        "v.anchor ? -v.ny : 0.68",
                         "v.anchor ? v.nz : 2 * v.right - 1",
                     ],
                 },
                 "uv": {
-                    "texture_width": 16, "texture_height": 16 * COUNT,
-                    "uv": [0, "16 * v.tile"], "uv_size": [16, "v.base && !v.cap ? 5 : 16"],
+                    "texture_width": 16, "texture_height": 20 * COUNT,
+                    "uv": [0, "20 * v.tile + 2"], "uv_size": [16, "v.base && !v.cap ? 5 : 16"],
                 },
             },
         },

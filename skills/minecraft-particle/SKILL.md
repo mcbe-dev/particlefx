@@ -6,7 +6,7 @@ compatibility: Python 3.10 or newer with Pillow 9.1 or newer. Tested on Python 3
 
 # Minecraft particle
 
-A particle is one recipe file: `texture()` draws the sprite strip in code and `PARTICLE` is the Bedrock particle JSON. Everything in `library/` was approved by the user, so start from it. Recipes with a `REFERENCE` were also compared with that vanilla particle.
+A particle is one recipe file: `texture()` draws the sprite strip in code and `PARTICLE` is the source for the Bedrock particle JSON. Use `fx.py export` or the playground download to get the compiled file. Copying the source dict skips the [billboard compilation step](docs/style.md#bedrock-billboard-expressions). Everything in `library/` was approved by the user, so start from it. Recipes with a `REFERENCE` were also compared with that vanilla particle.
 
 Read `docs/style.md` before drawing or choosing numbers. It has the measured vanilla style and the JSON rules.
 
@@ -38,6 +38,8 @@ What to look for:
 | It pops out of existence | Choose a release that fits the material. See the review checklist |
 | Right color, but nobody could name it | The outline has to say it alone. Draw one large clear shape, then add small bits around it |
 | Copies pile up on each other | Spawn fewer, or raise `every` until one round ends as the next begins |
+| Only fragments appear in game, or several faces lie flat | Check the exported size, UV and direction expressions for reads of shared update variables. Compare the first cast with the next in Bedrock |
+| A floor or lid disappears from above | For a horizontal `direction_z` surface visible from above, use `[0, -1, 0]`. Keep the position offset separate |
 | It vanishes on one half of the preview | Add a darker or lighter step at the edge |
 
 ## Calibrate against vanilla
@@ -62,7 +64,7 @@ Mojang's files fall under the Minecraft EULA. Keep the checkout and `out/compare
 | docstring | One line shown by `fx.py list`: what it is and what it suits |
 | `TAGS` | Ordered list of styles, for example `["trail", "burst", "glow"]`. The first sets the shelf in All. Existing recipes also have a shared index in `tools/styles.json`. |
 | `texture()` | Returns the RGBA image, usually `strip(frames, width, height)` from `pixels.py` |
-| `PARTICLE` | The full particle JSON as a dict |
+| `PARTICLE` | The source particle dict. Keep particle update assignments simple so the exporter can compile each billboard expression independently |
 | `PREVIEW` | How a host triggers it: `every` seconds, `burst` emitters, `variables`, view `width` and `height` in blocks, `floor` for the emitter's height above the ground, `body: True` to stand a player at the emitter, and `front` for how many blocks before the body's center a hit lands in the playground's 3D view. The bottom fifth of `height` is ground |
 | `SECONDS` | Preview length. Two rounds of `every` show whether repeated spawns pile up |
 | `REFERENCE` | Vanilla identifier used by `compare.py` |

@@ -60,7 +60,7 @@ UPDATE = (
     "v.h = v.rows * 0.02;"
     "v.show = v.rows > 0 ? 1 : 0;"
     "v.nx = v.cap ? 0 : Math.cos(v.a);"
-    "v.ny = v.cap ? 1 : 0;"
+    "v.ny = v.cap ? -1 : 0;"
     "v.nz = v.cap ? 0 : Math.sin(v.a);"
     "v.tile = v.cap ? 3 : Math.mod(v.side + v.col, 3);"
 )

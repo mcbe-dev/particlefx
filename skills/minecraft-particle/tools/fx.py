@@ -9,6 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
+from billboard import compile_billboard
 from molang import MolangError
 from sim import SUPPORTED, TICK, Preview, Scene, crop, play
 
@@ -25,7 +26,7 @@ class Recipe:
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         self.path, self.name, self.module = path, path.stem, module
-        self.particle, self.texture = module.PARTICLE, module.texture()
+        self.particle, self.texture = compile_billboard(module.PARTICLE), module.texture()
         self.preview = Preview(**getattr(module, "PREVIEW", {}))
         self.tags = getattr(module, "TAGS", STYLES.get(self.name, []))
         if (not isinstance(self.tags, (tuple, list)) or

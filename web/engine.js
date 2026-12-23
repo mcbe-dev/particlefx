@@ -74,16 +74,26 @@ const Engine = (() => {
       const yes = ternary(), no = accept(":") ? ternary() : () => 0;
       return (env) => (condition(env) ? yes(env) : no(env));
     }
-    function statement() {
+    let finalReturn = false;
+    function statement(topLevel = false) {
       if (accept("return")) {
         const value = ternary();
+        // Compiled billboard scalars end in a return on every frame.
+        if (topLevel && (at === tokens.length || (at === tokens.length - 1 && tokens[at] === ";"))) {
+          finalReturn = true;
+          return value;
+        }
         return (env) => { throw new Leave(value(env)); };
       }
       if (tokens[at + 1] === "=") {
         const name = tokens[at];
         at += 2;
         const value = ternary();
-        return (env) => { env.values[name] = value(env); return 0; };
+        return (env) => {
+          const target = name.startsWith("temp.") ? env.temps : env.updateTarget || env.values;
+          target[name] = value(env);
+          return 0;
+        };
       }
       return ternary();
     }
@@ -91,7 +101,7 @@ const Engine = (() => {
       const parsed = [];
       while (at < tokens.length && tokens[at] !== end) {
         if (accept(";")) continue;
-        parsed.push(statement());
+        parsed.push(statement(end === undefined));
         if (at < tokens.length && tokens[at] !== end) take(";");
       }
       return (env) => parsed.reduce((_, run) => run(env), 0);
@@ -134,7 +144,7 @@ const Engine = (() => {
     return (env) => {
       try {
         const value = body(env);
-        return complex ? 0 : value;
+        return complex && !finalReturn ? 0 : value;
       } catch (error) {
         if (error instanceof Leave) return error.value;
         throw error;
@@ -146,15 +156,36 @@ const Engine = (() => {
   function evaluate(value, env) {
     if (typeof value !== "string" && typeof value !== "object") return +value;
     const source = typeof value === "object" ? value.expression : value;
-    if (!cache.has(source)) cache.set(source, parse(source));
+    if (!cache.has(source)) {
+      const run = parse(source);
+      cache.set(source, /\b(?:t|temp)\./i.test(source) ? (scope) => withTemps(run, scope) : run);
+    }
     return +cache.get(source)(env);
+  }
+
+  function withTemps(run, env) {
+    const previous = env.temps;
+    env.temps = {};
+    try { return run(env); }
+    finally { env.temps = previous; }
   }
 
   class Env {
     constructor(random, curves, parent) {
       Object.assign(this, { random, curves, parent, values: {} });
     }
+    update(expression) {
+      // Bedrock can expose the last particle's writes at billboard evaluation.
+      // Built-in age, lifetime and random values still belong to each particle.
+      this.updateTarget = this.parent.values;
+      try { evaluate(expression, this); }
+      finally { this.updateTarget = null; }
+    }
     get(name) {
+      if (name.startsWith("temp.")) {
+        if (this.temps && name in this.temps) return this.temps[name];
+        throw new Error(`${name} is not set`);
+      }
       if (name in this.values) return this.values[name];
       if (name in this.curves) return this.curves[name](this);
       if (this.parent) return this.parent.get(name);
@@ -269,7 +300,7 @@ const Engine = (() => {
       const lifetime = evaluate(this.part("particle_lifetime_expression").max_lifetime ?? 1, env);
       env.values["variable.particle_lifetime"] = lifetime;
       const setup = this.part("particle_initialization").per_update_expression;
-      if (setup) evaluate(setup, env);
+      if (setup) env.update(setup);
       const [position, heading] = this.place(env), speed = this.parts.particle_initial_speed ?? 0;
       let velocity;
       if (Array.isArray(speed)) velocity = this.vector(speed, env);
@@ -311,6 +342,7 @@ const Engine = (() => {
       }
       this.emitters = this.emitters.filter((emitter) => this.runEmitter(emitter, dt));
       this.particles = this.particles.filter((particle) => this.move(particle, dt));
+      for (const particle of this.particles) this.look(particle);
       this.time += dt;
     }
 
@@ -357,7 +389,7 @@ const Engine = (() => {
       env.values["variable.particle_age"] = particle.age;
       if (particle.age > particle.lifetime) return false;
       const update = this.part("particle_initialization").per_update_expression;
-      if (update) evaluate(update, env);
+      if (update) env.update(update);
       const expiration = this.part("particle_lifetime_expression").expiration_expression;
       if (expiration && evaluate(expiration, env)) return false;
       const dynamic = this.part("particle_motion_dynamic"), parametric = this.part("particle_motion_parametric");
@@ -375,7 +407,6 @@ const Engine = (() => {
         particle.rotation += particle.spin * dt;
       }
       if (!this.collide(particle, dt)) return false;
-      this.look(particle);
       return true;
     }
 
@@ -399,6 +430,8 @@ const Engine = (() => {
       particle.size = this.vector(billboard.size, env).map((axis) => Math.max(0, axis));
       if (billboard.facing_camera_mode === "direction_z" && billboard.direction?.mode === "custom") {
         const normal = this.vector(billboard.direction.custom_direction, env);
+        // Windows Bedrock reverses exactly axial Y normals, but not tilted faces.
+        if (normal[0] === 0 && normal[2] === 0) normal[1] *= -1;
         particle.normal = Math.hypot(...normal) > 0 ? normal : null;
       }
       if (book) {
@@ -440,7 +473,12 @@ const Engine = (() => {
     }
   }
 
-  const scaled = (value, by) => (by === 1 ? value : typeof value === "number" ? +(value * by).toFixed(4) : `(${value}) * ${by}`);
+  function scaled(value, by) {
+    if (by === 1) return value;
+    if (typeof value === "number") return +(value * by).toFixed(4);
+    if (value.includes(";")) return value.replace(/\breturn\s+([^;]+);/gi, `return ($1) * ${by};`);
+    return `(${value}) * ${by}`;
+  }
   const faster = (value, by) => (typeof value === "string" && by !== 1 ? value.replaceAll("variable.particle_age", `(variable.particle_age * ${by})`) : value);
 
   function tune(file, { size = 1, life = 1, speed = 1, amount = 1, spread = 1, lift = 0, tint = null }) {

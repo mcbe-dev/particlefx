@@ -103,7 +103,7 @@ PARTICLE = {
             "minecraft:particle_appearance_billboard": {
                 "size": [f"v.base ? v.span : {HALF_HEIGHT * BLADE_WIDTH / 32}", "v.base ? v.span : v.half"],
                 "facing_camera_mode": "direction_z",
-                "direction": {"mode": "custom", "custom_direction": ["v.base ? 0 : Math.cos(v.a)", "v.base ? 1 : 0", "v.base ? 0 : Math.sin(v.a)"]},
+                "direction": {"mode": "custom", "custom_direction": ["v.base ? 0 : Math.cos(v.a)", "v.base ? -1 : 0", "v.base ? 0 : Math.sin(v.a)"]},
                 "uv": {
                     "texture_width": 32, "texture_height": 32 * COUNT,
                     "uv": [0, "32 * (v.base ? (v.t < 1.6 ? 1 + Math.mod(Math.floor(v.t * 5), 2) : 3) : 0)"],
