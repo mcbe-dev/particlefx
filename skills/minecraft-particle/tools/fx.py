@@ -152,7 +152,49 @@ def fades(components):
     return any(isinstance(stop, list) and len(stop) == 4 and stop[3] != 1 for stop in values)
 
 
+def dependencies(recipe):
+    """Resolve local mcfx event targets in the same set or the approved library."""
+    found = {}
+
+    def targets(node):
+        if isinstance(node, dict):
+            if "particle_effect" in node:
+                yield node["particle_effect"]["effect"]
+            for value in node.values():
+                yield from targets(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from targets(value)
+
+    def visit(parent, stack):
+        for identifier in targets(parent.particle["particle_effect"].get("events", {})):
+            if not identifier.startswith("mcfx:"):
+                continue
+            if identifier in stack:
+                raise ValueError(f"cyclic particle event: {identifier}")
+            if identifier in found:
+                continue
+            name = identifier.split(":")[1]
+            if not name.isidentifier():
+                raise ValueError(f"invalid local recipe: {identifier}")
+            path = parent.path.with_name(name + ".py")
+            child = Recipe(path if path.exists() else name)
+            if child.particle["particle_effect"]["description"]["identifier"] != identifier:
+                raise ValueError(f"wrong event target: {identifier}")
+            found[identifier] = child
+            visit(child, stack | {identifier})
+
+    visit(recipe, {recipe.particle["particle_effect"]["description"]["identifier"]})
+    return list(found.values())
+
+
 def export(recipe, pack):
+    for child in dependencies(recipe):
+        write_effect(child, pack)
+    return write_effect(recipe, pack)
+
+
+def write_effect(recipe, pack):
     texture = Path(pack) / f"{recipe.material['texture']}.png"
     particle = Path(pack) / "particles" / f"{recipe.name}.json"
     for path in (texture, particle):

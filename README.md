@@ -2,7 +2,7 @@
 
 [Open the 3D playground](https://mcbe-dev.github.io/particlefx/) · [Browse the recipes](skills/minecraft-particle/library/) · [Make a particle](skills/minecraft-particle/SKILL.md)
 
-A library of 138 approved Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
+A library of 152 approved Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
 
 [![Gale Cut sweeping across the player in front, diagonal and overhead views](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
 
@@ -25,6 +25,7 @@ Choose a visual style or search for a name, identifier stem, description or tag.
 - Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
 - Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body and keeps a fixed eye position. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
 - Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
+- For linked effects, use **All effects → ZIP** and extract both directories into your resource pack. Trigger the parent once. Individual JSON and texture buttons save only the parent.
 - **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
 ## Use in Bedrock
@@ -48,6 +49,8 @@ Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` in
 Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particular facing, supply `variable.yaw` in degrees from the caller. Check each recipe for its origin and inputs. Effects such as `crit`, `soul` and `spell` use host variables for direction or color. The particle files provide visuals. The caller handles targeting, damage and other gameplay.
 
 ## Author and verify
+
+The web preview supports creation, timeline and expiration events on emitters and particles for local `mcfx:` children of type `emitter`. Use a sibling recipe named after the child identifier and set `INTERNAL = True` to hide it from the shelf. The CLI export includes dependencies. The offline Python preview does not run events. Bound emitters, manual particle events, collision events, sounds and randomized event branches are outside this preview's scope.
 
 Start with [the particle skill](skills/minecraft-particle/SKILL.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer.
 

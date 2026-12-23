@@ -56,9 +56,15 @@
 
   function sheetOf(entry, recolor) {
     const canvas = document.createElement("canvas"), context = canvas.getContext("2d", { willReadFrequently: true });
-    canvas.width = entry.image.width;
-    canvas.height = entry.image.height;
-    context.drawImage(entry.image, 0, 0);
+    const layers = [entry, ...(entry.children || [])], effects = new Map();
+    canvas.width = Math.max(...layers.map(({ image }) => image.width));
+    canvas.height = layers.reduce((sum, { image }) => sum + image.height, 0);
+    let offset = 0;
+    for (const layer of layers) {
+      context.drawImage(layer.image, 0, offset);
+      if (layer !== entry) effects.set(layer.particle.particle_effect.description.identifier, { file: layer.particle, offset });
+      offset += layer.image.height;
+    }
     if (recolor) {
       const pixels = context.getImageData(0, 0, canvas.width, canvas.height), { data } = pixels;
       for (let i = 0; i < data.length; i += 4) {
@@ -67,7 +73,7 @@
       }
       context.putImageData(pixels, 0, 0);
     }
-    return { canvas, tinted: new Map() };
+    return { canvas, effects, tinted: new Map() };
   }
   function paletteOf(entry) {
     const { canvas } = sheetOf(entry), { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height), found = new Map();
@@ -107,6 +113,10 @@
     return width > 0 && height > 0;
   }
   function film(paint, canvas, shown, sheet, file, options) {
+    if (sheet.effects.size) {
+      shown = { preview: shown.preview, particles: shown.sprites() };
+      file = sheet.displayFile;
+    }
     if (!paint) return draw(canvas, shown, sheet, file, options);
     paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], figure: options.body ? BODY : [] });
   }
@@ -171,11 +181,20 @@
     tuned.particle_effect.description.identifier = id;
     tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${short}`;
   }
+  function simulation(file, preview, sheet) {
+    if (sheet.effects.size) {
+      sheet.displayFile = structuredClone(file);
+      const uv = sheet.displayFile.particle_effect.components["minecraft:particle_appearance_billboard"].uv;
+      uv.texture_width = sheet.canvas.width;
+      uv.texture_height = sheet.canvas.height;
+    }
+    return new Engine.Scene(file, preview, Math.random, sheet.effects);
+  }
   function rebuild() {
     tuned = Engine.tune(item.particle, settings);
     name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
-    scene = playback(new Engine.Scene(tuned, { ...item.preview, every: settings.every }), look.pace)(0.5);
+    scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture), look.pace)(0.5);
   }
   function fresh() {
     usual = Object.fromEntries([...MOTION, ...SHADES].map(([key, , , , base]) => [key, base]));
@@ -201,7 +220,8 @@
   const fileActions = () => files("preview", [["savepng", "png"], ["savegif", "gif"]])
     + files("json", [["copyjson", "copy"], ["savejson", "save"]])
     + files("command", [["copycommand", "copy"]])
-    + files("texture", [["savetexture", "save"]]);
+    + files("texture", [["savetexture", "save"]])
+    + (item?.children ? '<div class="field"><span>All effects</span><button data-action="bundle">ZIP</button></div>' : "");
   function swatches() {
     return item.palette.map((code) => `<input type="color" data-color="${code}" value="${colors.get(code) || shade(code)}" aria-label="${code}">`).join("");
   }
@@ -466,6 +486,7 @@
 
   function openFiles(x, y) {
     const menu = $("canvas-files");
+    menu.innerHTML = '<button class="edit" type="button" data-action="edit"><span></span>edit</button>' + fileActions();
     menu.querySelector(".edit span").textContent = identifier;
     menu.hidden = false;
     menu.style.left = Math.max(8, Math.min(x, $("sheet").clientWidth - menu.offsetWidth - 8)) + "px";
@@ -476,7 +497,6 @@
 
   function bindFiles() {
     const menu = $("canvas-files"), canvas = $("view");
-    menu.innerHTML = '<button class="edit" type="button" data-action="edit"><span></span>edit</button>' + fileActions();
     menu.onclick = ({ target }) => {
       const button = target.closest("button");
       if (!button) return;
@@ -538,12 +558,56 @@
       if (!button.dataset.busy) button.textContent = t(format);
     }
   }
+  function layerImage(entry, offset) {
+    if (!item.children) return texture.canvas;
+    const canvas = document.createElement("canvas");
+    canvas.width = entry.image.width;
+    canvas.height = entry.image.height;
+    canvas.getContext("2d").drawImage(texture.canvas, 0, -offset);
+    return canvas;
+  }
+
+  // Store PNGs and JSON directly in a ZIP so local/offline viewers need no CDN.
+  function saveBundle() {
+    const encoder = new TextEncoder(), records = [], directory = [];
+    let cursor = 0;
+    const u16 = n => [n & 255, n >>> 8 & 255];
+    const u32 = n => [...u16(n), ...u16(n >>> 16)];
+    function add(path, bytes) {
+      const filename = encoder.encode(path);
+      let crc = -1;
+      for (const byte of bytes) {
+        crc ^= byte;
+        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+      }
+      const fields = [20, 0, 0, 8, 0, 0, 0, 0, 33, 0, ...u32(~crc),
+        ...u32(bytes.length), ...u32(bytes.length), ...u16(filename.length), 0, 0];
+      const header = new Uint8Array([80, 75, 3, 4, ...fields, ...filename]);
+      records.push(header, bytes);
+      directory.push(new Uint8Array([80, 75, 1, 2, 20, 0, ...fields,
+        ...Array(10).fill(0), ...u32(cursor), ...filename]));
+      cursor += header.length + bytes.length;
+    }
+    for (const layer of [item, ...item.children]) {
+      const file = layer === item ? tuned : layer.particle;
+      const { identifier, basic_render_parameters } = file.particle_effect.description;
+      const offset = texture.effects.get(identifier)?.offset || 0;
+      add("particles/" + identifier.replace(":", "/") + ".json", encoder.encode(JSON.stringify(file, null, 2)));
+      const png = layerImage(layer, offset).toDataURL().split(",")[1];
+      add(basic_render_parameters.texture + ".png", Uint8Array.from(atob(png), c => c.charCodeAt(0)));
+    }
+    const count = u16(directory.length), length = directory.reduce((size, block) => size + block.length, 0);
+    const end = new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, ...count, ...count, ...u32(length), ...u32(cursor), 0, 0]);
+    keep(new Blob([...records, ...directory, end], { type: "application/zip" }), "zip");
+  }
+
   const ACTIONS = {
     copyname: (button) => copy($("identifier").value, button),
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
     savejson: () => keep(new Blob([json()], { type: "application/json" }), "json"),
-    savetexture: () => save(texture.canvas.toDataURL(), "png"),
+    savetexture: () => save(layerImage(item, 0).toDataURL(), "png"),
+    bundle: () => saveBundle(),
     savepng: (button) => downloadView(button, "png"),
     savegif: (button) => downloadView(button, "gif"),
   };
@@ -792,7 +856,7 @@
     entry.thumbnail = { ...Stage.thumbnail(entry), scenery: "dusk", mode: "free" };
     entry.palette = paletteOf(entry);
     entry.sheet = sheetOf(entry);
-    entry.scene = playback(new Engine.Scene(entry.particle, entry.preview))(0.7);
+    entry.scene = playback(simulation(entry.particle, entry.preview, entry.sheet))(0.7);
     entry.card = document.createElement("button");
     entry.card.title = entry.tags.join(" · ");
     entry.card.type = "button";
@@ -812,7 +876,7 @@
         [entry.near, entry.drawn] = [isIntersecting, false];
       }
     }, { rootMargin: "100px" });
-    await Promise.all(PARTICLES.map((entry) => {
+    await Promise.all(PARTICLES.flatMap(entry => [entry, ...(entry.children || [])]).map((entry) => {
       entry.image = new Image();
       entry.image.src = entry.texture;
       return entry.image.decode();

@@ -11,7 +11,7 @@ WEB = Path(__file__).resolve().parent
 ROOT = WEB.parent
 sys.path.insert(0, str(ROOT / "skills" / "minecraft-particle" / "tools"))
 
-from fx import LIBRARY, Recipe
+from fx import LIBRARY, Recipe, dependencies
 
 
 def recipes():
@@ -35,13 +35,24 @@ def entry(recipe):
     }
 
 
+def catalog():
+    for recipe in recipes():
+        if getattr(recipe.module, "INTERNAL", False):
+            continue
+        item = entry(recipe)
+        children = dependencies(recipe)
+        if children:
+            item["children"] = [entry(child) for child in children]
+        yield item
+
+
 def build():
     parts = {
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
         "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
-        "/*DATA*/": json.dumps([entry(recipe) for recipe in recipes()], separators=(",", ":")).replace("</", "<\\/"),
+        "/*DATA*/": json.dumps(list(catalog()), separators=(",", ":")).replace("</", "<\\/"),
         "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
     }
     page = (WEB / "index.html").read_text(encoding="utf-8")

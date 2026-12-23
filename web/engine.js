@@ -213,8 +213,13 @@ const Engine = (() => {
   }
 
   class Scene {
-    constructor(file, preview, random = Math.random) {
+    constructor(file, preview, random = Math.random, effects = new Map()) {
       const effect = file.particle_effect;
+      this.events = effect.events || {};
+      this.effects = effects;
+      this.children = [];
+      this.origin = [0, 0, 0];
+      this.depth = 0;
       this.parts = Object.fromEntries(Object.entries(effect.components).map(([key, value]) => [key.replace("minecraft:", ""), value]));
       this.curves = Object.fromEntries(Object.entries(effect.curves || {}).map(([key, spec]) =>
         [`variable.${key.split(".").slice(1).join(".").toLowerCase()}`, curve(spec)]));
@@ -234,6 +239,7 @@ const Engine = (() => {
         return environments.get(env);
       }
       copy.emitters = this.emitters.map((e) => ({ ...e, env: clone(e.env) }));
+      copy.children = this.children.map((child) => child.fork());
       copy.particles = this.particles.map((p) => ({
         ...p, env: clone(p.env), position: p.position.slice(), velocity: p.velocity.slice(),
       }));
@@ -243,14 +249,65 @@ const Engine = (() => {
     vector(expressions, env) { return expressions.map((expression) => evaluate(expression, env)); }
     between(low, high) { return low + (high - low) * this.random(); }
 
-    startEmitter() {
+    // A new emitter inherits the event position, not the caller's MoLang variables.
+    fire(names, env, position = [0, 0, 0]) {
+      for (const name of Array.isArray(names) ? names : [names]) {
+        const node = this.events[name];
+        if (!node) continue;
+        const run = (action) => {
+          for (const part of action.sequence || []) run(part);
+          if (action.expression) evaluate(action.expression, env);
+          const spawn = action.particle_effect;
+          if (!spawn || spawn.type !== "emitter" || this.depth >= 8) return;
+          const entry = this.effects.get(spawn.effect);
+          if (!entry || this.children.length >= 512) return;
+          const child = new Scene(entry.file, { ...this.preview, burst: 1, every: 0, variables: {} }, this.random, this.effects);
+          child.origin = position.map((v, i) => v + this.origin[i]);
+          child.depth = this.depth + 1;
+          child.offset = entry.offset;
+          child.next = Infinity;
+          child.startEmitter(spawn.pre_effect_expression);
+          this.children.push(child);
+        };
+        run(node);
+      }
+    }
+
+    timeline(events, before, after, env, position) {
+      if (!events?.timeline) return;
+      for (const [time, names] of Object.entries(events.timeline)) {
+        if (+time > before + 1e-9 && +time <= after + 1e-9) this.fire(names, env, position);
+      }
+    }
+
+    // Flatten only at draw time. Keep simulation positions local and source UVs intact.
+    sprites(out = []) {
+      for (const p of this.particles) {
+        if (!this.depth) out.push(p);
+        else {
+          const rect = p.rect.slice();
+          rect[1] += this.offset || 0;
+          out.push({ ...p, rect, position: p.position.map((v, i) => v + this.origin[i]) });
+        }
+      }
+      for (const child of this.children) child.sprites(out);
+      return out;
+    }
+
+    startEmitter(pre) {
       const env = new Env(this.random, this.curves);
       for (let i = 1; i < 5; i++) env.values[`variable.emitter_random_${i}`] = this.random();
       env.values["variable.emitter_age"] = 0;
       for (const [name, value] of Object.entries(this.preview.variables || {})) env.values[`variable.${name}`] = evaluate(value, env);
+      if (pre) evaluate(pre, env);
       const creation = this.part("emitter_initialization").creation_expression;
       if (creation) evaluate(creation, env);
       this.emitters.push({ env, carried: 0 });
+      const events = this.parts.emitter_lifetime_events;
+      if (events) {
+        this.fire(events.creation_event, env);
+        this.timeline(events, -1, 0, env);
+      }
       this.emitInstant(env);
       if (this.parts.emitter_rate_manual) this.spawn(env);
     }
@@ -312,11 +369,17 @@ const Engine = (() => {
       const particle = { env, lifetime, position, velocity, age: 0, rotation: evaluate(spin.rotation ?? 0, env), spin: evaluate(spin.rotation_rate ?? 0, env) };
       this.look(particle);
       this.particles.push(particle);
+      const events = this.parts.particle_lifetime_events;
+      if (events) {
+        this.fire(events.creation_event, env, position);
+        this.timeline(events, -1, 0, env, position);
+      }
     }
 
     // Directed meshes assign faces by birth time. A slow browser frame can
     // otherwise collapse multiple faces into one, especially on first paint.
     get previewStep() {
+      if (this.parts.particle_lifetime_events || this.parts.emitter_lifetime_events) return 1 / 60;
       if (!this.parts.emitter_rate_steady) return TICK;
       return this.parts.particle_appearance_billboard?.facing_camera_mode === "direction_z" ? 1 / 60 : 0;
     }
@@ -336,12 +399,28 @@ const Engine = (() => {
 
     step(dt = TICK) {
       if (!(dt > 0) || !Number.isFinite(dt)) return;
+      if (this.children.length) this.children = this.children.filter((child) => {
+        child.step(dt);
+        return child.emitters.length || child.particles.length || child.children.length;
+      });
       while (this.time + 1e-9 >= this.next) {
         for (let i = 0; i < (this.preview.burst || 1); i++) this.startEmitter();
         this.next = this.preview.every ? this.next + this.preview.every : Infinity;
       }
-      this.emitters = this.emitters.filter((emitter) => this.runEmitter(emitter, dt));
-      this.particles = this.particles.filter((particle) => this.move(particle, dt));
+      this.emitters = this.emitters.filter((emitter) => {
+        const alive = this.runEmitter(emitter, dt);
+        if (!alive && this.parts.emitter_lifetime_events) this.fire(this.parts.emitter_lifetime_events.expiration_event, emitter.env);
+        return alive;
+      });
+      this.particles = this.particles.filter((particle) => {
+        const alive = this.move(particle, dt);
+        const events = this.parts.particle_lifetime_events;
+        if (events) {
+          this.timeline(events, particle.age - dt, Math.min(particle.age, particle.lifetime), particle.env, particle.position);
+          if (!alive) this.fire(events.expiration_event, particle.env, particle.position);
+        }
+        return alive;
+      });
       for (const particle of this.particles) this.look(particle);
       this.time += dt;
     }
@@ -353,7 +432,9 @@ const Engine = (() => {
       if (update) evaluate(update, env);
       let age = env.values["variable.emitter_age"];
       const life = this.part("emitter_lifetime_expression");
-      if (once && age > evaluate(once.active_time ?? 10, env)) return false;
+      const end = once ? evaluate(once.active_time ?? 10, env) : Infinity;
+      this.timeline(this.parts.emitter_lifetime_events, age - dt, Math.min(age, end), env);
+      if (age > end) return false;
       if (evaluate(life.expiration_expression ?? 0, env)) return false;
       if (looping) {
         const active = evaluate(looping.active_time ?? 10, env);

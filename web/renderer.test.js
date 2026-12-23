@@ -243,3 +243,55 @@ test("only exactly vertical direction_z normals reverse their Y facing", () => {
     }
   }
 });
+
+function eventScene(emitterEvents, particleEvents) {
+  const basic = {
+    "minecraft:emitter_lifetime_once": { active_time: 0.1 },
+    "minecraft:emitter_rate_instant": { num_particles: 1 },
+    "minecraft:particle_lifetime_expression": { max_lifetime: 0.2 },
+    "minecraft:particle_appearance_billboard": { size: [1, 1] },
+  };
+  const file = { particle_effect: {
+    events: { flash: { particle_effect: { type: "emitter", effect: "test:light", pre_effect_expression: "v.height=2;" } } },
+    components: { ...basic,
+      "minecraft:emitter_lifetime_events": emitterEvents,
+      "minecraft:particle_lifetime_events": particleEvents,
+      "minecraft:particle_motion_parametric": { relative_position: ["-math.sin(v.yaw)*3", 0, 0] },
+    },
+  } };
+  const light = { particle_effect: { components: { ...basic,
+    "minecraft:emitter_shape_point": { offset: ["v.yaw??0", "v.height", 0] },
+  } } };
+  return new Scene(file, { variables: { yaw: 90 } }, Math.random,
+    new Map([["test:light", { file: light, offset: 16 }]]));
+}
+
+test("particle timeline snapshots position, isolates variables and survives recording forks", () => {
+  const scene = eventScene({}, { timeline: { "0.05": "flash", "0.10": ["flash"] } });
+  scene.advance(0.08);
+  assert.equal(scene.children.length, 1);
+  const child = scene.sprites()[1];
+  assert.deepEqual(child.position, [-3, 2, 0]);
+  assert.equal(child.rect[1], 16);
+  assert.equal(scene.sprites()[1].rect[1], 16);
+  const copy = scene.fork();
+  copy.advance(0.06);
+  assert.equal(copy.children.length, 2);
+  assert.equal(scene.children.length, 1);
+  copy.advance(0.5);
+  assert.equal(copy.sprites().length, 0);
+  assert.equal(scene.sprites().length, 2);
+});
+
+test("emitter and particle creation, timeline and expiration events fire once", () => {
+  const events = { creation_event: "flash", timeline: { "0.04": "flash" }, expiration_event: "flash" };
+  const scene = eventScene(events, events);
+  scene.advance(0.02);
+  assert.equal(scene.children.length, 2);
+  scene.advance(0.11);
+  assert.equal(scene.children.length, 5);
+  scene.advance(0.10);
+  assert.equal(scene.children.filter(child => child.time === 0).length, 1);
+  scene.advance(0.5);
+  assert.equal(scene.children.length, 0);
+});
