@@ -44,6 +44,14 @@ def draw(kind, frame, width, height):
     def ring(r, color, start=0, end=360, weight=1):
         line([polar(a,r) for a in range(start,end+1)],color,weight)
 
+    def stamp(cx, cy, pattern):
+        rows = pattern.strip().splitlines()
+        left = cx - max(map(len, rows))//2
+        for j,row in enumerate(rows):
+            for i,k in enumerate(row):
+                if k != ".":
+                    point(left+i,cy+j-len(rows)//2,k)
+
     def jewel(cx,cy,r):
         # Facets meet off centre. A bronze seat casts a dark lower lip.
         if r < 3:
@@ -62,9 +70,42 @@ def draw(kind, frame, width, height):
         point(cx-1,cy-1,"f")
         point(cx,cy-r+1,"y")
 
-    if kind=="lens":
+    if kind=="page":
+        if width<10:
+            stamp(x,y,"""
+.yyyg.
+.wyygc
+.yccyg
+.yyyyg
+.wwyag
+..ggc.
+""")
+        else:
+            stamp(x,y,"""
+..cgggggggggggggc....
+.cywwwwwwwwwyyywgc...
+.cwwppppppppppygwgc..
+.gwpwwwwwwwwwyyggggc.
+.gwwbbbwccwccwwppbbb.
+.gwpbwbwwwwwwwwwwypb.
+.gwpbbbwbbbbwbbwwypb.
+.gwpwwwwwwwwwwwwwypb.
+.cwpccbwwwccccwccypb.
+..wpwwwwwwwwwwwwwypb.
+.gwpbbbwbbwwbbbwwypb.
+.gwpwwwwwwwwwwwwwypb.
+.gwpcwwccccwwcwwgypb.
+.gwpwwwwwwwwwwwgygbb.
+.gwpccwccwwwycgdajgb.
+.gwpwwwwwwwwygtjfjtb.
+.gwyyyyyyypypcgtatgb.
+.cggggggggggccbgcgb..
+..bbbbbbbbbbbbc..c...
+..............b..b...
+""")
+    elif kind in ("lens","rose"):
         r = (X-1)//2
-        n = 6
+        n = dict(lens=6,rose=8)[kind]
         for i in range(n):
             a = i*360//n
             gap = 6 if r<20 else 4
@@ -96,6 +137,16 @@ def draw(kind, frame, width, height):
             for k,c in [(0,"t"),(1,"a"),(2,"j")]:
                 line([(i-4+k,y-4),(i+k,y),(i-4+k,y+4)],c)
             line([(i+3,y),(i+6,y)],"f")
+    elif kind=="score":
+        if height>20:
+            for j in (-6,0,6):
+                line([(0,y+j),(X,y+j)],"g" if j else "a")
+        for i in range(6,width-4,16):
+            j=y+int(math.sin(i*.18)*height*.17)
+            line([(i+2,j),(i+2,j-6),(i+5,j-5)],"y",2)
+            box(i-3,j-1,i+2,j+1,"t")
+            box(i-2,j-2,i+1,j,"j")
+            line([(i-2,j-1),(i,j-1)],"f")
     elif kind in ("bolt","fork"):
         # A continuous hot centre, broken streaks and pockets of open air.
         if height<=5:
@@ -128,7 +179,26 @@ def draw(kind, frame, width, height):
                 for i in range(9,width,37):
                     cy=y+(-1 if i%2 else 1)*(height//3)
                     diamond(i+frame*3,cy,2,"gyw")
-    elif kind in ("star","spark"):
+    elif kind=="flare":
+        # Offset the tongues independently rather than stretching the whole flame.
+        for a,w,h,lean in [(2,18,30,-8),(17,18,54,7),(27,23,42,-5),
+                           (39,27,89,4),(57,15,59,10),(70,23,41,-6),(88,12,26,5)]:
+            ht=round(h*height/100)
+            start=a*width//100
+            span=max(3,w*width//100)
+            for j in range(ht):
+                u=j/ht
+                shift=round(lean*width/100*u+math.sin(7*u+frame*1.57+a)*u*width*.075)
+                cx=start+span//2+shift
+                r=round(span*.54*(1-u**1.48))
+                for i in range(-r,r+1):
+                    edge=(abs(i)/(r+1))*.47+u*.65
+                    point(cx+i,Y-j,"fjat"[min(3,int(edge*4))])
+            if a in (17,39,70):
+                diamond(cx+1,Y-ht-3,1,"aj")
+        for a,b in ((9,45),(35,70),(68,78),(85,58)):
+            point(a*X//100,Y-(b*Y//100)-frame,"j")
+    elif kind in ("star","seal_flash","spark"):
         if width<15:
             line([(0,y),(X,y)],"j")
             line([(x,0),(x,Y)],"j")
@@ -146,6 +216,25 @@ def draw(kind, frame, width, height):
                 ring(x*.58,"g",angle-14,angle+14)
                 diamond(*polar(angle,x*.6),max(1,x//8),"gyw")
             diamond(x,y,max(1,x//6),"f")
+    elif kind in ("sabre","ink"):
+        # As in gale_cut, the origin is the hand pivot, +texture Y is forward.
+        head = min(84,-86+frame*24)
+        tail = max(-86,-86+(frame-5)*20)
+        colors = "ffjjat" if kind=="sabre" else "wyjtsdn"
+        for j in range(height):
+            for i in range(width):
+                dx,dz=i-X/2,j-Y/2
+                angle=math.degrees(math.atan2(dx,dz))
+                if not tail<angle<head:
+                    continue
+                taper=min(1,(head-angle)/35,(angle-tail)/48)
+                depth=width*.441-math.hypot(dx,dz)
+                if 0<=depth<len(colors)*taper:
+                    point(i,j,colors[int(depth)])
+                elif 8<depth<8+2.4*taper and -68<angle<52:
+                    point(i,j,"y" if kind=="sabre" else "a")
+                elif -2.3<depth<-1 and int(angle+86)%37<20 and taper>.6:
+                    point(i,j,"j" if kind=="sabre" else "g")
     else:
         raise ValueError(kind)
     return im
@@ -164,7 +253,7 @@ def beat(at, duration=.46):
     return f"({gate(round(at-.055,3),round(at+duration,3),.055,round(duration*.65,3))})"
 
 
-def transition(art, src, tick):
+def transition(art, src, tick, radial=False):
     """Draw seven approach poses on the same grid as the intact eighth pose."""
     w,h=src.size
     cx,cy=(w-1)/2,(h-1)/2
@@ -178,8 +267,9 @@ def transition(art, src, tick):
             if a>=0:
                 pen.polygon([(x-a,y),(x,y-a),(x+a,y),(x,y+a)],C[c])
 
-    if art=="lens":
-        n=6
+    if art in ("lens","rose"):
+        # Engrave the spokes outwards, then connect opposing arc segments.
+        n={"lens":6,"rose":8}[art]
         radius=cx-1
         end=radius*min(1,tick/5)
         sweep=max(0,(tick-3)/5)
@@ -197,18 +287,19 @@ def transition(art, src, tick):
                 for side in (-1,1):
                     p=a+side*sweep*math.pi/n
                     glint(cx+(radius-2)*math.cos(p),cy+(radius-2)*math.sin(p),1)
-    elif art=="rail":
+    elif art in ("rail","score"):
         # Whole sixteen-pixel chevrons land behind a pair of moving guide teeth.
         count=w//16
         for k in range(count):
-            stage=tick-k*7/count
+            lag=k if art=="rail" else abs(k-count//2+.5)-.5
+            stage=tick-lag*(7 if art=="rail" else 14)/count
             if stage<=0:
                 continue
             left=k*16
             if stage>=1:
                 out.paste(src.crop((left,0,left+16,h)),(left,0))
             else:
-                sign=1
+                sign=-1 if art=="score" and k<count/2 else 1
                 for off,col in enumerate("tajfw"):
                     x=left+8+sign*(off-2)
                     pen.line([(x-sign*5,h//2-5),(x,h//2),(x-sign*5,h//2+5)],C[col])
@@ -216,7 +307,7 @@ def transition(art, src, tick):
                     glint(left+7,j,2)
     elif art in ("bolt","fork"):
         # The lance gains a spearhead. The cross lights from its intersection.
-        twin=w==128
+        twin=radial
         for i,j in ink_pixels(src):
             distance=abs(i-cx)*2 if twin else i
             if distance<w*t-abs(j-cy)*.7:
@@ -224,6 +315,29 @@ def transition(art, src, tick):
         for sign in ((-1,1) if twin else (1,)):
             x=round(cx+sign*cx*t if twin else w*t)
             glint(x,h//2,min(5,h//3))
+    elif art=="flare":
+        # Build each tongue or fracture separately, with a new cap on each pose.
+        for k in range(7):
+            l,r=round(w*k/7),round(w*(k+1)/7)
+            strip=src.crop((l,0,r,h))
+            bounds=strip.getbbox()
+            if not bounds:
+                continue
+            lift=round((h-bounds[1])*(1-t)**(1.8 if k==3 else 1.1+(k%3)*.25))
+            out.paste(strip,(l,lift))
+            if tick>=3:
+                glint((l+r)/2,max(1,bounds[1]+lift-3),1)
+    elif art in ("page","seal_flash"):
+        # Keep the approved paper animation and its torn diagonal.
+        def order(p):
+            i,j=p
+            chip=((i//2*13+j//2*7+i*j)%11-5)*.022
+            if art=="seal_flash":
+                return max(abs((i+.5)/w-.5),abs((j+.5)/h-.5))*2+chip
+            return .64*(1-(j+.5)/h)+.36*(i+.5)/w+chip
+        points=sorted(ink_pixels(src),key=order)
+        for p in points[:max(1,round(len(points)*t))]:
+            out.putpixel(p,src.getpixel(p))
     else:
         # Light the core before the rays reach their deployed length.
         for i,j in ink_pixels(src):
@@ -246,7 +360,7 @@ class Cast:
         self.layers, self.frames, self.tiles = [], [], []
 
     def add(self, art, size, phase, *, x=0, y=.028, z=0, angle=0, roll=0,
-            flat=False, count=1, anim=0, frames=1, tilt=0, height=None, release_at=None):
+            flat=False, count=1, anim=0, frames=1, tilt=0, height=None, release_at=None, radial=False):
         slot = sum(n for n,_ in self.layers)
         copies = 1 if flat else 2
         # Bedrock sizes are half-extents. Never resize a texel during a cast.
@@ -254,10 +368,10 @@ class Cast:
         tw = pixels(size)
         th = pixels(height)
         tile = len(self.tiles)
-        steps = 7
+        steps = 0 if art in ("sabre","ink") else 7
         sprites = [draw(art,i,tw,th) for i in range(frames)]
         self.tiles.append(Image.new("RGBA",(tw,th)))
-        self.tiles.extend(transition(art,sprites[0],tick) for tick in range(1,steps+1))
+        self.tiles.extend(transition(art,sprites[0],tick,radial) for tick in range(1,steps+1))
         self.tiles.extend(sprites)
         if release_at is not None:
             # The back edge travels in the same direction as the leading edge.
@@ -268,8 +382,10 @@ class Cast:
                 tail=sprites[tick%frames].copy()
                 edge=round(tw*(1-tick/(steps+1)))
                 for j in range(th):
-                    cut=edge if art=="rail" else edge+round(abs(j-th/2)*.65)
-                    tail.paste((0,0,0,0),(0,j,min(tw,cut),j+1))
+                    cut=edge if art in ("rail","score") else edge+round(abs(j-th/2)*.65)
+                    cut=min(tw,cut)
+                    left=(tw-cut)//2 if radial else 0
+                    tail.paste((0,0,0,0),(left,j,left+cut,j+1))
                 self.tiles.append(tail)
             self.tiles.extend(sprites)
             tile=f"v.time>={release_at}?{release}:{tile}"
