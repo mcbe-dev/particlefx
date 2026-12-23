@@ -2,7 +2,7 @@
 
 [Open the 3D playground](https://mcbe-dev.github.io/particlefx/) · [Browse the recipes](skills/minecraft-particle/library/) · [Make a particle](skills/minecraft-particle/SKILL.md)
 
-A library of 152 approved Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
+A library of 160 approved Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
 
 [![Gale Cut sweeping across the player in front, diagonal and overhead views](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
 
