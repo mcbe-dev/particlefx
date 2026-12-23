@@ -743,6 +743,29 @@
     handle();
   }
 
+  // One WebGL canvas for the entire shelf. Copy each frame before repainting
+  // it so the number of active WebGL contexts stays independent of list size.
+  const tileStage = document.createElement("canvas");
+  const paintTile = Stage.create(tileStage, false);
+  function drawTile(entry) {
+    const canvas = entry.card.firstChild;
+    if (!fit(canvas)) return false;
+    if (!paintTile) {
+      draw(canvas, entry.scene, entry.sheet, entry.particle, entry.thumbnail);
+      return true;
+    }
+    // Grid columns can differ by a pixel. Avoid reallocating the drawing
+    // buffer for each neighbour.
+    if (Math.abs(tileStage.width - canvas.width) > 1 || tileStage.height !== tileStage.width) {
+      tileStage.width = tileStage.height = canvas.width;
+    }
+    film(paintTile, tileStage, entry.scene, entry.sheet, entry.particle, entry.thumbnail);
+    const context = canvas.getContext("2d");
+    context.imageSmoothingEnabled = false;
+    context.drawImage(tileStage, 0, 0, canvas.width, canvas.height);
+    return true;
+  }
+
   function frame(now) {
     const passed = last ? Math.min(0.1, (now - last) / 1000) : 0;
     if (last && passed > 0 && passed < 0.1) {
@@ -761,12 +784,12 @@
     for (const entry of PARTICLES) {
       if (!entry.near) continue;
       if (!entry.scene.advance(calm ? 0 : passed) && entry.drawn) continue;
-      if (fit(entry.card.firstChild)) draw(entry.card.firstChild, entry.scene, entry.sheet, entry.particle, { zoom: entry.preview.body ? 1.1 : 1 });
-      entry.drawn = true;
+      entry.drawn = drawTile(entry);
     }
   }
 
   function shelve(entry, watcher) {
+    entry.thumbnail = { ...Stage.thumbnail(entry), scenery: "dusk", mode: "free" };
     entry.palette = paletteOf(entry);
     entry.sheet = sheetOf(entry);
     entry.scene = playback(new Engine.Scene(entry.particle, entry.preview))(0.7);

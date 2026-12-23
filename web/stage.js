@@ -72,7 +72,7 @@ const Stage = (() => {
     }
     return out;
   }
-  // Project the same local X/Y axes in the 3D stage and the front-view thumbnails.
+  // Use the same local X/Y axes in WebGL and the 2D fallback.
   function axes(normal, rotation) {
     const toward = unit(normal);
     const vertical = Math.abs(toward[1]) > 0.99999;
@@ -101,28 +101,40 @@ const Stage = (() => {
     return out;
   }
 
+  const diagonal = [35, 22];
+  // The detail view also uses a player for aim and scale. Only keep it on
+  // the shelf when the effect actually surrounds the body.
+  const enclosures = new Set(["glacier_lock", "lotus_refuge", "seraph_mantle", "storm_lock", "sunward"]);
+  // These sprites spin in place rather than orbiting the player.
+  const selfSpinning = new Set(["effect_darkness", "effect_wind_charged"]);
+  function thumbnail({ name, tags, preview }) {
+    const orbitsPlayer = tags.includes("orbit") && !selfSpinning.has(name);
+    const body = preview.body && (orbitsPlayer || enclosures.has(name));
+    return { yaw: diagonal[0], pitch: diagonal[1], body, zoom: body ? 1.1 : 1 };
+  }
+
   // WebGL viewports use a bottom-left origin.
   function views(width, height, { mode, layout, yaw, pitch }) {
     if (mode === "four") {
       const x = Math.floor(width / 2), y = Math.floor(height / 2);
       // WebGL starts at the bottom left. Only the upper-left panel hides the player.
       return [[0, y, x, height - y, 180, 0, true], [x, y, width - x, height - y, 0, 4],
-        [0, 0, x, y, 35, 22], [x, 0, width - x, y, 45, 64]];
+        [0, 0, x, y, ...diagonal], [x, 0, width - x, y, 45, 64]];
     }
     if (mode !== "three") return [[0, 0, width, height, yaw, pitch]];
     if (layout !== "split") {
       const third = Math.floor(width / 3);
-      return [[0, 0, third, height, 0, 4], [third, 0, width - third * 2, height, 35, 22],
+      return [[0, 0, third, height, 0, 4], [third, 0, width - third * 2, height, ...diagonal],
         [width - third, 0, third, height, 45, 64]];
     }
     const x = Math.floor(width / 2), y = Math.floor(height / 2);
-    return [[0, y, width, height - y, 0, 4], [0, 0, x, y, 35, 22], [x, 0, width - x, y, 45, 64]];
+    return [[0, y, width, height - y, 0, 4], [0, 0, x, y, ...diagonal], [x, 0, width - x, y, 45, 64]];
   }
 
   function create(canvas, smooth) {
     const gl = canvas.getContext("webgl", { alpha: false, antialias: smooth });
     if (!gl) return null;
-    let place, loaded;
+    let place, loaded, textures;
     function setup() {
       const program = gl.createProgram();
       for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
@@ -139,9 +151,7 @@ const Stage = (() => {
         gl.enableVertexAttribArray(slot);
         gl.vertexAttribPointer(slot, count, gl.FLOAT, false, STRIDE * 4, offset * 4);
       }
-      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      for (const key of ["TEXTURE_MIN_FILTER", "TEXTURE_MAG_FILTER"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.NEAREST);
-      for (const key of ["TEXTURE_WRAP_S", "TEXTURE_WRAP_T"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.CLAMP_TO_EDGE);
+      textures = new WeakMap();
       gl.enable(gl.DEPTH_TEST);
       place = Object.fromEntries(["lens", "kind"].map((name) => [name, gl.getUniformLocation(program, name)]));
       loaded = null;
@@ -160,7 +170,16 @@ const Stage = (() => {
       const effect = file.particle_effect, { material } = effect.description.basic_render_parameters;
       const { uv } = effect.components["minecraft:particle_appearance_billboard"], solid = material === "particles_alpha" || material === "particles_opaque";
       if (loaded !== sheet) {
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet.canvas);
+        // Share the renderer across cards without uploading every atlas every frame.
+        const cached = textures.get(sheet);
+        const texture = cached || gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, texture);
+        if (!cached) {
+          for (const key of ["TEXTURE_MIN_FILTER", "TEXTURE_MAG_FILTER"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.NEAREST);
+          for (const key of ["TEXTURE_WRAP_S", "TEXTURE_WRAP_T"]) gl.texParameteri(gl.TEXTURE_2D, gl[key], gl.CLAMP_TO_EDGE);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet.canvas);
+          textures.set(sheet, texture);
+        }
         loaded = sheet;
       }
       gl.depthMask(true);
@@ -189,7 +208,7 @@ const Stage = (() => {
     };
   }
 
-  return { axes, facesViewer, views, camera, sampleBounds, create };
+  return { axes, facesViewer, views, camera, sampleBounds, thumbnail, create };
 })();
 
 if (typeof module !== "undefined") module.exports = Stage;

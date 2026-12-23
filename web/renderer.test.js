@@ -1,7 +1,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { Scene, tune } = require("./engine.js");
-const { axes, facesViewer, views, camera, sampleBounds } = require("./stage.js");
+const { axes, facesViewer, views, camera, thumbnail, sampleBounds } = require("./stage.js");
 
 function makeScene(parts) {
   const components = Object.fromEntries(Object.entries(parts).map(([key, value]) => [`minecraft:${key}`, value]));
@@ -80,6 +80,18 @@ test("a tilted link keeps its plane and size when rolled", () => {
       assert.ok(Math.abs(dot(right, up)) < 1e-9);
     }
   }
+});
+
+test("shelf uses the diagonal camera and only models body-wrapping effects", () => {
+  const options = (name, tags, body = true) => thumbnail({ name, tags, preview: { body } });
+  const rings = options("effect_levitation_rings", ["magic", "orbit"]);
+  assert.deepEqual([rings.yaw, rings.pitch], views(400, 400, { mode: "four" })[2].slice(4));
+  assert.equal(rings.body, true);
+  assert.equal(options("storm_lock", ["structure", "glow"]).body, true);
+  assert.equal(options("hammer_quake", ["burst", "structure"]).body, false);
+  assert.equal(options("effect_darkness", ["magic", "orbit"]).body, false);
+  assert.equal(options("gale_cut", ["trail", "glow"]).body, false);
+  assert.equal(options("whirlwind", ["orbit"], false).body, false);
 });
 
 test("three cameras share the frame without gaps on wide and narrow canvases", () => {
