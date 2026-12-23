@@ -465,8 +465,9 @@ class Cast:
         tw = pixels(size)
         th = pixels(height)
         tile = len(self.tiles)
-        steps = 0 if art in ("sabre","ink","ember","blast") else 7
-        sprites = [draw(art,i,tw,th) for i in range(frames)]
+        # Recipe-local flipbooks include their own entrance and release frames.
+        steps = 0 if callable(art) or art in ("sabre","ink","ember","blast") else 7
+        sprites = [art(i,tw,th) if callable(art) else draw(art,i,tw,th) for i in range(frames)]
         self.tiles.append(Image.new("RGBA",(tw,th)))
         self.tiles.extend(transition(art,sprites[0],tick,radial) for tick in range(1,steps+1))
         self.tiles.extend(sprites)
