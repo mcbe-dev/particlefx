@@ -423,7 +423,7 @@ test("linked preview timing leaves the chosen repeat independent of the default 
   assert.equal(preview.every, 0.6);
 });
 
-test("grapple keeps whole links, latches on an intervening entity and returns", () => {
+test("grapple feeds links from the source, latches on an intervening entity and returns", () => {
   const code = Rig.script("grapple", "mcfx:grapple").replace(/^import .*;/, "").replace(/export \{.*\};/, "");
   let tick;
   const system = { runInterval(fn) { tick = fn; }, clearRun() { tick = null; } };
@@ -439,18 +439,43 @@ test("grapple keeps whole links, latches on an intervening entity and returns", 
   };
   const source = { id: "s", dimension, isValid: true, getHeadLocation: () => point(0) };
   const hit = { id: "h", dimension, isValid: true, location: point(0.6) };
-  assert.equal(fitChain(dimension, point(0), point(9.2)), 12);
-  assert.deepEqual(strips.map(s => s[2]["variable.copies"]), [8, 8, 4, 4]);
-  assert.equal(strips[0][0], "mcfx:grapple");
-  assert.equal(strips[0][2]["variable.width"] + strips[2][2]["variable.width"], 9.2);
-  assert.equal(fitChain(dimension, point(0), point(1.14), 1), 1);
+  // Across both link and atlas boundaries, each strip begins at a fixed
+  // distance behind the tip. Only the edge buried in the source can move.
+  for (const length of [0.2, 0.74, 0.76, 5.99, 6, 6.01, 9.2, 6.2, 1.14]) {
+    strips.length = 0;
+    const count = fitChain(dimension, point(0), point(length), 1);
+    assert.equal(count, Math.ceil(length / 0.75));
+    let cursor = length;
+    for (let i = 0; i < strips.length; i += 2) {
+      const [id, at, vars] = strips[i], back = strips[i + 1][2];
+      assert.equal(id, "mcfx:grapple");
+      const width = vars["variable.width"];
+      assert.ok(Math.abs(at.x + width / 2 - cursor) < 1e-8);
+      assert.equal(vars["variable.height"], 7 / 16);
+      assert.equal(width * 16, 12 * vars["variable.copies"] - vars["variable.trim"]);
+      assert.equal(back["variable.trim"], vars["variable.trim"]);
+      assert.equal(back["variable.back"], 1);
+      if (i + 2 < strips.length) assert.equal(width, 6);
+      cursor -= width;
+    }
+    assert.ok(cursor <= 1e-8 && cursor > -1 / 16 - 1e-8);
+  }
+  const free = { ...source, dimension: { ...dimension, getEntitiesFromRay: () => [] } };
+  const flight = [];
+  grapple(free, point(5.2), { onStep: step => flight.push(step) });
+  for (let i = 0; tick && i < 80; i++) tick();
+  assert.equal(flight[0].tip.x, 0.26);
+  assert.equal(flight[19].state, "hold");
+  assert.equal(flight[37].state, "return");
+  assert.ok(Math.abs(flight[38].tip.x - 5) < 1e-9);
+  assert.equal(flight.at(-1).state, "done");
   grapple(source, point(5), { hold: 2, onStep: step => steps.push(step) });
   tick(); tick(); tick();
   assert.equal(steps.at(-1).state, "hold");
-  assert.equal(steps.at(-1).tip.x, 0.5);
+  assert.equal(steps.at(-1).tip.x, 0.62);
   hit.location = point(1.1);
   tick();
-  assert.equal(steps.at(-1).tip.x, 1);
+  assert.ok(Math.abs(steps.at(-1).tip.x - 1.12) < 1e-9);
   for (let i = 0; tick && i < 10; i++) tick();
   assert.equal(steps.at(-1).state, "done");
   assert.equal(tick, null);

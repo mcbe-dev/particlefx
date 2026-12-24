@@ -9,7 +9,7 @@ const Rig = (() => {
     path: "Snapshot Aim", relay: "Endpoint Relay", ground: "Ground Path", lane: "Range Crop",
   };
   const notes = {
-    grapple: "Fits whole links to the span. The preview latches onto the marker. In game the first entity or block stops the chain before it retracts.",
+    grapple: "Feeds fixed-size links from the source with the leading link locked to the tip. The preview latches onto the marker. In game the first entity or block stops the chain before it retracts.",
     snapshot: "Locks the destination on release and follows an arc.",
     pursuit: "Turns toward the current target every game tick at 6 blocks per second.",
     tether: "Samples both ends every two ticks and joins eight-block strips.",
@@ -133,24 +133,25 @@ const Rig = (() => {
     const diff = (b, a) => ({ x: b.x - a.x, y: b.y - a.y, z: b.z - a.z });
     const norm = (v) => Math.hypot(v.x, v.y, v.z);
 
-    // Integer UV repeats; only the world-space pitch changes. Keep the last link whole.
-    function layout(a, b, previous, emit, life = 0.065) {
+    // Build backwards from the tip. Round outward into the source by less than
+    // one texel so a change in range never stretches or rephases visible links.
+    function layout(a, b, emit, life = 0.065) {
       const { x, y, z } = diff(b, a),
         h = Math.hypot(x, z),
         length = Math.hypot(h, y);
       if (length < 0.03 || length > 48 || !Number.isFinite(length)) return 0;
-      const exact = length / 0.75;
-      const count = previous > 0 && Math.abs(previous - exact) < 0.58 ? previous : Math.max(1, Math.round(exact));
-      const pitch = length / count,
-        slope = (Math.atan2(y, h) * 180) / Math.PI;
-      for (let k = 0; k < count; k += 8) {
-        const n = Math.min(count - k, 8),
-          at = point(a, b, (k + n / 2) / count);
+      const pixels = Math.ceil(length * 16 - 1e-9);
+      const slope = (Math.atan2(y, h) * 180) / Math.PI;
+      for (let offset = 0; offset < pixels; offset += 96) {
+        const span = Math.min(96, pixels - offset);
+        const copies = Math.ceil(span / 12);
+        const at = point(b, a, (offset + span / 2) / (16 * length));
         for (const side of [1, -1]) {
           const params = {
-            width: n * pitch,
-            height: Math.min(0.4375, (pitch * 7) / 12),
-            copies: n,
+            width: span / 16,
+            height: 7 / 16,
+            copies,
+            trim: copies * 12 - span,
             seconds: life,
             roll: side * slope,
             nx: h ? (-side * z) / h : 0,
@@ -160,14 +161,14 @@ const Rig = (() => {
           emit(at, params);
         }
       }
-      return count;
+      return Math.ceil(pixels / 12);
     }
 
-    function fitChain(dimension, a, b, previous = 0, life = 0.065) {
+    // Keep the old fourth argument for callers that pass a custom lifetime.
+    function fitChain(dimension, a, b, _previous = 0, life = 0.065) {
       return layout(
         a,
         b,
-        previous,
         (at, params) => {
           const vars = new MolangVariableMap();
           for (const [key, v] of Object.entries(params)) vars.setFloat("variable." + key, v);
@@ -182,7 +183,8 @@ const Rig = (() => {
       source,
       target,
       {
-        speed = 4,
+        speed = 5.2,
+        returnSpeed = 4,
         hold = 18,
         range = 12,
         followHit = true,
@@ -190,7 +192,7 @@ const Rig = (() => {
         onStep = () => {},
       } = {},
     ) {
-      if (!(speed > 0 && range > 0 && range <= 32 && hold >= 0)) throw Error("Invalid flight settings");
+      if (!(speed > 0 && returnSpeed > 0 && range > 0 && range <= 32 && hold >= 0)) throw Error("Invalid flight settings");
       const D = source.dimension;
       let tip = getStart(source),
         state = "out",
@@ -205,7 +207,7 @@ const Rig = (() => {
           return;
         }
         const a = getStart(source);
-        const move = speed / 20;
+        const move = (state === "return" ? returnSpeed : speed) / 20;
         if (state === "out") {
           const goal = target.getHeadLocation
             ? target.isValid && target.dimension.id === D.id
@@ -246,7 +248,7 @@ const Rig = (() => {
             hit = first.entity;
             offset = diff(tip, hit.location);
             state = "hold";
-          } else if (wall || dist <= move || norm(diff(tip, a)) >= range - 0.001) state = "hold";
+          } else if (wall || dist <= move + 1e-9 || norm(diff(tip, a)) >= range - 0.001) state = "hold";
         } else if (state === "hold") {
           if (hit && followHit) {
             if (hit.isValid && hit.dimension.id === D.id) {
@@ -257,7 +259,7 @@ const Rig = (() => {
           if (++wait >= hold || norm(diff(tip, a)) > range + 1) state = "return";
         } else {
           const distance = norm(diff(a, tip));
-          if (distance <= move) {
+          if (distance <= move + 1e-9) {
             stop();
             onStep({ state: "done", elapsed, a, tip: a, count: 0, hit: !!hit });
             return;
@@ -415,11 +417,13 @@ export function cast(source, target) {
         };
         if (this.kind === "grapple") {
           // Synthetic endpoints have no collision world. Finish the cast even on fast paths.
-          const t = (frame + 3) / 60, flight = this.span / 4, hold = 0.9;
-          const progress = Math.max(0, Math.min(1, t / flight, (2 * flight + hold - t) / flight));
+          const tick = frame / 3 + 1, arrival = Math.ceil(this.span * 20 / 5.2);
+          const distance = tick <= arrival ? tick * 5.2 / 20
+            : this.span - Math.max(0, tick - arrival - 18) * 4 / 20;
+          const progress = Math.max(0, Math.min(1, distance / this.span));
           const vector = ([x, y, z]) => ({ x, y, z });
           const tip = a.map((v, i) => v + (b[i] - v) * progress);
-          this.links = chain.layout(vector(a), vector(tip), frame ? this.links : 0,
+          chain.layout(vector(a), vector(tip),
             ({ x, y, z }, vars) => emit([x, y, z], vars));
         } else {
           this.pos = drive(this.kind, frame === 0 ? a : this.pos || a, b, emit, frame / 3);

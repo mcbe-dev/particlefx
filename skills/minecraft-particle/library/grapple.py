@@ -53,11 +53,11 @@ PARTICLE = {
                     "texture_width": 96,
                     "texture_height": 18,
                     "uv": [
-                        "v.back*(96-12*v.copies)",
+                        "v.back*(96-12*v.copies)+(1-v.back)*(v.trim??0)",
                         "1+9*v.back"
                     ],
                     "uv_size": [
-                        "12*v.copies",
+                        "12*v.copies-(v.trim??0)",
                         7
                     ]
                 }

@@ -30,6 +30,26 @@ The existing library has 169 recipes including the internal Verdant Return layer
 
 The three drafts use **Snapshot Aim** (target_cast), **Live Pursuit** (target_seek) and **Live Tether** (electrode_link). The latter two update every tick and every two ticks respectively. **Pixel Tiling** identifies repeating discharges. **Range Crop** and **Radial Crop** keep unique illustration details within the source texture.
 
+## Choosing how a link changes length
+
+Choose which detail must stay fixed as the distance changes. The same two moving points can call for different treatments.
+
+| What the viewer sees | Technique | What stays fixed |
+|---|---|---|
+| A discharge appears across the entire gap at once, with a distinct contact shape at each electrode | **Adaptive Tiling** | Both contact shapes and every complete repeat between them |
+| A chain shoots out, catches and reels back in | **Tip-anchored feed** (`mcfx:grapple`) | The leading link and the spacing of all visible links |
+| An uninterrupted bolt can end at any pixel | **Pixel Tiling** (current `mcfx:coil_arc`) | Pixel density along the strip |
+
+### Adaptive Tiling
+
+Use this for an instantaneous coil discharge when clipping would cut off a terminal or leave half a loop. Reserve the two end caps at their authored sizes. For the remaining length `L` and natural repeat width `p`, choose `n = max(1, round(L / p))` and draw each whole repeat at width `L / n`. Scale only along the connection. Keep the thickness and end caps unchanged. For example, five 12-pixel repeats fill a four-block interior at 12.8 pixels each. If the gap cannot fit both caps, use a short contact sprite. For moving endpoints, keep the previous count near a rounding boundary to prevent flicker.
+
+### Tip-anchored feed
+
+During launch and recovery, changing the repeat count and redistributing the width makes links appear in the middle. Measure backward from the moving tip at a fixed pitch and crop only where the chain enters the source. Keep this rule through the hold so the pattern stays aligned when the target moves.
+
+Check both cases with **2 points → Pulse**. On a discharge, watch both contacts as the gap changes. On a chain, follow one link from the tip through launch and recovery. Its distance from the tip should stay constant.
+
 ## Integration
 
 1. In **Files**, download the JSON and texture into the resource pack. Follow the texture path in the JSON.
@@ -48,8 +68,8 @@ The return value cancels scheduled updates. The coil module includes no target s
 
 ### Adaptive Chain · mcfx:grapple
 
-Import `cast` from `./grapple.js` and call `cast(source, target, { speed: 4, hold: 18, range: 12 })`. These defaults use blocks per second, ticks and blocks respectively. The target can be an entity or a world position. The tip stops at the first intercepted entity or block, follows a hit entity during the hold and then retracts. The module applies no damage or pulling force. To draw only a continuous chain, pass the previous return value back to `fitChain(dimension, start, end, previousCount)` each tick.
+Import `cast` from `./grapple.js` and call `cast(source, target, { speed: 5.2, returnSpeed: 4, hold: 18, range: 12 })`. The chain launches at 5.2 blocks per second, holds for 18 ticks and retracts at 4 blocks per second. Its default range is 12 blocks. The target can be an entity or a world position. The tip stops at the first intercepted entity or block, follows a hit entity during the hold and then retracts. The module applies no damage or pulling force. To draw only a continuous chain, call `fitChain(dimension, start, end)` each tick.
 
-Both drivers fit complete 12-pixel motifs to the distance, keeping the last count near rounding boundaries to reduce flicker. The viewer simulates a successful latch over the nominal distance. Only the server script tests obstacles and actual travel distance.
+The leading link stays locked to the tip. Each link spans 12 pixels at 16 pixels per block. Only the source end is cropped, rounding into the emitter by less than one pixel. Update the script and particle JSON together so both faces use the same crop. The viewer simulates a successful latch over the nominal distance. Only the server script tests obstacles and actual travel distance.
 
 For a new recipe, declare a supported `TECHNIQUE` key in the Python module and consume the variables emitted by the corresponding driver in [rig.js](../web/rig.js). Use null-coalescing defaults to preserve command playback on optional variants. The viewer and downloaded module share the same driver. View-only markers and preset values are excluded from resource pack exports.
