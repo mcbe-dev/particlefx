@@ -484,3 +484,14 @@ test("grapple feeds links from the source, latches on an intervening entity and 
   assert.equal(steps.at(-1).state, "done");
   assert.equal(tick, null);
 });
+
+test("offset volley sends opposite hands along the live bearing and height", () => {
+  const calls = [], start = [1, 2, 3];
+  Rig.drive("converge", start, [1, 5, 8], (at, vars) => calls.push({ at, vars }), 10);
+  assert.deepEqual(calls.filter(c => c.vars.role === 0).map(c => c.vars.side), [-1, 1]);
+  for (const { at, vars } of calls) {
+    assert.deepEqual(at, start);
+    assert.deepEqual([vars.bearing, vars.distance, vars.dy, vars.clock], [90, 5, 3, 0.5]);
+  }
+  Rig.drive("converge", start, [1, 5, 8], () => assert.fail("emitted after expiry"), 32);
+});

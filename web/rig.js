@@ -5,7 +5,7 @@ const Rig = (() => {
   const models = ["none", "player", "one", "two"];
   const labels = {
     grapple: "Adaptive Chain", snapshot: "Snapshot Aim", pursuit: "Live Pursuit", tether: "Live Tether", coil: "Tiled Discharge",
-    siphon: "Live Transfer", chain: "Tiled Chain", cross: "Radial Crop", fault: "Range Crop", tracks: "Step Spacing",
+    siphon: "Live Transfer", chain: "Tiled Chain", converge: "Offset Volley", cross: "Radial Crop", fault: "Range Crop", tracks: "Step Spacing",
     path: "Snapshot Aim", relay: "Endpoint Relay", ground: "Ground Path", lane: "Range Crop",
   };
   const notes = {
@@ -16,6 +16,7 @@ const Rig = (() => {
     coil: "Follows both terminals every two ticks during a double snap.",
     siphon: "Resamples the stream and receiving heart every two ticks.",
     chain: "Repeats each lightning leg across a three-node bend at the sampled height.",
+    converge: "Launches from both sides of the source and converges on the moving target.",
     cross: "Clips both axes evenly around the midpoint, up to eight blocks across.",
     fault: "Clips the ground crack to 4.25 blocks and moves the three vents with it.",
     tracks: "Adds alternating paw prints at roughly 0.43-block intervals.",
@@ -93,6 +94,11 @@ const Rig = (() => {
       for (let offset = 0; offset < leg - 1e-6; offset += 2) {
         const segment = Math.min(2, leg - offset);
         emit(center, { linked: 1, distance: h, heading: bearing, segment, mid: offset + segment / 2, extra: offset ? 1 : 0 });
+      }
+    } else if (kind === "converge") {
+      if (ticks >= 32) return;
+      for (const side of [-1, 1]) {
+        for (const role of [0, 1, 2]) emit(a, { linked: 1, side, role, clock: ticks / 20, bearing, distance: h, dy });
       }
     } else if (kind === "snapshot") {
       emit(a, { dx, dy, dz, seconds: 1.1, lift: 0.45 });
@@ -315,11 +321,11 @@ export function cast(source, target) {
   function step() {
     if (!source.isValid || !target.isValid || source.dimension.id !== dimension.id ||
         target.dimension.id !== dimension.id) return;
-    const follows = ["tether", "coil", "siphon"].includes(kind);
-    const interval = follows ? 2 : 1;
+    const duration = { tether: 80, coil: 14, siphon: 38, converge: 32 }[kind];
+    const interval = ["tether", "coil", "siphon"].includes(kind) ? 2 : 1;
     pos = drive(kind, pos || point(source), point(target), emit, ticks);
     ticks += interval;
-    if ((pos || follows) && ticks < ({ coil: 14, siphon: 38 }[kind] || 80)) timer = system.runTimeout(step, interval);
+    if ((pos || duration) && ticks < (duration || 80)) timer = system.runTimeout(step, interval);
   }
   step();
   return cancel;
@@ -374,7 +380,7 @@ export function cast(source, target) {
     return [a, b];
   }
 
-  const alternates = kind => kind && !["grapple", "pursuit", "tether", "siphon", "coil"].includes(kind);
+  const alternates = kind => kind && !["grapple", "pursuit", "tether", "siphon", "coil", "converge"].includes(kind);
   // A recording needs a whole number of casts AND point cycles at half-speed increments.
   function cycle(scene, { model, path, pointSpeed = 1 }) {
     const period = scene.preview.every;
@@ -407,7 +413,7 @@ export function cast(source, target) {
     }
     step(dt = this.previewStep) {
       const frame = this.frame++ % Math.max(6, Math.round(this.preview.every * 60));
-      if (frame === 0 || (this.kind === "grapple" && frame % 3 === 0) || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
+      if (frame === 0 || (["grapple", "converge"].includes(this.kind) && frame % 3 === 0) || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
           (["tether", "coil", "siphon"].includes(this.kind) && frame % 6 === 0)) {
         const [a, b] = this.points();
         const emit = (origin, variables) => {

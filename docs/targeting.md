@@ -20,10 +20,11 @@ Spawn `sonic_pulse`, `life_siphon`, `ember_rush`, `venom_lob`, `arc_chain`, `bas
 
 ## Catalog review
 
-The existing library has 169 recipes including the internal Verdant Return layer. Grapple requires the script below. The following 16 accept optional coordinate input. The rest retain local coordinates because they depict single-location cues, fixed weapon geometry, formations or event layers. Their existing rendering techniques are derived from the compiled components.
+The existing library has 173 recipes including the internal Verdant Return layer. Grapple requires the script below. The following 20 accept optional coordinate input. The rest retain local coordinates because they depict single-location cues, fixed weapon geometry, formations or event layers. Their existing rendering techniques are derived from the compiled components.
 
 | Technique | Existing recipes | Behavior |
 |---|---|---|
+| Offset Volley | twin_shard, meteor_pair, fox_cross, helix_wisp | Two offset launches converge on one target |
 | Tiled Discharge | coil_arc | Two snaps across a moving gap, refreshed every two ticks, six blocks per strip |
 | Tiled Chain | arc_chain | Two tiled legs and a central bend on a horizontal plane |
 | Live Transfer | life_siphon | Moving stream and receiving heart sampled every two ticks |
@@ -45,6 +46,10 @@ Choose which detail must stay fixed as the distance changes. The same two moving
 | A discharge appears across the entire gap at once, with a distinct contact shape at each electrode | **Adaptive Tiling** | Both contact shapes and every complete repeat between them |
 | A chain shoots out, catches and reels back in | **Tip-anchored feed** (`mcfx:grapple`) | The leading link and the spacing of all visible links |
 | An uninterrupted bolt can end at any pixel | **Pixel Tiling** (current `mcfx:coil_arc`) | Pixel density along the strip |
+
+### Tracking a moving pair
+
+**Offset Volley** (`converge`) measures the horizontal direction from source to target. For an aim vector (dx, dz), use the unit perpendicular (-dz, dx) divided by horizontal range. Apply opposite signed offsets at the source. Let both offsets reach zero at impact, and include the target height in the interpolation. The script samples both entities each tick. For a fixed forward cast, spawn at the feet with `variable.yaw`. Test both paths in 4-view, especially the first-person and overhead quadrants.
 
 ### Adaptive Tiling
 
