@@ -10,7 +10,7 @@ Use **Info** to inspect an effect, then **Preview with 2 points** to exercise it
 - **Point speed** scales only the locator motion from 0.5× to 3×. **Point opacity** fades the cubes from 100% to 0% while keeping the effect and tracking active. The shared URL stores `path`, `pointSpeed` and `opacity`. These controls are preview-only. **Motion** and **Colors** retain their values across model changes.
 - Ordinary effects play at each moving locator. This visual comparison does not add targeting to the downloaded JSON.
 - A snapshot samples the markers at cast time. Later movement can separate the effect from the markers. Live effects resample during playback. To compare the two, try Target Cast and Target Seek.
-- The top-left camera in 4-view follows the source in linked point mode. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
+- The upper-left quadrant of 4-view uses a 1.68-block eye height. For midpoint-authored paths it looks from the launch end along the trajectory. Life Siphon looks back from the receiving heart. Ground trails tilt down, and relays use an offset view to keep both terminals visible. Worn effects keep the eye at the player and adjust pitch. Linked previews use moving endpoints to set the sight line. These presets only affect the first-person camera. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
 
 ## Catalog review
 

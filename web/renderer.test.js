@@ -480,3 +480,36 @@ test("grapple feeds links from the source, latches on an intervening entity and 
   assert.equal(steps.at(-1).state, "done");
   assert.equal(tick, null);
 });
+
+test("first-person sight follows authored launch, receiver and ground paths", () => {
+  const preview = Object.freeze({ width: 4, floor: 0, front: 0, body: false });
+  const sight = name => Rig.casterSight({ name, preview });
+  const [eye, aim] = sight("sonic_pulse");
+  assert.equal(eye[1], 1.68);
+  assert.ok(eye[0] < -1.8 && aim[0] > 0);
+  assert.ok(Math.abs(Math.atan2(aim[2] - eye[2], aim[0] - eye[0]) * 180 / Math.PI - 24) < 1e-8);
+  const [receiver, donor] = sight("life_siphon");
+  assert.ok(receiver[0] > 1.35 && donor[0] < 0);
+  const [start, end] = sight("ember_rush");
+  assert.ok(start[0] < -1.5 && end[0] > 0 && end[1] === 0);
+  const lane = Rig.casterSight({ name: "zenith_lance", preview: { ...preview, front: -5 } });
+  assert.ok(lane[0][2] < -5 && lane[1][2] > 0);
+  const orbit = sight("effect_levitation_rings");
+  assert.deepEqual(orbit[0], [0, 1.68, 0]);
+  assert.ok(orbit[1][1] < 1.68);
+  const options = { yaw: 34, pitch: 20, zoom: 1 };
+  const frame = { ...preview, height: 3 };
+  assert.deepEqual(camera({ ...frame, sight: [eye, aim] }, 1, options), camera(frame, 1, options));
+});
+
+test("moving siphon keeps the camera at the receiving end on either side of an orbit", () => {
+  const scene = new Rig.Link({ particle_effect: { components: {} } }, { every: 4 }, "siphon", "two", 4, { path: "orbit" });
+  for (const time of [0, 1, 2, 3]) {
+    scene.time = time;
+    const { preview: { sight: [eye, aim] }, points: [a, b] } = Rig.compose(scene, "two");
+    assert.equal(eye[1], b[1] + 1.68);
+    assert.equal(aim[0], a[0]);
+    assert.equal(aim[2], a[2]);
+    assert.ok((eye[0] - b[0]) * (b[0] - a[0]) + (eye[2] - b[2]) * (b[2] - a[2]) > 0);
+  }
+});
