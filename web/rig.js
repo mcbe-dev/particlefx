@@ -455,12 +455,24 @@ export function cast(source, target) {
       }
     }
     const markers = [];
-    if (linked && model !== "player") {
+    const size = Math.min(0.22, preview.width * 0.045);
+    if (model === "two") {
+      const [a, b] = points.map(([x, y, z]) => [x, y + preview.floor, z + (preview.front || 0)]);
+      const delta = b.map((v, i) => v - a[i]);
+      const distance = Math.hypot(...delta);
+      const forward = distance > 1e-6 ? delta.map(v => v / distance) : [0, 0, 1];
+      // Project all eight corners of the source cube onto the sight line.
+      // The eye clears the foremost corner even when looking along a diagonal.
+      const extent = size / 2 * forward.reduce((sum, v) => sum + Math.abs(v), 0);
+      const advance = Math.max(extent + 0.015, Math.min(0.25, distance * 0.45));
+      const eye = a.map((v, i) => v + forward[i] * advance);
+      if (Math.abs(forward[1]) < 1e-6 && eye[1] < 0.2) eye[1] = 0.2;
+      preview.sight = [eye, eye.map((v, i) => v + forward[i])];
+    } else if (linked && model !== "player") {
       const [a, b] = points;
       preview.sight = [[a[0] - 0.4, a[1] + 1.68, a[2] + 0.22], [b[0], b[1] + 1.25, b[2]]];
     }
     if (hasPoints(model) && opacity > 0) {
-      const size = Math.min(0.22, preview.width * 0.045);
       points.forEach(([x, y, z], i) => {
         if (linked && model === "one" && i === 0) return;
         markers.push([x - size / 2, y + preview.floor - size / 2, size, size,

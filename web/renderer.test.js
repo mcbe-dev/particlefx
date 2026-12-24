@@ -495,3 +495,22 @@ test("offset volley sends opposite hands along the live bearing and height", () 
   }
   Rig.drive("converge", start, [1, 5, 8], () => assert.fail("emitted after expiry"), 32);
 });
+
+test("two-point eye clears every blue corner without removing the marker", () => {
+  const file = { particle_effect: { components: {} } };
+  for (const path of Rig.paths) for (const span of [0.5, 4, 12]) {
+    const scene = new Rig.Link(file, { every: 4 }, "tether", "two", span, { path });
+    for (let frame = 0; frame < 100; frame++) {
+      scene.time = frame * 0.04;
+      const { markers, preview } = Rig.compose(scene, "two");
+      assert.equal(markers.length, 2);
+      const [eye, aim] = preview.sight, [x, y, w, h, color, depth, z] = markers[0];
+      assert.equal(color, "#58d4ff");
+      assert.deepEqual(Rig.compose(scene, "two", { opacity: 0 }).preview.sight, preview.sight);
+      for (const u of [x, x + w]) for (const v of [y, y + h]) for (const t of [z - depth / 2, z + depth / 2]) {
+        const dot = [u, v, t].reduce((sum, pos, i) => sum + (pos - eye[i]) * (aim[i] - eye[i]), 0);
+        assert.ok(dot < 0);
+      }
+    }
+  }
+});

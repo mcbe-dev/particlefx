@@ -10,7 +10,7 @@ Use **Info** to inspect an effect, then **Preview with 2 points** to exercise it
 - **Point speed** scales only the locator motion from 0.5× to 3×. **Point opacity** fades the cubes from 100% to 0% while keeping the effect and tracking active. The shared URL stores `path`, `pointSpeed` and `opacity`. These controls are preview-only. **Motion** and **Colors** retain their values across model changes.
 - Ordinary effects play at each moving locator. This visual comparison does not add targeting to the downloaded JSON.
 - A snapshot samples the markers at cast time. Later movement can separate the effect from the markers. Live effects resample during playback. To compare the two, try Target Cast and Target Seek.
-- The top-left camera in 4-view follows the source in linked point mode. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
+- In 2-point mode the 4-view eye sits just ahead of the blue cube along the source-to-target direction. The entire cube remains behind the eye, independent of marker opacity. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
 
 ## First-person placement
 
