@@ -5,6 +5,7 @@
     size: "size", amount: "amount", life: "lifetime", speed: "speed", spread: "spread", lift: "lift", every: "repeat",
     hue: "hue", saturation: "saturation", light: "brightness", tint: "tint",
     pace: "speed", scenery: "backdrop", dusk: "dusk", day: "day", night: "night", cave: "cave", white: "white", info: "info", model: "model", span: "distance", script: "Script API", zoom: "zoom",
+    path: "path", pointSpeed: "point speed", opacity: "point opacity",
     identifier: "name", json: "json", command: "command", texture: "texture", preview: "Preview", png: "PNG", gif: "GIF", failed: "failed", copy: "copy", save: "download", copied: "copied", blocked: "blocked",
   };
   const GROUPS = [...new Set(PARTICLES.flatMap(entry => entry.tags))].sort();
@@ -13,8 +14,9 @@
     ["spread", 0, 3, 0.05, 1], ["lift", -4, 4, 0.1, 0], ["every", 0.1, 10, 0.1, null]];
   const SHADES = [["hue", -180, 180, 5, 0], ["saturation", 0, 2, 0.05, 1], ["light", 0.4, 1.6, 0.05, 1]];
   const ZOOM = ["zoom", 0.5, 3, 0.1, 1];
-  const RANGES = new Map([...MOTION, ...SHADES, ZOOM, ["span", 0.5, 12, 0.25, 4]].map((range) => [range[0], range]));
-  const UNITS = { every: "s", span: " blocks", hue: "", lift: "" };
+  const VIEW_RANGES = [ZOOM, ["span", 0.5, 12, 0.25, 4], ["pointSpeed", 0.5, 3, 0.5, 1], ["opacity", 0, 100, 5, 100]];
+  const RANGES = new Map([...MOTION, ...SHADES, ...VIEW_RANGES].map((range) => [range[0], range]));
+  const UNITS = { every: "s", span: " blocks", opacity: "%", hue: "", lift: "" };
   const SCENES = { dusk: ["#3b3f52", "#2b2e3d"], day: ["#8fc0f2", "#6fa03c"], night: ["#141a33", "#22301f"], cave: ["#26262a", "#3a3a3e"], white: ["#ffffff", "#e4e4e4"] };
   const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad", 0.45], [-0.225, 0.675, 0.45, 0.675, "#8b8590", 0.225], [-0.45, 0.675, 0.225, 0.675, "#99939e", 0.225],
     [0.225, 0.675, 0.225, 0.675, "#7b7580", 0.225], [-0.225, 0, 0.225, 0.675, "#77717c", 0.225], [0, 0, 0.225, 0.675, "#68626d", 0.225]];
@@ -29,7 +31,8 @@
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
-  const DEFAULT_VIEW = { layout: "row", pace: 1, scenery: "dusk", model: null, span: 4, zoom: 1, mode: "free", phase: 0, ...ANGLE };
+  const DEFAULT_VIEW = { layout: "row", pace: 1, scenery: "dusk", model: null, path: null,
+    ...Object.fromEntries(VIEW_RANGES.map(([key, , , , value]) => [key, value])), mode: "free", phase: 0, ...ANGLE };
   const look = { ...DEFAULT_VIEW };
   const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, last = 0;
@@ -113,7 +116,7 @@
     return width > 0 && height > 0;
   }
   function film(paint, canvas, shown, sheet, file, options) {
-    shown = Rig.compose(shown, options.model);
+    shown = Rig.compose(shown, options.model, options);
     if (sheet.effects.size) file = sheet.displayFile;
     if (!paint) return draw(canvas, shown, sheet, file, options);
     paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], figure: options.body ? BODY : shown.markers });
@@ -128,10 +131,13 @@
     context.fillRect(0, ground, width, height - ground);
     context.imageSmoothingEnabled = false;
     const figure = () => {
+      context.save();
+      context.globalAlpha = body ? 1 : shown.markerAlpha;
       for (const [x, y, w, h, color] of body ? BODY : shown.markers) {
         context.fillStyle = color;
         context.fillRect(Math.round(width / 2 + x * scale), Math.round(ground - (y + h) * scale), Math.ceil(w * scale), Math.ceil(h * scale));
       }
+      context.restore();
     };
     let standing = body || shown.markers.length > 0;
     for (const particle of [...shown.particles].sort((a, b) => a.position[2] - b.position[2])) {
@@ -173,7 +179,8 @@
   }
   const parts = () => item.particle.particle_effect.components;
   const model = () => look.model ?? Rig.recommended(item);
-  const optionsForView = () => ({ ...look, model: model(), body: model() === "player" });
+  const path = () => look.path ?? (item.technique ? "wave" : "orbit");
+  const optionsForView = () => ({ ...look, path: path(), model: model(), body: model() === "player" });
 
   function name() {
     const id = VALID.test(identifier) ? identifier : item.particle.particle_effect.description.identifier, [space, short] = id.split(":");
@@ -182,7 +189,7 @@
   }
   function simulation(file, preview, sheet, entry, options) {
     if (Rig.active(entry.technique, options.model)) {
-      return new Rig.Link(file, preview, entry.technique, options.model, options.span);
+      return new Rig.Link(file, preview, entry.technique, options.model, options.span, options);
     }
     if (sheet.effects.size) {
       sheet.displayFile = structuredClone(file);
@@ -193,13 +200,15 @@
     return new Engine.Scene(file, preview, Math.random, sheet.effects);
   }
   function rebuild() {
-    // Geometry and lifetime encode the link contract. Keep them intact during randomization.
-    const linked = Rig.active(item.technique, model());
-    tuned = Engine.tune(item.particle, linked ? { tint: settings.tint } : settings);
+    tuned = Engine.tune(item.particle, settings);
+    // A link's width is the distance between anchors. Size controls its thickness.
+    if (["grapple", "tether"].includes(item.technique)) {
+      const face = "minecraft:particle_appearance_billboard";
+      tuned.particle_effect.components[face].size[0] = item.particle.particle_effect.components[face].size[0];
+    }
     name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
-    scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture, item, optionsForView()), look.pace)(0.5);
-    if (linked) settings.every = scene.preview.every;
+    scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture, item, { ...optionsForView(), customRepeat: settings.every !== usual.every }), look.pace)(0.5);
   }
   function fresh() {
     usual = Object.fromEntries([...MOTION, ...SHADES].map(([key, , , , base]) => [key, base]));
@@ -208,8 +217,8 @@
     colors = new Map();
   }
 
-  const valueOf = (key) => (key === "zoom" || key === "span" ? look[key] : settings[key]);
-  const baseOf = (key) => (key === "zoom" || key === "span" ? DEFAULT_VIEW[key] : usual[key]);
+  const valueOf = (key) => (Object.hasOwn(DEFAULT_VIEW, key) ? look[key] : settings[key]);
+  const baseOf = (key) => (Object.hasOwn(DEFAULT_VIEW, key) ? DEFAULT_VIEW[key] : usual[key]);
   const shownValue = (key) => `${valueOf(key)}${UNITS[key] ?? "x"}`;
   const filled = (key) => {
     const [, min, max] = RANGES.get(key);
@@ -233,7 +242,6 @@
   }
   const PANELS = {
     motion() {
-      if (Rig.active(item.technique, model())) return `<p class="tech">${Rig.hint(item, model())}</p>` + slider("every") + slider("span");
       const fixed = { amount: parts()["minecraft:emitter_rate_manual"], lift: parts()["minecraft:particle_motion_parametric"]?.relative_position };
       return `<div class="pair">${MOTION.filter(([key]) => !fixed[key]).map(([key]) => slider(key)).join("")}</div>`;
     },
@@ -242,11 +250,13 @@
       return `<div class="pair">${SHADES.map(([key]) => slider(key)).join("")}${tint}</div><div class="swatches" id="swatches">${swatches()}</div>`;
     },
     view() {
-      return choices("pace", [0.25, 0.5, 1, 2].map((pace) => [pace, `${pace}x`, pace === look.pace]))
-        + choices("scenery", Object.keys(SCENES).map((key) => [key, t(key), key === look.scenery]))
-        + choices("model", Rig.models.map((key, i) => [key, ["none", "player", "1 point", "2 points"][i], model() === key]))
+      return choices("model", Rig.models.map((key, i) => [key, ["none", "player", "1 point", "2 points"][i], model() === key]))
+        + (Rig.hasPoints(model()) ? choices("path", Rig.paths.map(key => [key, key, path() === key]))
+          + '<div class="pair point-controls">' + (path() === "still" ? "" : slider("pointSpeed")) + slider("opacity") + "</div>" : "")
         + (Rig.active(item.technique, model()) ? slider("span") : "")
-        + `<p class="tech">${Rig.hint(item, model())}</p>`
+        + `<p class="tech">${Rig.hint(item, model(), path())}</p>`
+        + choices("pace", [0.25, 0.5, 1, 2].map((pace) => [pace, `${pace}x`, pace === look.pace]))
+        + choices("scenery", Object.keys(SCENES).map((key) => [key, t(key), key === look.scenery]))
         + `<div class="field"><label for="zoom">${t("zoom")}</label>${range("zoom")}</div>`;
     },
     info() {
@@ -305,14 +315,16 @@
       const raw = params.get(key);
       if (raw?.trim() && +raw >= low && +raw <= high) target[key] = +raw;
     }
-    for (const [key, low, high] of RANGES.values()) number(key, low, high, key === "zoom" || key === "span" ? look : settings);
+    for (const [key, low, high] of RANGES.values()) number(key, low, high, Object.hasOwn(DEFAULT_VIEW, key) ? look : settings);
     number("yaw", -360, 360, look);
     number("pitch", 0, 85, look);
     number("phase", 0, 2 * Math.PI, look);
+    if (!Number.isInteger(look.pointSpeed * 2)) look.pointSpeed = DEFAULT_VIEW.pointSpeed;
     if ([0.25, 0.5, 1, 2].includes(+params.get("pace"))) look.pace = +params.get("pace");
     if (Object.hasOwn(SCENES, params.get("scenery"))) look.scenery = params.get("scenery");
     if (["true", "false"].includes(params.get("body"))) look.model = params.get("body") === "true" ? "player" : "none";
     if (Rig.models.includes(params.get("model"))) look.model = params.get("model");
+    if (Rig.paths.includes(params.get("path"))) look.path = params.get("path");
     if (params.get("layout") === "split") look.layout = "split";
     if (["orbit", "three", "four"].includes(params.get("mode"))) look.mode = params.get("mode");
     if (parts()["minecraft:particle_appearance_tinting"] && /^#[a-f0-9]{6}$/i.test(params.get("tint"))) settings.tint = params.get("tint");
@@ -469,7 +481,7 @@
   }
 
   async function record({ options, shown, canvas, render }, progress) {
-    const every = shown.cycle || shown.preview.every, orbiting = options.mode === "orbit";
+    const every = Rig.cycle(shown, options), orbiting = options.mode === "orbit";
     const seconds = orbiting ? orbitSeconds(every) : Math.ceil(GIF.shortest / every - 1e-9) * every;
     const seek = playback(shown, options.pace), start = shown.time;
     const fps = multiView(options.mode) && seconds <= 4 && options.pace <= 1 ? 30 : 15;
@@ -675,15 +687,10 @@
 
   function slide(input) {
     const key = input.id;
-    if (key === "zoom" || key === "span") look[key] = +input.value;
+    if (Object.hasOwn(DEFAULT_VIEW, key)) look[key] = +input.value;
     else settings[key] = +input.value;
-    if (key !== "zoom") rebuild();
-    if (key === "every") input.value = settings.every;
-    if (key === "span" && $("every")) {
-      $("every").value = settings.every;
-      $("every").style.setProperty("--at", filled("every"));
-      $("every").closest(".slider").querySelector("button").textContent = shownValue("every");
-    }
+    if (!Object.hasOwn(DEFAULT_VIEW, key) || key === "span") rebuild();
+    if (key === "pointSpeed" && scene instanceof Rig.Link) scene.setPointSpeed(look.pointSpeed);
     input.style.setProperty("--at", filled(key));
     const row = input.closest(".slider");
     if (row) {
@@ -691,7 +698,7 @@
       row.querySelector("button").textContent = shownValue(key);
     }
     changed();
-    if (key === "zoom") return;
+    if (Object.hasOwn(DEFAULT_VIEW, key)) return;
     if ($("swatches")) $("swatches").innerHTML = swatches();
   }
   function toggle() {
@@ -824,7 +831,7 @@
       } else if (key) {
         if (key === "scenery") $("stage").style.backgroundColor = SCENES[value][0];
         look[key] = key === "pace" ? +value : value;
-        if (key === "model" && item.technique) rebuild();
+        if ((key === "model" || key === "path") && item.technique) rebuild();
         share();
         panel();
         $("panel").querySelector(`[data-look="${key}"][data-value="${value}"]`).focus({ preventScroll: true });

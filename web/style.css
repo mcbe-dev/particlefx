@@ -105,14 +105,20 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
 .field input[aria-invalid=true]{border-color:#ff6b6b}
 .field input[type=range]{grid-column:auto}
 .field [data-look=scenery]{flex-basis:auto}
-.field:has([data-look=model]){grid-template-columns:1fr;gap:6px}
+.field:has([data-look=model]),.field:has([data-look=path]){grid-template-columns:1fr;gap:6px}
 .tech{font-size:14px;color:var(--quiet);padding:6px 0 12px}
 .tech b{color:var(--ink);font-weight:500}
 .tech dt{color:var(--spark);font:500 14px/1.5 var(--mono)}
 .tech dd{margin:0 0 12px}
 .tech dl{margin-bottom:0}
 .tech button{padding:9px 12px;margin-top:6px}
-@container (max-width:320px){.field:has([data-look=model])>div{display:grid;grid-template-columns:1fr 1fr}}
+.point-controls{padding-block:4px 8px}
+.field [data-look=path]{padding-inline:1px}
+@container (max-width:305px){
+  .field:has([data-look=model])>div,.field:has([data-look=path])>div{display:grid;grid-template-columns:repeat(2,1fr)}
+  .field:has([data-look=path])>div{grid-template-columns:repeat(3,1fr)}
+  .point-controls{grid-template-columns:1fr}
+}
 @container (max-width:355px){
   .field:has([data-look=scenery]){grid-template-columns:1fr;gap:6px}
   .field [data-look=scenery]{padding-inline:1px}

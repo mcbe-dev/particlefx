@@ -1,12 +1,15 @@
 const Rig = (() => {
   const engine = typeof module === "undefined" ? Engine : require("./engine.js");
+  const paths = ["wave", "orbit", "pulse", "slide", "still"];
+  const hasPoints = model => model === "one" || model === "two";
   const models = ["none", "player", "one", "two"];
   const labels = {
-    snapshot: "Snapshot Aim", pursuit: "Live Pursuit", tether: "Live Tether", coil: "Tiled Discharge",
+    grapple: "Adaptive Chain", snapshot: "Snapshot Aim", pursuit: "Live Pursuit", tether: "Live Tether", coil: "Tiled Discharge",
     siphon: "Live Transfer", chain: "Tiled Chain", cross: "Radial Crop", fault: "Range Crop", tracks: "Step Spacing",
     path: "Snapshot Aim", relay: "Endpoint Relay", ground: "Ground Path", lane: "Range Crop",
   };
   const notes = {
+    grapple: "Fits whole links to the span. The preview latches onto the marker. In game the first entity or block stops the chain before it retracts.",
     snapshot: "Locks the destination on release and follows an arc.",
     pursuit: "Turns toward the current target every game tick at 6 blocks per second.",
     tether: "Samples both ends every two ticks and joins eight-block strips.",
@@ -23,12 +26,13 @@ const Rig = (() => {
   };
   const ground = kind => ["ground", "lane", "relay", "fault", "cross", "tracks"].includes(kind);
   const maxSpan = kind => ({ lane: 10, fault: 4.25, cross: 8 })[kind] || 12;
-  const requiresScript = kind => ["snapshot", "pursuit", "tether"].includes(kind);
+  const requiresScript = kind => ["snapshot", "pursuit", "tether", "grapple"].includes(kind);
   const active = (kind, model) => kind && (requiresScript(kind) || model === "one" || model === "two");
-  function hint(entry, model) {
+  function hint(entry, model, path) {
     const kind = entry.technique;
     if (active(kind, model)) {
-      const key = { none: "Fixed endpoints", player: "Forward from player", one: "Moving target", two: "Moving source and target" };
+      const key = { none: "Fixed endpoints", player: "Forward from player", one: "Target point", two: "Source and target points" };
+      if (path === "still" && hasPoints(model)) return `<b>${labels[kind]}</b> · Fixed endpoints. ${notes[kind]}`;
       return `<b>${labels[kind]}</b> · ${key[model]}. ${notes[kind]}`;
     }
     if (kind) return "Original animation. Select 1 or 2 points to preview " + labels[kind] + ".";
@@ -64,7 +68,7 @@ const Rig = (() => {
   }
 
   function recommended({ technique, preview }) {
-    return technique === "tether" ? "two" : requiresScript(technique) ? "one" : preview.body ? "player" : "none";
+    return ["tether", "grapple"].includes(technique) ? "two" : requiresScript(technique) ? "one" : preview.body ? "player" : "none";
   }
 
   // Shared by the preview and the downloaded Script API module. Coordinates are in blocks.
@@ -124,7 +128,170 @@ const Rig = (() => {
     }
   }
 
+  function createGrapple(system, MolangVariableMap, identifier) {
+    const point = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
+    const diff = (b, a) => ({ x: b.x - a.x, y: b.y - a.y, z: b.z - a.z });
+    const norm = (v) => Math.hypot(v.x, v.y, v.z);
+
+    // Integer UV repeats; only the world-space pitch changes. Keep the last link whole.
+    function layout(a, b, previous, emit, life = 0.065) {
+      const { x, y, z } = diff(b, a),
+        h = Math.hypot(x, z),
+        length = Math.hypot(h, y);
+      if (length < 0.03 || length > 48 || !Number.isFinite(length)) return 0;
+      const exact = length / 0.75;
+      const count = previous > 0 && Math.abs(previous - exact) < 0.58 ? previous : Math.max(1, Math.round(exact));
+      const pitch = length / count,
+        slope = (Math.atan2(y, h) * 180) / Math.PI;
+      for (let k = 0; k < count; k += 8) {
+        const n = Math.min(count - k, 8),
+          at = point(a, b, (k + n / 2) / count);
+        for (const side of [1, -1]) {
+          const params = {
+            width: n * pitch,
+            height: Math.min(0.4375, (pitch * 7) / 12),
+            copies: n,
+            seconds: life,
+            roll: side * slope,
+            nx: h ? (-side * z) / h : 0,
+            nz: h ? (side * x) / h : side,
+            back: side < 0 ? 1 : 0,
+          };
+          emit(at, params);
+        }
+      }
+      return count;
+    }
+
+    function fitChain(dimension, a, b, previous = 0, life = 0.065) {
+      return layout(
+        a,
+        b,
+        previous,
+        (at, params) => {
+          const vars = new MolangVariableMap();
+          for (const [key, v] of Object.entries(params)) vars.setFloat("variable." + key, v);
+          dimension.spawnParticle(identifier, at, vars);
+        },
+        life,
+      );
+    }
+
+    // Supply an entity or a position. getStart can be replaced with a weapon socket.
+    function grapple(
+      source,
+      target,
+      {
+        speed = 4,
+        hold = 18,
+        range = 12,
+        followHit = true,
+        getStart = (e) => e.getHeadLocation(),
+        onStep = () => {},
+      } = {},
+    ) {
+      if (!(speed > 0 && range > 0 && range <= 32 && hold >= 0)) throw Error("Invalid flight settings");
+      const D = source.dimension;
+      let tip = getStart(source),
+        state = "out",
+        count = 0,
+        elapsed = 0,
+        wait = 0,
+        hit,
+        offset;
+      function tick() {
+        if (!source.isValid || source.dimension.id !== D.id || ++elapsed > 240) {
+          stop();
+          return;
+        }
+        const a = getStart(source);
+        const move = speed / 20;
+        if (state === "out") {
+          const goal = target.getHeadLocation
+            ? target.isValid && target.dimension.id === D.id
+              ? target.getHeadLocation()
+              : null
+            : target;
+          if (!goal) {
+            state = "return";
+            return;
+          }
+          const v = diff(goal, tip),
+            dist = norm(v),
+            step = Math.min(move, dist, Math.max(0, range - norm(diff(tip, a))));
+          if (step < 0.001) {
+            state = "hold";
+            return;
+          }
+          const dir = { x: v.x / dist, y: v.y / dist, z: v.z / dist };
+          const wall = D.getBlockFromRay(tip, dir, { maxDistance: step });
+          const blockDist = wall
+            ? norm(
+                diff(
+                  {
+                    x: wall.block.x + wall.faceLocation.x,
+                    y: wall.block.y + wall.faceLocation.y,
+                    z: wall.block.z + wall.faceLocation.z,
+                  },
+                  tip,
+                ),
+              )
+            : Infinity;
+          const first = D.getEntitiesFromRay(tip, dir, { maxDistance: step })
+            .filter((v) => v.entity.id !== source.id && v.distance <= step + 0.0001)
+            .sort((l, r) => l.distance - r.distance)[0];
+          const travel = Math.min(step, blockDist, first?.distance ?? Infinity);
+          tip = point(tip, goal, travel / dist);
+          if (first && first.distance <= blockDist) {
+            hit = first.entity;
+            offset = diff(tip, hit.location);
+            state = "hold";
+          } else if (wall || dist <= move || norm(diff(tip, a)) >= range - 0.001) state = "hold";
+        } else if (state === "hold") {
+          if (hit && followHit) {
+            if (hit.isValid && hit.dimension.id === D.id) {
+              const p = hit.location;
+              tip = { x: p.x + offset.x, y: p.y + offset.y, z: p.z + offset.z };
+            } else state = "return";
+          }
+          if (++wait >= hold || norm(diff(tip, a)) > range + 1) state = "return";
+        } else {
+          const distance = norm(diff(a, tip));
+          if (distance <= move) {
+            stop();
+            onStep({ state: "done", elapsed, a, tip: a, count: 0, hit: !!hit });
+            return;
+          }
+          tip = point(tip, a, move / distance);
+        }
+        count = fitChain(D, a, tip, count);
+        onStep({ elapsed, state, a, tip, count, hit: !!hit });
+      }
+      const id = system.runInterval(() => {
+        try {
+          tick();
+        } catch (e) {
+          stop();
+          console.warn(String(e));
+        }
+      }, 1);
+      function stop() {
+        system.clearRun(id);
+      }
+      return stop;
+    }
+    return { layout, fitChain, grapple };
+  }
+
+  const chain = createGrapple();
   function script(kind, id) {
+    if (kind === "grapple") return `import { system, MolangVariableMap } from "@minecraft/server";
+
+${createGrapple}
+
+const { grapple, fitChain } = createGrapple(system, MolangVariableMap, ${JSON.stringify(id)});
+export { grapple, grapple as cast, fitChain };
+`;
     return `import { system, MolangVariableMap } from "@minecraft/server";
 
 ${drive}
@@ -159,85 +326,130 @@ export function cast(source, target) {
   }
 
   // Local emitter coordinates. With one moving target the source stays fixed.
-  function endpoints(model, span, time, period, kind) {
-    const phase = 2 * Math.PI * time / period, wave = Math.sin(phase), cross = Math.sin(2 * phase);
+  function endpoints(model, span, time, period, kind, path = "wave") {
     const a = [-span / 2, 0, 0], b = [span / 2, 0, 0];
     if (model === "player") return [[0, 0, 0], [0, 0, span]];
-    const scale = Math.min(span / 4, 1);
-    if (model === "two") {
-      a[0] += scale * 0.55 * wave;
-      a[1] = -scale * 0.56 * cross;
-      a[2] = scale * 0.65 * cross;
-    }
-    if (model === "one" || model === "two") {
+    if (!hasPoints(model) || path === "still") return [a, b];
+    const phase = 2 * Math.PI * time / period, wave = Math.sin(phase), cross = Math.sin(2 * phase);
+    const scale = Math.min(span / 4, 1), pair = model === "two";
+    if (path === "orbit") {
+      if (pair) {
+        const x = span / 2 * Math.cos(phase), z = span / 2 * wave;
+        return [[-x, 0, -z], [x, 0, z]];
+      }
+      b[0] += scale * Math.cos(phase);
+      b[2] = scale * wave;
+    } else if (path === "pulse") {
+      const amount = span * 0.32 * wave;
+      if (pair) a[0] -= amount / 2;
+      b[0] += pair ? amount / 2 : amount;
+    } else if (path === "slide") {
+      b[0] += scale * 0.6 * wave;
+      b[2] += scale * 1.1 * wave;
+      if (pair) {
+        a[0] += scale * 0.6 * wave;
+        a[2] += scale * 1.1 * wave;
+      }
+    } else {
+      if (pair) {
+        a[0] += scale * 0.55 * wave;
+        a[1] = -scale * 0.56 * cross;
+        a[2] = scale * 0.65 * cross;
+      }
       b[0] -= scale * 0.5 * wave;
       b[1] = scale * 0.78 * wave;
       b[2] = -scale * 0.68 * cross;
-    }
-    if (!["pursuit", "tether", "siphon", "coil"].includes(kind) && (model === "one" || model === "two")) {
-      // Alternate the sampled bearing on consecutive casts, keeping the range exact.
-      const angle = 0.30 * Math.cos(phase / 2);
-      for (const point of [a, b]) {
-        const [x, , z] = point;
-        const pivot = model === "one" ? -span / 2 : 0;
-        point[0] = pivot + (x - pivot) * Math.cos(angle) - z * Math.sin(angle);
-        point[2] = z * Math.cos(angle) + (x - pivot) * Math.sin(angle);
+      if (alternates(kind)) {
+        const angle = 0.30 * Math.cos(phase / 2), pivot = pair ? 0 : -span / 2;
+        for (const point of [a, b]) {
+          const [x, , z] = point;
+          point[0] = pivot + (x - pivot) * Math.cos(angle) - z * Math.sin(angle);
+          point[2] = z * Math.cos(angle) + (x - pivot) * Math.sin(angle);
+        }
       }
     }
     if (ground(kind) || kind === "chain") a[1] = b[1] = 0;
     return [a, b];
   }
 
+  const alternates = kind => kind && !["grapple", "pursuit", "tether", "siphon", "coil"].includes(kind);
+  // A recording needs a whole number of casts AND point cycles at half-speed increments.
+  function cycle(scene, { model, path, pointSpeed = 1 }) {
+    const period = scene.preview.every;
+    if (!hasPoints(model) || path === "still") return period;
+    const turns = path === "wave" && alternates(scene.kind) ? 2 : 1;
+    for (let n = 1; n <= 4; n++) if (Number.isInteger(n * pointSpeed / turns)) return n * period;
+    return period;
+  }
+
   class Link extends engine.Scene {
-    constructor(file, preview, kind, model, span) {
+    constructor(file, preview, kind, model, span, { path = "wave", pointSpeed = 1, customRepeat = false } = {}) {
       span = Math.min(maxSpan(kind), span);
       const width = Math.max(4, span + 2.6);
-      const minPeriod = { coil: 0.8, pursuit: span / 6 + 0.4, tracks: span / 0.43 * 0.25 + 1.35,
+      const minPeriod = { grapple: span / 2 + 1.5, coil: 0.8, pursuit: span / 6 + 0.4, tracks: span / 0.43 * 0.25 + 1.35,
         siphon: 1.9, snapshot: 1.3, relay: 3 }[kind] || 0;
       const floor = ground(kind) ? 0 : 1.25;
-      super(file, { ...preview, every: Math.ceil(Math.max(preview.every, minPeriod) * 10 - 1e-8) / 10,
+      super(file, { ...preview, every: Math.ceil(Math.max(preview.every, customRepeat ? 0 : minPeriod) * 10 - 1e-8) / 10,
         width, floor, front: 0, height: Math.max(4, width * 0.68),
         focus: [0, 1.25, model === "player" ? span / 2 : 0] });
-      Object.assign(this, { file, kind, model, span, next: Infinity, frame: 0 });
+      Object.assign(this, { file, kind, model, span, path, pointSpeed, phaseOffset: 0, next: Infinity, frame: 0 });
     }
     get previewStep() { return 1 / 60; }
-    get cycle() {
-      return this.preview.every * (["one", "two"].includes(this.model) &&
-        !["pursuit", "tether", "siphon", "coil"].includes(this.kind) ? 2 : 1);
+    setPointSpeed(speed) {
+      this.phaseOffset += this.time * (this.pointSpeed - speed);
+      this.pointSpeed = speed;
     }
-    points() { return endpoints(this.model, this.span, this.time, this.preview.every, this.kind); }
+    points() {
+      return endpoints(this.model, this.span, this.time * this.pointSpeed + this.phaseOffset,
+        this.preview.every, this.kind, this.path);
+    }
     step(dt = this.previewStep) {
       const frame = this.frame++ % Math.max(6, Math.round(this.preview.every * 60));
-      if (frame === 0 || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
+      if (frame === 0 || (this.kind === "grapple" && frame % 3 === 0) || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
           (["tether", "coil", "siphon"].includes(this.kind) && frame % 6 === 0)) {
         const [a, b] = this.points();
-        this.pos = drive(this.kind, frame === 0 ? a : this.pos || a, b, (origin, variables) => {
+        const emit = (origin, variables) => {
           const part = new engine.Scene(this.file, { ...this.preview, variables, every: 0 });
           Object.assign(part, { origin, depth: 1 });
           this.children.push(part);
-        }, frame / 3);
+        };
+        if (this.kind === "grapple") {
+          // Synthetic endpoints have no collision world. Finish the cast even on fast paths.
+          const t = (frame + 3) / 60, flight = this.span / 4, hold = 0.9;
+          const progress = Math.max(0, Math.min(1, t / flight, (2 * flight + hold - t) / flight));
+          const vector = ([x, y, z]) => ({ x, y, z });
+          const tip = a.map((v, i) => v + (b[i] - v) * progress);
+          this.links = chain.layout(vector(a), vector(tip), frame ? this.links : 0,
+            ({ x, y, z }, vars) => emit([x, y, z], vars));
+        } else {
+          this.pos = drive(this.kind, frame === 0 ? a : this.pos || a, b, emit, frame / 3);
+        }
       }
       super.step(dt);
     }
   }
 
   // Ordinary recipes keep their authored coordinates relative to each preview locator.
-  function compose(scene, model) {
+  function compose(scene, model, { path = "orbit", pointSpeed = 1, opacity = 100 } = {}) {
     const linked = scene instanceof Link;
     const particles = scene.sprites(), preview = { ...scene.preview };
     const points = linked ? scene.points() : [];
-    if (!linked && (model === "one" || model === "two")) {
-      const phase = scene.time * 2 * Math.PI / (preview.every || 3);
-      const radius = preview.width * (model === "two" ? 0.24 : 0.18);
-      points.push([radius * Math.cos(phase), 0, radius * Math.sin(phase)]);
-      if (model === "two") points.push(points[0].map(v => -v));
+    if (!linked && hasPoints(model)) {
+      // Express ordinary locator paths in units of the recipe's preview width.
+      const [a, b] = endpoints(model, 4, scene.time * pointSpeed, preview.every || 3, null, path);
+      if (model === "two") {
+        for (const point of [a, b]) points.push(point.map(v => v * preview.width * 0.12));
+      } else {
+        b[0] -= 2;
+        points.push(b.map(v => v * preview.width * 0.18));
+      }
     }
     const markers = [];
     if (linked && model !== "player") {
       const [a, b] = points;
       preview.sight = [[a[0] - 0.4, a[1] + 1.68, a[2] + 0.22], [b[0], b[1] + 1.25, b[2]]];
     }
-    if (model === "one" || model === "two") {
+    if (hasPoints(model) && opacity > 0) {
       const size = Math.min(0.22, preview.width * 0.045);
       points.forEach(([x, y, z], i) => {
         if (linked && model === "one" && i === 0) return;
@@ -245,11 +457,11 @@ export function cast(source, target) {
           i ? "#ffb454" : "#58d4ff", size, z + (preview.front || 0)]);
       });
     }
-    return { markers, points, preview: !linked && points.length ? { ...preview, width: preview.width * 1.5 } : preview,
+    return { markers, markerAlpha: opacity / 100, points, preview: !linked && points.length ? { ...preview, width: preview.width * 1.5 } : preview,
       particles: linked || !points.length ? particles : points.flatMap(offset => particles.map(p =>
         ({ ...p, position: p.position.map((v, i) => v + offset[i]) }))) };
   }
 
-  return { models, labels, maxSpan, requiresScript, active, hint, features, recommended, drive, script, endpoints, Link, compose };
+  return { models, paths, hasPoints, cycle, labels, maxSpan, requiresScript, active, hint, features, recommended, drive, script, endpoints, Link, compose };
 })();
 if (typeof module !== "undefined") module.exports = Rig;

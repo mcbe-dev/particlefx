@@ -64,10 +64,13 @@ const Stage = (() => {
     for (let x = -TILES; x < TILES; x++) {
       for (let z = -TILES; z < TILES; z++) flat(x, z, x + 1, z + 1, (x + z) % 2 ? light : dark);
     }
+    return boxes(figure, 1, out);
+  }
+  function boxes(figure, alpha, out = []) {
     for (const [x, y, w, h, color, d, z = 0] of figure) {
       for (const [a, b, c, e, shade] of FACES) {
         const corners = [a, b, c, e].map(([i, j, k]) => [x + i * w, y + j * h, z + (k - 0.5) * d]);
-        quad(out, corners, [...rgb(color).map((channel) => Math.min(1, channel * shade)), 1]);
+        quad(out, corners, [...rgb(color).map((channel) => Math.min(1, channel * shade)), alpha]);
       }
     }
     return out;
@@ -185,7 +188,9 @@ const Stage = (() => {
       gl.depthMask(true);
       gl.clearColor(...rgb(sky), 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      const background = scenery(floor, figure);
+      const translucent = shown.markers?.length && shown.markerAlpha < 1;
+      const background = scenery(floor, translucent ? [] : figure);
+      const markers = translucent && boxes(figure, shown.markerAlpha);
       for (const [x, y, width, height, azimuth, elevation, player] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
         const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom, player });
         // Raise the two lower views without changing perspective or magnification.
@@ -204,6 +209,18 @@ const Stage = (() => {
           gl.depthMask(false);
         }
         render(billboards(shown, uv, eye, solid), solid ? CUT : SOFT);
+        if (markers) {
+          // Blend only the nearest surface of each cube, leaving the beam visible through it.
+          gl.depthMask(true);
+          gl.colorMask(false, false, false, false);
+          render(markers, SOLID);
+          gl.colorMask(true, true, true, true);
+          gl.depthFunc(gl.EQUAL);
+          gl.enable(gl.BLEND);
+          gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+          render(markers, SOLID);
+          gl.depthFunc(gl.LESS);
+        }
       }
     };
   }

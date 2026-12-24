@@ -378,3 +378,80 @@ test("the downloadable driver uses the same variables and stops on dimension cha
   assert.equal(jobs.length, 0);
   assert.equal(emitted.length, 2);
 });
+
+test("point paths distinguish changing distance, rotation, translation and stillness", () => {
+  const sample = (path, t, model = "two") => Rig.endpoints(model, 4, t, 4, "tether", path);
+  const length = ([a, b]) => Math.hypot(...a.map((x, i) => x - b[i]));
+  for (const path of Rig.paths) {
+    assert.deepEqual(sample(path, 0, "one")[0], sample(path, 1, "one")[0]);
+    assert.equal(Rig.endpoints("two", 4, 1, 4, "ground", path).every(p => p[1] === 0), true);
+  }
+  assert.deepEqual(sample("still", 0), sample("still", 1));
+  assert.notDeepEqual(sample("slide", 0), sample("slide", 1));
+  assert.equal(length(sample("slide", 1)), 4);
+  assert.equal(length(sample("orbit", 1)), 4);
+  assert.ok(length(sample("pulse", 1)) > length(sample("pulse", 3)));
+  assert.notEqual(sample("wave", 1)[1][1], 0);
+});
+
+test("point opacity and speed are independent of particle simulation and recording", () => {
+  const file = { particle_effect: { components: {} } };
+  const scene = new Rig.Link(file, { every: 4 }, "tether", "two", 4, { path: "pulse" });
+  scene.time = 1;
+  const copy = scene.fork();
+  scene.setPointSpeed(0.5);
+  assert.deepEqual(scene.points(), copy.points());
+  assert.equal(copy.pointSpeed, 1);
+  scene.time = copy.time = 2;
+  assert.notDeepEqual(scene.points(), copy.points());
+  scene.particles.push({ position: [0, 0, 0] });
+  const hidden = Rig.compose(scene, "two", { opacity: 0 });
+  const dim = Rig.compose(scene, "two", { opacity: 35 });
+  assert.equal(dim.markerAlpha, 0.35);
+  assert.equal(dim.markers.length, 2);
+  assert.equal(hidden.markers.length, 0);
+  assert.deepEqual(hidden.particles, dim.particles);
+  assert.deepEqual(hidden.points, dim.points);
+  assert.equal(Rig.cycle(scene, { model: "two", path: "pulse", pointSpeed: 0.5 }), 8);
+  assert.equal(Rig.cycle(scene, { model: "two", path: "still", pointSpeed: 0.5 }), 4);
+});
+
+test("linked preview timing leaves the chosen repeat independent of the default minimum", () => {
+  const file = { particle_effect: { components: {} } }, preview = { every: 0.6 };
+  assert.equal(new Rig.Link(file, preview, "coil", "two", 4).preview.every, 0.8);
+  assert.equal(new Rig.Link(file, preview, "coil", "two", 4, { customRepeat: true }).preview.every, 0.6);
+  assert.equal(preview.every, 0.6);
+});
+
+test("grapple keeps whole links, latches on an intervening entity and returns", () => {
+  const code = Rig.script("grapple", "mcfx:grapple").replace(/^import .*;/, "").replace(/export \{.*\};/, "");
+  let tick;
+  const system = { runInterval(fn) { tick = fn; }, clearRun() { tick = null; } };
+  class Vars { setFloat(key, value) { this[key] = value; } }
+  const { grapple, fitChain } = new Function("system", "MolangVariableMap",
+    code + "\nreturn { grapple, fitChain };")(system, Vars);
+  const strips = [], steps = [];
+  const point = x => ({ x, y: 0, z: 0 });
+  const dimension = {
+    id: "a", spawnParticle: (...args) => strips.push(args),
+    getBlockFromRay: () => undefined,
+    getEntitiesFromRay: p => p.x >= 0.4 ? [{ entity: hit, distance: 0.1 }] : [],
+  };
+  const source = { id: "s", dimension, isValid: true, getHeadLocation: () => point(0) };
+  const hit = { id: "h", dimension, isValid: true, location: point(0.6) };
+  assert.equal(fitChain(dimension, point(0), point(9.2)), 12);
+  assert.deepEqual(strips.map(s => s[2]["variable.copies"]), [8, 8, 4, 4]);
+  assert.equal(strips[0][0], "mcfx:grapple");
+  assert.equal(strips[0][2]["variable.width"] + strips[2][2]["variable.width"], 9.2);
+  assert.equal(fitChain(dimension, point(0), point(1.14), 1), 1);
+  grapple(source, point(5), { hold: 2, onStep: step => steps.push(step) });
+  tick(); tick(); tick();
+  assert.equal(steps.at(-1).state, "hold");
+  assert.equal(steps.at(-1).tip.x, 0.5);
+  hit.location = point(1.1);
+  tick();
+  assert.equal(steps.at(-1).tip.x, 1);
+  for (let i = 0; tick && i < 10; i++) tick();
+  assert.equal(steps.at(-1).state, "done");
+  assert.equal(tick, null);
+});
