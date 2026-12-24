@@ -4,6 +4,7 @@ from meridian import Cast, gate
 from pixels import rgb
 
 TAGS=["trail","glow","magic"]
+TECHNIQUE = "ground"
 PREVIEW=dict(every=1.92,width=8.45,height=3.35,floor=0,front=0,body=True)
 SECONDS=3.84
 P=[rgb(c) for c in ("fff6fa","ffb8db","fd598f","b73175","602d73","372449","ffc74f")]
@@ -46,8 +47,8 @@ def shard(t,w,h):
 
 def path(a):
     return dict(x=f"-.48*Math.cos({a})-.66*Math.sin(2*{a})",
-                z=f".87+2.77*Math.sin({a})",
-                y=f"1.18+.31*Math.sin(2*{a})+.28*Math.sin({a})")
+                z=f".87+((v.distance??3.64)-.87)*Math.sin({a})",
+                y=f"1.18+.31*Math.sin(2*{a})+(.28+(v.dy??0))*Math.sin({a})")
 
 
 cast=Cast("dusk_chakram",1.78,

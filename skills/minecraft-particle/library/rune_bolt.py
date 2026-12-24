@@ -4,6 +4,7 @@ import math
 from pixels import sprite, strip
 
 TAGS = ["magic", "trail", "burst"]
+TECHNIQUE = "path"
 PREVIEW = {"every": 1.82, "width": 7.1, "height": 3.7, "floor": 0, "body": True}
 SECONDS = 5.46
 SIDE = 32
@@ -50,9 +51,9 @@ UPDATE = (
     "v.ray = v.particle_random_1 * 360 + Math.min(v.t, 1.02)*330;"
     "v.lag = v.orb || v.seal ? 0 : v.particle_random_3 * 0.33 * Math.sin(180*v.u);"
     "v.r = v.orb || v.seal ? 0 : 0.62 * Math.clamp((0.65-v.t)*2.2,0,1) + 0.14*Math.sin(180*v.u) + v.p*(0.37+0.56*v.particle_random_4);"
-    "v.x = v.seal ? 1.20 : 0.91 + 1.94 * (v.u - v.lag) + v.p * (v.particle_random_2 - 0.73);"
-    "v.z = 0.24*(1-v.u) + v.r*Math.cos(v.ray);"
-    "v.y = 1.41 + 0.10*v.u + v.r*Math.sin(v.ray) - v.p*v.p*0.45;"
+    "v.x = (v.linked??0) ? (v.seal ? 0.29 : v.distance*(v.u-v.lag)) : (v.seal ? 1.20 : 0.91 + 1.94 * (v.u - v.lag)) + v.p * (v.particle_random_2 - 0.73);"
+    "v.z = ((v.linked??0)?0:0.24*(1-v.u)) + v.r*Math.cos(v.ray);"
+    "v.y = ((v.linked??0) ? (v.seal?0:v.dy*v.u) : 1.41 + 0.10*v.u) + v.r*Math.sin(v.ray) - v.p*v.p*0.45;"
     "v.s = v.seal ? 0.42 * Math.clamp(Math.min((v.t-0.07)*5, (0.88-v.t)*6),0,1) : (v.orb ? (0.66 + 0.27*v.u) * Math.clamp(Math.min((v.t-0.22)*2.6, (1.12-v.t)*10),0,1) : (0.42 + 0.38*v.particle_random_3) * Math.clamp(Math.min(v.particle_age*8, (1-v.p)*2),0,1));"
     "v.tile = v.seal ? 0 : (v.orb ? 1 : (v.p > 0 ? (v.p < 0.18 ? 4 : (v.p < 0.65 ? 3 : 5)) : 2));"
 )

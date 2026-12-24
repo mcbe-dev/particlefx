@@ -4,6 +4,7 @@ from meridian import Cast, gate
 from pixels import rgb
 
 TAGS = ["burst","trail","glow"]
+TECHNIQUE = "fault"
 PREVIEW = dict(every=1.85, width=8.6, height=4, floor=0, front=0, body=True)
 SECONDS = 3.7
 P=[rgb(c) for c in ("fff4af","ffca37","ff7a16","e43b0b","8f2821","5b3132","302733","807073")]
@@ -58,9 +59,9 @@ def vent(t,w,h):
 
 
 cast=Cast("magma_fault",1.66,"v.s=.35+.20*v.j;")
-cast.add(fissure,2.125,gate(.07,1.37,.01,.01),height=.75,flat=True,roll=90,z=2.53,
+cast.add(fissure,2.125,gate(.07,1.37,.01,.01),height=.75,flat=True,roll=90,z="(v.linked??0)?2.125:2.53",
          anim="(v.time-.07)*20",frames=26)
 cast.add(vent,.875,"v.time>v.s&&v.time<v.s+.65?1:0",height=1.1875,count=3,
-         y=1.19,z="1.55+1.28*v.j",angle="14-14*v.j",tilt=.15,anim="(v.time-v.s)*20",frames=13)
+         y=1.19,z="((v.linked??0)?1.145:1.55)+1.28*v.j",angle="14-14*v.j",tilt=.15,anim="(v.time-v.s)*20",frames=13)
 texture=cast.texture
-PARTICLE=cast.file()
+PARTICLE=cast.ranged_file(4.25, {vent})

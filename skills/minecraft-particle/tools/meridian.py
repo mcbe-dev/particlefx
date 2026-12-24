@@ -518,6 +518,24 @@ class Cast:
             im.paste(tile.transpose(Image.Transpose.FLIP_LEFT_RIGHT),(left+self.column+PAD,top))
         return im
 
+    def ranged_file(self, blocks, endpoints, centered=False):
+        """Clip full-length artwork and reposition end details without scaling their pixels."""
+        self.setup += f"v.reach=Math.clamp(v.distance??{blocks},0.01,{blocks});"
+        width = pixels(blocks / 2)
+        arts = (art for art, index, *_ in self.frames if index == 0)
+        for art, (_, layer) in zip(arts, self.layers):
+            if layer["tw"] == width:
+                layer["w"] = "v.reach/2"
+            if layer["tw"] == width or art in endpoints:
+                for key in ("px", "pz"):
+                    layer[key] = f"({layer[key]})*v.reach/{blocks}"
+        result = self.file()
+        uv = result["particle_effect"]["components"]["minecraft:particle_appearance_billboard"]["uv"]
+        uv["uv_size"][0] = f"v.tw*(v.tw=={width}?v.reach/{blocks}:1)"
+        origin = "0.5" if centered else "v.flip"
+        uv["uv"][0] += f"+{origin}*(v.tw=={width}?{width}-16*v.reach:0)"
+        return result
+
     def file(self):
         # Three samples per role. End the stream before the held pose.
         slots = sum(n for n,_ in self.layers)

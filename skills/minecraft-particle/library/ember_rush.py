@@ -1,6 +1,7 @@
 """Flame dash: a fast front of fire races along the ground, leaving curls of soot and sparks."""
 from pixels import sprite, strip
 
+TECHNIQUE = "ground"
 PREVIEW = {"every": 1.6, "width": 4.15, "height": 4.15, "floor": 0}
 SECONDS = 4.80
 
@@ -25,8 +26,8 @@ def texture():
 
 # Use the midpoint of the dash as the emitter. Heading is in degrees from +X toward +Z.
 UPDATE = (
-    "v.heading = 0;"
-    "v.dist = v.particle_random_1 * 3 - 1.5;"
+    "v.heading = v.bearing??0;"
+    "v.dist = (v.linked??0)?v.particle_random_1*v.distance:v.particle_random_1*3-1.5;"
     "v.age = v.particle_age - 0.43 * v.particle_random_1;"
     "v.t = Math.clamp(v.age / (0.56 + 0.32 * v.particle_random_3), 0, 1);"
     "v.spark = v.particle_random_2 < 0.34;"
@@ -52,7 +53,7 @@ PARTICLE = {
             "minecraft:particle_lifetime_expression": {"max_lifetime": "1.32"},
             "minecraft:particle_initialization": {"per_update_expression": UPDATE},
             "minecraft:particle_motion_parametric": {
-                "relative_position": ["v.along * Math.cos(v.heading) - v.across * Math.sin(v.heading)", "v.y", "v.along * Math.sin(v.heading) + v.across * Math.cos(v.heading)"],
+                "relative_position": ["v.along * Math.cos(v.heading) - v.across * Math.sin(v.heading)", "v.y+(v.dy??0)*v.particle_random_1", "v.along * Math.sin(v.heading) + v.across * Math.cos(v.heading)"],
                 "rotation": "v.spark ? 30 + 180 * v.t : 9 * Math.sin(v.t * 420)",
             },
             "minecraft:particle_appearance_billboard": {

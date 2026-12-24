@@ -227,7 +227,7 @@ const Engine = (() => {
     }
     // Keep particle and emitter clocks at the displayed frame while recording independently.
     fork() {
-      const copy = Object.assign(Object.create(Scene.prototype), this);
+      const copy = Object.assign(Object.create(Object.getPrototypeOf(this)), this);
       const environments = new Map();
       function clone(env) {
         if (!env) return;

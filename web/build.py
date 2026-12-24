@@ -26,6 +26,7 @@ def entry(recipe):
     recipe.texture.save(buffer, "PNG")
     return {
         "name": recipe.name,
+        "technique": getattr(recipe.module, "TECHNIQUE", None),
         "tags": recipe.tags or ["untagged"],
         "about": recipe.module.__doc__.strip().splitlines()[0],
         "credit": getattr(recipe.module, "CREDIT", None),
@@ -66,6 +67,7 @@ def copy_codecs(target):
 def build(with_codecs=False):
     parts = {
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
+        "/*RIG*/": (WEB / "rig.js").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
         "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),

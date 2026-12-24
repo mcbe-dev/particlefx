@@ -4,6 +4,7 @@ import math
 from pixels import sprite, strip
 
 TAGS = ["trail", "burst", "glow"]
+TECHNIQUE = "chain"
 PREVIEW = {"every": 1.41, "width": 4.9, "height": 3.4, "floor": 0}
 SECONDS = 4.23
 SIDE = 32
@@ -42,8 +43,11 @@ UPDATE = (
     "v.r = v.bolt || v.node ? 0 : 0.67 * v.age;"
     "v.x = (v.bolt ? (v.j - 0.5) : v.j - 1) * 1.56;"
     "v.z = v.bolt ? -0.45 : (v.j == 1 ? 0 : -0.90);"
+    "v.side = (v.j-0.5)*2;"
+    "v.x = (v.linked??0) ? (v.bolt?v.side*v.mid*0.8660254:(v.j-1)*v.distance/2) : v.x;"
+    "v.z = (v.linked??0) ? (v.bolt?-v.mid*0.5:(v.j==1?0:-v.distance*0.2886751)) : v.z;"
     "v.h = v.heading ?? 0;"
-    "v.y = 1.24 + (v.bolt || v.node ? 0 : v.age * (v.particle_random_4 * 1.6 - 0.64));"
+    "v.y = ((v.linked??0)?0:1.24) + (v.bolt || v.node ? 0 : v.age * (v.particle_random_4 * 1.6 - 0.64));"
     "v.s = v.bolt ? (v.u > 0.105 && v.u < 0.39 && Math.abs(v.u - 0.19) > 0.02 ? 0.90 : 0) : (v.node ? 1.72 : 0.77) * Math.clamp(Math.min(v.age * 18, (1 - v.age) * 1.6), 0, 1);"
     "v.tile = v.bolt ? 2 * Math.mod(Math.floor(v.t * 19), 4) + v.back : (v.node ? 8 : 9);"
 )
@@ -56,7 +60,7 @@ PARTICLE = {
             "basic_render_parameters": {"material": "particles_alpha", "texture": "textures/particle/mcfx/arc_chain"},
         },
         "components": {
-            "minecraft:emitter_lifetime_once": {"active_time": 0.56},
+            "minecraft:emitter_lifetime_once": {"active_time": "(v.extra??0)?0.14:0.56"},
             "minecraft:emitter_rate_steady": {"spawn_rate": 60, "max_particles": 35},
             "minecraft:emitter_shape_point": {},
             "minecraft:particle_lifetime_expression": {"max_lifetime": "1.29 - v.emitter_age"},
@@ -66,7 +70,7 @@ PARTICLE = {
                 "rotation": "0",
             },
             "minecraft:particle_appearance_billboard": {
-                "size": ["v.s", "v.s"],
+                "size": ["(v.linked??0)&&v.bolt?v.s*v.segment/1.8:v.s", "v.s"],
                 "facing_camera_mode": "direction_z",
                 "direction": {
                     "mode": "custom",
@@ -74,7 +78,8 @@ PARTICLE = {
                 },
                 "uv": {
                     "texture_width": SIDE, "texture_height": SIDE * 10,
-                    "uv": [0, "32 * v.tile"], "uv_size": [SIDE, SIDE],
+                    "uv": ["(v.linked??0)&&v.bolt?(v.back==v.j?32-16*v.segment:0):0", "32 * v.tile"],
+                    "uv_size": ["(v.linked??0)&&v.bolt?16*v.segment:32", SIDE],
                 },
             },
         },

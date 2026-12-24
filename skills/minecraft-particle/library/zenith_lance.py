@@ -2,6 +2,7 @@
 from meridian import Cast, beat, gate
 
 TAGS = ['trail', 'glow', 'magic']
+TECHNIQUE = "lane"
 PREVIEW = {'every': 2.01, 'width': 12.4, 'height': 5.2, 'floor': 0, 'body': False, 'front': -5}
 SECONDS = 4.02
 
@@ -14,4 +15,4 @@ cast.add("star",1.35,beat(1.12,.61),z=9.84,y=1.14,roll="70*v.q")
 cast.add("spark",.24,beat(1.13,.57),count=5,z="1+v.j*1.75+v.q",y="1.14+v.q*(1+Math.mod(v.j,2))",roll=33)
 
 texture = cast.texture
-PARTICLE = cast.file()
+PARTICLE = cast.ranged_file(10, {"star", "spark"})

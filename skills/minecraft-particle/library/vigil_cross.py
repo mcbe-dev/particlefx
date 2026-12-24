@@ -2,6 +2,7 @@
 from meridian import Cast, beat, gate
 
 TAGS = ['burst', 'trail', 'magic']
+TECHNIQUE = "cross"
 PREVIEW = {'every': 2.21, 'width': 9.6, 'height': 6.5, 'floor': 0, 'body': False, 'front': 0}
 SECONDS = 4.42
 
@@ -12,4 +13,4 @@ cast.add("star",.89,beat(1.2,.68),count=4,y=.71,x="3.84*Math.sin(v.a)",z="3.84*M
 cast.add("flare",1.61,beat(1.2,.69),y=1.69,frames=3,anim="Math.mod(v.time*13,3)")
 
 texture = cast.texture
-PARTICLE = cast.file()
+PARTICLE = cast.ranged_file(8, {"star"}, centered=True)

@@ -21,13 +21,13 @@ const Stage = (() => {
   const unit = (a) => { const length = Math.hypot(...a) || 1; return a.map((axis) => axis / length); };
   const add = (a, b, by) => a.map((axis, i) => axis + b[i] * by);
 
-  function camera({ width, height }, aspect, { yaw, pitch, zoom, player = false }) {
+  function camera({ width, height, focus, sight }, aspect, { yaw, pitch, zoom, player = false }) {
     if (player) {
       // Bedrock yaw zero looks along +Z. Keep the eye fixed when the exterior views zoom.
-      return project([0, 1.68, 0], [0, 1.68, 1], aspect, Math.tan(35 * Math.PI / 180) / Math.min(aspect, 1));
+      return project(sight?.[0] || [0, 1.68, 0], sight?.[1] || [0, 1.68, 1], aspect, Math.tan(35 * Math.PI / 180) / Math.min(aspect, 1));
     }
     const [y, p] = [yaw, pitch].map((angle) => (angle * Math.PI) / 180), slope = Math.tan(FOV / 2);
-    const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = [0, height * 0.36, 0];
+    const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = focus || [0, height * 0.36, 0];
     const eye = add(target, [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], distance);
     return project(eye, target, aspect, slope);
   }
@@ -64,9 +64,9 @@ const Stage = (() => {
     for (let x = -TILES; x < TILES; x++) {
       for (let z = -TILES; z < TILES; z++) flat(x, z, x + 1, z + 1, (x + z) % 2 ? light : dark);
     }
-    for (const [x, y, w, h, color, d] of figure) {
+    for (const [x, y, w, h, color, d, z = 0] of figure) {
       for (const [a, b, c, e, shade] of FACES) {
-        const corners = [a, b, c, e].map(([i, j, k]) => [x + i * w, y + j * h, (k - 0.5) * d]);
+        const corners = [a, b, c, e].map(([i, j, k]) => [x + i * w, y + j * h, z + (k - 0.5) * d]);
         quad(out, corners, [...rgb(color).map((channel) => Math.min(1, channel * shade)), 1]);
       }
     }
@@ -197,7 +197,7 @@ const Stage = (() => {
         gl.disable(gl.BLEND);
         gl.depthMask(true);
         gl.uniformMatrix4fv(place.lens, false, lens);
-        render(player ? scenery(floor, []) : background, SOLID);
+        render(player && !shown.markers?.length ? scenery(floor, []) : background, SOLID);
         if (!solid) {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);

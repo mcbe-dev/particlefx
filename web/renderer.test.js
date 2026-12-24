@@ -295,3 +295,86 @@ test("emitter and particle creation, timeline and expiration events fire once", 
   scene.advance(0.5);
   assert.equal(scene.children.length, 0);
 });
+
+const Rig = require("./rig.js");
+
+test("model recommendations and ordinary locators leave authored particles intact", () => {
+  const preview = { body: true, width: 2, floor: 0.5, every: 2 };
+  assert.equal(Rig.recommended({ preview }), "player");
+  assert.equal(Rig.recommended({ preview, technique: "tether" }), "two");
+  assert.equal(Rig.recommended({ preview, technique: "pursuit" }), "one");
+  const source = { position: [0, 0, 0] }, scene = { preview, time: 0, sprites: () => [source] };
+  for (const [model, count] of [["none", 0], ["player", 0], ["one", 1], ["two", 2]]) {
+    const view = Rig.compose(scene, model);
+    assert.equal(view.markers.length, count);
+    assert.equal(view.particles.length, Math.max(1, count));
+  }
+  assert.deepEqual(source.position, [0, 0, 0]);
+  assert.equal(preview.width, 2);
+});
+
+test("fractional spans split at the texture boundary and keep opposite faces paired", () => {
+  for (const [kind, width, key] of [["tether", 8, "len"], ["coil", 6, "segment"]]) {
+    for (const length of [0, 0.625, width, width + 0.25, 12]) {
+      const calls = [];
+      Rig.drive(kind, [1, 2, 3], [1, 2 + length, 3], (point, vars) => calls.push({ point, vars }), 4);
+      assert.equal(calls.length, 2 * Math.ceil(length / width));
+      let cursor = 2;
+      for (let i = 0; i < calls.length; i += 2) {
+        const { point, vars } = calls[i];
+        assert.deepEqual(point, calls[i + 1].point);
+        assert.equal(point[1], cursor + vars[key] / 2);
+        assert.equal(vars.roll ?? vars.slope, 90);
+        cursor += vars[key];
+      }
+      assert.equal(cursor, 2 + length);
+    }
+  }
+});
+
+test("pursuit turns toward a new target and stops at the destination", () => {
+  const noop = () => {};
+  const pos = Rig.drive("pursuit", [0, 0, 0], [1, 0, 0], noop);
+  assert.deepEqual(pos, [0.3, 0, 0]);
+  assert.deepEqual(Rig.drive("pursuit", pos, [0.3, 1, 0], noop), [0.3, 0.3, 0]);
+  const done = Rig.drive("pursuit", pos, [0.3, 0, 0.05], (_, vars) => assert.equal(vars.dz, 0.05));
+  assert.equal(done, undefined);
+});
+
+test("linked recording forks keep their own moving endpoints, emitters and clock", () => {
+  const file = { particle_effect: { components: {
+    "minecraft:emitter_rate_instant": { num_particles: 1 },
+    "minecraft:emitter_lifetime_once": { active_time: 0.05 },
+    "minecraft:particle_lifetime_expression": { max_lifetime: "v.seconds" },
+    "minecraft:particle_appearance_billboard": { size: ["v.len/2", 0.25] },
+  } } };
+  const link = new Rig.Link(file, { every: 4 }, "tether", "two", 9);
+  link.step();
+  const copy = link.fork(), before = Rig.compose(link, "two");
+  assert.equal(before.particles.length, 4);
+  copy.advance(0.5);
+  assert.notDeepEqual(copy.points(), before.points);
+  assert.deepEqual(link.points(), before.points);
+  assert.equal(link.frame, 1);
+  assert.ok(copy.sprites().length);
+  assert.ok(copy.children.length <= 4);
+});
+
+test("the downloadable driver uses the same variables and stops on dimension change", () => {
+  const emitted = [], jobs = [];
+  const system = { runTimeout: f => jobs.push(f), clearRun() {} };
+  class Vars { setFloat(key, value) { this[key] = value; } }
+  const source = Rig.script("tether", "mcfx:test").replace(/^import .*;/, "").replace("export function", "function");
+  const cast = new Function("system", "MolangVariableMap", source + "\nreturn cast;")(system, Vars);
+  const dimension = { id: "a", spawnParticle: (...args) => emitted.push(args) };
+  const entity = x => ({ isValid: true, dimension, getHeadLocation: () => ({ x, y: 1, z: 0 }) });
+  const target = entity(6.5);
+  cast(entity(0), target);
+  assert.equal(emitted.length, 2);
+  assert.equal(emitted[0][0], "mcfx:test");
+  assert.equal(emitted[0][2]["variable.len"], 6.5);
+  target.dimension = { id: "b" };
+  jobs.shift()();
+  assert.equal(jobs.length, 0);
+  assert.equal(emitted.length, 2);
+});

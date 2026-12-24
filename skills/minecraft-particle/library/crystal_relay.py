@@ -1,6 +1,7 @@
 """Mana relay: a violet source crystal transfers three luminous pulses into a dormant crystal."""
 from pixels import sprite, strip
 
+TECHNIQUE = "relay"
 PREVIEW = {"every": 3.2, "width": 3.45, "height": 3.45, "floor": 0.0}
 SECONDS = 6.40
 
@@ -88,3 +89,10 @@ PARTICLE = {
         },
     },
 }
+
+# Preserve the dimensions and local offsets of each crystal face.
+path = PARTICLE["particle_effect"]["components"]["minecraft:particle_motion_parametric"]["relative_position"]
+progress = "(v.anchor ? v.right : v.f)"
+path[0] = f"({path[0]}) + ((v.linked??0) ? 0.95 + (v.dx-1.9)*{progress} : 0)"
+path[1] = f"({path[1]}) + (v.dy??0)*{progress}"
+path[2] = f"({path[2]}) + (v.dz??0)*{progress}"

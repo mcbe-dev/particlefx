@@ -20,10 +20,11 @@ Choose a visual style or search for a name, identifier stem, description or tag.
 
 ## Preview and share
 
-- Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and player reference. Copy the URL to share a preset. Changes update the current history entry.
+- Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and reference model. Choose **none**, **player**, **1 point** or **2 points**. Copy the URL to share a preset. Changes update the current history entry.
 - Drag in **Free** or start **Orbit**. Dragging during Orbit switches to Free. Pause freezes the effect and camera together.
 - Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
-- Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body and keeps a fixed eye position. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
+- Open **Info** to see the techniques used by a particle. Search the shelf for a technique name or `script api`. See [targeted particle previews](docs/targeting.md) for the controls and integration examples.
+- Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body. Linked point previews aim from behind the source toward the target. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
 - Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
 - For linked effects, use **All effects → ZIP** and extract both directories into your resource pack. Trigger the parent once. Individual JSON and texture buttons save only the parent.
 - On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP contents are unchanged.

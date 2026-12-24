@@ -2,6 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ["trail", "glow"]
+TECHNIQUE = "path"
 PREVIEW = {"every": 1.39, "width": 6.9, "height": 3.75, "floor": 0, "body": True}
 SECONDS = 4.17
 SIDE = 32
@@ -37,9 +38,9 @@ UPDATE = (
     "v.delay = v.main ? 0 : v.particle_random_1 * 0.18;"
     "v.u = Math.clamp((v.t - 0.21 - v.j*0.16 - v.delay) / 0.46, 0, 1);"
     "v.ray = v.particle_random_2 * 360;"
-    "v.x = 0.47 + (0.24 + 2.13 * v.u) * Math.cos(v.angle);"
-    "v.z = 0.14 + (0.24 + 2.13 * v.u) * Math.sin(v.angle);"
-    "v.y = 1.36 + 0.46 * v.u - 0.68 * v.u * v.u + (v.main ? 0 : v.particle_random_3 * 0.2 - 0.15);"
+    "v.x = ((v.linked??0)?0:0.47) + ((v.linked??0)?v.distance*v.u:0.24+2.13*v.u) * Math.cos(v.angle);"
+    "v.z = ((v.linked??0)?0:0.14) + ((v.linked??0)?v.distance*v.u:0.24+2.13*v.u) * Math.sin(v.angle);"
+    "v.y = ((v.linked??0)?(v.dy+0.68)*v.u:1.36+0.46*v.u) - 0.68 * v.u * v.u + (v.main ? 0 : v.particle_random_3 * 0.2 - 0.15);"
     "v.s = (v.main ? 0.61 : (0.37 + 0.37 * v.particle_random_4)) * Math.clamp(Math.min(v.u*11, (1-v.u)*7),0,1);"
     "v.tile = v.main ? Math.mod(v.i,2) : 2;"
 )
@@ -59,7 +60,7 @@ PARTICLE = {
             "minecraft:particle_initialization": {"per_update_expression": UPDATE},
             "minecraft:particle_motion_parametric": {
                 "relative_position": ["v.x * Math.cos(v.a) - v.z * Math.sin(v.a)", "v.y", "v.x * Math.sin(v.a) + v.z * Math.cos(v.a)"],
-                "rotation": "v.main ? v.sign * (12 - 34*v.u) : v.ray",
+                "rotation": "v.main ? v.sign * (12 - 34*v.u + (v.slope??0)) : v.ray",
             },
             "minecraft:particle_appearance_billboard": {
                 "size": ["v.s", "v.s"],
