@@ -94,6 +94,10 @@ Fast start with high drag gives a pop. Low gravity with growing drift gives a le
 - Leave transparent rows between unrelated atlas tiles when a moving glint samples the edge of a solid tile. Include the padding in the texture height and UV stride and keep the sampled rectangle at its original size.
 - Check the first cast and a repeat. A steady emitter can give multiple particles the same birth time. For indexed geometry, inspect every face at the hold and allow multiple births per slot. Recheck the particle budget after increasing the rate.
 
+### Keep the first-person camera fixed
+
+For ordinary 4-view checks, keep the eye at (0, 1.68, 0) facing +Z. Fix poor visibility in the exported particle's launch offset, path, height or orientation. Check the compiled recipe at zero and 90 degrees of yaw, and preserve explicit linked coordinates. Use `PREVIEW.focus_z` only to centre exterior views. A rear exhaust or a worn effect may legitimately leave the player's field of view. Identify web captures as simulations unless the matching in-game view has been measured.
+
 ### Draw at the final scale
 
 - Match the texel density across axes at full extension. Draw a tall ice slab or spike at its finished aspect ratio. Reveal rows or draw growth frames so the tip, bevel and highlights keep their thickness.

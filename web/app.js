@@ -197,7 +197,7 @@
       uv.texture_width = sheet.canvas.width;
       uv.texture_height = sheet.canvas.height;
     }
-    return new Engine.Scene(file, { ...preview, sight: Rig.casterSight(entry) }, Math.random, sheet.effects);
+    return new Engine.Scene(file, preview, Math.random, sheet.effects);
   }
   function rebuild() {
     tuned = Engine.tune(item.particle, settings);

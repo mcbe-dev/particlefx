@@ -21,13 +21,13 @@ const Stage = (() => {
   const unit = (a) => { const length = Math.hypot(...a) || 1; return a.map((axis) => axis / length); };
   const add = (a, b, by) => a.map((axis, i) => axis + b[i] * by);
 
-  function camera({ width, height, focus, sight }, aspect, { yaw, pitch, zoom, player = false }) {
+  function camera({ width, height, focus, focus_z = 0, sight }, aspect, { yaw, pitch, zoom, player = false }) {
     if (player) {
       // Bedrock yaw zero looks along +Z. Keep the eye fixed when the exterior views zoom.
       return project(sight?.[0] || [0, 1.68, 0], sight?.[1] || [0, 1.68, 1], aspect, Math.tan(35 * Math.PI / 180) / Math.min(aspect, 1));
     }
     const [y, p] = [yaw, pitch].map((angle) => (angle * Math.PI) / 180), slope = Math.tan(FOV / 2);
-    const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = focus || [0, height * 0.36, 0];
+    const distance = (1.08 * Math.max(height, width / aspect)) / (2 * slope * zoom), target = focus || [0, height * 0.36, focus_z];
     const eye = add(target, [Math.sin(y) * Math.cos(p), Math.sin(p), Math.cos(y) * Math.cos(p)], distance);
     return project(eye, target, aspect, slope);
   }

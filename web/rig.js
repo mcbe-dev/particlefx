@@ -433,74 +433,6 @@ export function cast(source, target) {
     }
   }
 
-  // Only the first-person quadrant consumes sight. Keep midpoint-authored
-  // coordinates intact for exterior views, thumbnails and resource packs.
-  function alongPath(a, b, back, aimHeight, shoulder = 0) {
-    const dx = b[0] - a[0], dz = b[2] - a[2], length = Math.hypot(dx, dz) || 1;
-    const x = dx / length, z = dz / length;
-    return [[a[0] - back * x - shoulder * z, a[1] + 1.68, a[2] - back * z + shoulder * x],
-      [b[0], b[1] + aimHeight, b[2]]];
-  }
-
-  function casterSight({ name, preview: { front = 0, floor, width, body } }) {
-    const ahead = (distance, height) => [[0, 1.68, front - distance], [0, height, front]];
-    const east = (start, end, height, back = 0.7) => alongPath([start, 0, 0], [end, 0, 0], back, height);
-    switch (name) {
-      case "sonic_pulse": {
-        const angle = 24 * Math.PI / 180;
-        const edge = d => [d * Math.cos(angle), 0, d * Math.sin(angle)];
-        return alongPath(edge(-1.8), edge(1.8), 0.8, 1.15);
-      }
-      case "life_siphon": return alongPath([1.35, 0, 0], [-1.4, 0, 0], 1.25, 1.06, 0.58);
-      case "ember_rush": return east(-1.5, 1.5, 0, 1.1);
-      case "venom_lob": return east(-1.67, 0.91, 0.88, 1);
-      case "arc_chain": return alongPath([-1.56, 0, -0.9], [1.56, 0, -0.9], 0.85, 1.15, -0.32);
-      case "basalt_rift": return east(-1.2, 1.2, 0.45, 1.25);
-      case "spirit_tracks": return east(-1.1, 0.35, 0, 1.45);
-      case "lucky_tumble": return east(-1.2, 1.2, 0, 1.65);
-      case "zenith_lance": case "zenith_trident":
-        return [[0, 1.68, front - 1.8], [0, 0.85, front + 8]];
-      case "hammer_quake": case "axe_cleave": return [[0, 1.68, 0], [0, 0.5, 1.7]];
-      case "magma_fault": case "zenith_pulse": return [[0, 1.68, 0], [0, 0.25, 2.8]];
-      case "lance_drive": case "dragon_breath": case "thunder_skewer":
-      case "gale_cut": case "meridian_sabre": case "cinder_riposte":
-        return [[0, 1.68, 0], [0, 1.25, 2]];
-      case "chain_bind": case "glacier_lock": case "lotus_refuge": case "sunward":
-      case "soul_convoy": case "spell_archive": case "night_flock":
-        return [[0, 1.68, 0], [0, 0.8, 0.95]];
-      case "effect_drunk": case "effect_stun": return [[0, 1.68, 0], [0, 2.2, 0.55]];
-      case "effect_blindness": case "effect_night_vision": case "effect_water_breathing":
-        return undefined;
-      case "lightning_hit": return ahead(2.2, 1.35);
-      case "mana_gather": case "parry_flash": return ahead(1.25, 1.1);
-      case "crystal_relay": case "crystal_relay_cube":
-        return [[-2.5, 1.68, -1.45], [0, 0.94, 0]];
-      case "coil_arc": return [[-0.55, 1.68, -1.05], [0, floor, 0]];
-      case "nitro_jet": case "ignition_pop": case "axle_sparks":
-        return [[1.1, 1.68, front + 1.15], [0, floor, front - 0.65]];
-    }
-    // Look down from the player's eye to see particles circling the torso or feet.
-    if (/^(effect|simple)_/.test(name)) {
-      const low = /_(speed|slowness|jump_boost|infested|oozing|slow_falling)/.test(name);
-      return [[0, 1.68, 0], [0, low ? 0.35 : 1, 0.57]];
-    }
-    // Other weapon swings already use the player's feet and +Z.
-    if (body) return undefined;
-    // Observe world-space cues from standing height at interaction distance.
-    const groundCue = ["build_stamp", "tire_scuff", "heel_dust", "puddle_step", "surfacing_rings",
-      "water_skip", "heavy_landing", "spike_trap", "wing_litter", "healing_field", "vigil_cross"];
-    const height = groundCue.includes(name) ? 0.1 : Math.max(0.5, Math.min(1.4, floor + width * 0.24));
-    return ahead(Math.max(1.25, width * 0.86), height);
-  }
-
-  function linkedSight(kind, [a, b]) {
-    if (kind === "siphon") return alongPath(b, a, 1.25, 1.1, 0.58);
-    if (kind === "relay" || kind === "coil") return alongPath(a, b, 1.2, 0.75, -1.1);
-    if (kind === "lane") return alongPath(a, b, 1.8, 0.85);
-    if (ground(kind)) return alongPath(a, b, 1.2, 0.15);
-    return alongPath(a, b, 0.65, 1.25, 0.2);
-  }
-
   // Ordinary recipes keep their authored coordinates relative to each preview locator.
   function compose(scene, model, { path = "orbit", pointSpeed = 1, opacity = 100 } = {}) {
     const linked = scene instanceof Link;
@@ -517,7 +449,10 @@ export function cast(source, target) {
       }
     }
     const markers = [];
-    if (linked && model !== "player") preview.sight = linkedSight(scene.kind, points);
+    if (linked && model !== "player") {
+      const [a, b] = points;
+      preview.sight = [[a[0] - 0.4, a[1] + 1.68, a[2] + 0.22], [b[0], b[1] + 1.25, b[2]]];
+    }
     if (hasPoints(model) && opacity > 0) {
       const size = Math.min(0.22, preview.width * 0.045);
       points.forEach(([x, y, z], i) => {
@@ -531,6 +466,6 @@ export function cast(source, target) {
         ({ ...p, position: p.position.map((v, i) => v + offset[i]) }))) };
   }
 
-  return { models, paths, hasPoints, cycle, labels, maxSpan, requiresScript, active, hint, features, recommended, drive, script, endpoints, casterSight, Link, compose };
+  return { models, paths, hasPoints, cycle, labels, maxSpan, requiresScript, active, hint, features, recommended, drive, script, endpoints, Link, compose };
 })();
 if (typeof module !== "undefined") module.exports = Rig;

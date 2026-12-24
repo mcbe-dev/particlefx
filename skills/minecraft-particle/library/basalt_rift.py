@@ -1,7 +1,7 @@
-"""Earth spell: five hexagonal basalt columns split the ground in a staggered wave."""
+"""Five basalt columns split the ground ahead of the caster. Spawn at the feet and set variable.yaw."""
 from pixels import sprite, strip
 
-PREVIEW = {"every": 4.1, "width": 3.65, "height": 3.65, "floor": 0.0}
+PREVIEW = {"focus_z": 2.45, "every": 4.1, "width": 3.65, "height": 3.65, "floor": 0.0}
 SECONDS = 8.20
 
 COUNT = 4
@@ -52,7 +52,10 @@ UPDATE = (
     "v.col = Math.floor(v.i / 7);"
     "v.side = Math.mod(v.i, 7);"
     "v.cap = v.side == 6;"
-    "v.a = 60 * v.side;"
+    "v.yaw0 = v.yaw??0;"
+    "v.forward = 1.65 + v.col * 0.57;"
+    "v.offset = (Math.mod(v.col, 2) - 0.5) * 0.42;"
+    "v.a = 90 + v.yaw0 + 60 * v.side;"
     "v.age = v.t - 0.39 - v.col * 0.36;"
     "v.rise = Math.clamp(v.age * 3.6, 0, 1);"
     "v.fall = Math.clamp((3.88 - v.t - (4 - v.col) * 0.13) * 2.8, 0, 1);"
@@ -80,7 +83,7 @@ PARTICLE = {
             "minecraft:particle_lifetime_expression": {"max_lifetime": "3.9 - v.emitter_age"},
             "minecraft:particle_initialization": {"per_update_expression": UPDATE},
             "minecraft:particle_motion_parametric": {
-                "relative_position": ["(v.col - 2) * 0.57 + v.nx * 0.27713", "0.008 + v.h * (v.cap ? 2 : 1)", "(Math.mod(v.col, 2) - 0.5) * 0.42 + v.nz * 0.27713"],
+                "relative_position": ["-v.forward*Math.sin(v.yaw0) - v.offset*Math.cos(v.yaw0) + v.nx * 0.27713", "0.008 + v.h * (v.cap ? 2 : 1)", "v.forward*Math.cos(v.yaw0) - v.offset*Math.sin(v.yaw0) + v.nz * 0.27713"],
                 "rotation": "0",
             },
             "minecraft:particle_appearance_billboard": {

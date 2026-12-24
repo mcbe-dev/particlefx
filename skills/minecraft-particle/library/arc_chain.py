@@ -1,11 +1,11 @@
-"""Lightning jumps across three points in a shallow V. Spawn at the middle strike."""
+"""Lightning jumps forward through three points. Spawn at the feet and set variable.yaw."""
 import math
 
 from pixels import sprite, strip
 
 TAGS = ["trail", "burst", "glow"]
 TECHNIQUE = "chain"
-PREVIEW = {"every": 1.41, "width": 4.9, "height": 3.4, "floor": 0}
+PREVIEW = {"focus_z": 2.5, "every": 1.41, "width": 4.9, "height": 3.4, "floor": 0}
 SECONDS = 4.23
 SIDE = 32
 PALETTE = {"w": "fffde0", "a": "83ffff", "b": "369eff", "d": "4754b8", "y": "ffe85e"}
@@ -36,7 +36,8 @@ UPDATE = (
     "v.j = v.bolt ? Math.floor(v.i / 2) : (v.node ? Math.floor(v.i / 2) - 2 : Math.mod(v.i, 3));"
     "v.back = Math.mod(v.i, 2);"
     "v.sign = 1 - v.back * 2;"
-    "v.a = (v.heading ?? 0) + (v.j == 0 ? 30 : -30);"
+    "v.h = v.heading ?? (90 + (v.yaw??0));"
+    "v.a = v.h + (v.j == 0 ? 30 : -30);"
     "v.u = v.t - 0.28 - v.j * 0.18 + (v.node && v.j > 0 ? 0.13 : 0);"
     "v.age = Math.clamp(v.u / 0.67, 0, 1);"
     "v.ray = 360 * v.particle_random_1;"
@@ -46,7 +47,8 @@ UPDATE = (
     "v.side = (v.j-0.5)*2;"
     "v.x = (v.linked??0) ? (v.bolt?v.side*v.mid*0.8660254:(v.j-1)*v.distance/2) : v.x;"
     "v.z = (v.linked??0) ? (v.bolt?-v.mid*0.5:(v.j==1?0:-v.distance*0.2886751)) : v.z;"
-    "v.h = v.heading ?? 0;"
+    "v.x = v.x + ((v.linked??0)?0:3.16);"
+    "v.z = v.z + ((v.linked??0)?0:0.66);"
     "v.y = ((v.linked??0)?0:1.24) + (v.bolt || v.node ? 0 : v.age * (v.particle_random_4 * 1.6 - 0.64));"
     "v.s = v.bolt ? (v.u > 0.105 && v.u < 0.39 && Math.abs(v.u - 0.19) > 0.02 ? 0.90 : 0) : (v.node ? 1.72 : 0.77) * Math.clamp(Math.min(v.age * 18, (1 - v.age) * 1.6), 0, 1);"
     "v.tile = v.bolt ? 2 * Math.mod(Math.floor(v.t * 19), 4) + v.back : (v.node ? 8 : 9);"

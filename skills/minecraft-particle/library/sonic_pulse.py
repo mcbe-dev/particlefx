@@ -1,11 +1,11 @@
-"""Sonic pulse. Three expanding wavefronts follow a bright bolt. Spawn at the midpoint."""
+"""Three expanding wavefronts launch forward from the caster. Spawn at the feet and set variable.yaw."""
 import math
 
 from pixels import sprite, strip
 
 TAGS = ["trail", "burst", "glow"]
 TECHNIQUE = "path"
-PREVIEW = {"every": 1.65, "width": 4.95, "height": 3.8, "floor": 0}
+PREVIEW = {"focus_z": 2.25, "every": 1.65, "width": 4.95, "height": 3.8, "floor": 0}
 SECONDS = 4.95
 SIDE = 36
 PALETTE = {"w": "fff4ff", "p": "ffafff", "v": "bf71ff", "d": "7453eb"}
@@ -46,12 +46,12 @@ UPDATE = (
     "v.sign = 1 - 2 * Math.mod(v.i, 2);"
     "v.delay = v.ring ? 0.16 * Math.floor(v.i / 2) : 0.24 * v.particle_random_2;"
     "v.u = Math.clamp((v.t - v.delay) / 0.85, 0, 1);"
-    "v.a = v.bearing ?? (v.heading ?? 24);"
+    "v.a = v.bearing ?? (v.heading ?? (90 + (v.yaw??0)));"
     "v.arc = 360 * v.particle_random_1;"
     "v.r = v.ring ? 0 : (0.08 + 0.38 * v.particle_random_4) * Math.sin(180 * v.u);"
-    "v.along = (v.linked??0) ? v.distance*v.u : -1.8 + 3.6 * v.u;"
+    "v.along = (v.linked??0) ? v.distance*v.u : 1.05 + 3.6 * v.u;"
     "v.across = v.r * Math.cos(v.arc);"
-    "v.y = ((v.linked??0) ? v.dy*v.u : 1.29) + v.r * Math.sin(v.arc);"
+    "v.y = ((v.linked??0) ? v.dy*v.u : 1.43) + v.r * Math.sin(v.arc);"
     "v.s = v.ring ? (0.28 + 1.22 * v.u) * Math.clamp(Math.min(v.u * 10, (1 - v.u) * 5), 0, 1) : (0.08 + 0.13 * v.particle_random_3) * Math.sin(180 * v.u);"
     "v.tile = v.ring ? Math.min(5, Math.floor(6 * v.u)) : (v.particle_random_3 > 0.78 ? 6 : 7);"
 )

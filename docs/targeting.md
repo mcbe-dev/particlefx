@@ -10,7 +10,13 @@ Use **Info** to inspect an effect, then **Preview with 2 points** to exercise it
 - **Point speed** scales only the locator motion from 0.5× to 3×. **Point opacity** fades the cubes from 100% to 0% while keeping the effect and tracking active. The shared URL stores `path`, `pointSpeed` and `opacity`. These controls are preview-only. **Motion** and **Colors** retain their values across model changes.
 - Ordinary effects play at each moving locator. This visual comparison does not add targeting to the downloaded JSON.
 - A snapshot samples the markers at cast time. Later movement can separate the effect from the markers. Live effects resample during playback. To compare the two, try Target Cast and Target Seek.
-- The upper-left quadrant of 4-view uses a 1.68-block eye height. For midpoint-authored paths it looks from the launch end along the trajectory. Life Siphon looks back from the receiving heart. Ground trails tilt down, and relays use an offset view to keep both terminals visible. Worn effects keep the eye at the player and adjust pitch. Linked previews use moving endpoints to set the sight line. These presets only affect the first-person camera. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
+- The top-left camera in 4-view follows the source in linked point mode. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
+
+## First-person placement
+
+Keep the ordinary 4-view eye at (0, 1.68, 0), looking horizontally along +Z. Check the actual particle positions from that eye. Set `PREVIEW.focus_z` to frame a long cast in the exterior views only. Keep the first-person camera fixed when a cast is too close or travels across the screen.
+
+Spawn `sonic_pulse`, `life_siphon`, `ember_rush`, `venom_lob`, `arc_chain`, `basalt_rift` and `spirit_tracks` at the caster’s feet. Pass the caster’s yaw in degrees as `variable.yaw` for other directions. Existing callers that used a midpoint should move the emitter to the caster. Life Siphon travels toward the caster. Explicit linked coordinates still set the path in Script API mode.
 
 ## Catalog review
 

@@ -82,6 +82,7 @@ class Preview:
     floor: float = 0.4
     body: bool = False
     front: float = 0.0
+    focus_z: float = 0.0  # Centre exterior views without moving the emitter or first-person eye.
 
 
 class Scene:

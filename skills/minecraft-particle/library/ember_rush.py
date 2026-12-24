@@ -1,8 +1,8 @@
-"""Flame dash: a fast front of fire races along the ground, leaving curls of soot and sparks."""
+"""A front of fire races forward from the caster. Spawn at the feet and set variable.yaw."""
 from pixels import sprite, strip
 
 TECHNIQUE = "ground"
-PREVIEW = {"every": 1.6, "width": 4.15, "height": 4.15, "floor": 0}
+PREVIEW = {"focus_z": 2.4, "every": 1.6, "width": 4.15, "height": 4.15, "floor": 0}
 SECONDS = 4.80
 
 COUNT = 8
@@ -26,8 +26,8 @@ def texture():
 
 # Use the midpoint of the dash as the emitter. Heading is in degrees from +X toward +Z.
 UPDATE = (
-    "v.heading = v.bearing??0;"
-    "v.dist = (v.linked??0)?v.particle_random_1*v.distance:v.particle_random_1*3-1.5;"
+    "v.heading = v.bearing??(90+(v.yaw??0));"
+    "v.dist = (v.linked??0)?v.particle_random_1*v.distance:1.65+v.particle_random_1*3;"
     "v.age = v.particle_age - 0.43 * v.particle_random_1;"
     "v.t = Math.clamp(v.age / (0.56 + 0.32 * v.particle_random_3), 0, 1);"
     "v.spark = v.particle_random_2 < 0.34;"

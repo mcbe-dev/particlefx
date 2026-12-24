@@ -1,9 +1,9 @@
-"""A caustic glob arcs from left to right and splashes into bubbling drops. Spawn at midrange."""
+"""A caustic glob arcs forward and splashes into bubbling drops. Spawn at the feet and set variable.yaw."""
 from pixels import sprite, strip
 
 TAGS = ["trail", "burst"]
 TECHNIQUE = "ground"
-PREVIEW = {"every": 1.8, "width": 4.6, "height": 3.2, "floor": 0}
+PREVIEW = {"focus_z": 2.1, "every": 1.8, "width": 4.6, "height": 3.2, "floor": 0}
 SECONDS = 5.4
 
 PALETTE = {"w": "f4ffb8", "y": "b9fa39", "l": "71cc26", "g": "38943b", "d": "206046", "p": "704499"}
@@ -22,6 +22,8 @@ def texture():
 
 UPDATE = (
     "v.t = Math.min(1, v.particle_age / 0.58);"
+    "v.h = v.yaw??0;"
+    "v.forward = 0.95+2.58*v.t;"
     "v.a = 360 * v.particle_random_1;"
     "v.u = Math.clamp((v.particle_age - 0.58) / (0.32 + 0.42 * v.particle_random_2), 0, 1);"
     "v.r = (1 - (1 - v.u) * (1 - v.u)) * (0.34 + 0.91 * v.particle_random_3);"
@@ -46,7 +48,7 @@ PARTICLE = {
             "minecraft:particle_lifetime_expression": {"max_lifetime": "1.6"},
             "minecraft:particle_initialization": {"per_update_expression": UPDATE},
             "minecraft:particle_motion_parametric": {
-                "relative_position": ["((v.linked??0)?v.dx*v.t:-1.67+2.58*v.t) + v.r * Math.cos(v.a)", "v.y + (v.dy??0)*v.t", "(v.dz??0)*v.t + v.r * Math.sin(v.a)"],
+                "relative_position": ["((v.linked??0)?v.dx*v.t:-v.forward*Math.sin(v.h)) + v.r * Math.cos(v.a)", "v.y + (v.dy??0)*v.t", "((v.linked??0)?v.dz*v.t:v.forward*Math.cos(v.h)) + v.r * Math.sin(v.a)"],
                 "rotation": "v.t < 1 ? -230 * v.t : (v.pool ? 0 : v.a + 200 * v.u)",
             },
             "minecraft:particle_appearance_billboard": {
