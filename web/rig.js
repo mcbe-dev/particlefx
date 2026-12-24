@@ -20,7 +20,7 @@ const Rig = (() => {
     converge: "Launches from both sides of the source and converges on the moving target.",
     cross: "Clips both axes evenly around the midpoint, up to eight blocks across.",
     fault: "Clips the ground crack to 4.25 blocks and moves the three vents with it.",
-    tracks: "Adds alternating paw prints at roughly 0.43-block intervals.",
+    tracks: "Spaces footprints or ice tiles roughly 0.43 blocks apart.",
     path: "Locks the destination at cast time and preserves the authored flight and impact.",
     relay: "Places the two crystals at the sampled anchors and routes the pulses between them.",
     ground: "Samples a ground destination and turns the effect toward it.",

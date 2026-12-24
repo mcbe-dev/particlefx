@@ -32,7 +32,7 @@ The existing library has 174 recipes including the internal Verdant Return layer
 | Endpoint Relay | crystal_relay, crystal_relay_cube | Sampled crystal positions, unchanged local geometry |
 | Snapshot Aim | rune_bolt, sonic_pulse, triple_shot | Aimed trajectory with authored burst, rings or arrow spread |
 | Ground Path | venom_lob, ember_rush, dusk_chakram | Sampled landing, dash or return path |
-| Step Spacing | spirit_tracks | Alternating tracks at roughly 0.43-block intervals |
+| Step Spacing | spirit_tracks, frost_stride | Alternating tracks or a continuous frost path spaced at roughly 0.43-block intervals |
 | Range Crop | zenith_lance, zenith_trident, magma_fault | Preserves pixel density up to 10, 10 and 4.25 blocks respectively |
 | Radial Crop | vigil_cross | Symmetrical crop about the midpoint, up to eight blocks |
 
