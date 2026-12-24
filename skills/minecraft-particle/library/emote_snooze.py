@@ -25,48 +25,43 @@ def texture():
 ..............
 ..............
 """.split(), COLORS)
-    accent = sprite("""
-..............
-..............
-..............
-..............
-..............
-..............
-..............
-..............
-kkkkkk........
-kwwddk........
-kkkdmk........
-.kdmkk........
-kmmmdk........
-kkkkkk........
+    small = sprite("""
+kkkkkk
+kwwddk
+kkkdmk
+.kdmkk
+kmmmdk
+kkkkkk
 """.split(), COLORS)
+    # Widen the billboard equally on both sides to preserve the large Z's pivot.
+    # The small Z trails the sway by one pixel and rises on its own beat.
     frames = []
-    for stage in range(7):
+    for stage, offset in enumerate((None, None, None, (0, 9), (0, 8),
+                                    (1, 8), (1, 9), (0, 9), None, None)):
         frame = {}
-        for (x,y), color in mark.items():
+        for (x, y), color in mark.items():
             if stage == 0 and y < 8:
                 continue
             if stage == 1 and y < 5:
                 continue
-            if stage == 5 and (x+2*y)%4 == 0:
+            if stage == 8 and (x + 2*y) % 4 == 0:
                 continue
-            if stage == 6 and (x*3+y)%5 != 0:
+            if stage == 9 and (x*3 + y) % 5 != 0:
                 continue
-            frame[x,y] = color
-        if stage in (2, 3, 4):
-            frame.update(accent)
+            frame[x+3, y+1] = color
+        if offset:
+            dx, dy = offset
+            frame.update({(x+dx, y+dy): color for (x, y), color in small.items()})
         frames.append(frame)
-    return strip(frames, 14, 14)
+    return strip(frames, 20, 16)
 
 
 UPDATE = (
     "v.t=v.particle_age;"
     "v.u=v.t/v.particle_lifetime;"
-    "v.p=Math.clamp(v.t/0.19,0,1);"
-    "v.hop=Math.sin(180*v.p);"
     "v.end=v.particle_lifetime-v.t;"
-    "v.frame=v.end<0.055?6:(v.end<0.115?5:(v.t<0.045?0:(v.t<0.095?1:(v.t<0.29?2:(v.t>0.48&&v.t<0.65?4:3)))));"
+    "v.echo=v.t<0.16?2:(v.t<0.42?3:(v.t<0.81?4:(v.t<1.21?5:(v.t<1.57?6:7))));"
+    "v.frame=v.end<0.055?9:(v.end<0.115?8:(v.t<0.045?0:(v.t<0.095?1:v.echo)));"
 )
 
 PARTICLE = {
@@ -103,20 +98,20 @@ PARTICLE = {
             },
             "minecraft:particle_appearance_billboard": {
                 "size": [
-                    0.4375,
-                    0.4375
+                    0.625,
+                    0.5
                 ],
                 "facing_camera_mode": "lookat_xyz",
                 "uv": {
-                    "texture_width": 14,
-                    "texture_height": 98,
+                    "texture_width": 20,
+                    "texture_height": 160,
                     "uv": [
                         0,
-                        "14*(v.frame)"
+                        "16*(v.frame)"
                     ],
                     "uv_size": [
-                        14,
-                        14
+                        20,
+                        16
                     ]
                 }
             }
