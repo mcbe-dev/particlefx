@@ -1,0 +1,146 @@
+"""Three quick pulses of forked static fill the impact area, leaving scattered charged motes."""
+from pixels import sprite, strip
+
+TAGS = ['burst', 'glow', 'cloud']
+PREVIEW = {'width': 5.9, 'height': 4.1, 'body': True, 'floor': 0, 'every': 1.55}
+SECONDS = 3.1
+
+COLORS = {'a': 'aa5c24', 'b': 'e89b24', 'c': 'ffce39', 'd': 'ffe877', 'w': 'ffffd6'}
+
+
+def texture():
+    frames = []
+    frames.append(sprite("""
+....d...
+...dw...
+..cw....
+..dwwc..
+....w...
+...d....
+..c.....
+........
+""".split(), COLORS))
+    frames.append(sprite("""
+........
+....w...
+...dw...
+...wcd..
+...c.w..
+....d...
+........
+........
+""".split(), COLORS))
+    frames.append(sprite("""
+........
+...d....
+...w....
+.dwwwd..
+...w....
+...d....
+........
+........
+""".split(), COLORS))
+    frames.append(sprite("""
+........
+........
+........
+...dw...
+...bc...
+........
+........
+........
+""".split(), COLORS))
+    frames.append(sprite("""
+........
+........
+........
+...cw...
+....d...
+........
+........
+........
+""".split(), COLORS))
+    frames.append(sprite("""
+........
+........
+........
+...w....
+........
+........
+........
+........
+""".split(), COLORS))
+    return strip(frames, 8, 8)
+
+
+UPDATE = (
+    "v.t=v.particle_age;"
+    "v.k=v.particle_random_4;"
+    "v.wait=0.13*v.particle_random_3;"
+    "v.u=Math.clamp((v.t-v.wait)/(v.particle_lifetime-v.wait),0,1);"
+    "v.seed=360*v.particle_random_1;"
+    "v.alt=Math.mod(17*v.particle_random_3,1);"
+    "v.d=Math.sqrt(v.particle_random_2);"
+    "v.limit=Math.max(0,v.radius??2.1);"
+    "v.show=v.t>=v.wait;"
+    "v.pulse=Math.mod(v.t-v.wait,0.32);"
+    "v.angle=v.seed+7*v.u;"
+    "v.r=v.limit*v.d*Math.min(1,7*v.u);"
+    "v.high=0.18+v.alt*(0.6+1.18*v.d)*Math.min(1,v.u*6)+0.09*Math.sin(v.seed+720*v.u);"
+    "v.tile=v.u>0.84?5:(v.pulse<0.115?(v.k<0.45?0:(v.k<0.7?1:2)):(v.pulse<0.18?4:3));"
+)
+
+PARTICLE = {
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mcfx:static_field",
+            "basic_render_parameters": {
+                "material": "particles_alpha",
+                "texture": "textures/particle/mcfx/static_field"
+            }
+        },
+        "components": {
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 0.05
+            },
+            "minecraft:emitter_shape_point": {},
+            "minecraft:emitter_rate_instant": {
+                "num_particles": 118
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": "1.16*(0.72+0.28*v.particle_random_4)+0.13*v.particle_random_3"
+            },
+            "minecraft:particle_initialization": {
+                "per_update_expression": UPDATE
+            },
+            "minecraft:particle_motion_parametric": {
+                "relative_position": [
+                    "v.r*Math.cos(v.angle)",
+                    "v.high",
+                    "v.r*Math.sin(v.angle)"
+                ],
+                "rotation": "90*Math.floor(v.seed/90)+45*Math.floor(v.t/0.32)"
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": [
+                    "0.25*v.show",
+                    "0.25*v.show"
+                ],
+                "facing_camera_mode": "lookat_xyz",
+                "uv": {
+                    "texture_width": 8,
+                    "texture_height": 48,
+                    "uv": [
+                        0,
+                        "8*(v.tile)"
+                    ],
+                    "uv_size": [
+                        8,
+                        8
+                    ]
+                }
+            }
+        }
+    }
+}
