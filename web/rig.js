@@ -4,11 +4,12 @@ const Rig = (() => {
   const hasPoints = model => model === "one" || model === "two";
   const models = ["none", "player", "one", "two"];
   const labels = {
-    grapple: "Adaptive Chain", snapshot: "Snapshot Aim", pursuit: "Live Pursuit", tether: "Live Tether", coil: "Tiled Discharge",
+    shackle: "Twin Shackle", grapple: "Adaptive Chain", snapshot: "Snapshot Aim", pursuit: "Live Pursuit", tether: "Live Tether", coil: "Tiled Discharge",
     siphon: "Live Transfer", chain: "Tiled Chain", converge: "Offset Volley", cross: "Radial Crop", fault: "Range Crop", tracks: "Step Spacing",
     path: "Snapshot Aim", relay: "Endpoint Relay", ground: "Ground Path", lane: "Range Crop",
   };
   const notes = {
+    shackle: "Two chains meet at the target. An event binds the impact position for 3.2 seconds before both chains retract.",
     grapple: "Feeds fixed-size links from the source with the leading link locked to the tip. The preview latches onto the marker. In game the first entity or block stops the chain before it retracts.",
     snapshot: "Locks the destination on release and follows an arc.",
     pursuit: "Turns toward the current target every game tick at 6 blocks per second.",
@@ -27,7 +28,7 @@ const Rig = (() => {
   };
   const ground = kind => ["ground", "lane", "relay", "fault", "cross", "tracks"].includes(kind);
   const maxSpan = kind => ({ lane: 10, fault: 4.25, cross: 8 })[kind] || 12;
-  const requiresScript = kind => ["snapshot", "pursuit", "tether", "grapple"].includes(kind);
+  const requiresScript = kind => ["snapshot", "pursuit", "tether", "grapple", "shackle"].includes(kind);
   const active = (kind, model) => kind && (requiresScript(kind) || model === "one" || model === "two");
   function hint(entry, model, path) {
     const kind = entry.technique;
@@ -69,6 +70,7 @@ const Rig = (() => {
   }
 
   function recommended({ technique, preview }) {
+    if (technique === "shackle") return "player";
     return ["tether", "grapple"].includes(technique) ? "two" : requiresScript(technique) ? "one" : preview.body ? "player" : "none";
   }
 
@@ -134,41 +136,47 @@ const Rig = (() => {
     }
   }
 
+  // Build backwards from the tip. Round outward into the source by less than
+  // one texel so a change in range never stretches or rephases visible links.
+  function layout(a, b, emit, life = 0.065, tilt = 0) {
+    const x = b.x - a.x, y = b.y - a.y, z = b.z - a.z,
+      h = Math.hypot(x, z),
+      length = Math.hypot(h, y);
+    if (length < 0.03 || length > 48 || !Number.isFinite(length)) return 0;
+    const pixels = Math.ceil(length * 16 - 1e-9);
+    // Tilt the strip around its own axis. Compensate roll to preserve both endpoints.
+    const c = Math.cos(tilt), s = Math.sin(tilt);
+    const nx = h ? (-z * c - x * y / length * s) / h : 0;
+    const nz = h ? (x * c - z * y / length * s) / h : 1;
+    const ny = h / length * s;
+    const slope = Math.atan2(y, h * c) * 180 / Math.PI;
+    for (let offset = 0; offset < pixels; offset += 96) {
+      const span = Math.min(96, pixels - offset);
+      const copies = Math.ceil(span / 12);
+      const t = (offset + span / 2) / (16 * length);
+      const at = { x: b.x - x * t, y: b.y - y * t, z: b.z - z * t };
+      for (const side of [1, -1]) {
+        const params = {
+          width: span / 16,
+          height: 7 / 16,
+          copies,
+          trim: copies * 12 - span,
+          seconds: life,
+          roll: side * slope,
+          nx: side * nx, ny: side * ny,
+          nz: side * nz,
+          back: side < 0 ? 1 : 0,
+        };
+        emit(at, params);
+      }
+    }
+    return Math.ceil(pixels / 12);
+  }
+
   function createGrapple(system, MolangVariableMap, identifier) {
     const point = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
     const diff = (b, a) => ({ x: b.x - a.x, y: b.y - a.y, z: b.z - a.z });
     const norm = (v) => Math.hypot(v.x, v.y, v.z);
-
-    // Build backwards from the tip. Round outward into the source by less than
-    // one texel so a change in range never stretches or rephases visible links.
-    function layout(a, b, emit, life = 0.065) {
-      const { x, y, z } = diff(b, a),
-        h = Math.hypot(x, z),
-        length = Math.hypot(h, y);
-      if (length < 0.03 || length > 48 || !Number.isFinite(length)) return 0;
-      const pixels = Math.ceil(length * 16 - 1e-9);
-      const slope = (Math.atan2(y, h) * 180) / Math.PI;
-      for (let offset = 0; offset < pixels; offset += 96) {
-        const span = Math.min(96, pixels - offset);
-        const copies = Math.ceil(span / 12);
-        const at = point(b, a, (offset + span / 2) / (16 * length));
-        for (const side of [1, -1]) {
-          const params = {
-            width: span / 16,
-            height: 7 / 16,
-            copies,
-            trim: copies * 12 - span,
-            seconds: life,
-            roll: side * slope,
-            nx: h ? (-side * z) / h : 0,
-            nz: h ? (side * x) / h : side,
-            back: side < 0 ? 1 : 0,
-          };
-          emit(at, params);
-        }
-      }
-      return Math.ceil(pixels / 12);
-    }
 
     // Keep the old fourth argument for callers that pass a custom lifetime.
     function fitChain(dimension, a, b, _previous = 0, life = 0.065) {
@@ -288,13 +296,71 @@ const Rig = (() => {
       }
       return stop;
     }
-    return { layout, fitChain, grapple };
+    return { fitChain, grapple };
   }
 
-  const chain = createGrapple();
+  // Both arms use the same progress and release tick, even if their lengths differ.
+  // Coordinates are the source eye and the target feet. The event is world anchored.
+  function shackleFrame(tick, flight, eye, feet, emit) {
+    const hold = 68; // 2 ticks for the event, 64 for Chain Bind and 2 for the final frame.
+    const reel = Math.max(6, Math.ceil(flight * 0.75));
+    if (tick >= flight + hold + reel) return false;
+    const progress = Math.min((tick + 1) / flight, 1, (flight + hold + reel - tick) / reel);
+    const dx = feet.x - eye.x, dz = feet.z - eye.z, h = Math.hypot(dx, dz);
+    const sx = h ? -dz / h : 1, sz = h ? dx / h : 0;
+    for (const side of [-1, 1]) {
+      const spread = side * Math.min(0.40, 0.24 + h * 0.12);
+      const start = { x: eye.x + sx * spread, y: eye.y - 0.53, z: eye.z + sz * spread };
+      const end = { x: feet.x + sx * side * 0.23, y: feet.y + 1.03 + side * 0.22, z: feet.z + sz * side * 0.23 };
+      const tip = {};
+      for (const key of ["x", "y", "z"]) tip[key] = start[key] + (end[key] - start[key]) * progress;
+      layout(start, tip, emit, 0.065, -side * 0.58);
+    }
+    if (tick === flight - 1) emit(feet, { impact: 1 });
+    return true;
+  }
+
+  const flightTicks = span => Math.max(5, Math.ceil(span * 20 / 7.5));
   function script(kind, id) {
+    if (kind === "shackle") return `import { system, MolangVariableMap } from "@minecraft/server";
+
+${layout}
+${shackleFrame}
+const flightTicks = ${flightTicks};
+
+// Call once. The child event is fixed at the impact location and does not apply gameplay effects.
+export function cast(source, target) {
+  const dimension = source.dimension;
+  let tick = 0, flight, pinned;
+  function emit(at, values) {
+    const map = new MolangVariableMap();
+    for (const [key, value] of Object.entries(values)) map.setFloat("variable." + key, value);
+    dimension.spawnParticle(${JSON.stringify(id)}, at, map);
+  }
+  const timer = system.runInterval(() => {
+    try {
+      if (!source.isValid || source.dimension.id !== dimension.id ||
+          (!pinned && (!target.isValid || target.dimension.id !== dimension.id))) return cancel();
+      const eye = source.getHeadLocation(), feet = pinned || target.location;
+      if (!flight) {
+        const span = Math.hypot(feet.x - eye.x, feet.y + 1 - eye.y, feet.z - eye.z);
+        if (span > 32) return cancel();
+        flight = flightTicks(span);
+      }
+      if (tick === flight - 1) pinned = { ...feet };
+      if (!shackleFrame(tick++, flight, eye, pinned || feet, emit)) cancel();
+    } catch (error) {
+      cancel();
+      console.warn(String(error));
+    }
+  }, 1);
+  function cancel() { system.clearRun(timer); }
+  return cancel;
+}
+`;
     if (kind === "grapple") return `import { system, MolangVariableMap } from "@minecraft/server";
 
+${layout}
 ${createGrapple}
 
 const { grapple, fitChain } = createGrapple(system, MolangVariableMap, ${JSON.stringify(id)});
@@ -380,7 +446,7 @@ export function cast(source, target) {
     return [a, b];
   }
 
-  const alternates = kind => kind && !["grapple", "pursuit", "tether", "siphon", "coil", "converge"].includes(kind);
+  const alternates = kind => kind && !["shackle", "grapple", "pursuit", "tether", "siphon", "coil", "converge"].includes(kind);
   // A recording needs a whole number of casts AND point cycles at half-speed increments.
   function cycle(scene, { model, path, pointSpeed = 1 }) {
     const period = scene.preview.every;
@@ -391,15 +457,15 @@ export function cast(source, target) {
   }
 
   class Link extends engine.Scene {
-    constructor(file, preview, kind, model, span, { path = "wave", pointSpeed = 1, customRepeat = false } = {}) {
+    constructor(file, preview, kind, model, span, { path = "wave", pointSpeed = 1, customRepeat = false, effects } = {}) {
       span = Math.min(maxSpan(kind), span);
       const width = Math.max(4, span + 2.6);
-      const minPeriod = { grapple: span / 2 + 1.5, coil: 0.8, pursuit: span / 6 + 0.4, tracks: span / 0.43 * 0.25 + 1.35,
+      const minPeriod = { shackle: 3.8 + flightTicks(span) * 1.75 / 20, grapple: span / 2 + 1.5, coil: 0.8, pursuit: span / 6 + 0.4, tracks: span / 0.43 * 0.25 + 1.35,
         siphon: 1.9, snapshot: 1.3, relay: 3 }[kind] || 0;
-      const floor = ground(kind) ? 0 : 1.25;
-      super(file, { ...preview, every: Math.ceil(Math.max(preview.every, customRepeat ? 0 : minPeriod) * 10 - 1e-8) / 10,
+      const floor = kind === "shackle" ? 1.68 : ground(kind) ? 0 : 1.25;
+      super(file, { ...preview, every: Math.ceil(Math.max(preview.every, customRepeat && kind !== "shackle" ? 0 : minPeriod) * 10 - 1e-8) / 10,
         width, floor, front: 0, height: Math.max(4, width * 0.68),
-        focus: [0, 1.25, model === "player" ? span / 2 : 0] });
+        focus: [0, 1.25, model === "player" ? span / 2 : 0] }, Math.random, effects);
       Object.assign(this, { file, kind, model, span, path, pointSpeed, phaseOffset: 0, next: Infinity, frame: 0 });
     }
     get previewStep() { return 1 / 60; }
@@ -408,20 +474,30 @@ export function cast(source, target) {
       this.pointSpeed = speed;
     }
     points() {
-      return endpoints(this.model, this.span, this.time * this.pointSpeed + this.phaseOffset,
+      const pair = endpoints(this.model, this.span, this.time * this.pointSpeed + this.phaseOffset,
         this.preview.every, this.kind, this.path);
+      if (this.pinned) pair[1] = this.pinned;
+      return pair;
     }
     step(dt = this.previewStep) {
       const frame = this.frame++ % Math.max(6, Math.round(this.preview.every * 60));
-      if (frame === 0 || (["grapple", "converge"].includes(this.kind) && frame % 3 === 0) || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
+      if (!frame) this.pinned = undefined;
+      if (frame === 0 || (["shackle", "grapple", "converge"].includes(this.kind) && frame % 3 === 0) || (this.kind === "pursuit" && this.pos && frame % 3 === 0) ||
           (["tether", "coil", "siphon"].includes(this.kind) && frame % 6 === 0)) {
         const [a, b] = this.points();
         const emit = (origin, variables) => {
-          const part = new engine.Scene(this.file, { ...this.preview, variables, every: 0 });
+          const part = new engine.Scene(this.file, { ...this.preview, variables, every: 0 }, this.random, this.effects);
           Object.assign(part, { origin, depth: 1 });
           this.children.push(part);
         };
-        if (this.kind === "grapple") {
+        if (this.kind === "shackle") {
+          const tick = frame / 3, flight = flightTicks(this.span);
+          if (tick === flight - 1) this.pinned = b;
+          const eye = { x: a[0], y: a[1], z: a[2] };
+          const feet = { x: b[0], y: b[1] - (this.model === "player" ? 1.68 : 1.03), z: b[2] };
+          shackleFrame(tick, flight, eye, feet,
+            ({ x, y, z }, vars) => emit([x, y, z], vars));
+        } else if (this.kind === "grapple") {
           // Synthetic endpoints have no collision world. Finish the cast even on fast paths.
           const tick = frame / 3 + 1, arrival = Math.ceil(this.span * 20 / 5.2);
           const distance = tick <= arrival ? tick * 5.2 / 20
@@ -429,7 +505,7 @@ export function cast(source, target) {
           const progress = Math.max(0, Math.min(1, distance / this.span));
           const vector = ([x, y, z]) => ({ x, y, z });
           const tip = a.map((v, i) => v + (b[i] - v) * progress);
-          chain.layout(vector(a), vector(tip),
+          layout(vector(a), vector(tip),
             ({ x, y, z }, vars) => emit([x, y, z], vars));
         } else {
           this.pos = drive(this.kind, frame === 0 ? a : this.pos || a, b, emit, frame / 3);
@@ -456,8 +532,16 @@ export function cast(source, target) {
     }
     const markers = [];
     const size = Math.min(0.22, preview.width * 0.045);
+    // Ordinary player effects use foot-relative particles but head-relative locators.
+    // Lift the whole low wave by its maximum excursion to avoid clipping or flattening it.
+    const head = !linked && preview.body && model === "two";
+    const excursion = !linked && path === "wave" ? preview.width * (model === "two" ? 0.12 : 0.18) * 0.78 : 0;
+    // Both endpoints clear the floor, so the eye between them does too.
+    const clearance = model === "two" ? 0.21 : size / 2 + 0.01;
+    const base = Math.max(head ? 1.68 : preview.floor, excursion + clearance);
+    const centers = points.map(([x, y, z]) => [x, y + base, z + (preview.front || 0)]);
     if (model === "two") {
-      const [a, b] = points.map(([x, y, z]) => [x, y + preview.floor, z + (preview.front || 0)]);
+      const [a, b] = centers;
       const delta = b.map((v, i) => v - a[i]);
       const distance = Math.hypot(...delta);
       const forward = distance > 1e-6 ? delta.map(v => v / distance) : [0, 0, 1];
@@ -466,17 +550,16 @@ export function cast(source, target) {
       const extent = size / 2 * forward.reduce((sum, v) => sum + Math.abs(v), 0);
       const advance = Math.max(extent + 0.015, Math.min(0.25, distance * 0.45));
       const eye = a.map((v, i) => v + forward[i] * advance);
-      if (Math.abs(forward[1]) < 1e-6 && eye[1] < 0.2) eye[1] = 0.2;
       preview.sight = [eye, eye.map((v, i) => v + forward[i])];
     } else if (linked && model !== "player") {
       const [a, b] = points;
       preview.sight = [[a[0] - 0.4, a[1] + 1.68, a[2] + 0.22], [b[0], b[1] + 1.25, b[2]]];
     }
     if (hasPoints(model) && opacity > 0) {
-      points.forEach(([x, y, z], i) => {
+      centers.forEach(([x, y, z], i) => {
         if (linked && model === "one" && i === 0) return;
-        markers.push([x - size / 2, y + preview.floor - size / 2, size, size,
-          i ? "#ffb454" : "#58d4ff", size, z + (preview.front || 0)]);
+        markers.push([x - size / 2, y - size / 2, size, size,
+          i ? "#ffb454" : "#58d4ff", size, z]);
       });
     }
     return { markers, markerAlpha: opacity / 100, points, preview: !linked && points.length ? { ...preview, width: preview.width * 1.5 } : preview,

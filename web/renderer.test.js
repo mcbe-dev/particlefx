@@ -514,3 +514,53 @@ test("two-point eye clears every blue corner without removing the marker", () =>
     }
   }
 });
+
+test("Twin Shackle emits one contact and keeps both arms attached through the child's 3.2s lifetime", () => {
+  const code = Rig.script("shackle", "mcfx:twin_shackle").replace(/^import .*;/, "").replace("export function", "function");
+  let step, tick = 0;
+  const calls = [], system = { runInterval(fn) { step = fn; }, clearRun() { step = undefined; } };
+  class Vars { setFloat(key, value) { this[key.slice(9)] = value; } }
+  const cast = new Function("system", "MolangVariableMap", code + "\nreturn cast;")(system, Vars);
+  const dimension = { id: "a", spawnParticle: (id, at, vars) => calls.push({ tick, id, at, vars }) };
+  const source = { dimension, isValid: true, getHeadLocation: () => ({ x: 0, y: 1.68, z: 0 }) };
+  const target = { dimension, isValid: true, location: { x: 0, y: 0, z: 5 } };
+  cast(source, target);
+  for (; step && tick < 120; tick++) {
+    if (tick === 20) target.location.z = 7;
+    step();
+  }
+  assert.equal(step, undefined);
+  const impact = calls.filter(c => c.vars.impact);
+  assert.equal(impact.length, 1);
+  assert.equal(impact[0].at.z, 5);
+  for (let t = impact[0].tick; t <= impact[0].tick + 66; t++) {
+    const arms = calls.filter(c => c.tick === t && c.vars.back === 0);
+    assert.equal(arms.length, 2);
+    for (const { at, vars, id } of arms) {
+      assert.equal(id, "mcfx:twin_shackle");
+      const { right } = axes([vars.nx, vars.ny, vars.nz], vars.roll);
+      assert.ok(Math.abs(at.z + vars.width / 2 * right[2] - 5) < 1e-8);
+    }
+  }
+});
+
+test("low and foot-based point paths keep the cubes and the eye above the floor", () => {
+  const cinder = { width: 4.45, height: 3.1, floor: 0, body: true, every: 1.35 };
+  const scene = { preview: cinder, time: 0, sprites: () => [] };
+  for (const preview of [cinder, { ...cinder, width: 9.6, body: false }, { ...cinder, width: 1.2, floor: 0.02, body: false }]) {
+    scene.preview = preview;
+    for (const path of Rig.paths) for (let i = 0; i < 120; i++) {
+      scene.time = preview.every * i / 120;
+      const view = Rig.compose(scene, "two", { path });
+      assert.ok(view.markers.every(m => m[1] >= 0));
+      assert.ok(view.preview.sight[0][1] >= (preview.body ? 1 : 0.2));
+      assert.deepEqual(view.preview.sight, Rig.compose(scene, "two", { path, opacity: 0 }).preview.sight);
+    }
+  }
+  scene.preview = cinder;
+  assert.equal(Rig.compose(scene, "two", { path: "still" }).preview.sight[0][1], 1.68);
+  const ground = new Rig.Link({ particle_effect: { components: {} } }, cinder, "lane", "two", 4);
+  const view = Rig.compose(ground, "two");
+  assert.equal(view.preview.floor, 0);
+  assert.ok(view.markers.every(m => m[1] >= 0));
+});

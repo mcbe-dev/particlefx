@@ -116,10 +116,12 @@
     return width > 0 && height > 0;
   }
   function film(paint, canvas, shown, sheet, file, options) {
+    const target = options.body && shown.kind === "shackle"
+      ? BODY.map(box => [...box.slice(0, 5), box[5], shown.span]) : [];
     shown = Rig.compose(shown, options.model, options);
     if (sheet.effects.size) file = sheet.displayFile;
     if (!paint) return draw(canvas, shown, sheet, file, options);
-    paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], figure: options.body ? BODY : shown.markers });
+    paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], target, figure: options.body ? BODY : shown.markers });
   }
   function draw(canvas, shown, sheet, file, { scenery = "dusk", body = false, zoom = 1 } = {}) {
     const { width, height } = canvas;
@@ -188,27 +190,27 @@
     tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${short}`;
   }
   function simulation(file, preview, sheet, entry, options) {
-    if (Rig.active(entry.technique, options.model)) {
-      return new Rig.Link(file, preview, entry.technique, options.model, options.span, options);
-    }
     if (sheet.effects.size) {
       sheet.displayFile = structuredClone(file);
       const uv = sheet.displayFile.particle_effect.components["minecraft:particle_appearance_billboard"].uv;
       uv.texture_width = sheet.canvas.width;
       uv.texture_height = sheet.canvas.height;
     }
+    if (Rig.active(entry.technique, options.model)) {
+      return new Rig.Link(file, preview, entry.technique, options.model, options.span, { ...options, effects: sheet.effects });
+    }
     return new Engine.Scene(file, preview, Math.random, sheet.effects);
   }
   function rebuild() {
     tuned = Engine.tune(item.particle, settings);
     // A link's width is the distance between anchors. Size controls its thickness.
-    if (["grapple", "tether"].includes(item.technique)) {
+    if (["grapple", "tether", "shackle"].includes(item.technique)) {
       const face = "minecraft:particle_appearance_billboard";
       tuned.particle_effect.components[face].size[0] = item.particle.particle_effect.components[face].size[0];
     }
     name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
-    scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture, item, { ...optionsForView(), customRepeat: settings.every !== usual.every }), look.pace)(0.5);
+    scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture, item, { ...optionsForView(), customRepeat: settings.every !== usual.every }), look.pace)(item.technique === "shackle" ? 0 : 0.5);
   }
   function fresh() {
     usual = Object.fromEntries([...MOTION, ...SHADES].map(([key, , , , base]) => [key, base]));

@@ -168,7 +168,7 @@ const Stage = (() => {
     canvas.addEventListener("webglcontextlost", (event) => event.preventDefault());
     canvas.addEventListener("webglcontextrestored", setup);
 
-    return function draw(shown, sheet, file, { colors: [sky, floor], figure, yaw, pitch, zoom, mode, layout }) {
+    return function draw(shown, sheet, file, { colors: [sky, floor], figure, target = [], yaw, pitch, zoom, mode, layout }) {
       if (gl.isContextLost()) return;
       const effect = file.particle_effect, { material } = effect.description.basic_render_parameters;
       const { uv } = effect.components["minecraft:particle_appearance_billboard"], solid = material === "particles_alpha" || material === "particles_opaque";
@@ -189,7 +189,7 @@ const Stage = (() => {
       gl.clearColor(...rgb(sky), 1);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const translucent = shown.markers?.length && shown.markerAlpha < 1;
-      const background = scenery(floor, translucent ? [] : figure);
+      const background = scenery(floor, translucent ? [] : figure.concat(target));
       const markers = translucent && boxes(figure, shown.markerAlpha);
       for (const [x, y, width, height, azimuth, elevation, player] of views(canvas.width, canvas.height, { mode, layout, yaw, pitch })) {
         const { eye, lens } = camera(shown.preview, width / height, { yaw: azimuth, pitch: elevation, zoom, player });
@@ -202,7 +202,7 @@ const Stage = (() => {
         gl.disable(gl.BLEND);
         gl.depthMask(true);
         gl.uniformMatrix4fv(place.lens, false, lens);
-        render(player && !shown.markers?.length ? scenery(floor, []) : background, SOLID);
+        render(player && !shown.markers?.length ? scenery(floor, target) : background, SOLID);
         if (!solid) {
           gl.enable(gl.BLEND);
           gl.blendFunc(gl.SRC_ALPHA, material === "particles_add" ? gl.ONE : gl.ONE_MINUS_SRC_ALPHA);

@@ -10,7 +10,7 @@ Use **Info** to inspect an effect, then **Preview with 2 points** to exercise it
 - **Point speed** scales only the locator motion from 0.5× to 3×. **Point opacity** fades the cubes from 100% to 0% while keeping the effect and tracking active. The shared URL stores `path`, `pointSpeed` and `opacity`. These controls are preview-only. **Motion** and **Colors** retain their values across model changes.
 - Ordinary effects play at each moving locator. This visual comparison does not add targeting to the downloaded JSON.
 - A snapshot samples the markers at cast time. Later movement can separate the effect from the markers. Live effects resample during playback. To compare the two, try Target Cast and Target Seek.
-- In 2-point mode the 4-view eye sits just ahead of the blue cube along the source-to-target direction. The entire cube remains behind the eye, independent of marker opacity. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
+- In 2-point mode the 4-view eye sits just ahead of the blue cube along the source-to-target direction. The entire cube remains behind the eye, independent of marker opacity. Foot-based player effects use head-height markers at 1.68 blocks. Low paths allow for the entire wave and cube height above the floor, without lifting the underlying ground effects. Pause, speed, PNG and GIF use the same simulation. Shared links store `model=none|player|one|two` and `span`. Legacy `body=true|false` links still work.
 
 ## First-person placement
 
@@ -20,7 +20,7 @@ Spawn `sonic_pulse`, `life_siphon`, `ember_rush`, `venom_lob`, `arc_chain`, `bas
 
 ## Catalog review
 
-The existing library has 173 recipes including the internal Verdant Return layer. Grapple requires the script below. The following 20 accept optional coordinate input. The rest retain local coordinates because they depict single-location cues, fixed weapon geometry, formations or event layers. Their existing rendering techniques are derived from the compiled components.
+The existing library has 174 recipes including the internal Verdant Return layer. Grapple and Twin Shackle require Script API. The following 20 accept optional coordinate input. The rest retain local coordinates because they depict single-location cues, fixed weapon geometry, formations or event layers. Their existing rendering techniques are derived from the compiled components.
 
 | Technique | Existing recipes | Behavior |
 |---|---|---|
@@ -82,5 +82,9 @@ The return value cancels scheduled updates. The coil module includes no target s
 Import `cast` from `./grapple.js` and call `cast(source, target, { speed: 5.2, returnSpeed: 4, hold: 18, range: 12 })`. The chain launches at 5.2 blocks per second, holds for 18 ticks and retracts at 4 blocks per second. Its default range is 12 blocks. The target can be an entity or a world position. The tip stops at the first intercepted entity or block, follows a hit entity during the hold and then retracts. The module applies no damage or pulling force. To draw only a continuous chain, call `fitChain(dimension, start, end)` each tick.
 
 The leading link stays locked to the tip. Each link spans 12 pixels at 16 pixels per block. Only the source end is cropped, rounding into the emitter by less than one pixel. Update the script and particle JSON together so both faces use the same crop. The viewer simulates a successful latch over the nominal distance. Only the server script tests obstacles and actual travel distance.
+
+### Twin Shackle · mcfx:twin_shackle
+
+Install the **All effects** ZIP in the resource pack and download **Script API** into the behavior pack. Call `cast(source, target)` once within 32 blocks. At contact one emitter triggers `mcfx:chain_bind` at the target’s feet. Both arms stay attached to the impact location throughout the 3.2-second bind and then retract together. The preview holds the target marker in place. The script provides visuals only, so a game that needs immobilization must enforce that separately.
 
 For a new recipe, declare a supported `TECHNIQUE` key in the Python module and consume the variables emitted by the corresponding driver in [rig.js](../web/rig.js). Use null-coalescing defaults to preserve command playback on optional variants. The viewer and downloaded module share the same driver. View-only markers and preset values are excluded from resource pack exports.
