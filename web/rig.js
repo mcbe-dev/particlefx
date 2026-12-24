@@ -15,7 +15,7 @@ const Rig = (() => {
     pursuit: "Turns toward the current target every game tick at 6 blocks per second.",
     tether: "Samples both ends every two ticks and joins eight-block strips.",
     coil: "Follows both terminals every two ticks during a double snap.",
-    siphon: "Resamples the stream and receiving heart every two ticks.",
+    siphon: "Updates the stream and the effect at its destination every two ticks.",
     chain: "Repeats each lightning leg across a three-node bend at the sampled height.",
     converge: "Launches from both sides of the source and converges on the moving target.",
     cross: "Clips both axes evenly around the midpoint, up to eight blocks across.",

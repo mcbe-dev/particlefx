@@ -27,7 +27,8 @@ The existing library has 174 recipes including the internal Verdant Return layer
 | Offset Volley | twin_shard, meteor_pair, fox_cross, helix_wisp | Two offset launches converge on one target |
 | Tiled Discharge | coil_arc | Two snaps across a moving gap, refreshed every two ticks, six blocks per strip |
 | Tiled Chain | arc_chain | Two tiled legs and a central bend on a horizontal plane |
-| Live Transfer | life_siphon | Moving stream and receiving heart sampled every two ticks |
+| Live Transfer | life_siphon, verdant_gift | Every two ticks, Life Siphon returns to the caster and Verdant Gift follows the recipient with a bloom. |
+| Live Tether | briar_tether | Script API joins the two moving anchors every two ticks with tiled eight-block strips and crops the last strip to fit. |
 | Endpoint Relay | crystal_relay, crystal_relay_cube | Sampled crystal positions, unchanged local geometry |
 | Snapshot Aim | rune_bolt, sonic_pulse, triple_shot | Aimed trajectory with authored burst, rings or arrow spread |
 | Ground Path | venom_lob, ember_rush, dusk_chakram | Sampled landing, dash or return path |

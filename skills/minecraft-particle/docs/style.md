@@ -106,6 +106,10 @@ For ordinary 4-view checks, keep the eye at (0, 1.68, 0) facing +Z. Fix poor vis
 
 ### Give each phase a purpose
 
+- Compare the payoff with approved effects before proposing a new cast. A different projectile that ends in the same familiar impact needs a distinct gameplay cue to earn its own entry.
+- Inspect large barriers at eye level. Give the repeating cell a readable material, shaded edges and a detailed focal point. Check creature silhouettes, anatomy and wing poses at flight size and in close-up before adding trails.
+- For a path of platforms, let the laid section stay in place long enough to read as footing. Review the complete release from above. A short rolling run of visible tiles can look like a crawling creature. Try a shared hold followed by a coordinated break.
+
 - Check anticipation, contact, hold and release separately. A fast bind should read quickly and still hold long enough to identify. Synchronize related parts with a shared clock. Let independent fragments vary.
 - Reverse growth for retracting briars or ice. Close a flower by layer, with all petals in a layer moving together. For a scorched footprint, grow and erase cracks pixel by pixel from the center while the footprint stays fixed. Reserve uniform shrinkage for things that really contract.
 - Test a cold start and at least two loops, including slow startup frames. Compare the first complete cube or chain with the second. Verify the last face can spawn before it becomes visible. Inspect gaps, stray links and lingering fragments at the loop boundary.
