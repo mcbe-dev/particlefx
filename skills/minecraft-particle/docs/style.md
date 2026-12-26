@@ -98,6 +98,7 @@ Fast start with high drag gives a pop. Low gravity with growing drift gives a le
 
 ### Review a combat effect
 
+- Inspect repeated armour tiles on the whole body. A single rounded stone repeated around the torso can look like beads. Vary chipped corners and strata, keep highlights on the upper faces and let each split follow its own seam. For a texture-only revision, compare position, rotation, world size per pixel and frame timing with the original.
 - For paired spirals around a player, start opposite points together and keep their midpoint on the body axis. Interleave births so both sides are ready at each reveal. Check the midpoint from above at 20 and 60 FPS. Apply a chest contact offset only during the final convergence.
 - When a travelling wave splits in two, keep each crest facing outward in world space. Check from the caster, front, diagonal and above. A camera-facing crest can curl inward from the other side even when the path is correct.
 
