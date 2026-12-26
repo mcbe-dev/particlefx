@@ -1,0 +1,179 @@
+"""바위 손아귀 · 양옆에서 솟아오른 암석 기둥이 손가락처럼 안으로 굽으며 앞쪽 한 지점을 죄고 아래로 주저앉습니다."""
+from pixels import sprite, strip
+
+TAGS = ['structure', 'burst']
+PREVIEW = {'width': 4.74, 'height': 3.85, 'focus_z': 1.24, 'body': True, 'floor': 0, 'every': 2.37}
+SECONDS = 4.74
+COLORS = {'k': '352437', 'a': '6e4942', 'b': '976a4f', 'c': 'bc956e', 'd': 'dfbb84', 'e': 'f3dbb4', 'f': 'fff5ea'}
+TILES = [
+    (2, 1, """
+.......
+.......
+.......
+.......
+.......
+.......
+.......
+baab...
+cbba...
+baa....
+"""),
+    (2, 1, """
+.......
+.......
+.......
+.......
+dcba...
+cbba...
+baba...
+baab...
+cbba...
+baa....
+"""),
+    (2, 1, """
+....ee.
+..eeddb
+.edcbc.
+.dbabb.
+dcba...
+cbba...
+baba...
+baab...
+cbba...
+baa....
+"""),
+    (2, 1, """
+.......
+.......
+.edcbc.
+.dbabb.
+dcba...
+cbba...
+baba...
+baab...
+cbba...
+baa....
+"""),
+    (2, 1, """
+.......
+.......
+.......
+.......
+.......
+cbba...
+baba...
+baab...
+cbba...
+baa....
+"""),
+    (2, 1, """
+.......
+.......
+.......
+.......
+.......
+.......
+.......
+.......
+cbba...
+baa....
+"""),
+]
+
+
+def texture():
+    frames = []
+    for left, top, rows in TILES:
+        art = sprite(rows.split(), COLORS)
+        frames.append({(x+left, y+top): c for (x, y), c in art.items()})
+    return strip(frames, 12, 12)
+
+
+UPDATE = (
+    "v.birth=2.23-v.particle_lifetime;"
+    "v.id=Math.clamp(Math.floor(v.birth*20-0.001),0,11);"
+    "v.j=Math.floor(v.id/2);"
+    "v.side=1-2*Math.mod(v.id,2);"
+    "v.t=v.birth+v.particle_age;"
+    "v.h=90+(v.yaw??0);"
+    "v.hand=1-2*Math.mod(v.j,2);"
+    "v.i=Math.floor(v.j/2);"
+    "v.time=v.t-(.21+.219*v.i);"
+    "v.d=1.21;"
+    "v.u=Math.clamp(v.time/v.d,0,1);"
+    "v.grip=Math.sin(180*v.u);"
+    "v.drop=Math.max(0,2.6*v.u-1.6);"
+    "v.x=v.hand*(.76-.32*v.grip);"
+    "v.y=.37+.39*v.grip-.15*v.drop;"
+    "v.z=1.56+.46*v.i;"
+    "v.turn=v.hand*(23*v.grip-13);"
+    "v.frame=(v.u<0.11?0:(v.u<0.27?1:(v.u<0.62?2:(v.u<0.8?3:(v.u<0.92?4:5)))));"
+    "v.flip=(v.hand)*v.side;"
+    "v.size=(v.time>=0&&v.time<v.d)?(1.13+.11*v.i):0;"
+    "v.axis=v.h-90+(v.hand*29);"
+    "v.pitch=7;"
+)
+
+PARTICLE = {
+    "format_version": "1.10.0",
+    "particle_effect": {
+        "description": {
+            "identifier": "mcfx:basalt_clutch",
+            "basic_render_parameters": {
+                "material": "particles_alpha",
+                "texture": "textures/particle/mcfx/basalt_clutch"
+            }
+        },
+        "components": {
+            "minecraft:emitter_lifetime_once": {
+                "active_time": 0.61
+            },
+            "minecraft:emitter_shape_point": {},
+            "minecraft:emitter_rate_steady": {
+                "spawn_rate": 60,
+                "max_particles": 36
+            },
+            "minecraft:particle_lifetime_expression": {
+                "max_lifetime": "2.23-v.emitter_age"
+            },
+            "minecraft:particle_initialization": {
+                "per_update_expression": UPDATE
+            },
+            "minecraft:particle_motion_parametric": {
+                "relative_position": [
+                    "v.z*Math.cos(v.h)-v.x*Math.sin(v.h)",
+                    "v.y",
+                    "v.z*Math.sin(v.h)+v.x*Math.cos(v.h)"
+                ],
+                "rotation": "v.turn*v.side"
+            },
+            "minecraft:particle_appearance_billboard": {
+                "size": [
+                    "0.375*v.size",
+                    "0.375*v.size"
+                ],
+                "facing_camera_mode": "direction_z",
+                "uv": {
+                    "texture_width": 12,
+                    "texture_height": 72,
+                    "uv": [
+                        "v.flip<0?12:0",
+                        "12*v.frame"
+                    ],
+                    "uv_size": [
+                        "12*v.flip",
+                        12
+                    ]
+                },
+                "direction": {
+                    "mode": "custom",
+                    "custom_direction": [
+                        "-v.side*Math.sin(v.axis)*Math.cos(v.pitch)",
+                        "v.side*Math.sin(v.pitch)",
+                        "v.side*Math.cos(v.axis)*Math.cos(v.pitch)"
+                    ]
+                }
+            }
+        }
+    }
+}
