@@ -1,0 +1,273 @@
+html {
+  scrollbar-gutter: auto;
+}
+#sheet[open] {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) 388px;
+  background: #10151e;
+  --ground: #10151e;
+  --line: #374251;
+  --spark: #79efd1;
+}
+#sheet:not(.adjust) .side,
+#sheet.adjust #review,
+#sheet:not(.adjust) #stage #close,
+#sheet.adjust .actions button:not(#play) {
+  display: none;
+}
+#sheet.adjust #play {
+  grid-column: 1/-1;
+}
+#review,
+.pop {
+  overflow: auto;
+  padding: 22px;
+  color: #edf2fa;
+  font:
+    15px/1.48 system-ui,
+    sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+}
+#review button,
+.pop button {
+  font: 600 14px system-ui;
+  min-height: 43px;
+  background: #1c2533;
+  padding: 0 12px;
+  border-radius: 8px;
+}
+#review button:hover,
+.pop button:hover {
+  border-color: #b9daca;
+}
+#track {
+  height: 4px;
+  background: #28313f;
+  margin: 13px 0 16px;
+}
+#track div {
+  height: 100%;
+  background: var(--spark);
+}
+#review .tools button {
+  font-size: 13px;
+  min-height: 36px;
+  color: #ced8e6;
+  padding: 0 7px;
+}
+.tools button,
+#votes button,
+#navrow button {
+  flex: auto;
+}
+.meta,
+#review code,
+#review a,
+small,
+.pop p {
+  font-size: 13px;
+  color: #adc0d4;
+}
+.meta {
+  margin-top: 28px;
+}
+#serial,
+#done,
+#review a {
+  color: var(--spark);
+}
+#review a {
+  text-underline-offset: 4px;
+  display: block;
+}
+#ko {
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+#explain,
+.pop p {
+  margin: 14px 0 8px;
+}
+#votes {
+  margin: 23px 0 10px;
+}
+#review #votes button {
+  min-height: 49px;
+  font-size: 16px;
+}
+#review #votes button[aria-pressed="true"],
+.pop button[aria-pressed="true"],
+#report #copyall,
+#review #forward {
+  background: var(--spark);
+  color: #0b1920;
+}
+#review #votes button:nth-child(2)[aria-pressed="true"] {
+  background: #ffcd74;
+}
+#review #votes button:last-child[aria-pressed="true"] {
+  background: #ff918e;
+}
+#sheet textarea,
+#query {
+  width: 100%;
+  display: block;
+  padding: 12px;
+  font: 16px/1.45 system-ui;
+  background: #090f16;
+  border: 1px solid #445267;
+  border-radius: 8px;
+  color: white;
+  resize: vertical;
+}
+#navrow {
+  margin: 19px 0 9px;
+}
+#saved {
+  display: block;
+  text-align: center;
+}
+.pop {
+  width: min(560px, 96vw);
+  max-width: 96vw;
+  background: #10151e;
+  border: 1px solid #405069;
+  border-radius: 14px;
+  max-height: 93dvh;
+}
+.pop::backdrop {
+  background: #05080ed9;
+}
+#library[open] {
+  display: flex;
+  flex-direction: column;
+  height: 90dvh;
+  gap: 10px;
+}
+#library > * {
+  flex-shrink: 0;
+}
+#library #choices {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+#schools,
+#states {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#library :is(#schools, #states) button {
+  font-size: 13px;
+  min-height: 34px;
+  padding: 0 9px;
+}
+#library #choices button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+  text-align: left;
+  white-space: normal;
+}
+#choices button[aria-current="true"] {
+  border-color: var(--spark);
+}
+#summary {
+  height: 35dvh;
+}
+#copyhint {
+  display: block;
+  margin: 10px 0;
+}
+@media (max-width: 810px), (max-height: 520px) and (orientation: portrait) {
+  #sheet[open] {
+    grid-template: min(97vw, 46dvh) minmax(0, 1fr) / 100%;
+  }
+  #review,
+  .pop {
+    padding: 13px;
+  }
+  #track {
+    margin: 8px 0;
+  }
+  .meta,
+  #votes,
+  #navrow {
+    margin-top: 11px;
+  }
+  #ko {
+    font-size: 23px;
+  }
+  #explain {
+    margin: 5px 0;
+  }
+  #review button,
+  .pop button {
+    padding: 0 8px;
+  }
+  #sheet.adjust .side {
+    overflow: auto;
+  }
+  #sheet.adjust .panel {
+    min-height: 95px;
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #sheet[open] {
+    grid-template: minmax(0, 1fr) / 1fr 310px;
+  }
+}
+body > .head,
+body > .bar,
+body > #shelf,
+body > #none {
+  display: none !important;
+}
+#sheet[open] {
+  animation: none;
+}
+#sheet .bar {
+  position: static;
+  border: 0;
+  background: none;
+}
+#sheet #review .tools {
+  flex-wrap: wrap;
+}
+#review #keyname,
+#stage #cameras button {
+  font-family: Consolas, monospace;
+}
+#review #keyname {
+  font-size: 13px;
+}
+#stage #cameras button {
+  font-size: 14px;
+}
+#sheet .pop .bar button {
+  padding-inline: 8px;
+}
+@media (max-width: 360px) {
+  #review button,
+  #sheet .pop .bar button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #review,
+  .pop {
+    padding: 10px;
+  }
+  #stage #cameras button {
+    font-size: 12px;
+  }
+}

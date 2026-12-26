@@ -1,0 +1,68 @@
+<aside id="review">
+  <div class="bar">
+    <button id="catalog">☰　목록</button><strong id="done"></strong
+    ><button id="results">검토 결과 ↗</button>
+  </div>
+  <div id="track"><div></div></div>
+  <div class="bar tools">
+    <button id="freeze"></button><button id="again">처음부터</button
+    ><button id="slow">1×</button><button id="tune">설정</button>
+  </div>
+  <div class="meta"><b id="serial"></b>　<span id="school"></span></div>
+  <h2 id="ko"></h2>
+  <code id="keyname"></code>
+  <p id="explain"></p>
+  <a id="reference" target="_blank" rel="noopener"></a>
+  <div class="bar" id="votes" role="group" aria-label="검토 판정">
+    <button>승인</button><button>수정</button><button>거절</button>
+  </div>
+  <textarea
+    hidden
+    id="opinion"
+    rows="3"
+    aria-label="의견"
+    placeholder="의견을 남겨 주세요"
+  ></textarea>
+  <div class="bar" id="navrow">
+    <button id="backone">‹ 이전</button><button id="todo">다음 미검토</button
+    ><button id="forward">다음 ›</button>
+  </div>
+  <small id="saved"></small>
+</aside>
+<dialog class="pop" id="library">
+  <div class="bar">
+    <h2 id="batchName"></h2>
+    <button>닫기 ×</button>
+  </div>
+  <input
+    id="query"
+    type="search"
+    placeholder="번호, 이름, 식별자 또는 참고 주문 검색"
+    aria-label="검색"
+  />
+  <div id="schools"></div>
+  <div id="states"></div>
+  <div id="choices"></div>
+</dialog>
+<dialog class="pop" id="report">
+  <div class="bar">
+    <h2>검토 결과</h2>
+    <button>닫기 ×</button>
+  </div>
+  <p id="counts"></p>
+  <div class="bar">
+    <button id="copyall">결과 복사</button
+    ><button id="selectall">전체 선택</button><button id="txt">TXT 저장</button>
+  </div>
+  <small id="copyhint" role="status"></small>
+  <textarea id="summary" aria-label="복사용 결과" readonly></textarea>
+  <p>
+    백업에는 미정 항목과 숨긴 의견도 포함됩니다. 다른 기기나 브라우저로 옮길 때
+    사용하세요.
+  </p>
+  <div class="bar">
+    <button id="backup">JSON 백업</button
+    ><button id="restoreall">백업 불러오기</button>
+  </div>
+  <input hidden id="upload" type="file" accept=".json" />
+</dialog>

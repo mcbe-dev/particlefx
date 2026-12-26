@@ -88,17 +88,67 @@ Fast start with high drag gives a pop. Low gravity with growing drift gives a le
 
 ### Bedrock billboard expressions
 
+- Use `lookat_xyz` for returning motes and `direction_z` for the weapon arc. In Windows Bedrock 1.26.71.1 the event child did not inherit a parent yaw passed by script. Compute the rotating path on the parent, then fire `type: emitter` events at the moving particle's world position. Give the child no extra offset. Check from the caster, side and overhead. Avoid intersecting planes as a substitute for camera-facing sprites.
+
 - Use simple ordered `v.name = expression;` statements in `particle_initialization.per_update_expression`. Keep inputs deterministic. Use the built-in particle random values for stable variation. Avoid state carried over from the previous update, fresh random calls and branches with side effects in values needed at draw time.
 - Bedrock can draw several particles using the last update's values. The recipe loader follows dependencies backward and emits a separate `t.*` calculation ending in `return` for each affected size, UV or direction component. A temporary is local to one expression. Keep host inputs such as `v.yaw ?? 0` distinct from assigned names. Inspect the exported JSON when testing a new formula.
 - On Windows Bedrock 1.26.71, a horizontal `direction_z` face visible from above uses `[0, -1, 0]`. Use the opposite sign for the underside. Keep geometric offsets and the facing sign independent. Tilted normals follow the ordinary facing rule. Check both sides, especially for floors, lids and rotating boxes.
 - Leave transparent rows between unrelated atlas tiles when a moving glint samples the edge of a solid tile. Include the padding in the texture height and UV stride and keep the sampled rectangle at its original size.
 - Check the first cast and a repeat. A steady emitter can give multiple particles the same birth time. For indexed geometry, inspect every face at the hold and allow multiple births per slot. Recheck the particle budget after increasing the rate.
 
+### Review a combat effect
+
+- For paired spirals around a player, start opposite points together and keep their midpoint on the body axis. Interleave births so both sides are ready at each reveal. Check the midpoint from above at 20 and 60 FPS. Apply a chest contact offset only during the final convergence.
+- When a travelling wave splits in two, keep each crest facing outward in world space. Check from the caster, front, diagonal and above. A camera-facing crest can curl inward from the other side even when the path is correct.
+
+- For a seal that constructs a prop, trace the center, inner arcs and outer bands across multiple frames before the first tier rises. Verify that the completed frame retains the original pixels. Extend snowfall with staggered births so fresh flakes keep leaving the finished prop.
+- For a stated number of simultaneous blades, compare the last launch with the first fade. Hold all silhouettes together long enough to count them from the caster and overhead views. Separate overlapping pairs in height and depth.
+- To build a solid prop from a floor seal, reveal the side textures in matching rows from the bottom up. Move the cap to each completed tier and keep the finished art and footprint unchanged.
+
+- For a spray, inspect existing flame and smoke recipes before redrawing their textures. For ice bursts, distinguish a simultaneous radial release from a sequence of rising spikes. Check the leading edge of each alternating blade from above. On a solid totem, verify that the cap and walls share their corners under yaw, including the first cast at low frame rates.
+
+- Separate the casting hand, weapon tip, flight and intended target. Check the very first visible frame from the side. A held item should start near the hand, a melee sweep within reach, and a projectile at the muzzle. Keep the target fixed when moving the origin and update any flashes, trails and secondary effects together. Check for clipping or excessive coverage at eye level without moving the camera. A mark or eruption placed on a remote target can stay there.
+- Check a projectile against its actual path in the side and overhead views. Align the arrowhead, shaft, bow grip and target along the firing line. Keep the bowstring behind the grip. A travelling crescent leads with its convex edge and trails at both tips. For a sustained beam, keep the muzzle fixed to its first lit pixel through ignition, hold and release.
+- Treat summoned props, casts and hit markers as separate layers. When asked for the marker alone, remove the weapon, impact and debris. Keep the surviving artwork intact and trim empty lead time.
+
+- For rising rings around a body, centre the hole on the player and check front/back occlusion in 4-view. Pair opposite normals with mirrored UVs and test the crossing at eye height. Keep a slight pitch so the front view retains a visible edge.
+
+- For repeated shockwave impacts, place each burst at a fixed radius and light every point of that ring together. For a rapid knockback effect, strike four times at three-tick intervals from the feet outward. Extend the rolling cloud phase of each burst by 0.3 seconds without delaying the next strike or slowing ignition. Keep the final burst slightly longer. Fit the outermost opaque pixels, including sparks and projected tilt, to the rim of the seal. Check that bursts stay distinct from a wall and do not travel like projectiles.
+- A sustained flame needs one ignition, a continuous flickering hold, and a separate burnout sequence. Clear the base first, fragment the trailing edge and leave a few rising motes after the main plume is gone.
+
+- For a radial shockwave, use staggered bursts with hollowing cores and outward debris. Reserve connected walls for barriers. For a cross laser, clear the centre first and finish all four arms in 0.15 seconds. For rotating fire on a seal, verify the relative angles over time. The renderer reverses axial Y normals, so a floor roll of -θ matches the upright face at yaw θ.
+
+- Include **all pending revisions** in each standalone HTML review. Keep the original review numbers in cards, saved notes and copied results even when approved or rejected entries leave gaps. Check both manual text selection and denied clipboard permission.
+- Shade raised metal in stepped clusters at the block grid. Separate a broken bright top edge, midtone faces, worn corners and a dark contact shadow over recessed enamel. Give inset stones distinct lit and shadowed facets. Check material depth in the caster view and continuity around the full ring from above.
+
+- Keep a fired beam travelling forward through release. Clear the launcher end first and the target last on every plane and guide lane. Inspect the outgoing tail from above. For a wall around a circular seal, match the tangent panels to the rim with half-width `radius * tan(pi / count)`. Check all panels have spawned before impact and leave the centre clear of unrelated flashes. Give the wall continuous horizontal courses and shaded material details instead of repeating pointed crystals. When speeding up beam release, keep the firing and hold intervals intact.
+
+- Deliver each round as a [standalone live review](live-review.md) with the actual particlefx renderer. Start in synchronized 4-view (caster, front, diagonal, overhead). Keep Free, Orbit, 3-view, pause, restart and speed controls available. Preserve the original numbers across revisions. Only generate GIFs when requested.
+
+- Keep the approved full pose pixel-identical when correcting timing. Compare the deployed sprite to the original, then inspect the intermediate frames at native resolution. Build complete motifs in stages (teeth, engraved spokes, arcs, moving tips). A generic pixel threshold or a placeholder line loses the shape and shading. Preserve fine details in the review itself by splitting previews before reducing resolution.
+- For a melee sweep, start with the caster-centered yaw and pitched plane in `library/gale_cut.py`. Animate angular head and tail around a fixed pivot near the hand. Check the diagonal and overhead views before first person. A streak translating on a distant plane looks like a projectile even if it fills the first-person camera.
+- Tie secondary motion to the source. Rotate an eruption with its seal, emit small tongues from the fire during ignition, and avoid unrelated decorations hovering to either side.
+
+- Apply feedback to the current drafts and update the relevant production rule in the same pass. Remove distracting secondary props across variants. In particular, omit the floating quill from the Vault binding and ink cut.
+- For a player swing, check the 1.68-block eye camera first. Trace the leading edge from the weapon side across the aim into the follow-through. Draw a short, tapered moving trail on a world-oriented plane. A complete arch hanging in front of the player reads as a rainbow. Review the start, contact and recovery separately from above and from the side.
+- Animate appearance and release in the pixels. Keep the sprite's block footprint fixed. Draw successive frames of the material forming, breaking or retracting. Reveal a beam along its path, let a flame rise and separate, and let a slash tail shed pixels behind the moving tip. Check for a final pop, scaled pixels or missing first frames.
+- Match material and light at native density. Use stepped brass highlights and shaded lips, glass reflections with empty space, and asymmetric folds, writing and wax seals for paper. Avoid repeating one pattern for unrelated materials.
+
+### Choose how a link changes length
+
+- **Adaptive Tiling** suits an instant connection such as a coil discharge with distinct contacts at both ends. Reserve both end caps, fit an integer number of complete repeats between them and distribute the small length correction along the repeat axis. Preserve thickness. Keep the previous count near rounding boundaries to avoid flicker.
+- **Tip-anchored feed** suits a chain that shoots out and retracts. Lock the first link to the moving tip, preserve the pitch and crop only inside the emitter. Rescaling the whole span during flight makes new links appear in the middle.
+- **Pixel Tiling** suits a continuous pattern that can end at any pixel. The current `coil_arc` uses this approach. Switch to Adaptive Tiling when the terminal artwork must stay intact.
+- Review a fixed gap and a changing gap in 4-view. Track one link relative to the tip, or check both terminals for clipped pixels and stretched caps. See [the length calculations](../../../docs/targeting.md#choosing-how-a-link-changes-length).
+
 ### Keep the first-person camera fixed
 
 For ordinary 4-view checks, keep the eye at (0, 1.68, 0) facing +Z. Fix poor visibility in the exported particle's launch offset, path, height or orientation. Check the compiled recipe at zero and 90 degrees of yaw, and preserve explicit linked coordinates. Use `PREVIEW.focus_z` only to centre exterior views. A rear exhaust or a worn effect may legitimately leave the player's field of view. Identify web captures as simulations unless the matching in-game view has been measured.
 
 ### Draw at the final scale
+
+- Use **16 texels per block** at the intended full size. Compute each layer's width and height independently. Bedrock `size` stores half-extents, so use `max(1, round(32 * half_extent))` per axis. A six-block seal needs 96 × 96 texels. A ten-block beam one block high needs 160 × 16. Exclude atlas gutters and mirrored copies from this count.
+- Draw the silhouette on that grid. For animated dimensions use the intended fully extended span. Redraw shared motifs for their actual sizes and simplify small accents. Keep the palette and value groups restrained even on large fields. Compare the effect with a one-block grid and the player in the web preview.
 
 - Match the texel density across axes at full extension. Draw a tall ice slab or spike at its finished aspect ratio. Reveal rows or draw growth frames so the tip, bevel and highlights keep their thickness.
 - Work at normal viewing size. For a book, separate the binding, paper edges, cover and clasp into small color clusters. For a bat, check warm and dark palette steps against the backdrop before changing its silhouette. Extra resolution alone cannot fix material or palette.

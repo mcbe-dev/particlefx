@@ -37,8 +37,8 @@ def entry(recipe):
     }
 
 
-def catalog():
-    for recipe in recipes():
+def catalog(selection=None):
+    for recipe in (recipes() if selection is None else selection):
         if getattr(recipe.module, "INTERNAL", False):
             continue
         item = entry(recipe)
@@ -64,14 +64,14 @@ def copy_codecs(target):
         shutil.copyfile(source, target / name)
 
 
-def build(with_codecs=False):
+def build(with_codecs=False, *, selection=None):
     parts = {
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*RIG*/": (WEB / "rig.js").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
         "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
-        "/*DATA*/": json.dumps(list(catalog()), separators=(",", ":")).replace("</", "<\\/"),
+        "/*DATA*/": json.dumps(list(catalog(selection)), separators=(",", ":")).replace("</", "<\\/"),
         "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
         "/*CODECS*/false": json.dumps(with_codecs),
     }

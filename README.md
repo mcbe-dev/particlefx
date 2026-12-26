@@ -54,7 +54,7 @@ Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particu
 
 The web preview supports creation, timeline and expiration events on emitters and particles for local `mcfx:` children of type `emitter`. Use a sibling recipe named after the child identifier and set `INTERNAL = True` to hide it from the shelf. The CLI export includes dependencies. The offline Python preview does not run events. Bound emitters, manual particle events, collision events, sounds and randomized event branches are outside this preview's scope.
 
-Start with [the particle skill](skills/minecraft-particle/SKILL.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer.
+Start with [the particle skill](skills/minecraft-particle/SKILL.md), [18 reviewed field effects](skills/minecraft-particle/docs/field-effects.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer and [standalone review pages](skills/minecraft-particle/docs/live-review.md).
 
 1. Put a recipe in `candidates/<name>.py`. Add an ordered `TAGS` list. The existing catalog uses [styles.json](skills/minecraft-particle/tools/styles.json). A local draft with the same name takes precedence in the playground.
 2. Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`. Use `render` with the same path for offline sprite and timing checks.

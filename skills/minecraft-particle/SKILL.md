@@ -10,7 +10,13 @@ A particle is one recipe file: `texture()` draws the sprite strip in code and `P
 
 Read `docs/style.md` before drawing or choosing numbers. It has the measured vanilla style and the JSON rules.
 
+For new batches and revisions, read [field effects](docs/field-effects.md) first. It records the project's preferences, eighteen approved examples, common reasons for revisions, and how to turn a brief into a playable effect. For an open request such as “더 만들어주세요”, use the mix of roles there and check the existing library for duplicates. Keep the user's current brief in charge.
+
+For two-point effects, [choose how the link changes length](docs/style.md#choose-how-a-link-changes-length) before drawing. Use whole repeats with a small width adjustment for instant connections with protected ends. Feed a travelling chain from the source at fixed spacing.
+
 Commands below use `tools/` for this skill's own `tools` folder. Work in the user's project and keep drafts in `candidates/`.
+
+For combat work, apply each correction to the open variants and record reusable guidance immediately in [the combat checklist](docs/style.md#review-a-combat-effect). For every draft or revision, deliver a standalone **live HTML review** using the particlefx renderer. Follow [the review workflow](docs/live-review.md). Generate GIFs only on request. Keep review files out of project history and the public site unless explicitly requested.
 
 ## Make a particle
 
@@ -19,9 +25,9 @@ Commands below use `tools/` for this skill's own `tools` folder. Work in the use
 3. Work in `candidates/<name>.py`. Set the identifier, texture path, `PREVIEW` and `TAGS`. Describe the visible result with one primary style followed by any other matching styles. Source, prefix, age and approval state stay out of the tags. Keep sprite credits intact.
 4. Run `python tools/fx.py check candidates/<name>.py`. Use `python tools/fx.py render candidates/<name>.py --seeds 5 --stills 12` for the sprite sheet and random layouts. The offline preview simplifies directed faces. Check these in the web renderer.
 5. In the particlefx repository run `python web/build.py` from its root. Open `dist/index.html`, select the draft and inspect the first play, repeats and disappearance. Use both 3-view and Free. Compare against the user's exact camera settings when fixing a report. If using a standalone skill without the web project, state which views remain unverified.
-6. Fix the most visible problem, render again and compare the same moment and angle. Keep previously approved details stable. When asked to adjust just one property, preserve the rest. For a batch, number each proposal, show synchronized 3-view GIFs from **Files → Preview** and offer an interactive review. Include eye-level views when relevant. State the renderer used and any limitations.
+6. Fix the most visible problem, render again and compare the same moment and angle. Keep previously approved details stable. When asked to adjust just one property, preserve the rest. Build the numbered review with `python tools/review.py out/batch.json`. Start in synchronized 4-view and test playback, verdicts, reload and copy at phone width. State the renderer used and any limitations.
 7. Use web review for these proposals. For requested in-game checks use bedrock-mcp, export with `python tools/fx.py export candidates/<name>.py --out <resource pack folder>` and compare the same effect, scale, time and camera. Spawn foot-based effects at `~ ~ ~`. Supply host variables through the caller when needed. Record what was actually tested.
-8. Keep pending variants separate. Only after explicit approval, run `python tools/fx.py accept candidates/<name>.py`, verify the library copy and remove the identical draft. Test and integrate only the approved files. A successful build or a preview without feedback does not imply approval.
+8. Keep pending variants separate. Only after explicit approval, run `python tools/fx.py accept candidates/<name>.py`, verify the library copy and remove the identical draft. In this repository [publish each approved selection](docs/field-effects.md#publish-an-approved-selection) immediately to `main` and verify the live site. Do this even when other entries are still being revised, unless the user asks to defer. A successful build or a preview without feedback does not imply approval.
 
 For a particle that marks a status effect or a state on a body, first look at the game's own icon for it (`resource_pack/textures/ui/*_effect.png` in Mojang/bedrock-samples, cloned to a temp folder) and draw the same subject in your own pixels. When the game has no icon for the state, pick the one object people link with it (a beer mug for drunk) and give it a small story. Then build `PARTICLE` with `tools/status.py`: `film()` reads frames drawn side by side as text, `drift`, `hover` and `orbit` give the motion around a body, and `effect()` returns the JSON. For a small plain version, draw one sprite of 5 to 9 pixels in two to four colors, pass it to `bloom()`, which adds the small first frame and the faded last frame, and use `simple()` in place of `effect()`.
 
