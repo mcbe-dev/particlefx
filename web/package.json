@@ -4,7 +4,8 @@
   "dependencies": {
     "@jsquash/oxipng": "2.3.0",
     "gifsicle-wasm-browser": "1.5.19",
-    "omggif": "1.0.10"
+    "omggif": "1.0.10",
+    "pngjs": "7.0.0"
   },
   "devDependencies": {
     "playwright-core": "1.66.1"

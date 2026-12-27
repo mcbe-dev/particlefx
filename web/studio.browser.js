@@ -49,5 +49,22 @@ test("compose timed layers, save edits and validate imported scenes", async t =>
   await page.click("#sceneClose");
   await page.click("#composeOpen");
   assert.equal(await page.inputValue('#sceneRows fieldset:last-child [name=start]'),"0");
+  await page.click("#sceneClose");
+  await page.goto(pathToFileURL(path.resolve(__dirname,"../dist/index.html")).href +
+    "#falcon-dive?size=1.3&amount=1.65&life=0.85&speed=0.85&spread=0.7&hue=-135");
+  await page.click('[data-tab="files"]');
+  await page.click('[data-action="compose"]');
+  await page.waitForFunction(() => document.querySelector('#sceneRows [name=hue]')?.value === "-135");
+  await page.selectOption("#sceneAdd","healing_field");
+  await page.click("#sceneAppend");
+  await page.waitForFunction(() => document.querySelectorAll("#sceneRows legend").length === 2);
+  await page.click("#sceneLink");
+  const url = await page.inputValue("#sceneURL");
+  assert.ok(url.includes("#scene="));
+  await page.goto(url);
+  await page.reload();
+  await page.waitForSelector("#studio[open] #sceneRows input");
+  assert.equal(await page.locator('#sceneRows [name=amount]').first().inputValue(),"1.65");
+  assert.equal(await page.locator("#sceneRows legend").count(),2);
   assert.deepEqual(errors,[]);
 });

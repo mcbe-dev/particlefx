@@ -279,3 +279,7 @@ html:has(#comparison[open]){overflow:hidden}
   #sceneCanvas{max-width:40vh;margin:auto}
   #sceneRows fieldset{padding:6px;gap:5px}
 }
+
+#sceneURL,#sceneAdd{min-width:0;width:100%;max-width:100%;padding:8px;background:#171717;color:var(--ink);border:1px solid #444}
+#sceneAdd{flex:1}
+@media(min-width:761px){.sceneBody>div:first-child{position:sticky;top:0;align-self:start}}

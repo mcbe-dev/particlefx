@@ -34,24 +34,13 @@
   const deep = Stage.create($("view"), true);
   let group = "all", tab = "motion", identifier, item, settings, usual, colors, tuned, texture, scene, playing = !calm, last = 0;
 
-  function toHsl(r, g, b) {
-    [r, g, b] = [r / 255, g / 255, b / 255];
-    const top = Math.max(r, g, b), low = Math.min(r, g, b), l = (top + low) / 2, d = top - low;
-    if (!d) return [0, 0, l];
-    const h = top === r ? ((g - b) / d + 6) % 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4;
-    return [h * 60, d / (1 - Math.abs(2 * l - 1)), l];
-  }
-  function fromHsl(h, s, l) {
-    const a = s * Math.min(l, 1 - l);
-    return [0, 8, 4].map((n) => {
-      const k = (n + h / 30) % 12;
-      return 255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
-    });
-  }
-  function shade(code) {
-    if (settings.hue === 0 && settings.saturation === 1 && settings.light === 1) return code;
-    const [h, s, l] = toHsl(...numbers(code));
-    return hex(...fromHsl((h + settings.hue + 360) % 360, Math.min(1, s * settings.saturation), Math.min(1, l * settings.light)));
+  const fromHsl = Composer.fromHsl;
+  const shade = code => Composer.shade(code, settings);
+  const presets = new Map();
+  let studio;
+  function preset() {
+    return { ...Composer.layer(item.name), ...settings, every:settings.every === usual.every ? 0 : settings.every,
+      colors:Object.fromEntries(colors), model:model(), path:path(), span:look.span, pointSpeed:look.pointSpeed };
   }
 
   function paletteOf(entry) {
@@ -164,12 +153,8 @@
     tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${short}`;
   }
   function rebuild() {
-    tuned = Engine.tune(item.particle, settings);
-    // A link's width is the distance between anchors. Size controls its thickness.
-    if (["grapple", "tether", "shackle"].includes(item.technique)) {
-      const face = "minecraft:particle_appearance_billboard";
-      tuned.particle_effect.components[face].size[0] = item.particle.particle_effect.components[face].size[0];
-    }
+    tuned = Composer.particle(item, settings, Engine);
+    if (TERMS) presets.set(item.name, preset());
     name();
     texture = sheetOf(item, (code) => colors.get(code) || shade(code));
     scene = playback(simulation(tuned, { ...item.preview, every: settings.every }, texture, item, { ...optionsForView(), customRepeat: settings.every !== usual.every }), look.pace)(item.technique === "shackle" ? 0 : 0.5);
@@ -234,6 +219,7 @@
             <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h4v1h2v1h1v9h-1v1H2v-1H1V2h1V1h2zM5 1v1h2V1zM2 2v9h8V2H9v2H3V2zM4 6h4v1H4zM4 8h3v1H4z"/></svg>
           </button>
         </div></div>`
+        + (TERMS ? '<div class="field"><span>Preset</span><button data-action="compose">Compose this effect</button></div>' : "")
         + fileActions() + (TERMS ? '<p class="usage">Particles · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> · Free for commercial use. No credit required. Site and renderer · MIT.</p>' : '');
     },
   };
@@ -341,6 +327,11 @@
     clearTimeout(pending);
     requested = null;
     const [id, query] = location.hash.slice(1).split("?");
+    if (studio && id.startsWith("scene=")) {
+      studio([], id.slice(6));
+      return;
+    }
+    if ($("studio").open) $("studio").close();
     const wanted = PARTICLES.find((entry) => slug(entry.name) === id);
     if (wanted) return select(wanted, new URLSearchParams(query));
     if (!$("sheet").open) return;
@@ -628,6 +619,7 @@
   }
 
   const ACTIONS = {
+    compose: () => studio([item], {format:Composer.format, layers:[preset()]}),
     demo: () => {
       look.model = "two";
       rebuild();
@@ -836,7 +828,8 @@
     if (TERMS) {
       shelfSearch = browseReferences(PARTICLES, TERMS, { copy, follow, open, title });
       shelfSearch.start();
-      compareEffects(PARTICLES, title, calm, keep);
+      studio = createStudio(PARTICLES, title, keep, copy, presets);
+      compareEffects(PARTICLES, title, calm, studio);
       handle();
       return;
     }

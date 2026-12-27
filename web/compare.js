@@ -1,5 +1,5 @@
 // Selection is independent of the active query, including searches across styles.
-function compareEffects(entries, title, reducedMotion, keep) {
+function compareEffects(entries, title, reducedMotion, studio) {
   const $ = id => document.getElementById(id);
   const mode = $("compareMode"), tray = $("compareTray"), open = $("compareOpen");
   const dialog = $("comparison"), grid = $("comparisonGrid"), time = $("compareTime");
@@ -7,7 +7,6 @@ function compareEffects(entries, title, reducedMotion, keep) {
   const selected = new Set(), byCard = new Map(entries.map(e => [e.card,e]));
   const canvas = document.createElement("canvas");
   let paint, rows = [], animation, playing = false, last = 0, generation = 0;
-  const studio = createStudio(entries, title, keep);
   $("composeOpen").onclick = () => studio([...selected]);
   mode.hidden = false;
 

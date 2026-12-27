@@ -65,10 +65,10 @@ const Preview = (() => {
 
   async function timeline(entry, settings = {}) {
     await loadImages(entry);
-    const sheet = sheetOf(entry);
+    const sheet = sheetOf(entry, settings.recolor);
     const model = settings.model === "auto" || !settings.model ? Rig.recommended(entry) : settings.model;
     const options = { model, body: model === "player", span: settings.span ?? 4,
-      path: settings.path || (entry.technique ? "wave" : "orbit"), pointSpeed: 1,
+      path: settings.path || (entry.technique ? "wave" : "orbit"), pointSpeed: settings.pointSpeed ?? 1, customRepeat:!!settings.every,
       scenery: settings.scenery || "dusk", zoom: settings.zoom ?? 1 };
     const seed = settings.seed ?? 42, fps = settings.fps || 60;
     const preview = settings.yaw == null ? entry.preview :

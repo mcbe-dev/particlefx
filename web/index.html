@@ -50,9 +50,12 @@
       <div class="sceneBar">
         <label>Namespace <input id="namespace" type="text" value="myfx" maxlength="32"></label>
         <button id="scenePack">Export .mcpack</button>
+        <button id="sceneLink">Copy scene link</button>
         <button id="sceneSave">Save JSON</button>
         <label class="sceneLoad">Load JSON<input id="sceneLoad" type="file" accept=".json"></label>
       </div>
+      <input id="sceneURL" aria-label="Scene URL" readonly hidden>
+      <div class="sceneBar"><select id="sceneAdd" aria-label="Add an effect"></select><button id="sceneAppend">Add layer</button></div>
       <p id="sceneStatus" role="status"></p>
       <div id="sceneRows"></div>
     </div>

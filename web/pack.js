@@ -49,7 +49,7 @@ const Pack = (() => {
         d.basic_render_parameters.texture = "textures/particle/" + path;
         rewrite(effect.events);
         add("particles/" + path + ".json", json(layer.particle));
-        add(d.basic_render_parameters.texture + ".png", Uint8Array.from(atob(layer.texture.split(",")[1]), c => c.charCodeAt(0)));
+        add(d.basic_render_parameters.texture + ".png", composer.textureBytes(layer, row));
       }
       const id = root.particle.particle_effect.description.identifier, preview = root.preview;
       lines.push((i+1) + ". " + id + " at " + row.start + " s");
@@ -64,13 +64,21 @@ const Pack = (() => {
       } else {
         lines.push("/particle " + id + " ~ ~ ~");
         samples.push({ id, tick:Math.round(row.start * 20), x:row.x, y:row.y + preview.floor,
-          z:row.z + (preview.front || 0), count:preview.burst || 1, variables:preview.variables });
+          z:row.z + (preview.front || 0), count:preview.burst || 1, variables:preview.variables, every:row.every });
       }
     });
     if (samples.every(Boolean)) {
       lines.push("", "Import cast from examples/scene.js and call cast(dimension, origin).",
         "Offsets include preview placement. Script timers round to ticks. Expressions use supplied numeric overrides.");
-      add("examples/scene.js", sceneScript(samples));
+      const end = Math.max(...scene.layers.map(row =>
+        row.start + catalog.get(row.id).seconds * Math.max(1,row.life)));
+      const casts = samples.flatMap(sample => {
+        const repeat = Math.round(sample.every * 20), all = [sample];
+        for (let tick = sample.tick + repeat; repeat && tick < Math.round(end * 20); tick += repeat)
+          all.push({ ...sample, tick });
+        return all;
+      });
+      add("examples/scene.js", sceneScript(casts));
     } else lines.push("", "For mixed scenes call the drivers at the listed times. No automatic target selection is included.");
     add("README.txt", lines.join("\n") + "\n");
     return files;

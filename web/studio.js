@@ -1,4 +1,4 @@
-function createStudio(entries, title, keep) {
+function createStudio(entries, title, keep, copy, presets) {
   const $ = id => document.getElementById(id);
   const catalog = new Map(entries.map(e => [e.name, e]));
   const dialog = $("studio"), time = $("sceneTime"), status = $("sceneStatus");
@@ -29,6 +29,8 @@ function createStudio(entries, title, keep) {
     const ready = await Composer.compile(next, catalog);
     if (generation !== version || !dialog.open) return;
     scene = next;
+    $("sceneURL").hidden = true;
+    $("sceneAppend").disabled = scene.layers.length >= 4;
     clip = ready;
     time.max = clip.duration;
     if (rebuild) buildRows();
@@ -53,6 +55,7 @@ function createStudio(entries, title, keep) {
         field.name = key;
         if (type === "number") {
           [field.min, field.max] = Composer.limits[key];
+          if (key === "every") field.min = 0;
           field.step = "any";
           field.required = true;
         }
@@ -66,7 +69,8 @@ function createStudio(entries, title, keep) {
         label.append(field);
         group.append(label);
       };
-      for (const [key,text] of Object.entries({ start:"Start (s)", x:"X", y:"Y", z:"Z", size:"Size ×", life:"Life ×" }))
+      for (const [key,text] of Object.entries({ start:"Start (s)", x:"X", y:"Y", z:"Z", size:"Size ×", life:"Life ×",
+        amount:"Amount", speed:"Speed", spread:"Spread", lift:"Lift", every:"Repeat (s)", hue:"Hue", saturation:"Saturation", light:"Brightness" }))
         input(key, text, "number");
       input("tint", "Tint", "color");
       const reset = document.createElement("button");
@@ -77,6 +81,24 @@ function createStudio(entries, title, keep) {
         update(next,true).catch(report);
       };
       group.append(reset);
+      const remove = document.createElement("button");
+      remove.textContent = "Remove";
+      remove.disabled = scene.layers.length === 1;
+      remove.onclick = () => update({ ...scene, layers:scene.layers.filter((_,i) => i !== index) },true).catch(report);
+      group.append(remove);
+      for (const [key, value] of Object.entries(row.colors)) {
+        const label = document.createElement("label"), field = document.createElement("input");
+        label.textContent = key;
+        field.type = "color";
+        field.value = value;
+        field.onchange = () => {
+          const next = structuredClone(scene);
+          next.layers[index].colors[key] = field.value;
+          update(next).catch(report);
+        };
+        label.append(field);
+        group.append(label);
+      }
       rows.append(group);
     }
   }
@@ -108,16 +130,50 @@ function createStudio(entries, title, keep) {
       await update(JSON.parse(await file.text()), true);
     } catch (e) { report(e); }
   };
+  $("sceneLink").onclick = async () => {
+    if (!scene) return;
+    const url = new URL(location.href);
+    url.hash = "scene=" + encodeURIComponent(JSON.stringify(scene));
+    $("sceneURL").value = url.href;
+    if (!await copy(url.href, $("sceneLink"))) {
+      $("sceneURL").hidden = false;
+      $("sceneURL").select();
+    }
+  };
+  const pick = id => presets.get(id) || Composer.layer(id);
+  $("sceneAppend").onclick = () => {
+    const next = { ...scene, layers:[...scene.layers, pick($("sceneAdd").value)] };
+    update(next,true).catch(report);
+  };
   $("sceneClose").onclick = () => dialog.close();
-  dialog.onclose = () => { pause(); generation++; };
-  return selected => {
+  dialog.onclose = () => {
+    pause();
+    generation++;
+    if (location.hash.startsWith("#scene=")) history.replaceState(null, "", location.pathname + location.search);
+  };
+  return (selected, supplied) => {
+    if (!$("sceneAdd").length) {
+      for (const e of [...entries].sort((a,b) => title(a).localeCompare(title(b))))
+        $("sceneAdd").add(new Option(title(e),e.name));
+    }
     dialog.showModal();
     render ||= Stage.create($("sceneCanvas"), true);
     if (!render) { status.textContent = "WebGL is unavailable."; return; }
     time.value = 0.3;
-    const key = selected.map(e => e.name).join(",");
+    if (supplied) {
+      selectionKey = null;
+      try {
+        if (typeof supplied === "string") {
+          if (supplied.length > 32768) throw Error("Scene link too long.");
+          supplied = JSON.parse(decodeURIComponent(supplied));
+        }
+        update(supplied,true).catch(report);
+      } catch (error) { report(error); }
+      return;
+    }
+    const key = selected.length ? JSON.stringify(selected.map(e => pick(e.name))) : "";
     if (scene && (key === selectionKey || !key)) { draw(); return; }
     selectionKey = key;
-    update({ format:Composer.format, layers:(selected.length ? selected : [entries[0]]).map(e => Composer.layer(e.name)) }, true).catch(report);
+    update({ format:Composer.format, layers:(selected.length ? selected : [entries[0]]).map(e => pick(e.name)) }, true).catch(report);
   };
 }

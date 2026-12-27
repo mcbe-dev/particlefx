@@ -52,11 +52,13 @@ Both interfaces use seconds from the same start, independent seeded simulations,
 
 Open **Compare**, select one to four effects, then **Compose**. Edit the start time in seconds, X/Y/Z offset in blocks, sprite size, lifetime multiplier and optional tint. Scrub or play from the shared clock. Linked effects use their demo targets. The layer order controls blending. Particle collisions still use each original preview floor.
 
-**Save JSON** and **Load JSON** share a recipe with another person or an AI. A minimal file is `{"format":"particlefx.scene/1","layers":[{"id":"healing_field"},{"id":"gale_cut","start":0.4,"y":1,"size":0.7,"life":1.2,"tint":"#aceeff"}]}`. Only approved IDs and the documented numeric fields or six-digit tint are accepted. Files reference the current library. Linked effects may repeat during a long scene.
+In a particle's **Files** tab choose **Compose this effect** to carry its adjustments into a scene. **Add layer** uses the latest edits for that effect. **Copy scene link** shares a self-contained URL fragment with the current layers. Repeat is in seconds, with zero for a single cast. Camera and playback controls remain local. A pack uses the requested namespace and the library ID of each layer.
+
+**Save JSON** and **Load JSON** share a recipe with another person or an AI. A minimal file is `{"format":"particlefx.scene/1","layers":[{"id":"healing_field"},{"id":"gale_cut","start":0.4,"y":1,"size":0.7,"life":1.2,"tint":"#aceeff"}]}`. The optional layer fields include amount, speed, spread, lift, every, hue, saturation, light, span, model, path, pointSpeed and colors (up to twelve original hex keys mapped to replacement colors). Files reference the current library. Linked effects may repeat during a long scene.
 
 ## Export a Bedrock resource pack
 
-In **Compose**, set a lowercase namespace and choose **Export .mcpack**. From the repository root with Node 22+ and Python, run one of these commands.
+In **Compose**, set a lowercase namespace and choose **Export .mcpack**. From the repository root with Node 22+ and Python, install the PNG encoder with `npm ci --prefix web --ignore-scripts` for color adjustments, then run one of these commands.
 
 ```sh
 python skills/minecraft-particle/tools/fx.py pack gale_cut verdant_reap --namespace demo --out out/demo.mcpack

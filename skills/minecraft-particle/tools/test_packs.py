@@ -38,6 +38,18 @@ class PackTests(unittest.TestCase):
             self.assertIn(b"#ccffff", doc)
             self.assertIn(b'"tick": 10', archive.read("examples/scene.js"))
 
+    def test_palette_and_motion(self):
+        from PIL import Image
+        scene = packs.selection(["gale_cut"])
+        scene["layers"][0].update(hue=-135, amount=1.65, speed=.85, spread=.7, every=.3)
+        with pack("gale_cut") as original, zipfile.ZipFile(io.BytesIO(packs.archive(scene, "demo"))) as edited:
+            png = "textures/particle/demo/gale_cut.png"
+            images = [Image.open(io.BytesIO(z.read(png))).convert("RGBA") for z in (original, edited)]
+            self.assertNotEqual(images[0].tobytes(), images[1].tobytes())
+            self.assertEqual(images[0].getchannel("A").tobytes(), images[1].getchannel("A").tobytes())
+            self.assertNotEqual(original.read("particles/demo/gale_cut.json"), edited.read("particles/demo/gale_cut.json"))
+            self.assertIn(b'"tick": 6', edited.read("examples/scene.js"))
+
     def test_invalid(self):
         for namespace in ("../test", "minecraft", "BAD"):
             with self.assertRaises(ValueError):
