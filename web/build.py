@@ -119,6 +119,7 @@ def build(with_codecs=False, *, selection=None, public_dir=None):
     parts = {
         "<!--LICENSE-->": "<!--\n" + (ROOT / "LICENSE").read_text(encoding="utf-8") + "-->",
         "/*SEARCH*/": (WEB / "search.js").read_text(encoding="utf-8"),
+        "/*COMPARE*/": (WEB / "compare.js").read_text(encoding="utf-8"),
         "/*BROWSE*/": (WEB / "browse.js").read_text(encoding="utf-8"),
         "/*TERMS*/": json.dumps(terms, separators=(",", ":")).replace("</", "<\\/"),
         "<!--METADATA-->": metadata(len(entries)) if selection is None else "<title>particlefx</title>",

@@ -20,12 +20,32 @@
 <div class="bar"><div class="query">
   <input id="search" type="search" placeholder=" " aria-label="Search particles and styles" autocomplete="off" enterkeyhint="search">
   <button type="button" id="filters" aria-expanded="false" aria-controls="facets" hidden>Filters</button>
+  <button type="button" id="compareMode" title="Compare effects" aria-label="Compare effects" aria-pressed="false" hidden>
+    <svg width="18" height="16" viewBox="0 0 18 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 2h6v12H1zM11 2h6v12h-6z"/></svg><span>Compare</span>
+  </button>
   <button type="button" id="newest" aria-pressed="false" hidden>newest</button>
 </div>
 <div class="chips" id="groups" role="toolbar" aria-label="Visual styles"></div>
 <div id="facets" hidden></div>
 <div id="resultSummary" hidden><output id="total"></output><div id="active"></div><button id="clear">Clear all</button></div>
+<div id="compareTray" hidden>
+  <div id="picks" aria-live="polite"></div>
+  <button id="compareOpen" disabled>Compare</button><button id="compareExit">Cancel</button>
 </div>
+</div>
+<dialog id="comparison" aria-labelledby="compareTitle">
+  <div class="compareHead"><h2 id="compareTitle">Compare effects</h2><button id="compareClose">Close</button></div>
+  <div id="compareControls">
+    <button id="comparePlay">Play</button><button id="compareReplay">Replay</button>
+    <label>Camera <select id="compareAngle"><option value="diagonal">Diagonal</option><option value="front">Front</option><option value="top">Top</option><option value="first">First person</option></select></label>
+    <label>Speed <select id="compareSpeed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option></select></label>
+    <button id="compareTextures" aria-pressed="false">Textures</button>
+    <input id="compareTime" type="range" min="0" step="0.001" value="0" aria-label="Playback time">
+    <output id="compareClock" for="compareTime"></output>
+  </div>
+  <div id="comparisonGrid"></div>
+  <p id="compareStatus" role="status"></p>
+</dialog>
 <main id="shelf"></main>
 <p id="none" hidden>No matches</p>
 <dialog id="sheet" aria-labelledby="name">
@@ -65,6 +85,7 @@
 <script>const TERMS = /*TERMS*/;</script>
 <script>/*SEARCH*/</script>
 <script>/*BROWSE*/</script>
+<script>/*COMPARE*/</script>
 <script>/*APP*/</script>
 </body>
 </html>

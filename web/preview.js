@@ -78,6 +78,8 @@ const Preview = (() => {
     };
     let scene = create(), frame = 0;
     const duration = scene.preview.every || entry.seconds;
+    const { width, height } = Rig.compose(scene, model, options).preview;
+    const extent = Math.max(width, height);
     function seek(seconds) {
       if (!Number.isFinite(seconds) || seconds < 0) throw new Error("Invalid time");
       const until = Math.floor(seconds * fps + 1e-8);
@@ -86,16 +88,23 @@ const Preview = (() => {
         scene.advance(1 / fps);
         frame++;
       }
-      const shown = Rig.compose(scene, model, options);
+      const sampled = scene;
+      const shown = Rig.compose(sampled, model, options);
       return {
         shown, time: scene.time, span: scene.span,
         draw(render, view, overrides = {}) {
-          paint(render, scene, shown, sheet, sheet.displayFile || entry.particle,
+          paint(render, sampled, shown, sheet, sheet.displayFile || entry.particle,
             { ...options, mode: view, ...overrides });
         }
       };
     }
-    return { seek, duration, options, seed, fps };
+    return { seek, duration, extent, options, seed, fps };
   }
-  return { SCENES, BODY, hex, numbers, sheetOf, loadImages, simulation, paint, timeline };
+  // Square panels share one blocks-to-pixels scale, each centered on its own subject.
+  function synchronize(tracks) {
+    const extent = Math.max(...tracks.map(t => t.extent));
+    for (const track of tracks) track.options.zoom *= track.extent / extent;
+    return Math.max(...tracks.map(t => t.duration));
+  }
+  return { SCENES, BODY, hex, numbers, sheetOf, loadImages, simulation, paint, timeline, synchronize };
 })();

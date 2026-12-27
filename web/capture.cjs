@@ -22,7 +22,8 @@ async function capture({ entries, settings, out }) {
         ctx.drawImage(canvas, 0, 0);
         return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       };
-      const duration = settings.seconds || Math.max(...timelines.map(t => t.duration));
+      const period = Preview.synchronize(timelines);
+      const duration = settings.seconds || period;
       const times = settings.at || Array.from({ length: settings.frames }, (_, i) =>
         Math.max(1 / settings.fps, duration * (i + 0.5) / settings.frames));
       window.plan = { duration, times, tracks: timelines.map(t => ({ options:t.options, repeat:t.duration })) };

@@ -29,8 +29,14 @@ def times(value):
 
 
 def register(commands):
-    p = commands.add_parser("preview", help="capture a recipe with the WebGL playground renderer")
-    p.add_argument("recipes", nargs=1, help="library name, mcfx: identifier or trusted .py path")
+    for command, help_text in (("preview", "capture one recipe"), ("compare", "compare 2–4 recipes")):
+        parser = commands.add_parser(command, help=help_text + " with the playground renderer")
+        parser.add_argument("recipes", nargs=1 if command == "preview" else "+",
+                            help="library name, mcfx: identifier or trusted .py path")
+        capture_options(parser)
+
+
+def capture_options(p):
     p.add_argument("--views", type=views, default=list(VIEWS))
     group = p.add_mutually_exclusive_group()
     group.add_argument("--at", type=times, help="comma-separated times in seconds")
@@ -68,6 +74,37 @@ def contact_sheet(report, folder):
         sheet.save(folder / track["sheet"])
 
 
+def compare(report, folder):
+    size = report["settings"]["size"]
+    tracks = report["tracks"]
+    report["comparisons"] = {}
+    for view in report["settings"]["views"]:
+        width = len(report["times"]) * (size + 2)
+        sheet = Image.new("RGB", (width, len(tracks) * (size + 48)), "#101117")
+        draw = ImageDraw.Draw(sheet)
+        for row, track in enumerate(tracks):
+            y = row * (size + 48)
+            draw.text((4, y + 3), f"{row + 1}. {track['name']} / {view}", "#3ee07a")
+            for col, frame in enumerate(track["samples"]):
+                x = col * (size + 2)
+                draw.text((x + 4, y + 22), f"{frame['time']:.2f}s", "#ebefff")
+                with Image.open(folder / frame["views"][view]["file"]) as src:
+                    tile = src.convert("RGBA")
+                    sheet.paste(tile, (x, y + 42), tile)
+        name = f"compare-{view}.png"
+        sheet.save(folder / name)
+        report["comparisons"][view] = name
+    for track in tracks:
+        samples = track["samples"]
+        track["metrics"] = {
+            "repeat_seconds": track["repeat"],
+            "peak_sprites": max(s["particles"] for s in samples),
+            "peak_visible_pixels": max(v["pixels"] for s in samples for v in s["views"].values()),
+            "max_center_span_blocks": max((hi - lo for s in samples for lo, hi in (s["bounds"] or [])), default=0),
+        }
+        track["difference_from_first"] = {k: v - tracks[0]["metrics"][k] for k, v in track["metrics"].items()}
+
+
 def render(entries, settings, folder):
     folder.mkdir(parents=True, exist_ok=True)
     payload = dict(entries=entries, settings=settings, out=str(folder.resolve()))
@@ -83,6 +120,8 @@ def render(entries, settings, folder):
 
 
 def run(args):
+    if args.command == "compare" and not 2 <= len(args.recipes) <= 4:
+        raise SystemExit("Choose two to four recipes to compare")
     if not (1 <= args.frames <= 32 and 96 <= args.size <= 512 and 1 <= args.fps <= 120
             and 0 <= args.seed <= 0xffffffff and 0.5 <= args.span <= 12 and 0.5 <= args.zoom <= 3):
         raise SystemExit("Expected 1–32 frames, size 96–512, fps 1–120, uint32 seed, span 0.5–12 and zoom 0.5–3")
@@ -94,7 +133,7 @@ def run(args):
     from build import render_entry
 
     recipes = [Recipe(name.removeprefix("mcfx:")) for name in args.recipes]
-    folder = args.out or Path("out/preview") / recipes[0].name
+    folder = args.out or (Path("out/compare") if args.command == "compare" else Path("out/preview") / recipes[0].name)
     if folder.resolve().is_relative_to((ROOT / "dist").resolve()):
         raise SystemExit("Keep preview output outside dist/")
     entries = [render_entry(recipe, dependencies(recipe)) for recipe in recipes]
@@ -109,6 +148,8 @@ def run(args):
             layer.texture.save(folder / file)
             track["textures"].append(file)
     contact_sheet(report, folder)
+    if args.command == "compare":
+        compare(report, folder)
     manifest = folder / "manifest.json"
     body = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False)
     manifest.write_text(body + "\n", encoding="utf8")

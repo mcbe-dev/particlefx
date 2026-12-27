@@ -47,6 +47,17 @@ class CaptureTest(unittest.TestCase):
             self.assertEqual(img.getchannel("A").getextrema(), (0, 255))
             self.assertIsNotNone(frame["views"]["first"]["box"])
 
+    def test_compare_same_stem_before_and_after(self):
+        draft = self.out / "gale_cut.py"
+        draft.write_bytes((FX.parent.parent / "library/gale_cut.py").read_bytes())
+        data = self.capture("compare", "gale_cut", draft, "--views", "front", "--at", "0.2,0.3")
+        a, b = data["tracks"]
+        self.assertNotEqual(a["source"], b["source"])
+        self.assertGreater(a["metrics"]["peak_visible_pixels"], 0)
+        self.assertFalse(any(b["difference_from_first"].values()))
+        self.assertNotEqual(a["textures"], b["textures"])
+        self.assertTrue((self.out / data["comparisons"]["front"]).exists())
+
     def test_invalid_views_rejected(self):
         proc = subprocess.run([sys.executable, FX, "preview", "flame", "--views", "../test"],
                               capture_output=True, text=True)

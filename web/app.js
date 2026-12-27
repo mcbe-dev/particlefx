@@ -855,6 +855,7 @@
     if (TERMS) {
       shelfSearch = browseReferences(PARTICLES, TERMS, { copy, follow, open, title });
       shelfSearch.start();
+      compareEffects(PARTICLES, title, calm);
       handle();
       return;
     }
@@ -945,6 +946,7 @@
       if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, optionsForView());
       return;
     }
+    if ($("comparison").open) return;
     // Always start at least one tile, even if drawing prior tiles took a full frame.
     let deadline;
     for (const entry of nearby) {
