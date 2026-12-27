@@ -16,6 +16,7 @@ button{background:none;border:1px solid var(--line);font:500 13px/1 var(--mono);
 .head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px 16px}
 h1{display:flex;align-items:center;gap:14px;font:500 48px/1.1 var(--display)}
 h1 svg{width:35px;height:35px;flex:none}
+nav{display:flex;flex:none;gap:16px}
 nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);text-decoration:none;font:500 13px/1 var(--mono)}
 
 .bar{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line)}
@@ -130,8 +131,10 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
   .tile:hover canvas{outline:1px solid var(--quiet)}
 }
 @media(max-width:620px){
-  .head{padding-block:10px 4px}
-  h1{font-size:30px;gap:10px}
+  .head{padding-block:10px 4px;gap:8px}
+  nav{gap:12px}
+  nav a{font-size:12px}
+  h1{font-size:clamp(18px,calc(15vw - 30px),30px);gap:8px}
   h1 svg{width:21px;height:21px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   section h2{padding-block:18px 10px;font-size:22px}
