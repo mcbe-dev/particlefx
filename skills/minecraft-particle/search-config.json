@@ -78,5 +78,31 @@
     "step spacing",
     "endpoint relay",
     "ground path"
-  ]
+  ],
+  "similarityModes": {
+    "appearance": {
+      "shape": 40,
+      "color": 30,
+      "element": 20,
+      "style": 10
+    },
+    "motion": {
+      "motion": 75,
+      "shape": 15,
+      "placement": 10
+    },
+    "technique": {
+      "technique": 85,
+      "motion": 10,
+      "shape": 5
+    },
+    "purpose": {
+      "purpose": 80,
+      "placement": 15,
+      "element": 5
+    }
+  },
+  "synonyms": {
+    "hearts": "heart"
+  }
 }

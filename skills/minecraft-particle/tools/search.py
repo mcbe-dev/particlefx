@@ -55,7 +55,7 @@ class Index:
             self.rows[e["id"]] = (e, fields, tags, strings, [norm(n) for n in names], tokens)
 
     def parse(self, query):
-        hard, soft, literal, similar = [], [], [], ""
+        hard, soft, literal, similar, mode = [], [], [], "", "balanced"
         tokens = re.findall(r'-?(?:[a-z]+:)?"[^"]*"|\S+', unicodedata.normalize("NFKC", query), re.I)
         i = 0
         while i < len(tokens):
@@ -68,6 +68,8 @@ class Index:
                 field, value = match[1].lower(), match[2].replace('"', '')
                 if field == "similar":
                     similar = id_of(value)
+                elif field == "by" and value in ("balanced", *self.config.get("similarityModes", {})):
+                    mode = value
                 elif field == "mcfx":
                     hard.append(dict(id=id_of(value), negative=negative))
                 else:
@@ -90,21 +92,27 @@ class Index:
             if not word or (len(tokens) > 1 and word in self.config["skip"]):
                 continue
             literal.append(word)
+            word = self.config.get("synonyms", {}).get(word, word)
             key = word if word in self.natural or word in self.phrases else re.sub(
                 "(에서|으로|을|를|의|이|가|에|로|와|과)$", "", word)
             if key in self.phrases:
                 soft.extend(dict(word=word, any=[tag]) for tag in self.phrases[key])
             else:
                 soft.append(dict(word=word, any=list(self.aliases[key]) if key in self.natural else []))
-        return dict(hard=hard, soft=soft, similar=similar, literal=" ".join(literal))
+        return dict(hard=hard, soft=soft, similar=similar, mode=mode, literal=" ".join(literal))
 
-    def similarity(self, left, right):
+    def similarity(self, left, right, mode):
+        weights = self.config.get("similarityModes", {}).get(mode, self.config["similarity"])
+        required = {"balanced": [f for f in weights if f != "technique"],
+                    "appearance": ["shape", "element", "color"]}.get(mode, [mode])
+        if not any(set(left[f]) & set(right[f]) for f in required):
+            return 0
         total = 0
-        for field, weight in self.config["similarity"].items():
+        for field, weight in weights.items():
             a, b = set(left[field]), set(right[field])
             if a & b:
                 total += int(100 * weight * len(a & b) / len(a | b) + .5)
-        return total if any(set(left[f]) & set(right[f]) for f in self.config["similarity"] if f != "technique") else 0
+        return total
 
     def search(self, query, newest=False):
         parsed = self.parse(query)
@@ -125,7 +133,7 @@ class Index:
                     return 0
                 return min(20, contains(word))
 
-            score = self.similarity(source[1], fields) if source else 0
+            score = self.similarity(source[1], fields, parsed["mode"]) if source else 0
             if source and not score:
                 continue
             matched, missing = [], []
@@ -186,6 +194,9 @@ def register(commands):
         p.add_argument("--catalog", type=Path, help="directory containing a prebuilt catalog and taxonomy")
         p.add_argument("--json", action="store_true")
         p.add_argument("--lang", choices=("ko", "en"), default="en")
+        if name == "similar":
+            p.add_argument("--by", choices=("balanced", *read(SKILL / "search-config.json")["similarityModes"]),
+                           default="balanced")
         if name in ("search", "similar"):
             p.add_argument("--limit", type=int, default=10)
             p.add_argument("--sort", choices=("relevance", "newest"), default="relevance")
@@ -222,7 +233,7 @@ def run(args):
         if args.limit < 1:
             raise SystemExit("--limit must be positive")
         index = Index(entries, terms)
-        query = "similar:" + key if args.command == "similar" else args.value
+        query = "similar:" + key + " by:" + args.by if args.command == "similar" else args.value
         for field in (*GROUPS, "script", "tested"):
             for option in getattr(args, field):
                 query += f' {field}:"{option}"'

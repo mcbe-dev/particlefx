@@ -64,6 +64,12 @@ test("search, facets, reference details and shared result links", async t => {
   await page.getByText("All similar", {exact:true}).click();
   assert.equal(new URL(page.url()).searchParams.get("similar"), "healing_field");
   assert.notEqual(await first.locator("span").textContent(), "Healing Field");
+  await page.selectOption('[aria-label="Compare by"]', "motion");
+  assert.equal(new URL(page.url()).searchParams.get("by"), "motion");
+  await page.reload();
+  assert.equal(await page.inputValue('[aria-label="Compare by"]'), "motion");
+  await page.goBack();
+  await page.waitForFunction(() => !location.search.includes("by="));
   await page.goBack();
   await page.waitForSelector("#sheet[open]");
   await page.click("#close");

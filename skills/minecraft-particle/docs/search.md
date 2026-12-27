@@ -32,12 +32,12 @@ Search and similar return ten hits by default. Use `--sort newest` for Git addit
 | `shape:ring shape:cross` | Require both shapes |
 | `style:trail -element:fire` | Exclude effects tagged with fire. Untagged effects can remain. |
 | `technique:flipbook script:usable` | Require a flipbook and allow a cast without a script |
-| `tested:partial` | Historical samples only. Use `tested:bedrock` for a recorded full pass. |
+| `tested:partial` | Limited [in-game observations](../../../docs/bedrock-samples.md). Use `tested:bedrock` for a recorded full pass. |
 | `similar:gale_cut element:ice` | Rank other effects by similarity and require the ice tag |
 
 Other fields are motion, placement, and element. Use `taxonomy` to inspect IDs and translations. Prefix a negative-only CLI query with `--` after flags so the shell argument parser treats it as text. Named CLI flags accept the same aliases as field filters. Quote multiword labels such as `placement:"above head"`.
 
-Unqualified words are suggestions. The engines normalize Unicode, case, underscores, spaces and hyphens, prefer longer phrases and expand known Korean particles and aliases. Unknown terms use substring matching. The engines require at least half of the nonmandatory terms and place partial hits below complete hits. Use `--strict` to hide partial hits. Structured filters always apply. Exact IDs and names receive bonuses. Similarity sums weighted set overlaps and requires a shared visual or semantic attribute beyond technical features. Scores compare records within one query.
+Unqualified words are suggestions. The engines normalize Unicode, case, underscores, spaces and hyphens, prefer longer phrases and expand known Korean particles and aliases. Unknown terms use substring matching. The engines require at least half of the nonmandatory terms and place partial hits below complete hits. Use `--strict` to hide partial hits. Structured filters always apply. Exact IDs and names receive bonuses. Similarity scores use weighted set overlap. The default balanced mode requires a shared visual or semantic attribute. Use **All similar** and **Compare by**, or run `fx.py similar gale_cut --by motion`. The search syntax `similar:gale_cut by:motion` and URL `?similar=gale_cut&by=motion` select the same mode. Appearance requires a shared shape, element or color. Motion, purpose and technique each require overlap in the selected field. Scores compare records within one query.
 
 ## Share and inspect
 
@@ -47,4 +47,4 @@ The address bar retains query and filter state, for example `?q=healing&placemen
 
 ## Verify
 
-After a public build, run `python web/search_parity.py`. It compares parsed terms, matches, scores, missing conditions and both sort orders. It checks the original 50-record sample separately and tests top-five results on the full library. The [README](../../../README.md) describes the optional browser tests.
+After a public build, run `python web/search_parity.py`. It compares parsed terms, matches, scores, missing conditions and both sort orders. It checks the original 50-record sample separately and tests top-five results on the full library. The [expanded benchmark](search-cases.json) counts an expected ID only for complete results. It reports top-five hits, mean reciprocal rank truncated at five, and unresolved queries. Expectations are editorial examples and do not measure user satisfaction. The [README](../../../README.md) describes the optional browser tests.

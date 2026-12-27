@@ -1,0 +1,100 @@
+{
+  "fire slash": [
+    "cinder_riposte"
+  ],
+  "불꽃 검기": [
+    "cinder_riposte"
+  ],
+  "air bubbles": [
+    "diver_exhale",
+    "jetpack_bubbles"
+  ],
+  "실명": [
+    "effect_blindness"
+  ],
+  "가시 금속": [
+    "spike_trap"
+  ],
+  "회복 장판": [
+    "healing_field"
+  ],
+  "두 지점 번개": [
+    "arc_chain",
+    "coil_arc"
+  ],
+  "머리 위에 띄울 아이콘": [
+    "barter_scales",
+    "borrowed_time",
+    "daze_wheel"
+  ],
+  "두 엔티티 사이를 연결하는 전기": [
+    "arc_chain",
+    "coil_arc"
+  ],
+  "지면에서 솟아오르는 얼음 가시": [
+    "glacier_lock",
+    "cold_recoil"
+  ],
+  "green healing ring": [
+    "healing_field",
+    "lotus_refuge"
+  ],
+  "ice shield": [
+    "floe_cover"
+  ],
+  "teleport portal": [
+    "portal_draft",
+    "rift_ripple"
+  ],
+  "독 구름": [
+    "poison_cloud"
+  ],
+  "방패 방어": [
+    "rind_guard",
+    "floe_cover"
+  ],
+  "피격 출혈": [
+    "crimson_drip"
+  ],
+  "lightning chain": [
+    "arc_chain",
+    "chain_spark_lane"
+  ],
+  "hearts above head": [
+    "unstable_charm"
+  ],
+  "pink hearts": [
+    "heart_skip"
+  ],
+  "wind slash": [
+    "gale_cut",
+    "gale_cutline"
+  ],
+  "fire trail": [
+    "charred_heel"
+  ],
+  "holy cross": [
+    "healing_field",
+    "effect_instant_health"
+  ],
+  "healing pulse": [
+    "effect_regeneration",
+    "effect_instant_health"
+  ],
+  "검은 연기": [
+    "black_smoker",
+    "smoke"
+  ],
+  "회오리 바람": [
+    "whirlwind"
+  ],
+  "double jump": [
+    "effect_jump_boost"
+  ],
+  "falling leaves": [
+    "snowstorm_leaves"
+  ],
+  "frost rune": [
+    "frost_rune"
+  ]
+}

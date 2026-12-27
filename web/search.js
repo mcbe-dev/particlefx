@@ -45,7 +45,7 @@ const ReferenceSearch = (() => {
 
     function parse(query) {
       const hard = [], soft = [];
-      let similar = "", literal = [];
+      let similar = "", mode = "balanced", literal = [];
       const tokens = query.normalize("NFKC").trim().match(/-?(?:[a-z]+:)?"[^"]*"|\S+/gi) || [];
       for (let i = 0; i < tokens.length; i++) {
         let raw = tokens[i], negative = raw.startsWith("-");
@@ -54,6 +54,7 @@ const ReferenceSearch = (() => {
         if (match) {
           const field = match[1].toLowerCase(), value = match[2].replaceAll('"', "");
           if (field === "similar") similar = idOf(value);
+          else if (field === "by" && (value === "balanced" || Object.hasOwn(config.similarityModes || {}, value))) mode = value;
           else if (field === "mcfx") hard.push({ id: idOf(value), negative });
           else {
             const any = value.split("|").flatMap(v => [...(aliases.get(norm(v)) || [])].filter(t => t.startsWith(field + ":")));
@@ -74,29 +75,32 @@ const ReferenceSearch = (() => {
         }
         if (!word || (tokens.length > 1 && config.skip.includes(word))) continue;
         literal.push(word);
+        if (Object.hasOwn(config.synonyms || {}, word)) word = config.synonyms[word];
         const stem = word.replace(/(에서|으로|을|를|의|이|가|에|로|와|과)$/u, "");
         const key = natural.has(word) || compounds.has(word) ? word : stem;
         if (compounds.has(key)) {
           for (const tag of compounds.get(key)) soft.push({ word, any: [tag] });
         } else soft.push({ word, any: natural.has(key) ? [...aliases.get(key)] : [] });
       }
-      return { hard, soft, similar, literal: literal.join(" ") };
+      return { hard, soft, similar, mode, literal: literal.join(" ") };
     }
 
-    function similarity(a, b) {
+    function similarity(a, b, mode) {
+      const weights = config.similarityModes?.[mode] || config.similarity;
+      const required = mode === "balanced" ? Object.keys(weights).filter(k => k !== "technique")
+        : mode === "appearance" ? ["shape", "element", "color"] : [mode];
+      if (!required.some(f => a.fields[f].some(k => b.fields[f].includes(k)))) return 0;
       let total = 0;
-      for (const [field, weight] of Object.entries(config.similarity)) {
+      for (const [field, weight] of Object.entries(weights)) {
         const left = a.fields[field], right = b.fields[field];
         const common = left.filter(k => right.includes(k)).length;
         if (common) total += Math.round(100 * weight * common / (left.length + right.length - common));
       }
-      // Ubiquitous implementation features alone do not make useful neighbors.
-      return Object.keys(config.similarity).some(f => f !== "technique" &&
-        a.fields[f].some(k => b.fields[f].includes(k))) ? total : 0;
+      return total;
     }
 
     function search(query, newest = false) {
-      const { hard, soft, similar, literal } = parse(query);
+      const { hard, soft, similar, mode, literal } = parse(query);
       const source = byId.get(similar), results = [];
       if (similar && !source) return [];
       for (const row of byId.values()) {
@@ -105,7 +109,7 @@ const ReferenceSearch = (() => {
         const contains = word => names.some(s => s.includes(word)) ? 100 :
           keywords.some(s => s.includes(word)) ? 20 : text.some(s => s.includes(word)) ? 10 : 0;
         const matched = [], missing = [];
-        let score = source ? similarity(source, row) : 0;
+        let score = source ? similarity(source, row, mode) : 0;
         if (source && !score) continue;
         if (hard.some(h => {
           const hit = h.any ? h.any.find(t => tags.has(t)) : h.id !== undefined ? e.id === h.id && e.identifier : contains(h.phrase) && h.phrase;

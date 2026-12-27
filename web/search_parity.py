@@ -29,6 +29,10 @@ queries += list(examples) + [
     '"healing field"', "night flock", "style:trail", "style:trail -color:green", "adaptive chain",
     "color:invalid", "zzznonexistent", "script:none style:trail", "mcfx:verdant_return",
 ]
+cases = read(SKILL / "docs/search-cases.json")
+queries.extend(cases)
+queries.extend(f"similar:{key} by:{mode}" for key in ("gale_cut", "arc_chain", "healing_field")
+               for mode in ("balanced", *terms["search"]["similarityModes"]))
 js = """
 const fs = require("node:fs");
 const api = require("./web/search.js").create(require("./dist/catalog.json").entries, require("./dist/taxonomy.json"));
@@ -74,4 +78,17 @@ assert not ids("mcfx:verdant_return") and not ids("mcfx:target_cast")
 assert set(ids("script:usable")).isdisjoint(ids("script:required"))
 assert set(ids("script:usable")) | set(ids("script:required")) == set(index.rows)
 assert all("element:fire" not in index.rows[k][2] for k in ids("purpose:attack|counter -element:fire"))
+ranks = {}
+for query, expected in cases.items():
+    assert set(expected) <= index.rows.keys()
+    ranks[query] = next((i for i, key in enumerate(ids(query)[:5], 1) if key in expected), 0)
+misses = [q for q, rank in ranks.items() if not rank]
+print(f"Top five: {len(cases)-len(misses)}/{len(cases)}, "
+      f"MRR@5: {sum(1/r for r in ranks.values() if r)/len(cases):.3f}")
+print("No complete top-five match:", ", ".join(misses) or "none")
+assert not misses, misses
+for mode in ("motion", "purpose", "technique"):
+    source = index.rows["arc_chain"][1][mode]
+    results = ids("similar:arc_chain by:" + mode)
+    assert results and all(set(source) & set(index.rows[key][1][mode]) for key in results)
 print(f"{len(queries)} queries agree in both orders. Pilot relevance and exclusions passed.")

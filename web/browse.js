@@ -46,7 +46,7 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
     if (bar.getBoundingClientRect().top <= 0) window.scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
   }
   function clear(params) {
-    for (const key of ["q", "category", "sort", "similar", ...fields]) params.delete(key);
+    for (const key of ["q", "category", "sort", "similar", "by", ...fields]) params.delete(key);
   }
   function jump(field, key) {
     navigate(params => { clear(params); params.set(field === "style" ? "category" : field, key); });
@@ -92,8 +92,10 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
     if ($("search").value !== query) $("search").value = query;
     selected = Object.fromEntries(fields.map(f => [f, new Set(params.getAll(f).flatMap(v => v.split("|")).filter(k => keys(f).includes(k)))]));
     const active = fields.filter(f => selected[f].size);
+    const modes = { balanced:"Balanced", appearance:"Appearance", motion:"Motion", technique:"Technique", purpose:"Purpose" };
+    const by = Object.hasOwn(modes, params.get("by")) ? params.get("by") : "balanced";
     const ranked = !!(query.trim() || similar);
-    const hits = ranked || newest || active.length || category !== "all" ? index.search([query, similar && "similar:" + similar].filter(Boolean).join(" "), newest)
+    const hits = ranked || newest || active.length || category !== "all" ? index.search([query, similar && "similar:" + similar + " by:" + by].filter(Boolean).join(" "), newest)
       : original.map(e => ({ id:e.name }));
     const counts = new Map(), full = [], near = [];
     for (const e of items) e.card.querySelector(".missing")?.remove();
@@ -141,7 +143,16 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
       b.disabled = !count && !selected[f].has(k);
     }
     $("active").replaceChildren();
-    if (similar) $("active").append(button("Like " + title(lookup.get(similar)) + " ×", () => navigate(p => p.delete("similar"))));
+    if (similar) {
+      const select = document.createElement("select");
+      select.setAttribute("aria-label", "Compare by");
+      for (const [key, text] of Object.entries(modes)) select.add(new Option(text, key, false, key === by));
+      select.onchange = () => navigate(p => select.value === "balanced" ? p.delete("by") : p.set("by", select.value));
+      $("active").append(button("Like " + title(lookup.get(similar)) + " ×", () => navigate(p => {
+        p.delete("similar");
+        p.delete("by");
+      })), select);
+    }
     for (const f of active) for (const k of selected[f])
       $("active").append(button(label(f,k)+" ×", () => toggle(f,k)));
     $("resultSummary").hidden = !(ranked || active.length || category !== "all");
