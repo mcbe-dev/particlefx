@@ -71,8 +71,10 @@ const Preview = (() => {
       path: settings.path || (entry.technique ? "wave" : "orbit"), pointSpeed: 1,
       scenery: settings.scenery || "dusk", zoom: settings.zoom ?? 1 };
     const seed = settings.seed ?? 42, fps = settings.fps || 60;
+    const preview = settings.yaw == null ? entry.preview :
+      { ...entry.preview, variables: { ...entry.preview.variables, yaw:settings.yaw } };
     const create = () => {
-      const scene = simulation(entry.particle, entry.preview, sheet, entry, options);
+      const scene = simulation(entry.particle, preview, sheet, entry, options);
       scene.random = randomStream(seed);
       return scene;
     };

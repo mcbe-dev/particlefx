@@ -12,6 +12,7 @@ async function capture({ entries, settings, out }) {
       await page.addScriptTag({ path: path.join(__dirname, file) });
     await page.evaluate(async ({ entries, settings }) => {
       const timelines = await Promise.all(entries.map(entry => Preview.timeline(entry, settings)));
+      const rotated = settings.checkYaw ? await Preview.timeline(entries[0], { ...settings, yaw:90 }) : null;
       const canvas = document.createElement("canvas"), copy = document.createElement("canvas");
       canvas.width = canvas.height = copy.width = copy.height = settings.size;
       const render = Stage.create(canvas, true, settings.transparent);
@@ -34,11 +35,40 @@ async function capture({ entries, settings, out }) {
           const values = positions.map(p => p[axis]);
           return [Math.min(...values), Math.max(...values)];
         }) : null;
+        const audit = {};
+        if (settings.audit) {
+          const entry = entries[track], layers = [entry, ...(entry.children || [])];
+          const w = Math.max(...layers.map(e => e.image.width));
+          const h = layers.reduce((total,e) => total + e.image.height, 0);
+          audit.invalid = frame.shown.particles.some(p => {
+            const [x,y,dx,dy] = p.rect;
+            return ![...p.position,...p.size,...p.rect,...p.color,p.rotation,...(p.normal || [])].every(Number.isFinite) ||
+              Math.min(x,y,x+dx,y+dy) < -1e-5 || Math.max(x,x+dx) > w+1e-5 || Math.max(y,y+dy) > h+1e-5;
+          });
+          if (rotated) {
+            const other = rotated.seek(time).shown.particles;
+            audit.yawMismatch = other.length !== positions.length || positions.some(([x,y,z], i) => {
+              const [a,b,c] = other[i].position;
+              return Math.hypot(a+z, b-y, c-x) > 0.03;
+            });
+          }
+        }
         const views = {};
         for (const view of settings.views) {
           const opts = { transparent:settings.transparent, hideModel:settings.transparent };
           frame.draw(render, view, { ...opts, hideParticles:true });
           const base = pixels();
+          let unobstructed;
+          if (settings.audit) {
+            frame.draw(render, view, { ...opts, hideParticles:true, hideModel:true });
+            const plain = pixels();
+            frame.draw(render, view, { ...opts, hideModel:true });
+            const bare = pixels();
+            unobstructed = 0;
+            for (let i = 0; i < bare.length; i += 4)
+              if (bare[i] !== plain[i] || bare[i+1] !== plain[i+1] ||
+                  bare[i+2] !== plain[i+2] || bare[i+3] !== plain[i+3]) unobstructed++;
+          }
           frame.draw(render, view, opts);
           const current = pixels();
           const size = settings.size;
@@ -51,10 +81,10 @@ async function capture({ entries, settings, out }) {
             left = Math.min(x,left); right = Math.max(x,right);
             top = Math.min(y,top); bottom = Math.max(y,bottom);
           }
-          views[view] = { pixels:count, box:count ? [left,top,right,bottom] : null,
+          views[view] = { pixels:count, unobstructed, box:count ? [left,top,right,bottom] : null,
             png:copy.toDataURL().split(",")[1] };
         }
-        return { requested:time, time:frame.time, span:frame.span, particles:positions.length, bounds, views };
+        return { ...audit, requested:time, time:frame.time, span:frame.span, particles:positions.length, bounds, views };
       };
     }, { entries, settings });
     const plan = await page.evaluate(() => window.plan);

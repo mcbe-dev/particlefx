@@ -61,6 +61,16 @@ The capture uses local scripts and headless Chromium. Set `--model player` to in
 
 Samples use the center of each interval within one repeat or the specified `--seconds` window. The manifest distinguishes requested time from the simulated time in seconds. The renderer advances at `--fps` and keeps its internal fixed steps where required. Bounds are particle center ranges in blocks. Each view reports changed pixels against a frame without particles and an inclusive pixel box from the upper left. Empty views have a null box. Results are browser observations. Check gameplay and exact Bedrock behavior separately.
 
+## Check what the cameras see
+
+~~~sh
+python skills/minecraft-particle/tools/fx.py audit gale_cut --check-yaw --frames 12 --fps 60 --slow-fps 15
+~~~
+
+The audit runs the existing recipe checks and compares WebGL samples with and without the model. Inspect `out/audit/gale_cut/manifest.json`, the labeled sheet, and individual frames in `slow/`. Both passes request the same times. Actual simulation times can differ. The viewer keeps fixed simulation steps for some effects even at low frame rates.
+
+Recipe failures, non-finite data and sampled UVs outside the atlas produce a nonzero exit code. Warnings identify brief or missing appearances, model occlusion, edges, sudden changes in the visible center and lower visibility at slow frame rates. Inspect the reported views and timestamps. A fast sweep may intentionally cross a camera edge. Use `--check-yaw` for directional casts whose centers should turn with the emitter. It compares positions at 0° and 90° with a 0.03 block tolerance. Inspect orientation and fixed world details separately.
+
 ## Use in Bedrock
 
 For batch export, install Python 3.10+ and Pillow 9.1+.

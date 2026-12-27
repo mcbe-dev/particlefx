@@ -5,6 +5,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from quality import assess
 
 from PIL import Image
 
@@ -57,6 +60,30 @@ class CaptureTest(unittest.TestCase):
         self.assertFalse(any(b["difference_from_first"].values()))
         self.assertNotEqual(a["textures"], b["textures"])
         self.assertTrue((self.out / data["comparisons"]["front"]).exists())
+
+    def test_audit_yaw_and_low_fps(self):
+        report = self.capture("audit", "gale_cut", "--check-yaw", "--at", "0.15,0.25,0.35,0.45")
+        self.assertFalse(report["quality"]["errors"])
+        self.assertEqual(report["quality"]["slow_fps"], 15)
+        self.assertEqual(len(report["slow_samples"]), 4)
+        for fast, slow in zip(report["tracks"][0]["samples"], report["slow_samples"]):
+            self.assertFalse(fast["yawMismatch"])
+            self.assertEqual(fast["requested"], slow["requested"])
+            self.assertTrue((self.out / slow["views"]["front"]["file"]).exists())
+
+    def test_quality_flags_are_separate_from_errors(self):
+        views = {"front": dict(pixels=1, unobstructed=50, box=[0, 2, 3, 4])}
+        samples = [dict(time=.1, views=views, particles=2, yawMismatch=True),
+                   dict(time=.2, views={"front": dict(pixels=80, unobstructed=80, box=[64, 65, 80, 88])}, particles=2)]
+        slow = [dict(time=0, views={"front": dict(pixels=0)})]
+        def pack(items):
+            return dict(settings=dict(views=["front"], size=100, fps=15), tracks=[dict(samples=items)])
+        with patch("quality.problems", return_value=[]):
+            result = assess(None, pack(samples), pack(slow))
+            self.assertEqual({w["code"] for w in result["warnings"]}, {"edge", "occluded", "low_fps", "jump", "yaw"})
+            self.assertEqual(result["errors"], [])
+            slow[0]["invalid"] = True
+            self.assertTrue(assess(None, pack(samples), pack(slow))["errors"])
 
     def test_invalid_views_rejected(self):
         proc = subprocess.run([sys.executable, FX, "preview", "flame", "--views", "../test"],
