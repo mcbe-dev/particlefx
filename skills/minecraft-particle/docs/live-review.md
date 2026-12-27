@@ -37,6 +37,8 @@ Use one private review for continuous generation. The lead maintains the page, r
 
 ## Verify before handing off
 
+Use the [WebGL authoring workflow](authoring.md) to inspect the candidate with the same camera, time and seed as the reference. If the audit reports a warning, inspect the frame before changing the effect. Keep the evidence under `out/`. Summarize important findings alongside the live review.
+
 - Include only the pending set. Position numbers are for navigation. Use full particle identifiers for autosave, JSON export and restore. Verify that a list reorder cannot change the meaning of a submitted result.
 - Open the saved HTML offline in Chrome at phone and desktop widths. Check the first cast, repeat and disappearance in synchronized 4-view. Verify the caster, front, diagonal and overhead views. Test Free, Orbit, 3-view, replay, pause, speed and settings. Check directed effects at a second yaw and test indexed shapes at slow frame rates.
 - Check the horizontal 승인 / 수정 / 거절 toggles. Tapping the active choice clears it. Show the note box only for 수정 or 거절. Hide and preserve notes for other states and omit them from copied text. Verify navigation, filtering and reload.
