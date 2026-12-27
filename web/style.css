@@ -283,3 +283,19 @@ html:has(#comparison[open]){overflow:hidden}
 #sceneURL,#sceneAdd{min-width:0;width:100%;max-width:100%;padding:8px;background:#171717;color:var(--ink);border:1px solid #444}
 #sceneAdd{flex:1}
 @media(min-width:761px){.sceneBody>div:first-child{position:sticky;top:0;align-self:start}}
+
+#editorOpen{padding:4px 8px;color:var(--spark);font-size:14px}
+#editor{margin:auto;width:min(1180px,96vw);max-width:none;max-height:94dvh;overflow:auto;background:#090909;color:var(--ink);padding:18px;border:1px solid #444}
+#editor::backdrop{background:#000c}
+#editor button,#editor select{padding:7px 10px;max-width:100%;min-height:36px}
+#editor button:disabled{opacity:.45}
+#dropzone{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px;flex-wrap:wrap;border:1px dashed #777;background:#151515;cursor:pointer}
+#dropzone input{max-width:100%}
+#editor p,#editStatus{display:block;font-size:14px;color:#bbb;margin:10px 0;overflow-wrap:anywhere}
+#editStatus,#editClock{color:var(--spark)}
+#editStatus[data-error=true]{color:#ffab86}
+.editGrid,.editPair{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px}
+.editPair{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.editPair canvas{display:block;width:100%;margin-top:6px}
+#editJSON{background:#141414;color:#e6e6e6;padding:12px;width:100%;height:100%;min-height:320px;resize:vertical;border:1px solid #444;font:13px/1.55 var(--mono)}
+@media(max-width:760px){.editGrid{grid-template-columns:minmax(0,1fr)}#editor{padding:12px}#editorOpen{font-size:12px;padding:3px}}

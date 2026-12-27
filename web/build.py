@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "skills" / "minecraft-particle" / "tools"))
 
 from fx import LIBRARY, Recipe, dependencies
 import catalog as references
+import bedrock
 
 
 def recipes(*, drafts=False):
@@ -130,6 +131,10 @@ def build(with_codecs=False, *, selection=None, public_dir=None):
     parts = {
         "<!--LICENSE-->": "<!--\n" + (ROOT / "LICENSE").read_text(encoding="utf-8") + "-->",
         "/*SEARCH*/": (WEB / "search.js").read_text(encoding="utf-8"),
+        "/*SDK*/": (WEB / "sdk.js").read_text(encoding="utf-8"),
+        "/*ASSETS*/": (WEB / "assets.js").read_text(encoding="utf-8"),
+        "/*EDITOR*/": (WEB / "editor.js").read_text(encoding="utf-8"),
+        "/*SUPPORT*/": json.dumps(dict(components=sorted(bedrock.COMPONENTS), math=sorted(bedrock.MATH))),
         "/*PACK*/": (WEB / "pack.js").read_text(encoding="utf-8"),
         "/*COMPOSER*/": (WEB / "composer.js").read_text(encoding="utf-8"),
         "/*STUDIO*/": (WEB / "studio.js").read_text(encoding="utf-8"),

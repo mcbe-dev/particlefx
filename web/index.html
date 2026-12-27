@@ -15,7 +15,7 @@
 <body>
 <header class="head">
   <h1><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#3ee07a" d="M3 3h1v1H3z"/></svg>particlefx.</h1>
-  <nav><a class="rights" href="https://github.com/mcbe-dev/particlefx#license" target="_blank" rel="noopener" title="CC0 particles · MIT site and renderer">CC0</a><a href="https://mcbe-dev.github.io/model-lab/">model-lab</a> <a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
+  <nav><button id="editorOpen" hidden>Import</button><a class="rights" href="https://github.com/mcbe-dev/particlefx#license" target="_blank" rel="noopener" title="CC0 particles · MIT site and renderer">CC0</a><a href="https://mcbe-dev.github.io/model-lab/">model-lab</a> <a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
 </header>
 <div class="bar"><div class="query">
   <input id="search" type="search" placeholder=" " aria-label="Search particles and styles" autocomplete="off" enterkeyhint="search">
@@ -33,6 +33,37 @@
   <button id="compareOpen" disabled>Compare</button><button id="composeOpen">Compose</button><button id="compareExit">Cancel</button>
 </div>
 </div>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="compareHead"><h2 id="editorTitle">Local editor</h2><button id="editorClose">Close</button></div>
+  <label id="dropzone">Drop a resource pack or choose particle JSON and PNG files together
+    <input type="file" id="editInput" multiple accept=".mcpack,.zip,.json,.png">
+  </label>
+  <p>Files stay in this browser. Closing discards unsaved edits.</p>
+  <output id="editStatus" role="status"></output>
+  <section id="editBody" hidden>
+    <div class="sceneBar">
+      <select id="editPick" aria-label="Imported effect"></select>
+      <button id="editReset">Reset JSON</button>
+      <button id="editDownload" disabled>Save JSON</button>
+      <button id="editSave" disabled>Save assets ZIP</button>
+    </div>
+    <div class="editGrid">
+      <div>
+        <div class="editPair">
+          <div>Original<canvas id="editBefore" width="480" height="480"></canvas></div>
+          <div>Edited<canvas id="editAfter" width="480" height="480"></canvas></div>
+        </div>
+        <div class="sceneBar">
+          <button id="editPlay">Play</button>
+          <select id="editView" aria-label="Import camera"><option value="diagonal">Diagonal</option><option value="front">Front</option><option value="top">Top</option><option value="first">First person</option></select>
+          <output id="editClock"></output>
+        </div>
+        <input type="range" id="editTime" aria-label="Import time" min="0" max="10" step="0.01" value="0.35">
+      </div>
+      <textarea id="editJSON" aria-label="Particle JSON" spellcheck="false"></textarea>
+    </div>
+  </section>
+</dialog>
 <dialog id="studio" aria-labelledby="studioTitle">
   <div class="compareHead"><h2 id="studioTitle">Compose effects</h2><button id="sceneClose">Close</button></div>
   <div class="sceneBody">
@@ -113,6 +144,10 @@
 <script>const TERMS = /*TERMS*/;</script>
 <script>/*SEARCH*/</script>
 <script>/*BROWSE*/</script>
+<script>const PREVIEW_SUPPORT = /*SUPPORT*/;</script>
+<script>/*SDK*/</script>
+<script>/*ASSETS*/</script>
+<script>/*EDITOR*/</script>
 <script>/*PACK*/</script>
 <script>/*COMPOSER*/</script>
 <script>/*STUDIO*/</script>

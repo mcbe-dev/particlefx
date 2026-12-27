@@ -118,6 +118,12 @@ Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particu
 
 The public build writes `dist/catalog.json` and `dist/taxonomy.json` alongside the standalone page. Both the page and the CLI use the same approved library. Candidate recipes stay private. The [metadata guide](skills/minecraft-particle/docs/metadata.md) covers the bilingual descriptions and classifications for every visible effect. People approved the effects. AI drafted the annotations, which can be [reviewed separately](skills/minecraft-particle/docs/metadata.md#review-the-classification). The English interface accepts English and Korean search terms.
 
+## Edit local Bedrock files
+
+Open **Import** and drop a ZIP, .mcpack or a set of particle JSON and matching PNG files. Choose a particle and edit its JSON while scrubbing the original and edited clips at the same seed. The editor reads standard JSON, stored or deflated ZIP entries and local event children. It does not execute scripts. Preview warnings describe renderer limits. **Save assets ZIP** contains the selected definition, required event children and textures. It excludes unrelated pack contents and adds no license. Save before switching particles or closing the editor.
+
+Inputs stay in memory. There is a 48 MiB limit on selected files and total extracted assets, with 4 MiB per file and the [SDK preview limits](docs/integrations.md). The editor does not add these files to the public gallery.
+
 ## Integrate the renderer
 
 The public build also produces `dist/particlefx.js`, a standalone WebGL renderer with no gallery data. See [SDK and local MCP tools](docs/integrations.md) for an offline embed, raw Bedrock JSON and PNG inputs, the seven stdio tools, input limits and integration tests.
@@ -156,7 +162,7 @@ To test list history and shared links in Chromium after building, run the option
 npm ci --prefix web --ignore-scripts
 node web/node_modules/playwright-core/cli.js install chromium
 python -X utf8 skills/minecraft-particle/tools/review.py --metadata
-node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js
+node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js web/editor.browser.js
 python -X utf8 skills/minecraft-particle/tools/test_preview.py
 ```
 

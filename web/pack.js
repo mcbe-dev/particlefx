@@ -100,6 +100,14 @@ const Pack = (() => {
       '    else spawn();\n' +
       '  }\n}\n';
   }
+  function crc32(bytes) {
+    let crc = -1;
+    for (const byte of bytes) {
+      crc ^= byte;
+      for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
+    }
+    return ~crc >>> 0;
+  }
   function zip(files) {
     const records = [], directory = [];
     let cursor = 0;
@@ -107,12 +115,7 @@ const Pack = (() => {
     const u32 = n => [...u16(n), ...u16(n >>> 16)];
     function add(path, bytes) {
       const filename = encoder.encode(path);
-      let crc = -1;
-      for (const byte of bytes) {
-        crc ^= byte;
-        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-      }
-      const fields = [20, 0, 0, 8, 0, 0, 0, 0, 33, 0, ...u32(~crc),
+      const fields = [20, 0, 0, 8, 0, 0, 0, 0, 33, 0, ...u32(crc32(bytes)),
         ...u32(bytes.length), ...u32(bytes.length), ...u16(filename.length), 0, 0];
       const header = new Uint8Array([80, 75, 3, 4, ...fields, ...filename]);
       records.push(header, bytes);
@@ -126,6 +129,6 @@ const Pack = (() => {
     return new Blob([...records, ...directory, end], { type: "application/zip" });
   }
 
-  return { build, zip };
+  return { build, zip, crc32 };
 })();
 if (typeof module !== "undefined") module.exports = Pack;

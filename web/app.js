@@ -828,6 +828,7 @@
     if (TERMS) {
       shelfSearch = browseReferences(PARTICLES, TERMS, { copy, follow, open, title });
       shelfSearch.start();
+      setupEditor(keep, PREVIEW_SUPPORT);
       studio = createStudio(PARTICLES, title, keep, copy, presets);
       compareEffects(PARTICLES, title, calm, studio);
       handle();
