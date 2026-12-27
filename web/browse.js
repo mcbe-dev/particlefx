@@ -13,8 +13,8 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
   };
   const extras = {
     usable: "Works without scripts", required: "Required",
-    optional: "Optional", none: "None", bedrock: "Passed",
-    partial: "Sampled", unknown: "Unverified", failed: "Failed",
+    optional: "Optional", none: "None", bedrock: "Verified",
+    partial: "Partial", unknown: "Unverified", failed: "Known differences",
   };
   const fields = Object.keys(panels);
   const sections = new Map([...$("shelf").children].map(s => [s.dataset.group, s]));
@@ -239,6 +239,7 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
       return a.href;
     };
     const recipe = link("Recipe", "skills/minecraft-particle/library/" + e.name + ".py");
+    for (const warning of record.technical.web_warnings || []) line("Web preview · " + warning);
     if (bedrock.evidence) link("Test notes", bedrock.evidence);
     if (record.review.vanilla_reference) line("Vanilla reference · " + record.review.vanilla_reference);
     const ai = button("Copy for AI", async () => {

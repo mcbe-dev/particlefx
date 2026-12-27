@@ -1,5 +1,6 @@
 """Build the approved reference index. Never load a candidate from this module."""
 import json
+import bedrock
 from functools import lru_cache
 import re
 import subprocess
@@ -186,6 +187,7 @@ def technical(recipe, children):
                     "flipbook": flip is not None, "max_frame": (flip or {}).get("max_frame")},
         "emitter": {"rate": emitter("rate"), "shape": emitter("shape")},
         "offline_warnings": preview_gaps(recipe),
+        "web_warnings": sorted({gap for r in [recipe, *children] for gap in bedrock.web_gaps(r.particle)}),
     }
 
 
@@ -203,7 +205,11 @@ def observations():
         for name in study["effects"]:
             if name in result or not study["version"] or not study["evidence"]:
                 raise ValueError(f"Invalid or duplicate Bedrock observation for {name}")
-            result[name] = {"status": "partial", "version": study["version"], "evidence": study["evidence"]}
+            revision = study["revisions"][name]
+            if not re.fullmatch("[a-f0-9]{64}", revision):
+                raise ValueError(f"Invalid revision for {name}")
+            result[name] = {"status": study.get("status", "partial"), "revision": revision,
+                            "version": study["version"], "evidence": study["evidence"]}
     return result
 
 
@@ -236,7 +242,7 @@ def compile_catalog(rows):
             "added": order.get(name), "metadata": descriptions.pop(name),
             "technical": info,
             "review": {"status": "approved", "vanilla_reference": recipe.reference,
-                       "bedrock": history.pop(name, {"status": "unknown", "version": None, "evidence": None})},
+                       "bedrock": bedrock.match(history.pop(name, None), recipe, children)},
         })
     if history:
         raise ValueError(f"Orphan observation: {sorted(history)}")

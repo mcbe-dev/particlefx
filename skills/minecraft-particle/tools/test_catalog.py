@@ -38,6 +38,17 @@ class CatalogTests(unittest.TestCase):
                     self.assertEqual(image.width, len(guide["times"]) * 194)
                     image.verify()
 
+    def test_bedrock_revision_and_warnings(self):
+        import bedrock
+        recipe = Recipe("frost_shatter")
+        study = catalog.observations()[recipe.name]
+        self.assertEqual(bedrock.match(study, recipe, [])["status"], "partial")
+        with patch.object(recipe, "texture", fx.Image.new("RGBA", (2, 2))):
+            self.assertEqual(bedrock.match(study, recipe, [])["status"], "unknown")
+        gaps = bedrock.web_gaps({"particle_effect": {"components": {
+            "minecraft:unknown": "math.atan2(q.life_time, math.sin(0))"}}})
+        self.assertEqual(len(gaps), 3)
+
     def test_scope(self):
         self.assertTrue(all(e["metadata"] and e["particle_license"] == "CC0-1.0" for e in self.entries.values()))
         self.assertNotIn("verdant_return", self.entries)
