@@ -855,7 +855,7 @@
     if (TERMS) {
       shelfSearch = browseReferences(PARTICLES, TERMS, { copy, follow, open, title });
       shelfSearch.start();
-      compareEffects(PARTICLES, title, calm);
+      compareEffects(PARTICLES, title, calm, keep);
       handle();
       return;
     }

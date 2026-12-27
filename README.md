@@ -48,6 +48,12 @@ For a local comparison use `python skills/minecraft-particle/tools/fx.py compare
 
 Both interfaces use seconds from the same start, independent seeded simulations, and a shared exterior scale. They preserve each subject's focus and repeat interval. Shorter effects may repeat during the longest cycle. First-person views always use the eye camera.
 
+## Compose a scene
+
+Open **Compare**, select one to four effects, then **Compose**. Edit the start time in seconds, X/Y/Z offset in blocks, sprite size, lifetime multiplier and optional tint. Scrub or play from the shared clock. Linked effects use their demo targets. The layer order controls blending. Particle collisions still use each original preview floor.
+
+**Save JSON** and **Load JSON** share a recipe with another person or an AI. A minimal file is `{"format":"particlefx.scene/1","layers":[{"id":"healing_field"},{"id":"gale_cut","start":0.4,"y":1,"size":0.7,"life":1.2,"tint":"#aceeff"}]}`. Only approved IDs and the documented numeric fields or six-digit tint are accepted. Files reference the current library. Linked effects may repeat during a long scene.
+
 ## Capture a WebGL preview
 
 Run these commands from the full repository with Python 3.10+, Pillow and Node.js 20+. Chromium only needs to be installed once per Playwright version.

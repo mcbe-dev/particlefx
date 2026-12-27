@@ -30,9 +30,32 @@
 <div id="resultSummary" hidden><output id="total"></output><div id="active"></div><button id="clear">Clear all</button></div>
 <div id="compareTray" hidden>
   <div id="picks" aria-live="polite"></div>
-  <button id="compareOpen" disabled>Compare</button><button id="compareExit">Cancel</button>
+  <button id="compareOpen" disabled>Compare</button><button id="composeOpen">Compose</button><button id="compareExit">Cancel</button>
 </div>
 </div>
+<dialog id="studio" aria-labelledby="studioTitle">
+  <div class="compareHead"><h2 id="studioTitle">Compose effects</h2><button id="sceneClose">Close</button></div>
+  <div class="sceneBody">
+    <div>
+      <canvas id="sceneCanvas" width="640" height="640" aria-label="Combined particle preview"></canvas>
+      <div class="sceneBar">
+        <button id="scenePlay">Play</button>
+        <select id="sceneAngle" aria-label="Scene camera"><option value="diagonal">Diagonal</option><option value="front">Front</option><option value="top">Top</option></select>
+        <output id="sceneClock" for="sceneTime"></output>
+      </div>
+      <input id="sceneTime" type="range" min="0" step="0.001" value="0" aria-label="Scene time">
+      <output id="sceneCount"></output>
+    </div>
+    <div>
+      <div class="sceneBar">
+        <button id="sceneSave">Save JSON</button>
+        <label class="sceneLoad">Load JSON<input id="sceneLoad" type="file" accept=".json"></label>
+      </div>
+      <p id="sceneStatus" role="status"></p>
+      <div id="sceneRows"></div>
+    </div>
+  </div>
+</dialog>
 <dialog id="comparison" aria-labelledby="compareTitle">
   <div class="compareHead"><h2 id="compareTitle">Compare effects</h2><button id="compareClose">Close</button></div>
   <div id="compareControls">
@@ -85,6 +108,8 @@
 <script>const TERMS = /*TERMS*/;</script>
 <script>/*SEARCH*/</script>
 <script>/*BROWSE*/</script>
+<script>/*COMPOSER*/</script>
+<script>/*STUDIO*/</script>
 <script>/*COMPARE*/</script>
 <script>/*APP*/</script>
 </body>

@@ -256,3 +256,25 @@ html:has(#comparison[open]){overflow:hidden}
   #filters,#newest,#compareMode{padding-inline:6px;font-size:12px}
   #search{background-image:none;padding-inline:6px}
 }
+
+#studio{width:min(1080px,96vw);max-width:none;max-height:94dvh;margin:auto;padding:18px;background:#090909;color:var(--ink);border:1px solid #414141;overscroll-behavior:contain}
+#studio::backdrop{background:#000c}
+.sceneBody{display:grid;grid-template-columns:1fr minmax(350px,1fr);gap:20px}
+#sceneCanvas{display:block;width:100%;aspect-ratio:1}
+.sceneBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#studio button,#studio select,.sceneLoad{min-height:36px;padding:7px 10px}
+#sceneClock,#sceneCount{color:var(--spark);font:14px var(--mono)}
+#sceneStatus,#sceneRows label{font-size:13px;color:#bebec7}
+#sceneRows fieldset{margin-top:12px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;border:1px solid var(--line);min-width:0}
+#sceneRows legend{padding:0 5px}
+#sceneRows input{display:block;margin-top:4px;width:100%;height:36px;padding:4px;border:1px solid #444;background:#171717;color:var(--ink)}
+#sceneRows button{font-size:12px;padding:2px}
+.sceneLoad{position:relative;border:1px solid #444;cursor:pointer}
+.sceneLoad:focus-within{outline:2px solid var(--spark)}
+#sceneLoad{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+@media(max-width:760px){
+  #studio{padding:12px}
+  .sceneBody{grid-template-columns:minmax(0,1fr);gap:8px}
+  #sceneCanvas{max-width:40vh;margin:auto}
+  #sceneRows fieldset{padding:6px;gap:5px}
+}

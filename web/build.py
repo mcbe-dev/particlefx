@@ -119,6 +119,8 @@ def build(with_codecs=False, *, selection=None, public_dir=None):
     parts = {
         "<!--LICENSE-->": "<!--\n" + (ROOT / "LICENSE").read_text(encoding="utf-8") + "-->",
         "/*SEARCH*/": (WEB / "search.js").read_text(encoding="utf-8"),
+        "/*COMPOSER*/": (WEB / "composer.js").read_text(encoding="utf-8"),
+        "/*STUDIO*/": (WEB / "studio.js").read_text(encoding="utf-8"),
         "/*COMPARE*/": (WEB / "compare.js").read_text(encoding="utf-8"),
         "/*BROWSE*/": (WEB / "browse.js").read_text(encoding="utf-8"),
         "/*TERMS*/": json.dumps(terms, separators=(",", ":")).replace("</", "<\\/"),
