@@ -168,7 +168,7 @@ python -X utf8 skills/minecraft-particle/tools/test_preview.py
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
 
-The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The [paired frame study](docs/bedrock-samples.md) adds 32 sampled effects. The full catalog has not been verified in game.
+The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The [paired frame study](docs/bedrock-samples.md) adds 32 sampled effects. See the [Bedrock lab](docs/bedrock-lab.md) for automated capture, the expanded sample and offline regression checks. The full catalog has not been verified in game.
 
 After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe to `library/` and its companion to `metadata/<name>.json`. Verify both before removing the drafts. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
 

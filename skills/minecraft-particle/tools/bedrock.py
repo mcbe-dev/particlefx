@@ -44,4 +44,4 @@ def match(observation, recipe, children):
     unknown = {"status": "unknown", "version": None, "evidence": None}
     if not observation or observation["revision"] != revision(recipe, children):
         return unknown
-    return {k: observation[k] for k in ("status", "version", "evidence")}
+    return {k: observation[k] for k in ("status", "version", "evidence", "comparison") if k in observation}

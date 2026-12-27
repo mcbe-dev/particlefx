@@ -210,6 +210,24 @@
                       "string",
                       "null"
                     ]
+                  },
+                  "comparison": {
+                    "type": "object",
+                    "properties": {
+                      "file": {
+                        "type": "string",
+                        "pattern": "^studies/[0-9.]+/[a-z0-9_]+\\.webp$"
+                      },
+                      "seconds": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    },
+                    "required": [
+                      "file",
+                      "seconds"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [

@@ -299,3 +299,7 @@ html:has(#comparison[open]){overflow:hidden}
 .editPair canvas{display:block;width:100%;margin-top:6px}
 #editJSON{background:#141414;color:#e6e6e6;padding:12px;width:100%;height:100%;min-height:320px;resize:vertical;border:1px solid #444;font:13px/1.55 var(--mono)}
 @media(max-width:760px){.editGrid{grid-template-columns:minmax(0,1fr)}#editor{padding:12px}#editorOpen{font-size:12px;padding:3px}}
+
+.reference figure{width:100%;margin:8px 0;background:#080808}
+.reference figure img{display:block;width:100%}
+.reference figcaption{color:#b6bbc6;font-size:12px;padding:6px;text-align:center}

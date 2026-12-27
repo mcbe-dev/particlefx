@@ -125,6 +125,12 @@ def build(with_codecs=False, *, selection=None, public_dir=None):
     entries = list(catalog(selection, public_dir))
     if public_dir is not None:
         (public_dir / "particlefx.js").write_text(renderer_bundle(), encoding="utf8", newline="\n")
+        for item in entries:
+            sample = item["review"]["bedrock"].get("comparison")
+            if sample:
+                dest = public_dir / sample["file"]
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(LIBRARY.parent / sample["file"], dest)
     terms = references.taxonomy() if selection is None else None
     if terms:
         terms["particleNotice"] = (LIBRARY / "LICENSE").read_text(encoding="utf8")

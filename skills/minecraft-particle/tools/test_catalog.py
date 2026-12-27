@@ -49,6 +49,16 @@ class CatalogTests(unittest.TestCase):
             "minecraft:unknown": "math.atan2(q.life_time, math.sin(0))"}}})
         self.assertEqual(len(gaps), 3)
 
+    def test_paired_frames(self):
+        samples = [e for e in catalog.observations().values() if "comparison" in e]
+        self.assertTrue(samples)
+        for study in samples:
+            file = catalog.SKILL / study["comparison"]["file"]
+            data = catalog.read(file.with_suffix(".json"))
+            self.assertEqual(study["version"], data["version"])
+            frame = next(f for f in data["frames"] if f["time"] == study["comparison"]["seconds"])
+            self.assertGreater(min(frame["game"]["pixels"], frame["web"]["pixels"]), 0)
+
     def test_scope(self):
         self.assertTrue(all(e["metadata"] and e["particle_license"] == "CC0-1.0" for e in self.entries.values()))
         self.assertNotIn("verdant_return", self.entries)

@@ -252,6 +252,18 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
     const recipe = link("Recipe", "skills/minecraft-particle/library/" + e.name + ".py");
     for (const warning of record.technical.web_warnings || []) line("Web preview · " + warning);
     if (bedrock.evidence) link("Test notes", bedrock.evidence);
+    if (bedrock.comparison) {
+      const figure = document.createElement("figure"), img = document.createElement("img");
+      const caption = document.createElement("figcaption");
+      caption.textContent = "Bedrock (left) · WebGL (right) · ~" + bedrock.comparison.seconds.toFixed(2) + " s";
+      img.alt = title(e) + " in Bedrock and WebGL after background subtraction";
+      img.loading = "lazy";
+      img.src = bedrock.comparison.file;
+      img.onerror = () => figure.remove();
+      figure.append(img,caption);
+      box.append(figure);
+      link("Frame metrics", "skills/minecraft-particle/" + bedrock.comparison.file.replace(/\.webp$/, ".json"));
+    }
     if (record.review.vanilla_reference) line("Vanilla reference · " + record.review.vanilla_reference);
     const ai = button("Copy for AI", async () => {
       const text = JSON.stringify({ ...record, recipe, preview: location.href, guide }, null, 2);

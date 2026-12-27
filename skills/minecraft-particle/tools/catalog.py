@@ -203,13 +203,22 @@ def observations():
     result = {}
     for study in read(SKILL / "observations.json"):
         for name in study["effects"]:
-            if name in result or not study["version"] or not study["evidence"]:
+            if (not study["version"] or not study["evidence"] or
+                    name in result and result[name]["version"] == study["version"]):
                 raise ValueError(f"Invalid or duplicate Bedrock observation for {name}")
             revision = study["revisions"][name]
             if not re.fullmatch("[a-f0-9]{64}", revision):
                 raise ValueError(f"Invalid revision for {name}")
             result[name] = {"status": study.get("status", "partial"), "revision": revision,
                             "version": study["version"], "evidence": study["evidence"]}
+            if study.get("paired"):
+                path = SKILL / "studies" / study["version"] / name
+                data = read(path.with_suffix(".json"))
+                if (data["version"] != study["version"] or revision != data["revision"]
+                        or not path.with_suffix(".webp").is_file()):
+                    raise ValueError(f"Mismatched evidence for {name}")
+                result[name]["comparison"] = {"file":f"studies/{study['version']}/{name}.webp",
+                                              "seconds":data["selected"]}
     return result
 
 
