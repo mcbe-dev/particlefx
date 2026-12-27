@@ -87,6 +87,14 @@ function createStudio(entries, title, keep) {
   };
   time.oninput = () => { pause(); draw(); };
   $("sceneAngle").onchange = draw;
+  $("scenePack").onclick = () => {
+    try {
+      const namespace = $("namespace").value;
+      const files = Pack.build(scene, catalog, namespace, TERMS.particleNotice, Composer, Engine, Rig);
+      keep(Pack.zip(files), "mcpack", namespace);
+      status.textContent = "Resource pack exported. See README.txt for commands and scripts.";
+    } catch (error) { report(error); }
+  };
   $("sceneSave").onclick = () => {
     if (scene) keep(new Blob([JSON.stringify(scene, null, 2)], {type:"application/json"}), "json", "particle-scene");
   };

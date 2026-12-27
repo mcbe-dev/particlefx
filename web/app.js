@@ -613,25 +613,8 @@
 
   // Store PNGs and JSON directly in a ZIP so local/offline viewers need no CDN.
   function saveBundle() {
-    const encoder = new TextEncoder(), records = [], directory = [];
-    let cursor = 0;
-    const u16 = n => [n & 255, n >>> 8 & 255];
-    const u32 = n => [...u16(n), ...u16(n >>> 16)];
-    function add(path, bytes) {
-      const filename = encoder.encode(path);
-      let crc = -1;
-      for (const byte of bytes) {
-        crc ^= byte;
-        for (let i = 0; i < 8; i++) crc = (crc >>> 1) ^ (crc & 1 ? 0xedb88320 : 0);
-      }
-      const fields = [20, 0, 0, 8, 0, 0, 0, 0, 33, 0, ...u32(~crc),
-        ...u32(bytes.length), ...u32(bytes.length), ...u16(filename.length), 0, 0];
-      const header = new Uint8Array([80, 75, 3, 4, ...fields, ...filename]);
-      records.push(header, bytes);
-      directory.push(new Uint8Array([80, 75, 1, 2, 20, 0, ...fields,
-        ...Array(10).fill(0), ...u32(cursor), ...filename]));
-      cursor += header.length + bytes.length;
-    }
+    const encoder = new TextEncoder(), files = new Map();
+    const add = (name, bytes) => files.set(name, bytes);
     if (TERMS) add("ParticleFX-CC0.txt", encoder.encode(TERMS.particleNotice));
     for (const layer of [item, ...item.children]) {
       const file = layer === item ? tuned : layer.particle;
@@ -641,9 +624,7 @@
       const png = layerImage(layer, offset).toDataURL().split(",")[1];
       add(basic_render_parameters.texture + ".png", Uint8Array.from(atob(png), c => c.charCodeAt(0)));
     }
-    const count = u16(directory.length), length = directory.reduce((size, block) => size + block.length, 0);
-    const end = new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, ...count, ...count, ...u32(length), ...u32(cursor), 0, 0]);
-    keep(new Blob([...records, ...directory, end], { type: "application/zip" }), "zip");
+    keep(Pack.zip(files), "zip");
   }
 
   const ACTIONS = {

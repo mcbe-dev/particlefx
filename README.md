@@ -54,6 +54,17 @@ Open **Compare**, select one to four effects, then **Compose**. Edit the start t
 
 **Save JSON** and **Load JSON** share a recipe with another person or an AI. A minimal file is `{"format":"particlefx.scene/1","layers":[{"id":"healing_field"},{"id":"gale_cut","start":0.4,"y":1,"size":0.7,"life":1.2,"tint":"#aceeff"}]}`. Only approved IDs and the documented numeric fields or six-digit tint are accepted. Files reference the current library. Linked effects may repeat during a long scene.
 
+## Export a Bedrock resource pack
+
+In **Compose**, set a lowercase namespace and choose **Export .mcpack**. From the repository root with Node 22+ and Python, run one of these commands.
+
+```sh
+python skills/minecraft-particle/tools/fx.py pack gale_cut verdant_reap --namespace demo --out out/demo.mcpack
+python skills/minecraft-particle/tools/fx.py pack --scene particle-scene.json --namespace demo --out out/scene.mcpack
+```
+
+Import the file and activate the resource pack. Each export receives new pack UUIDs. Remove older packs that use the same identifiers. Extract the archive to read README.txt, inspect the CC0 notice and use the example drivers in your own behavior pack. Only the resources are activated on import. The timed example handles ordinary layers and numeric variables. Provide numeric overrides for expression inputs. Mixed scenes requiring live targets include individual drivers to call from your own script.
+
 ## Capture a WebGL preview
 
 Run these commands from the full repository with Python 3.10+, Pillow and Node.js 20+. Chromium only needs to be installed once per Playwright version.

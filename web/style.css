@@ -263,6 +263,7 @@ html:has(#comparison[open]){overflow:hidden}
 #sceneCanvas{display:block;width:100%;aspect-ratio:1}
 .sceneBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
 #studio button,#studio select,.sceneLoad{min-height:36px;padding:7px 10px}
+#namespace{max-width:120px;height:36px;padding:4px;background:#171717;color:var(--ink);border:1px solid #444}
 #sceneClock,#sceneCount{color:var(--spark);font:14px var(--mono)}
 #sceneStatus,#sceneRows label{font-size:13px;color:#bebec7}
 #sceneRows fieldset{margin-top:12px;padding:10px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:8px;border:1px solid var(--line);min-width:0}

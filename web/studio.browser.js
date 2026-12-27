@@ -40,6 +40,12 @@ test("compose timed layers, save edits and validate imported scenes", async t =>
   await page.setViewportSize({ width:1180,height:840 });
   await page.selectOption("#sceneAngle","front");
   if (process.env.SCENE_SHOT) await page.screenshot({path:process.env.SCENE_SHOT});
+  await page.fill("#namespace","minecraft");
+  await page.click("#scenePack");
+  assert.match(await page.textContent("#sceneStatus"), /reserved/);
+  await page.fill("#namespace","example");
+  const [pack] = await Promise.all([page.waitForEvent("download"), page.click("#scenePack")]);
+  assert.equal(pack.suggestedFilename(), "example.mcpack");
   await page.click("#sceneClose");
   await page.click("#composeOpen");
   assert.equal(await page.inputValue('#sceneRows fieldset:last-child [name=start]'),"0");
