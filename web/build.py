@@ -85,14 +85,41 @@ def copy_codecs(target):
         shutil.copyfile(source, target / name)
 
 
+def metadata(count):
+    title = "particlefx · Minecraft Bedrock Particle Playground"
+    description = (f"Explore {count:,} Minecraft Bedrock particle effects in 3D. "
+                   "Adjust colors and motion, share a preset, or download the JSON and textures for your resource pack.")
+    image = "https://mcbe-dev.github.io/particlefx/share.png"
+    alt = "Frost Rune, Phoenix Rise and Lotus Refuge in the particlefx 3D playground."
+    return f"""<title>{title}</title>
+<meta name="description" content="{description}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="particlefx">
+<meta property="og:url" content="https://mcbe-dev.github.io/particlefx/">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{alt}">"""
+
+
 def build(with_codecs=False, *, selection=None):
+    entries = list(catalog(selection))
     parts = {
+        "<!--METADATA-->": metadata(len(entries)) if selection is None else "<title>particlefx</title>",
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*RIG*/": (WEB / "rig.js").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
         "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
-        "/*DATA*/": json.dumps(list(catalog(selection)), separators=(",", ":")).replace("</", "<\\/"),
+        "/*DATA*/": json.dumps(entries, separators=(",", ":")).replace("</", "<\\/"),
         "/*APP*/": (WEB / "app.js").read_text(encoding="utf-8"),
         "/*CODECS*/false": json.dumps(with_codecs),
     }
@@ -110,5 +137,6 @@ if __name__ == "__main__":
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
     if arguments.with_codecs:
         copy_codecs(arguments.out.parent / "codecs")
+        shutil.copyfile(WEB / "share.png", arguments.out.parent / "share.png")
     arguments.out.write_text(build(arguments.with_codecs),encoding="utf-8", newline="\n")
     print(arguments.out, arguments.out.stat().st_size)
