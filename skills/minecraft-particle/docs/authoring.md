@@ -2,6 +2,12 @@
 
 Use this workflow inside the ParticleFX repository. Start with a trigger, the viewer who must understand it, the emitter location, scale in blocks and a target duration. For a standalone skill without the web project, use the Python render command and identify which views remain unchecked.
 
+## Interpret audit results
+
+Use `fx.py audit candidates/your_effect.py --repair --out out/audit-fix` for a trusted recipe. With a correction, the tool checks a copy, samples it at both frame rates and saves `repaired.particle.json` alongside the manifest. Inspect `repair.changes` and `repair.passed`. Only PNG dimensions in the billboard UV declaration and a misspelled custom direction mode with a three-component vector are corrected. Confirm the intended UV scale, update the Python source yourself and repeat the checks. The source stays untouched. Without a correction there is no repair entry.
+
+Read `quality.peak_sprites` and `quality.peak_coverage` alongside the sampled images. The audit flags 250 live sprites, peak coverage below 0.08%, frames at least half covered and 40% obstruction of the central fifth in first person. It checks empty UV rectangles, late starts and abrupt drops. Yaw references trigger the turn check at default yaw. Review `quality.related` for identical artwork or matching motion components with at least 90% silhouette overlap on a 16×16 mask. These are prompts for inspection. Intentional shared textures, pauses and flashes are common. Only the maintainer decides reference value.
+
 ## Apply feedback before drawing
 
 Run `python skills/minecraft-particle/tools/fx.py feedback slash --json` to find relevant checks, exceptions and approved examples. Omit the topic to list them all. Read the source correction, then use the example as a starting point. The example illustrates a technique and may come from a different review. The current brief takes priority.

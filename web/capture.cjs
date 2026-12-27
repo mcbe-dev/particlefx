@@ -13,6 +13,26 @@ async function capture({ entries, settings, out }) {
       await page.addScriptTag({ path: path.join(__dirname, file) });
     await page.evaluate(async ({ entries, settings }) => {
       const timelines = await Promise.all(entries.map(entry => Preview.timeline(entry, settings)));
+      // Sample alpha only once per distinct UV rectangle, including event children.
+      const blanks = settings.audit && entries.map(entry => {
+        const sheet = Preview.sheetOf(entry).canvas, context = sheet.getContext("2d");
+        const data = context.getImageData(0,0,sheet.width,sheet.height).data;
+        const cache = new Map();
+        return p => {
+          const [x,y,w,h] = p.rect;
+          const left = Math.max(0,Math.floor(Math.min(x,x+w))), top = Math.max(0,Math.floor(Math.min(y,y+h)));
+          const right = Math.min(sheet.width,Math.ceil(Math.max(x,x+w)));
+          const bottom = Math.min(sheet.height,Math.ceil(Math.max(y,y+h)));
+          const key = [left,top,right,bottom].join(",");
+          if (cache.has(key)) return cache.get(key);
+          let clear = true;
+          for (let j=top; j<bottom && clear; j++) for (let i=left; i<right; i++) {
+            if (data[4*(j*sheet.width+i)+3]) { clear=false; break; }
+          }
+          cache.set(key,clear);
+          return clear;
+        };
+      });
       const rotated = settings.checkYaw ? await Preview.timeline(entries[0], { ...settings, yaw:90 }) : null;
       const canvas = document.createElement("canvas"), copy = document.createElement("canvas");
       canvas.width = canvas.height = copy.width = copy.height = settings.size;
@@ -41,6 +61,7 @@ async function capture({ entries, settings, out }) {
           const entry = entries[track], layers = [entry, ...(entry.children || [])];
           const w = Math.max(...layers.map(e => e.image.width));
           const h = layers.reduce((total,e) => total + e.image.height, 0);
+          audit.blankUV = frame.shown.particles.filter(blanks[track]).length;
           audit.invalid = frame.shown.particles.some(p => {
             const [x,y,dx,dy] = p.rect;
             return ![...p.position,...p.size,...p.rect,...p.color,p.rotation,...(p.normal || [])].every(Number.isFinite) ||
@@ -73,16 +94,19 @@ async function capture({ entries, settings, out }) {
           frame.draw(render, view, opts);
           const current = pixels();
           const size = settings.size;
+          const lo = Math.floor(size*.4), hi = size-lo;
+          let center = 0;
           let count = 0, left = size, top = size, right = -1, bottom = -1;
           for (let i = 0; i < base.length; i += 4) {
             if (base[i] === current[i] && base[i+1] === current[i+1] &&
                 base[i+2] === current[i+2] && base[i+3] === current[i+3]) continue;
             const x = (i / 4) % size, y = Math.floor(i / 4 / size);
             count++;
+            if (x >= lo && x < hi && y >= lo && y < hi) center++;
             left = Math.min(x,left); right = Math.max(x,right);
             top = Math.min(y,top); bottom = Math.max(y,bottom);
           }
-          views[view] = { pixels:count, unobstructed, box:count ? [left,top,right,bottom] : null,
+          views[view] = { pixels:count, centerCoverage:center/((hi-lo)**2), unobstructed, box:count ? [left,top,right,bottom] : null,
             png:copy.toDataURL().split(",")[1] };
         }
         return { ...audit, requested:time, time:frame.time, span:frame.span, particles:positions.length, bounds, views };

@@ -37,6 +37,7 @@ def register(commands):
         capture_options(parser)
         if command == "audit":
             parser.set_defaults(frames=12)
+            parser.add_argument("--repair", action="store_true", help="audit a corrected JSON copy without editing source")
             parser.add_argument("--slow-fps", type=int, default=15)
             parser.add_argument("--check-yaw", action="store_true", help="compare yaw 0 and 90 around the emitter")
 
@@ -153,11 +154,19 @@ def run(args):
     folder = args.out or (Path("out/compare") if args.command == "compare" else Path("out") / args.command / recipes[0].name)
     if folder.resolve().is_relative_to((ROOT / "dist").resolve()):
         raise SystemExit("Keep preview output outside dist/")
+    fixes = []
+    if args.command == "audit" and args.repair:
+        from quality import repair
+        recipes[0], fixes = repair(recipes[0])
     entries = [render_entry(recipe, dependencies(recipe)) for recipe in recipes]
     keys = "frames seconds at views fps size seed model path span zoom scenery transparent yaw"
     settings = {key: getattr(args, key) for key in keys.split()}
     if args.command == "audit":
-        settings.update(audit=True, checkYaw=args.check_yaw)
+        effect = json.dumps(entries[0]["particle"])
+        auto_yaw = args.yaw in (None, 0) and ("v.yaw" in effect or "variable.yaw" in effect)
+        settings.update(audit=True, checkYaw=args.check_yaw or auto_yaw)
+        if settings["checkYaw"]:
+            settings["yaw"] = 0
     report = render(entries, settings, folder)
     report.update(schema_version=1, renderer="ParticleFX WebGL", settings=settings)
     for i, (recipe, track) in enumerate(zip(recipes, report["tracks"], strict=True), 1):
@@ -175,6 +184,11 @@ def run(args):
         slow = render(entries, slow_settings, folder / "slow")
         slow["settings"] = slow_settings
         report["quality"] = assess(recipes[0], report, slow)
+        if fixes:
+            filename = "repaired.particle.json"
+            (folder / filename).write_text(json.dumps(recipes[0].particle, indent=2) + "\n", encoding="utf8")
+            report["repair"] = {"changes": fixes, "file": filename, "source_changed": False,
+                                "passed": not report["quality"]["errors"]}
         report["slow_samples"] = slow["tracks"][0]["samples"]
         for sample in report["slow_samples"]:
             for view in sample["views"].values():
@@ -188,6 +202,8 @@ def run(args):
     if args.command == "audit":
         result = report["quality"]
         if not args.json:
+            if fixes:
+                print("Checked repaired.particle.json. Source unchanged.", *fixes, sep="\n")
             for message in result["errors"]:
                 print("error:", message)
             for warning in result["warnings"]:

@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from quality import assess
+from quality import assess, signals
 
 from PIL import Image
 
@@ -84,6 +84,29 @@ class CaptureTest(unittest.TestCase):
             self.assertEqual(result["errors"], [])
             slow[0]["invalid"] = True
             self.assertTrue(assess(None, pack(samples), pack(slow))["errors"])
+
+    def test_timed_quality_thresholds(self):
+        samples = [dict(time=i/10, particles=300 if i == 2 else 0, blankUV=i == 2,
+                        views={"first":{"pixels":6500 if i == 2 else 0, "centerCoverage":.61 if i == 2 else 0},
+                               "top":{"pixels":2}}) for i in range(6)]
+        metrics = signals(samples, 100, ["first", "top"])
+        self.assertEqual(metrics["peak_coverage"]["first"], .65)
+        self.assertEqual({w["code"] for w in metrics["alerts"]},
+                         {"density","blank_uv","overdraw","crosshair","lead_in","cutoff","tiny"})
+
+    def test_repair_copy_and_duplicate(self):
+        source = (FX.parent.parent / "library/gale_cut.py").read_bytes()
+        draft = self.out / "sample.py"
+        source += b'\nPARTICLE["particle_effect"]["components"]["minecraft:particle_appearance_billboard"]["uv"]["texture_width"] = 3\n'
+        draft.write_bytes(source)
+        data = self.capture("audit", draft, "--repair", "--views", "front", "--at", "0.2,0.3")
+        self.assertTrue(data["repair"]["passed"])
+        self.assertEqual(source, draft.read_bytes())
+        self.assertEqual(data["quality"]["related"][0]["id"], "gale_cut")
+        repaired = json.loads((self.out / data["repair"]["file"]).read_text(encoding="utf8"))
+        uv = repaired["particle_effect"]["components"]["minecraft:particle_appearance_billboard"]["uv"]
+        self.assertEqual(uv["texture_width"],48)
+        self.assertIn("blankUV", data["tracks"][0]["samples"][0])
 
     def test_invalid_views_rejected(self):
         proc = subprocess.run([sys.executable, FX, "preview", "flame", "--views", "../test"],

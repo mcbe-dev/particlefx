@@ -13,6 +13,7 @@ import bedrock
 import feedback
 import packs
 import preview
+import quality
 import search
 
 OUTPUT = preview.ROOT / "out" / "mcp"
@@ -85,6 +86,7 @@ def capture(sources, times=None, view="diagonal", seed=42):
         report["settings"] = settings
         for entry, track in zip(entries, report["tracks"], strict=True):
             track.update(name=entry["name"], validation=validation(entry))
+            track["quality"] = quality.signals(track["samples"], settings["size"], [view])
         preview.compare(report, folder)
         image = (folder / report.pop("comparisons")[view]).read_bytes()
         for track in report["tracks"]:

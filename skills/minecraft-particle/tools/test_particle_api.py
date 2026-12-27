@@ -69,6 +69,7 @@ class IntegrationTests(unittest.TestCase):
                 Image.open(io.BytesIO(base64.b64decode(result["data"]))).verify()
             report = json.loads(call("analyze", sources=["gale_cut"], times=[0.25])["text"])
             self.assertGreater(report["tracks"][0]["metrics"]["peak_visible_pixels"], 0)
+            self.assertIn("diagonal", report["tracks"][0]["quality"]["peak_coverage"])
             export = json.loads(call("export", scene=packs.selection(["flame"]), namespace="apitest")["text"])
             path = Path(export["path"])
             self.assertEqual(path.parent, api.OUTPUT.resolve())

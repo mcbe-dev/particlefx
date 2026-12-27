@@ -94,6 +94,8 @@ The audit runs the existing recipe checks and compares WebGL samples with and wi
 
 Recipe failures, non-finite data and sampled UVs outside the atlas produce a nonzero exit code. Warnings identify brief or missing appearances, model occlusion, edges, sudden changes in the visible center and lower visibility at slow frame rates. Inspect the reported views and timestamps. A fast sweep may intentionally cross a camera edge. Use `--check-yaw` for directional casts whose centers should turn with the emitter. It compares positions at 0° and 90° with a 0.03 block tolerance. Inspect orientation and fixed world details separately.
 
+The audit also reports peak coverage per camera, first-person center obstruction, blank sprites, timing gaps, sprite counts and possible matches in the approved library. For a trusted recipe, add `--repair` to test a corrected JSON copy. See the [authoring guide](skills/minecraft-particle/docs/authoring.md) for thresholds and scope.
+
 ## Use in Bedrock
 
 For batch export, install Python 3.10+ and Pillow 9.1+.
