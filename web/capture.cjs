@@ -5,6 +5,7 @@ const { chromium } = require("playwright-core");
 
 async function capture({ entries, settings, out }) {
   const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  const timer = entries.some(e => e.external) ? setTimeout(() => browser.close(), 30000) : null;
   try {
     const page = await browser.newPage({ offline: true });
     await page.route("**/*", route => route.abort());
@@ -102,6 +103,7 @@ async function capture({ entries, settings, out }) {
     }
     return { ...plan, chromium:browser.version() };
   } finally {
+    clearTimeout(timer);
     await browser.close();
   }
 }

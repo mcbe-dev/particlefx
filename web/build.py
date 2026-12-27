@@ -111,8 +111,19 @@ def metadata(count):
 <meta name="twitter:image:alt" content="{alt}">"""
 
 
+def renderer_bundle():
+    """Standalone renderer with no gallery data or host page dependencies."""
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf8")
+    sources = [(WEB / name).read_text(encoding="utf8")
+               for name in ("engine.js", "rig.js", "stage.js", "preview.js", "sdk.js")]
+    return ("/*\n" + license_text + "\n*/\n(() => {\nconst module = undefined;\n"
+            + "\n".join(sources) + "\nwindow.ParticleFX = ParticleFX;\n})();\n")
+
+
 def build(with_codecs=False, *, selection=None, public_dir=None):
     entries = list(catalog(selection, public_dir))
+    if public_dir is not None:
+        (public_dir / "particlefx.js").write_text(renderer_bundle(), encoding="utf8", newline="\n")
     terms = references.taxonomy() if selection is None else None
     if terms:
         terms["particleNotice"] = (LIBRARY / "LICENSE").read_text(encoding="utf8")

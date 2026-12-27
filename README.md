@@ -116,6 +116,10 @@ Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particu
 
 The public build writes `dist/catalog.json` and `dist/taxonomy.json` alongside the standalone page. Both the page and the CLI use the same approved library. Candidate recipes stay private. The [metadata guide](skills/minecraft-particle/docs/metadata.md) covers the bilingual descriptions and classifications for every visible effect. People approved the effects. AI drafted the annotations, which can be [reviewed separately](skills/minecraft-particle/docs/metadata.md#review-the-classification). The English interface accepts English and Korean search terms.
 
+## Integrate the renderer
+
+The public build also produces `dist/particlefx.js`, a standalone WebGL renderer with no gallery data. See [SDK and local MCP tools](docs/integrations.md) for an offline embed, raw Bedrock JSON and PNG inputs, the seven stdio tools, input limits and integration tests.
+
 ## Author and verify
 
 The web preview supports creation, timeline and expiration events on emitters and particles for local `mcfx:` children of type `emitter`. Use a sibling recipe named after the child identifier and set `INTERNAL = True` to hide it from the shelf. The CLI export includes dependencies. The offline Python preview does not run events. Bound emitters, manual particle events, collision events, sounds and randomized event branches are outside this preview's scope.
@@ -131,6 +135,8 @@ Install `jsonschema>=4.18` for validation and catalog builds. Use original or CC
 ```sh
 python -m pip install "jsonschema>=4.18"
 python skills/minecraft-particle/tools/test_catalog.py
+python skills/minecraft-particle/tools/test_feedback.py
+python skills/minecraft-particle/tools/test_packs.py
 python -X utf8 skills/minecraft-particle/tools/test_rounds.py
 npm ci --prefix web --ignore-scripts
 python web/build.py --with-codecs
@@ -148,13 +154,13 @@ To test list history and shared links in Chromium after building, run the option
 npm ci --prefix web --ignore-scripts
 node web/node_modules/playwright-core/cli.js install chromium
 python -X utf8 skills/minecraft-particle/tools/review.py --metadata
-node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js
+node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js
 python -X utf8 skills/minecraft-particle/tools/test_preview.py
 ```
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
 
-The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The full catalog has not been verified in game.
+The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The [paired frame study](docs/bedrock-samples.md) adds 32 sampled effects. The full catalog has not been verified in game.
 
 After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe to `library/` and its companion to `metadata/<name>.json`. Verify both before removing the drafts. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
 

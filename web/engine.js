@@ -263,6 +263,8 @@ const Engine = (() => {
           if (!entry || this.children.length >= 512) return;
           const child = new Scene(entry.file, { ...this.preview, burst: 1, every: 0, variables: {} }, this.random, this.effects);
           child.origin = position.map((v, i) => v + this.origin[i]);
+          child.budget = this.budget;
+          this.consume(1);
           child.depth = this.depth + 1;
           child.offset = entry.offset;
           child.next = Infinity;
@@ -425,6 +427,12 @@ const Engine = (() => {
       this.time += dt;
     }
 
+    consume(count) {
+      if (!this.budget) return;
+      if (!Number.isFinite(count) || count > this.budget.remaining) throw Error("External emission budget exceeded");
+      this.budget.remaining -= Math.max(0, count);
+    }
+
     runEmitter(emitter, dt) {
       const { env } = emitter, once = this.parts.emitter_lifetime_once, looping = this.parts.emitter_lifetime_looping;
       env.values["variable.emitter_age"] += dt;
@@ -450,6 +458,7 @@ const Engine = (() => {
         // A frame can emit several particles. They read the same emitter_age.
         emitter.carried += evaluate(steady.spawn_rate ?? 1, env) * dt;
         const limit = evaluate(steady.max_particles ?? 50, env);
+        if (this.budget) this.consume(Math.floor(emitter.carried));
         while (emitter.carried >= 1) {
           emitter.carried -= 1;
           if (this.particles.length < limit) this.spawn(env);
@@ -461,7 +470,9 @@ const Engine = (() => {
     emitInstant(env) {
       const instant = this.parts.emitter_rate_instant;
       if (!instant) return;
-      for (let i = Math.trunc(evaluate(instant.num_particles ?? 10, env)); i > 0; i--) this.spawn(env);
+      const count = Math.trunc(evaluate(instant.num_particles ?? 10, env));
+      this.consume(count);
+      for (let i = count; i > 0; i--) this.spawn(env);
     }
 
     move(particle, dt) {

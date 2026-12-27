@@ -76,6 +76,7 @@ const Preview = (() => {
     const create = () => {
       const scene = simulation(entry.particle, preview, sheet, entry, options);
       scene.random = randomStream(seed);
+      if (entry.external) scene.budget = { remaining:16384 };
       return scene;
     };
     let scene = create(), frame = 0;

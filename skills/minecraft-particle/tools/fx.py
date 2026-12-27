@@ -303,15 +303,19 @@ def main():
     command = commands.add_parser("catalog", help="validate or build the approved reference catalog")
     command.add_argument("action", choices=("check", "build"))
     command.add_argument("--out", type=Path, default=Path("dist"))
-    import search
-    import preview
     import feedback
-    feedback.register(commands)
     import packs
+    import preview
+    import search
+    commands.add_parser("mcp", help="serve the ParticleFX tools on standard input and output")
+    feedback.register(commands)
     packs.register(commands)
     preview.register(commands)
     search.register(commands)
     arguments = parser.parse_args()
+    if arguments.command == "mcp":
+        from particle_mcp import serve
+        return serve()
     if arguments.command == "feedback":
         return feedback.run(arguments)
     if arguments.command == "pack":
