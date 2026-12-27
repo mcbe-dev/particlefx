@@ -1,0 +1,7 @@
+{
+  "format": "particlefx.scene/1",
+  "layers": [
+    { "id": "frost_rune", "z": -3.31 },
+    { "id": "frost_shatter", "start": 1.15 }
+  ]
+}

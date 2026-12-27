@@ -1,192 +1,245 @@
-# particlefx
+# ParticleFX
 
-[Open the 3D playground](https://mcbe-dev.github.io/particlefx/) · [Browse the recipes](skills/minecraft-particle/library/) · [Make a particle](skills/minecraft-particle/SKILL.md)
+**[Open the 3D playground](https://mcbe-dev.github.io/particlefx/)** · [For creators](#quick-start-for-creators) · [For AI agents](#quick-start-for-ai-agents) · [License](#license)
 
-The playground includes 979 approved Minecraft Bedrock particle effects. **[CC0 particles](skills/minecraft-particle/library/LICENSE)** are free to use, modify and redistribute in personal and commercial projects without attribution. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
+Explore **979 human-approved Minecraft Bedrock particle effects**. People select AI-generated effects for their value as references. Preview and customize them in a browser without launching Minecraft, or have an AI agent work from the same recipes.
 
-[![Gale Cut sweeping across the player in front, diagonal and overhead views](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
+[Textures and particle behavior are CC0](skills/minecraft-particle/library/LICENSE). Use them commercially without credit. The [site and renderer use MIT](LICENSE).
+
+[![ParticleFX previews of a blue frost rune, a phoenix rising from sparks and a pink lotus closing around the player](web/share.png)](https://mcbe-dev.github.io/particlefx/)
+
+**Try the featured effects** · [Frost Rune](https://mcbe-dev.github.io/particlefx/#frost-rune) · [Phoenix Rise](https://mcbe-dev.github.io/particlefx/#phoenix-rise) · [Lotus Refuge](https://mcbe-dev.github.io/particlefx/#lotus-refuge)
+
+## Quick start for creators
+
+Add a sword sweep to your world using only a browser and Minecraft Bedrock.
+
+1. Open [Gale Cut in three views](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three). Adjust **Motion** and **Colors**. Switch to **4-view** to check what the wielder sees.
+2. Choose **Files → Compose this effect** to keep your edits. Set **Namespace** to `demo` and choose **Export .mcpack**.
+3. Open the downloaded pack in Minecraft, activate it in a world with commands enabled and run the command below.
+
+```mcfunction
+/particle demo:gale_cut ~ ~ ~
+```
+
+[![Gale Cut sweeping across the player from the front, diagonally and overhead](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
+
+Gale Cut starts at the wielder’s feet and defaults to yaw 0°. To turn the sweep with the wielder, pass `variable.yaw` in degrees from your script. The [recipe](skills/minecraft-particle/library/gale_cut.py) draws both sides of the blade so the sweep stays visible from behind.
+
+## Quick start for AI agents
+
+Choose **Info → Copy for AI** on an effect to share its catalog record, recipe link and preview URL. Give an agent with repository access the [particle skill](skills/minecraft-particle/SKILL.md) and a brief like this one.
+
+> Read `skills/minecraft-particle/SKILL.md`. Compare `gale_cut` and `claw_rend` at 0.15, 0.25, 0.35 and 0.45 seconds. Make a short ice slash with Gale Cut’s thin leading edge and three fading shards. Check the first-person and diagonal views with the same seed. Show me a private HTML review and list what still needs a Bedrock test. Keep the draft private until I approve it.
+
+To look up the same reference locally, use Python 3.10+ in a trusted checkout. Loading a Python recipe executes its code.
+
+```sh
+git clone https://github.com/mcbe-dev/particlefx.git
+cd particlefx
+python -m pip install "Pillow>=9.1" "jsonschema>=4.18"
+python skills/minecraft-particle/tools/fx.py search "shape:slash element:wind" --limit 3 --json
+python skills/minecraft-particle/tools/fx.py inspect gale_cut --json
+```
+
+The [same search in the playground](https://mcbe-dev.github.io/particlefx/?q=shape%3Aslash%20element%3Awind) returns Gale Cut. Inspect `technical.inputs`, `technical.script` and `technical.dependencies` to see what the caller must supply.
+
+[Render the comparison](#capture-a-webgl-preview) · [More prompts](skills/minecraft-particle/docs/authoring.md#prompts-to-copy) · [Connect an MCP client](docs/integrations.md#local-mcp-server) · [Browse the recipes](skills/minecraft-particle/library/)
 
 ## Find an effect
 
-Search by name, full ID, description or technique. Try `green healing ground area`, `mcfx:healing_field`, `similar:gale_cut` or `style:trail -element:fire`. Open **Filters** for counts and additional constraints. Select several options in a group to match any of them. Different groups apply together. See the [search guide](skills/minecraft-particle/docs/search.md) for CLI commands and query syntax.
+| Goal | Try in the playground | What to look for |
+| --- | --- | --- |
+| Mark a healing area | [`green healing ground area`](https://mcbe-dev.github.io/particlefx/?q=green%20healing%20ground%20area) | [Healing Field](https://mcbe-dev.github.io/particlefx/#healing-field) leaves the central cross visible as sprouts rise. |
+| Reuse a movement | [`similar:gale_cut by:motion`](https://mcbe-dev.github.io/particlefx/?similar=gale_cut&by=motion) | Change **Compare by** to see how the closest matches change. |
+| Find a trail without fire | [`style:trail -element:fire`](https://mcbe-dev.github.io/particlefx/?q=style%3Atrail%20-element%3Afire) | The minus sign excludes effects tagged with fire. |
+| Connect two moving targets | [`script api`](https://mcbe-dev.github.io/particlefx/?q=script%20api) | Try **View → Model → 2 points** on [Twin Shackle](https://mcbe-dev.github.io/particlefx/#twin-shackle). |
+| Check in-game evidence | [`tested:partial`](https://mcbe-dev.github.io/particlefx/?q=tested%3Apartial) | Open **Info** on [Frost Shatter](https://mcbe-dev.github.io/particlefx/#frost-shatter) for a Bedrock and WebGL frame pair. |
 
-Choose a visual style to narrow the list. Each effect appears once under its primary style in **All**. It also appears under each matching filter, so tag counts overlap.
-
-Toggle **newest** to see recent additions first, including within a style or search. The order follows Git additions, so editing a recipe keeps its place. Use a full Git checkout for complete history. Builds without history hide this toggle.
-
-The address bar tracks the query, filters, similar effect, category and sort order. Copy the URL to share a list such as [newest trails](https://mcbe-dev.github.io/particlefx/?category=trail&sort=newest). Back and Forward restore these selections. Opening a particle keeps them in its link.
-
-| Look for | Tags | Examples |
-|---|---|---|
-| Hits and movement | `burst`, `trail` | [Heavy Landing](https://mcbe-dev.github.io/particlefx/#heavy-landing), [Ember Rush](https://mcbe-dev.github.io/particlefx/#ember-rush) |
-| Formations and wraps | `structure`, `orbit` | [Chain Bind](https://mcbe-dev.github.io/particlefx/#chain-bind), [Storm Lock](https://mcbe-dev.github.io/particlefx/#storm-lock) |
-| Atmosphere | `cloud`, `drift` | [Shade Shift](https://mcbe-dev.github.io/particlefx/#shade-shift), [Petals](https://mcbe-dev.github.io/particlefx/#petals) |
-| Spell effects | `magic`, `glow` | [Frost Shatter](https://mcbe-dev.github.io/particlefx/#frost-shatter), [Crystal Relay Cube](https://mcbe-dev.github.io/particlefx/#crystal-relay-cube) |
-| Recognizable subjects | `icon`, `creature` | [Quest Ping](https://mcbe-dev.github.io/particlefx/#quest-ping), [Night Flock](https://mcbe-dev.github.io/particlefx/#night-flock) |
+The English interface accepts [English and Korean searches](skills/minecraft-particle/docs/search.md). Copy the URL to share results such as [newest trails](https://mcbe-dev.github.io/particlefx/?category=trail&sort=newest).
 
 ## Preview and share
 
-- Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and reference model. Choose **none**, **player**, **1 point** or **2 points**. Copy the URL to share a preset. Changes update the current history entry.
-- Drag in **Free** or start **Orbit**. Dragging during Orbit switches to Free. Pause freezes the effect and camera together.
-- Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
-- Open **Info** for techniques, clickable tags, related effects, recipe links and **Copy for AI**. Search the shelf for a technique name or `script api`. See [targeted particle previews](docs/targeting.md) for the controls and integration examples.
-- Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body. Linked point previews aim from behind the source toward the target. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
-- Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
-- For linked effects, use **All effects → ZIP** and extract both directories into your resource pack. Trigger the parent once. Individual JSON and texture buttons save only the parent.
-- On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP downloads use the original textures and include the particle license notice.
-- **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
+| Task | Controls |
+| --- | --- |
+| Check an angle | Drag in **Free**, start **Orbit** or use **3-view** for front, diagonal and overhead views. **4-view** adds a first-person approximation without hands or a weapon. |
+| Share a variation | Adjust **Motion**, **Colors** or **View**, then copy the URL. Try [a recolored Falcon Dive](https://mcbe-dev.github.io/particlefx/#falcon-dive?size=1.3&amount=1.65&life=0.85&speed=0.85&spread=0.7&hue=-135). |
+| Save an image | **Files → Preview** records the current layout as a PNG or GIF. **Texture** downloads the sprite sheet used by Bedrock. |
+| Reuse an effect with children | For [Verdant Reap](https://mcbe-dev.github.io/particlefx/#verdant-reap), use **Files → All effects → ZIP**. Extract both directories into your resource pack and trigger only the parent. |
+| Study the construction | Open **Info** for the recipe, related effects and available tuning notes. The [illustrated guide](skills/minecraft-particle/docs/techniques.md) explains six techniques. |
 
-## Learn from a recipe
+<details>
+<summary>Filters, cameras and download behavior</summary>
 
-The [illustrated technique guide](skills/minecraft-particle/docs/techniques.md) covers two-sided sweeps, ground marks, travelling waves, rotating solids, targeted links and child events. Open **Info** on an example for its source excerpt and tuning notes. Use `python skills/minecraft-particle/tools/fx.py techniques` to list examples or `python skills/minecraft-particle/tools/fx.py techniques gale_cut --json` for one guide.
+- In **Filters**, several choices within a group match any of them. Different groups apply together. Each particle appears once under its primary style in **All** and can belong to multiple filters. **Newest** follows the first Git addition and requires repository history.
+- Back and Forward restore the query, filters, category, comparison mode for similar effects and sort order. Selecting an effect keeps those choices in its link.
+- Press **3-view** again to change the layout. Pause freezes both the camera and the effect. Dragging in Orbit returns to Free. First-person view looks along +Z from 1.68 blocks above the player’s feet. Linked previews aim toward the target. See [target controls and script examples](docs/targeting.md).
+- Right-click or long-press the preview for file actions, or focus it and press **Shift+F10**. A GIF starts at the current frame. Orbit records a full turn. Individual JSON and texture downloads contain only the parent.
+- The hosted site runs [compression tools](web/codecs.txt) in your browser. It keeps smaller exports only if decoded pixels, GIF timing and loop count match. If optimization fails, you get the original. Library ZIPs include the particle license notice.
 
-## Compare effects
+</details>
 
-Choose **Compare** (the split-panel icon on mobile), then select two to four effects. Selections persist across searches. Open the comparison, scrub the timeline or replay it at a slower speed. Camera and playback controls apply to all panels. **Textures** shows the original strips and any child textures. Close the comparison to change the selection. Cancel returns to individual previews.
+### Compare effects
 
-For a local comparison use `python skills/minecraft-particle/tools/fx.py compare gale_cut claw_rend --at 0.15,0.25,0.35,0.45 --out out/blades` after the setup below. Replace the second name with a draft path to compare two versions, even if the filenames match. Each `compare-<view>.png` uses one row per recipe. The manifest reports differences from the first recipe in repeat interval, sampled sprite count, visible pixels and center span.
+Select two to four effects with **Compare**. Your selection survives a new search. Scrub the shared timeline or inspect the sprite sheets under **Textures**. Each effect keeps its own repeat interval, so a short cast may repeat during a longer one.
 
-Both interfaces use seconds from the same start, independent seeded simulations, and a shared exterior scale. They preserve each subject's focus and repeat interval. Shorter effects may repeat during the longest cycle. First-person views always use the eye camera.
+### Compose a scene
 
-## Compose a scene
+[Open the ice trap scene](https://mcbe-dev.github.io/particlefx/#scene=%7B%22format%22%3A%22particlefx.scene%2F1%22%2C%22layers%22%3A%5B%7B%22id%22%3A%22frost_rune%22%2C%22z%22%3A-3.31%7D%2C%7B%22id%22%3A%22frost_shatter%22%2C%22start%22%3A1.15%7D%5D%7D) and scrub past **1.15 seconds**. Frost Rune marks the ground, then Frost Shatter bursts over it. The rune normally appears 3.31 blocks ahead, so the first layer moves it back to the scene origin.
 
-Open **Compare**, select one to four effects, then **Compose**. Edit the start time in seconds, X/Y/Z offset in blocks, sprite size, lifetime multiplier and optional tint. Scrub or play from the shared clock. Linked effects use their demo targets. The layer order controls blending. Particle collisions still use each original preview floor.
+[View the scene JSON](docs/ice-trap.json) · [Build its resource pack](#export-a-bedrock-resource-pack)
 
-In a particle's **Files** tab choose **Compose this effect** to carry its adjustments into a scene. **Add layer** uses the latest edits for that effect. **Copy scene link** shares a self-contained URL fragment with the current layers. Repeat is in seconds, with zero for a single cast. Camera and playback controls remain local. A pack uses the requested namespace and the library ID of each layer.
+Use **Compare → Compose** to layer up to four effects. Set offsets in blocks and times in seconds. Zero repeat means a single cast. Share layers and settings with **Copy scene link** or **Save JSON**. Reopen a file with **Load JSON**.
 
-**Save JSON** and **Load JSON** share a recipe with another person or an AI. A minimal file is `{"format":"particlefx.scene/1","layers":[{"id":"healing_field"},{"id":"gale_cut","start":0.4,"y":1,"size":0.7,"life":1.2,"tint":"#aceeff"}]}`. The optional layer fields include amount, speed, spread, lift, every, hue, saturation, light, span, model, path, pointSpeed and colors (up to twelve original hex keys mapped to replacement colors). Files reference the current library. Linked effects may repeat during a long scene.
+<details>
+<summary>Scene JSON and playback limits</summary>
 
-## Export a Bedrock resource pack
-
-In **Compose**, set a lowercase namespace and choose **Export .mcpack**. From the repository root with Node 22+ and Python, install the PNG encoder with `npm ci --prefix web --ignore-scripts` for color adjustments, then run one of these commands.
-
-```sh
-python skills/minecraft-particle/tools/fx.py pack gale_cut verdant_reap --namespace demo --out out/demo.mcpack
-python skills/minecraft-particle/tools/fx.py pack --scene particle-scene.json --namespace demo --out out/scene.mcpack
+```json
+{
+  "format": "particlefx.scene/1",
+  "layers": [
+    { "id": "frost_rune", "z": -3.31 },
+    { "id": "frost_shatter", "start": 1.15 }
+  ]
+}
 ```
 
-Import the file and activate the resource pack. Each export receives new pack UUIDs. Remove older packs that use the same identifiers. Extract the archive to read README.txt, inspect the CC0 notice and use the example drivers in your own behavior pack. Only the resources are activated on import. The timed example handles ordinary layers and numeric variables. Provide numeric overrides for expression inputs. Mixed scenes requiring live targets include individual drivers to call from your own script.
+Each layer refers to a library ID. **Add layer** uses the latest edits for that effect. Save a scene to see all fields, including motion, color and target settings. Layer order affects blending. Collisions use the original preview floor. Linked effects use demo targets. Camera and playback controls stay local.
 
-## Capture a WebGL preview
+</details>
 
-Run these commands from the full repository with Python 3.10+, Pillow and Node.js 20+. Chromium only needs to be installed once per Playwright version.
+### Edit local Bedrock files
 
-~~~sh
+Choose **Import** and drop a ZIP, `.mcpack` or particle JSON files with their PNG textures. Edit the JSON and scrub the original and edited versions with the same seed. **Save assets ZIP** exports the selected effect, its local event children and their textures. Save before switching effects or closing the editor.
+
+The editor keeps inputs in memory, runs no pack scripts and adds nothing to the gallery. Imported assets retain their original licenses. Use standard JSON and stored or deflated ZIP entries. The limits are 4 MiB per file and 48 MiB each for selected files and extracted assets. [Preview limits](docs/integrations.md#standalone-webgl-renderer) also apply.
+
+## Work with the CLI
+
+Run the following commands from the repository root after the [Python setup](#quick-start-for-ai-agents).
+
+### Capture a WebGL preview
+
+Install Node.js 22+ and the Chromium version used by Playwright. The preview runs locally without a game or web server.
+
+```sh
 npm ci --prefix web --ignore-scripts
 node web/node_modules/playwright-core/cli.js install chromium
 python skills/minecraft-particle/tools/fx.py preview gale_cut --views front,diagonal,top,first --frames 8 --seed 42
-python skills/minecraft-particle/tools/fx.py preview twin_shackle --at 0.2,0.75,1.3 --transparent --out out/shackle
-~~~
+python skills/minecraft-particle/tools/fx.py compare gale_cut claw_rend --at 0.15,0.25,0.35,0.45 --seed 42 --out out/blades
+```
 
-Open `1-sheet.png` in `out/preview/gale_cut/`. Each row uses a playground camera. The tool also saves individual PNGs, the source textures including event children, and `manifest.json`. Pass `--json` for machine-readable stdout. Supply a trusted recipe path to inspect a draft without publishing it. Use separate output directories to keep earlier runs.
+Open `out/preview/gale_cut/1-sheet.png` for the individual effect or `out/blades/compare-diagonal.png` for the comparison below. At 0.35 seconds, Gale Cut forms a continuous arc while Claw Rend still has three distinct strokes. [See the same frames in first person](docs/blades-first.png).
 
-The capture uses local scripts and headless Chromium. Set `--model player` to include the reference body. Transparent captures remove the floor, body and markers while keeping the same motion. Additive glow depends on the backdrop. Use an opaque capture to check its appearance. Use `--model two --span 4 --path still` for a fixed two-point cast.
+![Gale Cut and Claw Rend at 0.15, 0.25, 0.35 and 0.45 seconds, viewed diagonally](docs/blades-diagonal.png)
 
-Samples use the center of each interval within one repeat or the specified `--seconds` window. The manifest distinguishes requested time from the simulated time in seconds. The renderer advances at `--fps` and keeps its internal fixed steps where required. Bounds are particle center ranges in blocks. Each view reports changed pixels against a frame without particles and an inclusive pixel box from the upper left. Empty views have a null box. Results are browser observations. Check gameplay and exact Bedrock behavior separately.
-
-The [private review](skills/minecraft-particle/docs/live-review.md#record-reasons-privately) supports optional reasons and notes for each vote. Use `python skills/minecraft-particle/tools/fx.py feedback slash --local out/rounds/index.json --match slash --json` to retrieve curated guidance and revision-matched local counts. Raw notes require an explicit `--show-notes`. Keep results and backups private.
-
-## Check what the cameras see
-
-~~~sh
-python skills/minecraft-particle/tools/fx.py audit gale_cut --check-yaw --frames 12 --fps 60 --slow-fps 15
-~~~
-
-The audit runs the existing recipe checks and compares WebGL samples with and without the model. Inspect `out/audit/gale_cut/manifest.json`, the labeled sheet, and individual frames in `slow/`. Both passes request the same times. Actual simulation times can differ. The viewer keeps fixed simulation steps for some effects even at low frame rates.
-
-Recipe failures, non-finite data and sampled UVs outside the atlas produce a nonzero exit code. Warnings identify brief or missing appearances, model occlusion, edges, sudden changes in the visible center and lower visibility at slow frame rates. Inspect the reported views and timestamps. A fast sweep may intentionally cross a camera edge. Use `--check-yaw` for directional casts whose centers should turn with the emitter. It compares positions at 0° and 90° with a 0.03 block tolerance. Inspect orientation and fixed world details separately.
-
-The audit also reports peak coverage per camera, first-person center obstruction, blank sprites, timing gaps, sprite counts and possible matches in the approved library. For a trusted recipe, add `--repair` to test a corrected JSON copy. See the [authoring guide](skills/minecraft-particle/docs/authoring.md) for thresholds and scope.
-
-## Use in Bedrock
-
-For batch export, install Python 3.10+ and Pillow 9.1+.
+### Check what the cameras see
 
 ```sh
-git clone https://github.com/mcbe-dev/particlefx
-cd particlefx
-python -m pip install "Pillow>=9.1"
-python skills/minecraft-particle/tools/fx.py list --tag trail
-python skills/minecraft-particle/tools/fx.py export gale_cut heavy_landing --out path/to/resource_pack
+python skills/minecraft-particle/tools/fx.py audit gale_cut --check-yaw --frames 12 --fps 60 --slow-fps 15
 ```
 
-Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` into an existing resource pack. For library exports it also adds `ParticleFX-CC0.txt` at the pack root. This notice covers only the ParticleFX assets. Activate the pack in your world and trigger the effect at the intended origin.
+Read `quality` in `out/audit/gale_cut/manifest.json`. For example, `edge` at 0.25 seconds flags a sweep crossing the first-person frame boundary. A `blank_uv` warning flags a fully transparent sprite region. Inspect the corresponding frames before changing the effect. Add `--repair` to test a corrected JSON copy for [supported fixes](skills/minecraft-particle/docs/authoring.md#interpret-audit-results). The source stays untouched.
 
-```mcfunction
-/particle mcfx:gale_cut ~ ~ ~
+<details>
+<summary>Capture options and how to read the measurements</summary>
+
+- Use `--json` for machine-readable output. The manifest records requested and simulated times, sprite counts, particle center ranges in blocks and visible pixel bounds for each view. Bounds start at the upper left. A null box means no visible change.
+- Use `--model player` to show the body or `--model two --span 4 --path still` for a fixed link. `--transparent` hides the floor, body and markers. Check additive glow against an opaque background too.
+- Replace a comparison ID with a trusted draft path to compare versions. Each `compare-<view>.png` uses one row per recipe. The manifest measures differences from the first row.
+- The audit checks normal and slow playback with and without the model. It reports timing, coverage, occlusion, sprite counts and similarities to approved work. `--check-yaw` compares particle centers at 0° and 90° with a 0.03-block tolerance. Check orientation separately. Invalid recipes, non-finite data and sampled UVs outside the atlas cause a nonzero exit.
+
+</details>
+
+### Export a Bedrock resource pack
+
+After [installing the web dependencies](#capture-a-webgl-preview), export a single effect or the [ice trap scene](#compose-a-scene).
+
+```sh
+python skills/minecraft-particle/tools/fx.py pack gale_cut --namespace demo --out out/demo.mcpack
+python skills/minecraft-particle/tools/fx.py pack --scene docs/ice-trap.json --namespace demo --out out/ice.mcpack
 ```
 
-Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particular facing, supply `variable.yaw` in degrees from the caller. Check each recipe for its origin and inputs. Effects such as `crit`, `soul` and `spell` use host variables for direction or color. The particle files provide visuals. The caller handles targeting, damage and other gameplay.
+Activate the pack to use the individual effects. To play the ice trap on a timer, extract the archive and call `cast(dimension, origin)` from `examples/scene.js` in a behavior pack. See the included `README.txt` for commands and [targeting examples](docs/targeting.md#integration) for effects that need live entities.
+
+### Use in Bedrock
+
+Already have a resource pack? Python and Pillow can write the compiled JSON, textures, event dependencies and `ParticleFX-CC0.txt` directly into it. Replace `out/resource_pack` with your pack directory.
+
+```sh
+python skills/minecraft-particle/tools/fx.py export gale_cut verdant_reap --out out/resource_pack
+```
+
+This preserves the library namespace, so the command is `/particle mcfx:gale_cut ~ ~ ~`. Update the JSON and PNG together. Use the exporter to compile billboard expressions before installing a recipe. Your game code handles targeting, damage and other gameplay.
 
 ## Reference catalog
 
-The public build writes `dist/catalog.json` and `dist/taxonomy.json` alongside the standalone page. Both the page and the CLI use the same approved library. Candidate recipes stay private. The [metadata guide](skills/minecraft-particle/docs/metadata.md) covers the bilingual descriptions and classifications for every visible effect. People approved the effects. AI drafted the annotations, which can be [reviewed separately](skills/minecraft-particle/docs/metadata.md#review-the-classification). The English interface accepts English and Korean search terms.
+AI writes the bilingual [metadata](skills/minecraft-particle/docs/metadata.md), which people can [review separately](skills/minecraft-particle/docs/metadata.md#review-the-classification). The catalog excludes pending drafts and lists child effects under their parents.
 
-## Edit local Bedrock files
+- [Catalog JSON](https://mcbe-dev.github.io/particlefx/catalog.json) and [taxonomy JSON](https://mcbe-dev.github.io/particlefx/taxonomy.json) supply the records and search vocabulary. To query a local build, append `--catalog dist` to a search or inspection command.
+- Gale Cut uses `gale_cut` in the CLI and scenes, `mcfx:gale_cut` in the original pack and `#gale-cut` in a [playground link](https://mcbe-dev.github.io/particlefx/#gale-cut).
+- **Bedrock checks cover part of the library.** See **Info** for each effect’s test status and the [Bedrock lab](docs/bedrock-lab.md) for camera setup, measurements and regression checks.
 
-Open **Import** and drop a ZIP, .mcpack or a set of particle JSON and matching PNG files. Choose a particle and edit its JSON while scrubbing the original and edited clips at the same seed. The editor reads standard JSON, stored or deflated ZIP entries and local event children. It does not execute scripts. Preview warnings describe renderer limits. **Save assets ZIP** contains the selected definition, required event children and textures. It excludes unrelated pack contents and adds no license. Save before switching particles or closing the editor.
+### Integrate the renderer
 
-Inputs stay in memory. There is a 48 MiB limit on selected files and total extracted assets, with 4 MiB per file and the [SDK preview limits](docs/integrations.md). The editor does not add these files to the public gallery.
-
-## Integrate the renderer
-
-The public build also produces `dist/particlefx.js`, a standalone WebGL renderer with no gallery data. See [SDK and local MCP tools](docs/integrations.md) for an offline embed, raw Bedrock JSON and PNG inputs, the seven stdio tools, input limits and integration tests.
+Embed [`particlefx.js`](https://mcbe-dev.github.io/particlefx/particlefx.js) in another site with the [standalone WebGL example](docs/integrations.md#standalone-webgl-renderer). The bundle works offline with your own Bedrock JSON and PNG. The [local MCP server](docs/integrations.md#local-mcp-server) provides seven tools for search, inspection, validation, rendering, comparison, analysis and pack export.
 
 ## Author and verify
 
-The web preview supports creation, timeline and expiration events on emitters and particles for local `mcfx:` children of type `emitter`. Use a sibling recipe named after the child identifier and set `INTERNAL = True` to hide it from the shelf. The CLI export includes dependencies. The offline Python preview does not run events. Bound emitters, manual particle events, collision events, sounds and randomized event branches are outside this preview's scope.
+1. Start with the [particle skill](skills/minecraft-particle/SKILL.md), [reviewed examples](skills/minecraft-particle/docs/field-effects.md) and [pixel art and motion guide](skills/minecraft-particle/docs/style.md). Use original or CC0-compatible assets.
+2. Pair `candidates/<name>.py` with `candidates/<name>.meta.json`. Set the recipe’s `TAGS` in order of importance. Validate both files with `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`.
+3. Run `python web/build.py --drafts` and open `out/drafts.html`. Follow the [authoring workflow](skills/minecraft-particle/docs/authoring.md) and share a [private HTML review](skills/minecraft-particle/docs/live-review.md). Keep unapproved drafts, votes and backups out of commits.
+4. After human approval, follow the [release steps](skills/minecraft-particle/docs/field-effects.md#publish-an-approved-selection). Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml).
 
-Use the [authoring workflow and copyable prompts](skills/minecraft-particle/docs/authoring.md) to create, revise or inspect an effect with the shared renderer. Start with [the particle skill](skills/minecraft-particle/SKILL.md), [18 reviewed field effects](skills/minecraft-particle/docs/field-effects.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer and [standalone review pages](skills/minecraft-particle/docs/live-review.md).
+<details>
+<summary>Review feedback and renderer limits</summary>
 
-Install `jsonschema>=4.18` for validation and catalog builds. Use original or CC0-compatible material for all particle assets.
+Use `python skills/minecraft-particle/tools/fx.py feedback slash --json` to retrieve curated guidance. Add `--local out/rounds/index.json --match slash` for counts from matching private revisions. Raw notes require `--show-notes`. Keep individual decisions private. See [review reasons](skills/minecraft-particle/docs/live-review.md#record-reasons-privately).
 
-1. Put a recipe in `candidates/<name>.py`. Add an ordered `TAGS` list. The existing catalog uses [styles.json](skills/minecraft-particle/tools/styles.json). Run `python web/build.py --drafts` and open `out/drafts.html` to preview candidates. Only this private build lets a local draft override a library entry.
-2. Add `candidates/<name>.meta.json` following the [metadata guide](skills/minecraft-particle/docs/metadata.md). Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`. Use `--recipe-only` for an early draft. Use `render` with the same path for offline sprite and timing checks.
-3. Build the playground and open `dist/index.html`. Review the first play and repeats from multiple angles. Use Node.js for the tests below.
+The WebGL preview handles creation, timeline and expiration events for local `mcfx:` emitter children. Set `INTERNAL = True` on the sibling child recipe to keep it off the shelf. Bound emitters, manual particle events, collisions that fire events, sounds and randomized event branches are outside this preview’s scope. The Python-only preview simplifies directed faces and skips events. See the in-game studies of [chains](docs/chain-rendering.md), [billboards](docs/bedrock-billboards.md) and [paired frame samples](docs/bedrock-samples.md).
+
+</details>
+
+<details>
+<summary>Build the public site and run tests</summary>
+
+After the [Python setup](#quick-start-for-ai-agents), run `python web/build.py` and open `dist/index.html` for a standalone build. For optimized downloads, install the [web dependencies](#capture-a-webgl-preview), build with codecs and serve the result over HTTP.
 
 ```sh
-python -m pip install "jsonschema>=4.18"
+python web/build.py --with-codecs
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local playground](http://127.0.0.1:8000/). Run these checks from the repository root in a second terminal. The browser tests use Playwright Chromium.
+
+```sh
 python skills/minecraft-particle/tools/test_catalog.py
 python skills/minecraft-particle/tools/test_feedback.py
 python skills/minecraft-particle/tools/test_packs.py
 python -X utf8 skills/minecraft-particle/tools/test_rounds.py
-npm ci --prefix web --ignore-scripts
-python web/build.py --with-codecs
-python web/search_parity.py
-node --test web/renderer.test.js web/optimizer.test.js
-python web/parity.py
-python -m http.server 8000 --bind 127.0.0.1 --directory dist
-```
-
-Visit http://127.0.0.1:8000/ to test the worker. For the original standalone HTML build without npm dependencies, run `python web/build.py`. Opening the file directly uses unoptimized downloads.
-
-To test list history and shared links in Chromium after building, run the optional browser test from the repository root.
-
-```sh
-npm ci --prefix web --ignore-scripts
-node web/node_modules/playwright-core/cli.js install chromium
-python -X utf8 skills/minecraft-particle/tools/review.py --metadata
-node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js web/editor.browser.js web/bedrock.browser.js
 python -X utf8 skills/minecraft-particle/tools/test_preview.py
+python web/search_parity.py
+python web/parity.py
+node --test web/renderer.test.js web/optimizer.test.js
+python -X utf8 skills/minecraft-particle/tools/review.py --metadata
+node --test --test-concurrency=1 web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js web/editor.browser.js web/bedrock.browser.js
 ```
 
-Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
-
-The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The [paired frame study](docs/bedrock-samples.md) adds 32 sampled effects. See the [Bedrock lab](docs/bedrock-lab.md) for automated capture, the expanded sample and offline regression checks. The full catalog has not been verified in game.
-
-After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe to `library/` and its companion to `metadata/<name>.json`. Verify both before removing the drafts. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
-
-## Credits
-
-- [pixelfx](https://github.com/patch-gg/pixelfx) for the draft, render, look, refine method.
-- [Wintersky](https://github.com/JannisX11/wintersky) for the particle behavior the preview follows.
-- [Snowstorm](https://github.com/JannisX11/snowstorm) by JannisX11 for the ball, dirt, leaves and magic sprites, released under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The files are unmodified and their motion is made here. [SOURCE.md](skills/minecraft-particle/sprites/snowstorm/SOURCE.md) has the exact files and the license statement.
-- [Mojang/bedrock-samples](https://github.com/Mojang/bedrock-samples) as the measuring stick. No Mojang files are included here.
-
-Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
+</details>
 
 ## License
 
-- **[CC0 1.0 Universal](skills/minecraft-particle/library/LICENSE)** covers the particle recipes, generated textures, Bedrock JSON, Molang, child events and the particle logic in exported Script API drivers. See the [legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode).
-- **[MIT](LICENSE)** covers the rest of the original project, including the website, renderer, tools, annotations and documentation.
-- Third-party materials keep their original terms. See [Snowstorm sprite credits](skills/minecraft-particle/sprites/snowstorm/SOURCE.md) and the [codec notices](web/codecs.txt).
+| Material | Terms |
+| --- | --- |
+| [Particle recipes](skills/minecraft-particle/library/), generated textures, particle JSON, Molang, child events and particle-specific Script API drivers | [CC0 1.0 Universal](skills/minecraft-particle/library/LICENSE) · Use, modify and redistribute them, including commercially, without attribution. |
+| Original website, renderer, authoring tools, annotations and documentation | [MIT](LICENSE) · Include the copyright and permission notice when redistributing the software. |
+| Third-party materials and files you import | Their own terms apply. See the [sprite sources](skills/minecraft-particle/sprites/snowstorm/SOURCE.md) and [codec notices](web/codecs.txt). |
+
+## Credits
+
+- [pixelfx](https://github.com/patch-gg/pixelfx) inspired the draft, render, inspect and refine workflow.
+- [Wintersky](https://github.com/JannisX11/wintersky) informed the preview’s particle behavior.
+- [Snowstorm](https://github.com/JannisX11/snowstorm) by JannisX11 provided the unmodified ball, dirt, leaves and magic sprites under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [Mojang’s Bedrock samples](https://github.com/Mojang/bedrock-samples) provided a reference for comparisons. No Mojang files are included.
+
+Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.
