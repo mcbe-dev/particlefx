@@ -201,6 +201,23 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
     if (record.technical.dependencies.length) line("Includes · " + record.technical.dependencies.join(", "));
     if (m) line(m.learning.en);
     if (m?.origin) line("Spawn at " + label("placement", m.origin));
+    const guide = Object.values(terms.guides || {}).find(g => g.effect === e.name);
+    if (guide) {
+      const details = document.createElement("details");
+      for (const [tag, text] of [["summary",guide.title], ["p",guide.principle], ["pre",guide.code],
+                                 ["p",guide.tune], ["p",guide.check]]) {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        details.append(element);
+      }
+      const source = document.createElement("a");
+      source.href = "https://github.com/mcbe-dev/particlefx/blob/main/" + guide.source;
+      source.textContent = "View implementation";
+      source.target = "_blank";
+      source.rel = "noopener";
+      details.append(source);
+      box.append(details);
+    }
     const badges = document.createElement("div");
     for (const f of ["purpose","style","shape","motion","placement","element","color","technique"]) {
       for (const k of row.fields[f]) {
@@ -225,7 +242,7 @@ function browseReferences(items, terms, { copy, follow, open, title }) {
     if (bedrock.evidence) link("Test notes", bedrock.evidence);
     if (record.review.vanilla_reference) line("Vanilla reference · " + record.review.vanilla_reference);
     const ai = button("Copy for AI", async () => {
-      const text = JSON.stringify({ ...record, recipe, preview: location.href }, null, 2);
+      const text = JSON.stringify({ ...record, recipe, preview: location.href, guide }, null, 2);
       if (!await copy(text, ai)) {
         box.querySelector("textarea")?.remove();
         const fallback = document.createElement("textarea");

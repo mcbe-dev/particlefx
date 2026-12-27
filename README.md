@@ -36,6 +36,10 @@ The address bar tracks the query, filters, similar effect, category and sort ord
 - On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP downloads use the original textures and include the particle license notice.
 - **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
+## Learn from a recipe
+
+The [illustrated technique guide](skills/minecraft-particle/docs/techniques.md) covers two-sided sweeps, ground marks, travelling waves, rotating solids, targeted links and child events. Open **Info** on an example for its source excerpt and tuning notes. Use `python skills/minecraft-particle/tools/fx.py techniques` to list examples or `python skills/minecraft-particle/tools/fx.py techniques gale_cut --json` for one guide.
+
 ## Compare effects
 
 Choose **Compare** (the split-panel icon on mobile), then select two to four effects. Selections persist across searches. Open the comparison, scrub the timeline or replay it at a slower speed. Camera and playback controls apply to all panels. **Textures** shows the original strips and any child textures. Close the comparison to change the selection. Cancel returns to individual previews.

@@ -24,6 +24,20 @@ class CatalogTests(unittest.TestCase):
         cls.entries = {e["id"]: e for e in index["entries"]}
         cls.pilot = catalog.read(catalog.SKILL / "docs/pilot-cases.json")
 
+    def test_technique_guides(self):
+        import techniques
+        guides = self.terms["guides"]
+        self.assertEqual(techniques.GUIDE.read_text(encoding="utf8"), techniques.document(guides))
+        for topic, guide in guides.items():
+            with self.subTest(topic=topic):
+                self.assertIn(guide["effect"], self.entries)
+                source = (ROOT / guide["source"]).read_text(encoding="utf8")
+                for line in guide["code"].splitlines():
+                    self.assertIn(line.strip(), source)
+                with fx.Image.open(techniques.IMAGES / (topic + ".png")) as image:
+                    self.assertEqual(image.width, len(guide["times"]) * 194)
+                    image.verify()
+
     def test_scope(self):
         self.assertTrue(all(e["metadata"] and e["particle_license"] == "CC0-1.0" for e in self.entries.values()))
         self.assertNotIn("verdant_return", self.entries)

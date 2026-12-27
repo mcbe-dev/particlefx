@@ -180,9 +180,9 @@ def load(directory=None):
 
 
 def register(commands):
-    for name in ("search", "similar", "inspect", "taxonomy"):
+    for name in ("search", "similar", "inspect", "taxonomy", "techniques"):
         p = commands.add_parser(name, help=f"{name} in the approved reference catalog")
-        p.add_argument("value", nargs="?" if name in ("search", "taxonomy") else None, default="")
+        p.add_argument("value", nargs="?" if name in ("search", "taxonomy", "techniques") else None, default="")
         p.add_argument("--catalog", type=Path, help="directory containing a prebuilt catalog and taxonomy")
         p.add_argument("--json", action="store_true")
         p.add_argument("--lang", choices=("ko", "en"), default="en")
@@ -201,7 +201,18 @@ def run(args):
     key = id_of(args.value)
     if args.command in ("inspect", "similar") and key not in records:
         raise SystemExit(f"Unknown effect: {args.value}")
-    if args.command == "taxonomy":
+    if args.command == "techniques":
+        guides = terms.get("guides", {})
+        data = {k: g for k, g in guides.items() if not key or key in (k, g["effect"])}
+        if not data:
+            raise SystemExit("No matching guide. Run techniques without a name to list examples.")
+        if not args.json:
+            for topic, g in data.items():
+                print(f"{topic} · {g['title']} ({g['effect']})")
+                if key:
+                    print(g["principle"], g["code"], g["tune"], g["check"], g["source"], sep="\n\n")
+            return 0
+    elif args.command == "taxonomy":
         if args.value and args.value not in GROUPS:
             raise SystemExit(f"Unknown group: {args.value}")
         data = terms["groups"][args.value] if args.value else terms

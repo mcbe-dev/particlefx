@@ -50,10 +50,13 @@ test("search, facets, reference details and shared result links", async t => {
   await page.locator(".tile:visible").filter({hasText:"Healing Field"}).click();
   await page.click('[data-tab="info"]');
   assert.ok((await page.textContent(".reference")).includes("1.26.71"));
-  assert.ok((await page.locator(".reference a").first().getAttribute("href")).endsWith("/healing_field.py"));
+  await page.click(".reference details summary");
+  assert.match(await page.textContent(".reference pre"), /v\.floor/);
+  assert.ok((await page.getByRole("link", { name:"Recipe", exact:true }).getAttribute("href")).endsWith("/healing_field.py"));
   await page.getByText("Copy for AI", {exact:true}).click();
   const payload = JSON.parse(await page.inputValue(".reference textarea"));
-  const { recipe, preview, ...record } = payload;
+  const { recipe, preview, guide, ...record } = payload;
+  assert.deepEqual(guide, require("../dist/taxonomy.json").guides.floor);
   assert.deepEqual(record, entries.find(e => e.id === "healing_field"));
   assert.equal(payload.particle_license,"CC0-1.0");
   assert.equal(payload.identifier,"mcfx:healing_field");

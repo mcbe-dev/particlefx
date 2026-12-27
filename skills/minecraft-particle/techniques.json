@@ -1,0 +1,105 @@
+{
+  "sweep": {
+    "effect": "gale_cut",
+    "title": "Draw both sides of a sweep",
+    "view": "diagonal",
+    "times": [
+      0.15,
+      0.25,
+      0.35,
+      0.45
+    ],
+    "principle": "Pack the front and back of each animation frame into adjacent tiles. Both faces read the same cast clock. Later particles use separate spark tiles.",
+    "code": "v.tick = Math.clamp(Math.floor(v.t * 30), 0, 15);\nv.tile = v.blade ? v.tick * 2 + v.back : (v.age < 0.09 ? 32 : 33);",
+    "tune": "Change the 30 fps tile clock to alter the sweep speed. Keep the last frame index, paired tile count and spark offsets consistent.",
+    "check": "A missing reverse tile makes the slash disappear from behind. Compare the first-person and diagonal views and turn the emitter by 90 degrees.",
+    "source": "skills/minecraft-particle/library/gale_cut.py",
+    "language": "molang"
+  },
+  "floor": {
+    "effect": "healing_field",
+    "title": "Anchor a ground mark and lift the details",
+    "view": "top",
+    "times": [
+      0.24,
+      0.55,
+      1.05,
+      1.7
+    ],
+    "principle": "Reserve the first births for the floor. Hold the base just above the ground while independent sprouts and motes rise from the perimeter.",
+    "code": "v.floor = v.birth <= 0.0501;\nv.y = v.floor ? 0.025 : 0.09 + (1.15 + v.particle_random_4) * v.u;",
+    "tune": "Adjust the 0.025 block clearance separately from the rise height. The floor uses the downward custom normal [0, -1, 0].",
+    "check": "Inspect a shallow angle for flicker. Make sure the center symbol stays readable underneath the rising sprites.",
+    "source": "skills/minecraft-particle/library/healing_field.py",
+    "language": "molang"
+  },
+  "wave": {
+    "effect": "ember_rush",
+    "title": "Send a wave along a path",
+    "view": "diagonal",
+    "times": [
+      0.18,
+      0.34,
+      0.5,
+      0.72
+    ],
+    "principle": "Share one random value between distance and start delay. Farther sprites begin later, so a group of short flames reads as a moving front.",
+    "code": "v.dist = (v.linked??0)?v.particle_random_1*v.distance:1.65+v.particle_random_1*3;\nv.age = v.particle_age - 0.43 * v.particle_random_1;",
+    "tune": "Increase 0.43 to slow the front. In the default cast 1.65 is the starting distance and 3 is the spread in blocks.",
+    "check": "Hide sprites before their local start time. Independent random values for delay and distance scatter the wave.",
+    "source": "skills/minecraft-particle/library/ember_rush.py",
+    "language": "molang",
+    "zoom": 0.76
+  },
+  "solid": {
+    "effect": "crystal_relay_cube",
+    "title": "Build a rotating cube from faces",
+    "view": "diagonal",
+    "times": [
+      1.38,
+      1.92,
+      2.46,
+      3.1
+    ],
+    "principle": "Index opposite relay endpoints in pairs. Rotate the four side normals in 90 degree steps and give the top and bottom their own vertical normals.",
+    "code": "v.face = Math.floor(v.i / 2) - (v.base ? 0 : 5);\nv.turn = v.base ? 0 : 25 + v.t * (v.right ? -45 : 45);\nv.a = v.face * 90 + v.turn;",
+    "tune": "The initial rotation is 25 degrees. The two ends turn at opposite rates of 45 degrees per second.",
+    "check": "Keep cap rotation in step with the sides. Check for holes at an oblique angle and at a simulated 15 fps.",
+    "source": "skills/minecraft-particle/library/crystal_relay_cube.py",
+    "language": "molang"
+  },
+  "link": {
+    "effect": "twin_shackle",
+    "title": "Pin a moving cast at impact",
+    "view": "first",
+    "times": [
+      0.16,
+      0.38,
+      0.64,
+      1.32
+    ],
+    "principle": "Update the two arm tips in the driver. Emit one impact at the feet when the flight finishes. Chain Bind then runs at the captured location.",
+    "code": "const flightTicks = span => Math.max(5, Math.ceil(span * 20 / 7.5));\nif (tick === flight - 1) emit(feet, { impact: 1 });",
+    "tune": "The driver uses 20 ticks per second, 7.5 blocks per second and at least five flight ticks. Match the hold to the child lifetime.",
+    "check": "A moving target should stop pulling the impact after contact. Export the linked particles and the Script API module together.",
+    "source": "web/rig.js",
+    "language": "javascript"
+  },
+  "echo": {
+    "effect": "verdant_reap",
+    "title": "Leave lights on a moving path",
+    "view": "diagonal",
+    "times": [
+      0.4,
+      0.98,
+      1.16,
+      1.42
+    ],
+    "principle": "The parent changes position along the return path. Each timeline event launches a short-lived child emitter at the current particle position.",
+    "code": "effect[\"events\"]={\"light\":{\"particle_effect\":{\"effect\":\"mcfx:verdant_return\",\"type\":\"emitter\"}}}\neffect[\"components\"][\"minecraft:particle_lifetime_events\"]={\n    \"timeline\":{f\"{.94+i*.05:.2f}\":\"light\" for i in range(13)}}",
+    "tune": "Move the first event from 0.94 seconds or change the 0.05 second interval. Keep the final event inside the parent lifetime.",
+    "check": "Verify that the child stays at its event position. Include the child JSON and texture in the pack. Use the WebGL preview for events.",
+    "source": "skills/minecraft-particle/library/verdant_reap.py",
+    "language": "python"
+  }
+}

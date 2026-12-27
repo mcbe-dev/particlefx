@@ -14,6 +14,7 @@ python skills/minecraft-particle/tools/fx.py search --purpose healing --placemen
 python skills/minecraft-particle/tools/fx.py similar gale_cut --limit 5 --json
 python skills/minecraft-particle/tools/fx.py inspect mcfx:healing_field --json
 python skills/minecraft-particle/tools/fx.py taxonomy motion --json
+python skills/minecraft-particle/tools/fx.py techniques gale_cut --json
 ```
 
 The first lookup builds a local index under the tools directory's ignored Python cache. Later queries reuse it until source files change. To use a specific snapshot, build with `python web/build.py` and append `--catalog dist` to any lookup. This reads catalog.json and taxonomy.json without running recipes. Use matching v1 files from the same build. Keep the whole skill directory together.
@@ -42,7 +43,7 @@ Unqualified words are suggestions. The engines normalize Unicode, case, undersco
 
 Open **Filters** to narrow the list. Counts reflect the other active groups, including partial hits. Within a panel, selected options are alternatives. Click the active filter again to remove it. Click **newest** again to restore relevance. The unfiltered shelf groups entries by primary style.
 
-The address bar retains query and filter state, for example `?q=healing&placement=ground&color=green&sort=newest` or `?similar=gale_cut`. A detail link adds the effect and its preset after the hash. **Info** links to the recipe and available verification notes. Click a tag to start a fresh list. **Copy for AI** includes the source record, recipe URL and current preview link. When clipboard writes are unavailable, copy the selected JSON manually.
+The address bar retains query and filter state, for example `?q=healing&placement=ground&color=green&sort=newest` or `?similar=gale_cut`. A detail link adds the effect and its preset after the hash. **Info** links to the recipe and available verification notes. Click a tag to start a fresh list. **Copy for AI** includes the source record, recipe URL, current preview link and the [technique guide](techniques.md) when one exists. Run `fx.py techniques` to list all guides, or pass the guide name or the example recipe ID. The guides live in `taxonomy.json` for offline use. When clipboard writes are unavailable, copy the selected JSON manually.
 
 ## Verify
 

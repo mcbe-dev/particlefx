@@ -67,7 +67,8 @@ def taxonomy():
             field, _, key = token.partition(":")
             if key not in groups.get(field, {}):
                 raise ValueError(f"{word}: invalid filter {token}")
-    return {"schema_version": 1, "groups": groups, "phrases": phrases, "search": read(SKILL / "search-config.json")}
+    return {"schema_version": 1, "groups": groups, "phrases": phrases,
+            "search": read(SKILL / "search-config.json"), "guides": read(SKILL / "techniques.json")}
 
 
 def check_terms(groups, field, values, name):
