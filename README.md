@@ -12,6 +12,8 @@ Choose a visual style or search for a name, identifier stem, description or tag.
 
 Toggle **newest** to see recent additions first, including within a style or search. The order follows Git additions, so editing a recipe keeps its place. Use a full Git checkout for complete history. Builds without history hide this toggle.
 
+The address bar tracks the category and sort order. Copy the URL to share a list such as [newest trails](https://mcbe-dev.github.io/particlefx/?category=trail&sort=newest). Back and Forward restore these selections. Opening a particle keeps them in its link.
+
 | Look for | Tags | Examples |
 |---|---|---|
 | Hits and movement | `burst`, `trail` | [Heavy Landing](https://mcbe-dev.github.io/particlefx/#heavy-landing), [Ember Rush](https://mcbe-dev.github.io/particlefx/#ember-rush) |
@@ -71,6 +73,14 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Visit http://127.0.0.1:8000/ to test the worker. For the original standalone HTML build without npm dependencies, run `python web/build.py`. Opening the file directly uses unoptimized downloads.
+
+To test list history and shared links in Chromium after building, run the optional browser test from the repository root.
+
+```sh
+npm install --prefix web --no-save --package-lock=false playwright-core
+node web/node_modules/playwright-core/cli.js install chromium
+node --test web/navigation.browser.js
+```
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
 

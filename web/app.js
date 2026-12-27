@@ -828,8 +828,7 @@
     $("panel").scrollTop = 0;
   }
 
-  function arrange() {
-    const newest = $("newest").getAttribute("aria-pressed") === "true";
+  function arrange(newest) {
     const sectionName = group === "all" && newest ? "newest" : group;
     for (const section of $("shelf").children) {
       const key = section.dataset.group;
@@ -838,8 +837,6 @@
       section.lastChild.replaceChildren(...cards.map(entry => entry.card));
     }
     filter();
-    const bar = document.querySelector(".bar");
-    if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
   }
 
   function bind() {
@@ -899,22 +896,47 @@
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     const grouped = PARTICLES.slice();
     $("newest").hidden = !grouped.some(entry => entry.added != null);
-    $("newest").onclick = () => {
-      const enabled = $("newest").getAttribute("aria-pressed") !== "true";
-      $("newest").setAttribute("aria-pressed", enabled);
-      if (enabled) PARTICLES.sort((a, b) => (a.added ?? Infinity) - (b.added ?? Infinity));
-      else PARTICLES.splice(0, PARTICLES.length, ...grouped);
-      arrange();
-    };
+    let newest = false;
+    function restoreList() {
+      const params = new URLSearchParams(location.search);
+      const category = params.get("category");
+      const next = GROUPS.includes(category) ? category : "all";
+      const sorted = !$("newest").hidden && params.get("sort") === "newest";
+      if (group === next && newest === sorted) return;
+      if (newest !== sorted) {
+        newest = sorted;
+        $("newest").setAttribute("aria-pressed", newest);
+        if (newest) PARTICLES.sort((a, b) => (a.added ?? Infinity) - (b.added ?? Infinity));
+        else PARTICLES.splice(0, PARTICLES.length, ...grouped);
+      }
+      group = next;
+      for (const chip of $("groups").children) chip.setAttribute("aria-pressed", chip.dataset.group === group);
+      arrange(newest);
+      $("groups").querySelector('[aria-pressed="true"]').scrollIntoView({ block: "nearest", inline: "center" });
+    }
+    function navigateList(category, sorted) {
+      if (category === group && sorted === newest) return;
+      const url = new URL(location.href);
+      url.hash = "";
+      if (category === "all") url.searchParams.delete("category");
+      else url.searchParams.set("category", category);
+      if (sorted) url.searchParams.set("sort", "newest");
+      else url.searchParams.delete("sort");
+      history.pushState(null, "", url);
+      restoreList();
+      const bar = document.querySelector(".bar");
+      if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
+    }
+    $("newest").onclick = () => navigateList(group, !newest);
     $("groups").onclick = ({ target }) => {
       const button = target.closest("button");
-      if (!button) return;
-      group = button.dataset.group;
-      for (const chip of $("groups").children) chip.setAttribute("aria-pressed", chip === button);
-      button.scrollIntoView({ block: "nearest", inline: "center" });
-      arrange();
+      if (button) navigateList(button.dataset.group, newest);
     };
-    addEventListener("popstate", follow);
+    restoreList();
+    addEventListener("popstate", () => {
+      restoreList();
+      follow();
+    });
     handle();
   }
 
