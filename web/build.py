@@ -4,6 +4,7 @@ import base64
 import io
 import json
 import shutil
+import subprocess
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -37,11 +38,31 @@ def entry(recipe):
     }
 
 
+def addition_order():
+    # One history walk, newest additions first. Edits must not promote an effect.
+    try:
+        paths = subprocess.check_output(
+            ["git", "log", "--format=", "--name-only", "--diff-filter=A", "--no-renames",
+             "--", "skills/minecraft-particle/library", "candidates"],
+            cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    order = {}
+    for line in paths.splitlines():
+        if line.endswith(".py"):
+            order.setdefault(Path(line).stem, len(order))
+    return order
+
+
 def catalog(selection=None):
+    order = addition_order() if selection is None else {}
     for recipe in (recipes() if selection is None else selection):
         if getattr(recipe.module, "INTERNAL", False):
             continue
         item = entry(recipe)
+        if recipe.name in order:
+            item["added"] = order[recipe.name]
         children = dependencies(recipe)
         if children:
             item["children"] = [entry(child) for child in children]

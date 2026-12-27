@@ -335,9 +335,25 @@
       if (/^[a-f0-9]{6}$/i.test(value)) colors.set(code, "#" + value);
     }
   }
-  function select(entry, params) {
+  function loadImages(entry) {
+    return entry.loading ??= Promise.all([entry, ...(entry.children || [])].map(layer => {
+      layer.image = new Image();
+      layer.image.src = layer.texture;
+      return layer.image.decode();
+    })).then(() => { entry.ready = true; });
+  }
+
+  let requested;
+  async function select(entry, params) {
+    clearTimeout(pending);
+    requested = entry;
+    if (!entry.ready) {
+      await loadImages(entry);
+      if (requested !== entry) return;
+    }
     hideFiles();
     item = entry;
+    item.palette ??= paletteOf(item);
     RANGES.get("span")[2] = Rig.maxSpan(item.technique);
     look.span = Math.min(look.span, Rig.maxSpan(item.technique));
     identifier = item.particle.particle_effect.description.identifier;
@@ -355,7 +371,8 @@
     select(entry);
   }
   function step(by) {
-    const list = visible().includes(item) ? visible() : PARTICLES, entry = list[(list.indexOf(item) + by + list.length) % list.length];
+    const current = requested || item;
+    const list = visible().includes(current) ? visible() : PARTICLES, entry = list[(list.indexOf(current) + by + list.length) % list.length];
     select(entry);
   }
   function close() {
@@ -365,6 +382,7 @@
   }
   function follow() {
     clearTimeout(pending);
+    requested = null;
     const [id, query] = location.hash.slice(1).split("?");
     const wanted = PARTICLES.find((entry) => slug(entry.name) === id);
     if (wanted) return select(wanted, new URLSearchParams(query));
@@ -810,6 +828,20 @@
     $("panel").scrollTop = 0;
   }
 
+  function arrange() {
+    const newest = $("newest").getAttribute("aria-pressed") === "true";
+    const sectionName = group === "all" && newest ? "newest" : group;
+    for (const section of $("shelf").children) {
+      const key = section.dataset.group;
+      const cards = sectionName === "all" ? PARTICLES.filter(entry => entry.tags[0] === key)
+        : key === sectionName ? PARTICLES : [];
+      section.lastChild.replaceChildren(...cards.map(entry => entry.card));
+    }
+    filter();
+    const bar = document.querySelector(".bar");
+    if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
+  }
+
   function bind() {
     $("panel").addEventListener("input", ({ target }) => {
       if (target.type === "range") return slide(target);
@@ -865,20 +897,22 @@
     $("reset").onclick = () => { Object.assign(look, DEFAULT_VIEW); fresh(); cameraMode("free"); rebuild(); panel(); };
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
+    const grouped = PARTICLES.slice();
+    $("newest").hidden = !grouped.some(entry => entry.added != null);
+    $("newest").onclick = () => {
+      const enabled = $("newest").getAttribute("aria-pressed") !== "true";
+      $("newest").setAttribute("aria-pressed", enabled);
+      if (enabled) PARTICLES.sort((a, b) => (a.added ?? Infinity) - (b.added ?? Infinity));
+      else PARTICLES.splice(0, PARTICLES.length, ...grouped);
+      arrange();
+    };
     $("groups").onclick = ({ target }) => {
       const button = target.closest("button");
       if (!button) return;
       group = button.dataset.group;
-      for (const section of $("shelf").children) {
-        const key = section.dataset.group;
-        const cards = group === "all" ? PARTICLES.filter(entry => entry.tags[0] === key) : (key === group ? PARTICLES : []);
-        section.lastChild.replaceChildren(...cards.map(entry => entry.card));
-      }
       for (const chip of $("groups").children) chip.setAttribute("aria-pressed", chip === button);
       button.scrollIntoView({ block: "nearest", inline: "center" });
-      filter();
-      const bar = document.querySelector(".bar");
-      if (bar.getBoundingClientRect().top <= 0) scrollTo(0, $("shelf").offsetTop - bar.offsetHeight);
+      arrange();
     };
     addEventListener("popstate", follow);
     handle();
@@ -907,6 +941,7 @@
     return true;
   }
 
+  const nearby = new Set();
   function frame(now) {
     const passed = last ? Math.min(0.1, (now - last) / 1000) : 0;
     if (last && passed > 0 && passed < 0.1) {
@@ -922,8 +957,16 @@
       if (fit($("view"))) film(deep, $("view"), scene, texture, tuned, optionsForView());
       return;
     }
-    for (const entry of PARTICLES) {
-      if (!entry.near) continue;
+    // Always start at least one tile, even if drawing prior tiles took a full frame.
+    let deadline;
+    for (const entry of nearby) {
+      if (!entry.ready) continue;
+      if (!entry.scene) {
+        if (deadline && performance.now() >= deadline) continue;
+        deadline ??= performance.now() + 8;
+        entry.sheet = sheetOf(entry);
+        entry.scene = playback(simulation(entry.particle, entry.preview, entry.sheet, entry, entry.thumbnail))(0.7);
+      }
       if (!entry.scene.advance(calm ? 0 : passed) && entry.drawn) continue;
       entry.drawn = drawTile(entry);
     }
@@ -932,9 +975,6 @@
   function shelve(entry, watcher) {
     entry.thumbnail = { ...Stage.thumbnail(entry), scenery: "dusk", mode: "free" };
     if (Rig.requiresScript(entry.technique)) Object.assign(entry.thumbnail, { model: Rig.recommended(entry), span: 4, body: false });
-    entry.palette = paletteOf(entry);
-    entry.sheet = sheetOf(entry);
-    entry.scene = playback(simulation(entry.particle, entry.preview, entry.sheet, entry, entry.thumbnail))(0.7);
     entry.card = document.createElement("button");
     entry.techniques = Rig.features(entry);
     entry.features = entry.techniques.map(([name]) => name).join(" · ");
@@ -950,23 +990,26 @@
     return entry.card;
   }
   async function start() {
+    const byCard = new Map();
     const watcher = new IntersectionObserver((seen) => {
       for (const { target, isIntersecting } of seen) {
-        const entry = PARTICLES.find(({ card }) => card === target);
-        [entry.near, entry.drawn] = [isIntersecting, false];
+        const entry = byCard.get(target);
+        if (!isIntersecting) {
+          nearby.delete(entry);
+          continue;
+        }
+        entry.drawn = false;
+        nearby.add(entry);
+        loadImages(entry);
       }
     }, { rootMargin: "100px" });
-    await Promise.all(PARTICLES.flatMap(entry => [entry, ...(entry.children || [])]).map((entry) => {
-      entry.image = new Image();
-      entry.image.src = entry.texture;
-      return entry.image.decode();
-    }));
     PARTICLES.sort((a, b) => a.tags[0].localeCompare(b.tags[0]));
-    for (const key of GROUPS) {
+    for (const entry of PARTICLES) byCard.set(shelve(entry, watcher), entry);
+    for (const key of ["newest", ...GROUPS]) {
       const section = document.createElement("section"), grid = document.createElement("div");
       section.dataset.group = key;
       grid.className = "grid";
-      grid.append(...PARTICLES.filter(entry => entry.tags[0] === key).map((entry) => shelve(entry, watcher)));
+      grid.append(...PARTICLES.filter(entry => entry.tags[0] === key).map(entry => entry.card));
       const heading = document.createElement("h2");
       heading.textContent = key;
       section.append(heading, grid);

@@ -55,10 +55,9 @@ def render(batch):
     replace('</head>', '<style>' + part('css') + '</style></head>')
     replace('<body>', '<body><noscript>다운로드한 HTML을 Chrome으로 열어 주세요. 실시간 재생과 검토에는 JavaScript가 필요합니다.</noscript>')
     replace('<div class="side">', part('html') + '<div class="side">')
-    replace('entry.scene = playback(simulation(entry.particle, entry.preview, entry.sheet, entry, entry.thumbnail))(0.7);', '')
     replace('watcher.observe(entry.card);', '')
-    replace('entry.sheet = sheetOf(entry);', '')
-    replace('PARTICLES.sort((a, b) => a.tags[0].localeCompare(b.tags[0]));', '')
+    # The review jumps synchronously between drafts and has no thumbnail grid.
+    replace('PARTICLES.sort((a, b) => a.tags[0].localeCompare(b.tags[0]));', 'await Promise.all(PARTICLES.map(loadImages));')
     replace('function step(by) {', 'function step(by) {return $(by===1?"forward":"backone").click();')
     replace('function share() {', 'function share() {return;')
     replace('if (event.target.tagName === "INPUT") return;', 'if (event.target.closest("input,textarea,.pop")) return;')

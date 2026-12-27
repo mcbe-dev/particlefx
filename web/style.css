@@ -20,6 +20,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--quiet);
 
 .bar{position:sticky;top:0;z-index:2;background:var(--ground);border-bottom:1px solid var(--line)}
 .bar>div{display:flex;gap:8px;padding-block:8px}
+#newest{height:40px;margin-block:2px;padding:0 10px}
 .chips{display:flex;flex-wrap:wrap;flex:1 1 0;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:40px;padding:0 12px}
@@ -139,7 +140,7 @@ input[type=color]::-webkit-color-swatch,input[type=color]::-moz-color-swatch{bor
   .chips button{padding:0 10px}
   #search{width:40px;padding-right:0;transition:width .18s ease-out}
   #search:not(:focus,:not(:placeholder-shown)){color:transparent;cursor:pointer}
-  #search:focus,#search:not(:placeholder-shown){width:calc(100% - 4px);padding-right:10px}
+  #search:focus,#search:not(:placeholder-shown){flex:1;padding-right:10px}
   .chips:has(+ #search:focus),.chips:has(+ #search:not(:placeholder-shown)){display:none}
 }
 @media(min-width:820px),(orientation:landscape) and (max-height:520px){

@@ -10,6 +10,8 @@ The playground includes 841 Minecraft Bedrock particle effects. Each Python reci
 
 Choose a visual style or search for a name, identifier stem, description or tag. Each effect appears once under its primary style in **All**. It also appears under each matching filter, so tag counts overlap.
 
+Toggle **newest** to see recent additions first, including within a style or search. The order follows Git additions, so editing a recipe keeps its place. Use a full Git checkout for complete history. Builds without history hide this toggle.
+
 | Look for | Tags | Examples |
 |---|---|---|
 | Hits and movement | `burst`, `trail` | [Heavy Landing](https://mcbe-dev.github.io/particlefx/#heavy-landing), [Ember Rush](https://mcbe-dev.github.io/particlefx/#ember-rush) |
