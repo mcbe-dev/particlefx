@@ -2,6 +2,14 @@
 
 Use this workflow inside the ParticleFX repository. Start with a trigger, the viewer who must understand it, the emitter location, scale in blocks and a target duration. For a standalone skill without the web project, use the Python render command and identify which views remain unchecked.
 
+## Apply feedback before drawing
+
+Run `python skills/minecraft-particle/tools/fx.py feedback slash --json` to find relevant checks, exceptions and approved examples. Omit the topic to list them all. Read the source correction, then use the example as a starting point. The example illustrates a technique and may come from a different review. The current brief takes priority.
+
+For private analysis only, add `--local out/rounds/index.json`. This counts closed decisions with matching revisions separately from the curated checks. Add `--show-notes` to group explicit notes by verdict and normalized whitespace locally. Repeated wording is a lead for human review. A decision without a note provides no reason. Never pass private notes to the public build or copy them into prompts for other users.
+
+To preserve a reusable correction, confirm its scope with the reviewer and record a public summary in the relevant guide. Update [feedback.json](../feedback.json) with the source, a check, an exception and a public example. Run `python skills/minecraft-particle/tools/test_feedback.py` to validate links and private-data isolation.
+
 ## Set up once
 
 From the repository root with Python 3.10+ and Node.js 20+ run the following commands. The capture tool runs Chromium locally and does not need a running web server or game.

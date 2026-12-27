@@ -305,11 +305,15 @@ def main():
     command.add_argument("--out", type=Path, default=Path("dist"))
     import search
     import preview
+    import feedback
+    feedback.register(commands)
     import packs
     packs.register(commands)
     preview.register(commands)
     search.register(commands)
     arguments = parser.parse_args()
+    if arguments.command == "feedback":
+        return feedback.run(arguments)
     if arguments.command == "pack":
         return packs.run(arguments)
     if getattr(arguments, "capture", False):

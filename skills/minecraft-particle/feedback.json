@@ -1,0 +1,89 @@
+[
+  {
+    "id": "impact",
+    "terms": [
+      "hit",
+      "projectile",
+      "contact",
+      "피격",
+      "투사체"
+    ],
+    "check": "When the brief asks for a hit, start at the receiver. Remove the approach frames, unused tiles and delay.",
+    "exception": "Keep travel when the projectile itself is the subject.",
+    "example": "rift_wound",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  },
+  {
+    "id": "silhouette",
+    "terms": [
+      "equipment",
+      "prop",
+      "weapon",
+      "무기",
+      "장비"
+    ],
+    "check": "Inspect from the side with the actual equipment visible. Move decoration away from the held item.",
+    "exception": "A modeled object can stay when its construction is the main action.",
+    "example": "build_stamp",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  },
+  {
+    "id": "construction",
+    "terms": [
+      "grow",
+      "structure",
+      "reveal",
+      "구조물",
+      "건설"
+    ],
+    "check": "Show how the shape is built. Inspect all faces during the first cycle and leave time for the completed form.",
+    "exception": "A short hit may need only the contact frame.",
+    "example": "totem_of_permafrost",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  },
+  {
+    "id": "pixels",
+    "terms": [
+      "stretch",
+      "texture",
+      "mask",
+      "pixel",
+      "텍스처",
+      "픽셀"
+    ],
+    "check": "Draw the final silhouette at its intended proportions and reveal it with a mask across the original pixels.",
+    "exception": "A simpler final sprite is a separate design choice.",
+    "example": "spike_trap",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  },
+  {
+    "id": "direction",
+    "terms": [
+      "slash",
+      "wave",
+      "arrow",
+      "yaw",
+      "검기",
+      "방향"
+    ],
+    "check": "Check the leading edge against displacement from the side. Rotate the caster by 90 degrees with a fixed camera.",
+    "exception": "A viewer-facing symbol can remain billboarded.",
+    "example": "gale_cut",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  },
+  {
+    "id": "centering",
+    "terms": [
+      "body",
+      "orbit",
+      "pair",
+      "sync",
+      "신체",
+      "궤도"
+    ],
+    "check": "Center paired strands on the body axis and match their birth times. Inspect contact in slow playback.",
+    "exception": "Stagger only the final contact when that separation carries meaning.",
+    "example": "mercy_stitch",
+    "source": "docs/field-effects.md#what-the-reviews-established"
+  }
+]
