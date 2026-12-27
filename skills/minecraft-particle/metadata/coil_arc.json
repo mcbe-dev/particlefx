@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coil Arc",
+    "ko": "전극 방전"
+  },
+  "description": {
+    "en": "Two snaps across a one-block gap.",
+    "ko": "한 블록 떨어진 두 전극 사이에서 전류가 두 차례 튑니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "placement": [
+    "between"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "coil",
+      "arc"
+    ],
+    "ko": [
+      "전극",
+      "방전"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the coil driver. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "coil 방식에서 두 지점의 간격을 바꿔 봅니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

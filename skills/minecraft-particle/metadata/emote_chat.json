@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Chat",
+    "ko": "대화"
+  },
+  "description": {
+    "en": "A speech balloon bobs over a talkative character.",
+    "ko": "말풍선이 머리 위에서 흔들립니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "chat"
+    ],
+    "ko": [
+      "대화"
+    ]
+  },
+  "learning": {
+    "en": "Compare the two extremes of the swing. Compare the first frame with the preview near 0.16 s.",
+    "ko": "흔들리는 양 끝 지점을 비교합니다. 첫 화면과 미리보기 0.16초 부근을 비교합니다."
+  }
+}

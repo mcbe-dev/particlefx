@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cloud Skiff",
+    "ko": "구름 배 가속"
+  },
+  "description": {
+    "en": "Twin wakes form under a speeding cloud skiff.",
+    "ko": "뱃머리 아래에서 생긴 두 줄의 구름이 좌우로 벌어지며 탑승자의 양옆을 빠르게 스칩니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "cloud",
+      "skiff"
+    ],
+    "ko": [
+      "구름",
+      "배",
+      "가속"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

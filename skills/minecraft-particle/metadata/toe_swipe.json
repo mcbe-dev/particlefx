@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Toe Swipe",
+    "ko": "발끝으로 긋는 호"
+  },
+  "description": {
+    "en": "A toe draws a low arc.",
+    "ko": "한 발을 축으로 앞쪽을 넓게 쓸며 반짝이는 자주색 호를 긋습니다. 끝에서 폭이 줄고 마지막 궤적만 희게 남습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "toe",
+      "swipe"
+    ],
+    "ko": [
+      "발끝으로",
+      "긋는",
+      "호"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.089 s and shift the local clock by 0.094 s per index. Each motion takes 0.817 s regardless of its start time.",
+    "ko": "0.089초부터 번호마다 시작을 0.094초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.817초에 걸쳐 진행됩니다."
+  }
+}

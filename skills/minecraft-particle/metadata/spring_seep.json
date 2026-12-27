@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spring Seep",
+    "ko": "샘물 발견"
+  },
+  "description": {
+    "en": "Seeping water reveals a hidden spring.",
+    "ko": "자갈 틈에서 작은 물줄기들이 솟아나고 물가에 닿은 끝이 하얗게 부서집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "spring",
+      "seep"
+    ],
+    "ko": [
+      "샘물",
+      "발견"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and offset each motion by 0.081 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.08초부터 0.081초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

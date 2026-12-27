@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sparking Wake",
+    "ko": "번개 가오리 활주"
+  },
+  "description": {
+    "en": "An electric ray leaves a sparking wake.",
+    "ko": "빠르게 지나가는 지느러미 두 끝에서 물을 타고 여러 갈래 전류가 뻗습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "lightning",
+    "animal"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sparking",
+      "wake"
+    ],
+    "ko": [
+      "번개",
+      "가오리",
+      "활주"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.11 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.11초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

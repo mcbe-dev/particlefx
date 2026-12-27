@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Down Landing",
+    "ko": "깃털 낙법"
+  },
+  "description": {
+    "en": "White feathers scatter around landing feet.",
+    "ko": "착지한 발 주변에서 흰 깃털이 부채처럼 퍼지고 천천히 흔들리며 내려앉습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "down",
+      "landing"
+    ],
+    "ko": [
+      "깃털",
+      "낙법"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.081 s plus 0.051 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.081초와 번호당 0.051초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sandbar Breach",
+    "ko": "모래톱 붕괴"
+  },
+  "description": {
+    "en": "A sandbar collapses into water.",
+    "ko": "긴 모래톱 가운데로 바닷물이 파고들어 양쪽 모래가 밀려나며 통로가 끊어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "sand",
+    "water"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "blue",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sandbar",
+      "breach"
+    ],
+    "ko": [
+      "모래톱",
+      "붕괴"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.1 s and stagger the others by 0.126 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.1초부터 0.126초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

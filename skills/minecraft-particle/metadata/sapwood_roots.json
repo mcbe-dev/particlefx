@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sapwood Roots",
+    "ko": "뿌리 탐지"
+  },
+  "description": {
+    "en": "Roots reveal a network beneath the surface.",
+    "ko": "지면에 굵은 뿌리 한 줄이 생기고 곁뿌리가 옆으로 갈라져 뻗어 갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "sapwood",
+      "roots"
+    ],
+    "ko": [
+      "뿌리",
+      "탐지"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.14 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.14초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

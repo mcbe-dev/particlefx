@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dune Skink",
+    "ko": "모래도마뱀"
+  },
+  "description": {
+    "en": "A tiny lizard darts out of the sand.",
+    "ko": "모래와 섞여 있던 작은 도마뱀이 긴 꼬리를 좌우로 휘두르며 앞으로 달려갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "animal",
+    "sand"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "orange",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "dune",
+      "skink"
+    ],
+    "ko": [
+      "모래도마뱀"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.14 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.14초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bowtie Spin",
+    "ko": "무한 궤적"
+  },
+  "description": {
+    "en": "Two lights trace a horizontal figure eight.",
+    "ko": "서로 다른 두 색의 빛이 발밑에 누운 팔자 모양을 그려 따라가다 정면의 교차점에서 한꺼번에 꺼집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "pink",
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "bowtie",
+      "spin"
+    ],
+    "ko": [
+      "무한",
+      "궤적"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.116 s and stagger the others by 0.142 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.116초부터 0.142초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

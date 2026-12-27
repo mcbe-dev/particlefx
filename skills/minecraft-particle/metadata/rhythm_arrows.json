@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rhythm Arrows",
+    "ko": "방향 발판"
+  },
+  "description": {
+    "en": "Direction arrows light up on a rhythm pad.",
+    "ko": "발밑에 생긴 네 방향 화살표가 왼쪽과 아래쪽을 먼저 가리킨 뒤 박자에 맞춰 전부 바깥으로 밀려납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "rhythm",
+      "arrows"
+    ],
+    "ko": [
+      "방향",
+      "발판"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

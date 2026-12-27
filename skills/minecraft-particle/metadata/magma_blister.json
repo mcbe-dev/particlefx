@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Magma Blister",
+    "ko": "용암 수포"
+  },
+  "description": {
+    "en": "A lava blister swells on the surface.",
+    "ko": "용암 위에 반구 모양의 기포가 둥글게 부풀다 꼭대기가 갈라집니다. 터져 나온 용암이 다시 웅덩이로 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "magma",
+      "blister"
+    ],
+    "ko": [
+      "용암",
+      "수포"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Watch the fixed edge as the silhouette grows.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

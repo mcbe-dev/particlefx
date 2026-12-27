@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Parry Flash",
+    "ko": "패링 섬광"
+  },
+  "description": {
+    "en": "Hot sparks fly out from a successful block, cool and fall.",
+    "ko": "방어에 성공하면 뜨거운 불티가 튀며 식어 갑니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "white",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "parry",
+      "flash"
+    ],
+    "ko": [
+      "패링",
+      "섬광"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 6×6 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "6×6픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

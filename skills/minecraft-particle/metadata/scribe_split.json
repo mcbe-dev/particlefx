@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scribe Split",
+    "ko": "새벽 가르기"
+  },
+  "description": {
+    "en": "Dawn Split. A gilded teal edge scatters ivory pages.",
+    "ko": "금빛 테두리의 청록 검기가 종이를 흩뜨립니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "gold",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "scribe",
+      "split"
+    ],
+    "ko": [
+      "새벽",
+      "가르기"
+    ]
+  },
+  "learning": {
+    "en": "Check the leading edge of the sweep in first person. Compare the first frame with the preview near 0.57 s.",
+    "ko": "일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다. 첫 화면과 미리보기 0.57초 부근을 비교합니다."
+  }
+}

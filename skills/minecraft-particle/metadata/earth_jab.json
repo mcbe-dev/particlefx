@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Earth Jab",
+    "ko": "돌주먹 찍기"
+  },
+  "description": {
+    "en": "A basalt fist slams down.",
+    "ko": "두꺼운 현무암 조각이 주먹 앞에 뭉쳐 한 번 뻗고 충돌과 동시에 좌우로 갈라집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "earth",
+      "jab"
+    ],
+    "ko": [
+      "돌주먹",
+      "찍기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

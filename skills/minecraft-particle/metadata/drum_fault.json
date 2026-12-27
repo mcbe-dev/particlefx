@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Drum Fault",
+    "ko": "발구름 울림"
+  },
+  "description": {
+    "en": "A heavy stomp ripples through stone.",
+    "ko": "무거운 한 발에 바닥의 돌이 가까운 곳부터 차례로 튀어 오르고 두 번째 파동은 낮게 퍼집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "drum",
+      "fault"
+    ],
+    "ko": [
+      "발구름",
+      "울림"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Leave room for the outer edge as the effect expands.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

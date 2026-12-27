@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Breaking Wash",
+    "ko": "파도 손뼉"
+  },
+  "description": {
+    "en": "A clap sends a crest of water upward.",
+    "ko": "두 손을 모으며 생긴 물보라가 가운데서 한 번 높이 솟고 부서진 끝만 앞으로 멀리 뻗습니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "breaking",
+      "wash"
+    ],
+    "ko": [
+      "파도",
+      "손뼉"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

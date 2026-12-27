@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Spindle",
+    "ko": "불꽃 자전"
+  },
+  "description": {
+    "en": "Spinning flames align into a narrow spindle.",
+    "ko": "정면의 한 점을 감싸며 회전하던 불꽃이 잠시 한 줄로 겹쳤다가 세로 축을 따라 벌어지며 앞으로 날아갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "ember",
+      "spindle"
+    ],
+    "ko": [
+      "불꽃",
+      "자전"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

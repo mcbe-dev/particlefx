@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pitch Catch",
+    "ko": "검댕 흡착"
+  },
+  "description": {
+    "en": "A black mass absorbs a hit and sheds soot.",
+    "ko": "검은 덩이가 눈앞에서 움푹 패이며 피격 흔적을 삼키고 검댕이 아래로 떨어집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "black",
+    "gray",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "pitch",
+      "catch"
+    ],
+    "ko": [
+      "검댕",
+      "흡착"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.055 s and shift the local clock by 0.053 s per index. Each motion takes 0.86 s regardless of its start time.",
+    "ko": "0.055초부터 번호마다 시작을 0.053초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.86초에 걸쳐 진행됩니다."
+  }
+}

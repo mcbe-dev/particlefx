@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Finger Zap",
+    "ko": "정전기 찌릿"
+  },
+  "description": {
+    "en": "Static jumps from a fingertip.",
+    "ko": "물건을 만진 손끝에 짧은 흰 전류가 튄 뒤 팔꿈치 방향으로 청색 불티가 두 번 번쩍입니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "finger",
+      "zap"
+    ],
+    "ko": [
+      "정전기",
+      "찌릿"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.076 s plus 0.133 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.076초와 번호당 0.133초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

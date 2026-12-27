@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fishbone Lane",
+    "ko": "물고기뼈 진형"
+  },
+  "description": {
+    "en": "Paired diagonal lines lock into a fishbone attack pattern.",
+    "ko": "전방 바닥에 어긋난 빗살이 한 쌍씩 그려져 안쪽으로 맞물리고 공격 순서대로 지워집니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "fishbone",
+      "lane"
+    ],
+    "ko": [
+      "물고기뼈",
+      "진형"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.12 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Armor Sparkline",
+    "ko": "마찰 예열"
+  },
+  "description": {
+    "en": "Sparks shuttle between both hands before flaring.",
+    "ko": "양손 사이를 짧게 왕복하는 불꽃이 점차 밝아지다 마지막 한 번 길게 튑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "oscillate",
+    "pulse"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "armor",
+      "sparkline"
+    ],
+    "ko": [
+      "마찰",
+      "예열"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.067 s per index. Each motion takes 0.48 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.067초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.48초에 걸쳐 진행됩니다."
+  }
+}

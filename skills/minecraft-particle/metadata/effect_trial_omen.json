@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Trial Omen",
+    "ko": "시련 징조"
+  },
+  "description": {
+    "en": "Trial omen: teal fire around a dark face with red eyes that flares and burns out.",
+    "ko": "검은 얼굴 주위에 청록색 불꽃이 피어납니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "trial",
+      "omen"
+    ],
+    "ko": [
+      "시련",
+      "징조"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 12×12 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×12픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ruby Quills",
+    "ko": "홍옥 가시길"
+  },
+  "description": {
+    "en": "Red crystal spikes rise on alternating sides of a forward path.",
+    "ko": "전방 경로 양쪽에 붉은 수정 가시가 엇갈려 솟아 부서집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "rise",
+    "forward"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "placement": [
+    "ground",
+    "path",
+    "front"
+  ],
+  "color": [
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "quill"
+    ],
+    "ko": [
+      "홍옥"
+    ]
+  },
+  "learning": {
+    "en": "Stagger the two rows so the leading edge reads clearly.",
+    "ko": "두 줄의 생성 시차로 전진 방향을 보여 줍니다."
+  }
+}

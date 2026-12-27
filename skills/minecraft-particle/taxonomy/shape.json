@@ -1,0 +1,290 @@
+{
+  "point": {
+    "label": {
+      "en": "Point",
+      "ko": "점"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "spark": {
+    "label": {
+      "en": "Spark",
+      "ko": "불티"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "스파크"
+      ]
+    }
+  },
+  "line": {
+    "label": {
+      "en": "Line",
+      "ko": "선"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "beam": {
+    "label": {
+      "en": "Beam",
+      "ko": "광선"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "빔"
+      ]
+    }
+  },
+  "arc": {
+    "label": {
+      "en": "Arc",
+      "ko": "호"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "곡선"
+      ]
+    }
+  },
+  "ring": {
+    "label": {
+      "en": "Ring",
+      "ko": "고리"
+    },
+    "aliases": {
+      "en": [
+        "circle"
+      ],
+      "ko": [
+        "원형",
+        "원"
+      ]
+    }
+  },
+  "disc": {
+    "label": {
+      "en": "Disc",
+      "ko": "원판"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "sphere": {
+    "label": {
+      "en": "Sphere",
+      "ko": "구체"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "구"
+      ]
+    }
+  },
+  "cube": {
+    "label": {
+      "en": "Cube",
+      "ko": "정육면체"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "큐브"
+      ]
+    }
+  },
+  "wall": {
+    "label": {
+      "en": "Wall",
+      "ko": "벽"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "column": {
+    "label": {
+      "en": "Column",
+      "ko": "기둥"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "cone": {
+    "label": {
+      "en": "Cone",
+      "ko": "원뿔"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "spiral": {
+    "label": {
+      "en": "Spiral",
+      "ko": "나선"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "wave": {
+    "label": {
+      "en": "Wave",
+      "ko": "파동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "물결"
+      ]
+    }
+  },
+  "slash": {
+    "label": {
+      "en": "Slash",
+      "ko": "베기"
+    },
+    "aliases": {
+      "en": [
+        "sword slash"
+      ],
+      "ko": [
+        "검기",
+        "참격"
+      ]
+    }
+  },
+  "cross": {
+    "label": {
+      "en": "Cross",
+      "ko": "십자가"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "star": {
+    "label": {
+      "en": "Star",
+      "ko": "별"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "symbol": {
+    "label": {
+      "en": "Symbol",
+      "ko": "문양"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "기호"
+      ]
+    }
+  },
+  "chain": {
+    "label": {
+      "en": "Chain",
+      "ko": "사슬"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "체인"
+      ]
+    }
+  },
+  "fragment": {
+    "label": {
+      "en": "Fragment",
+      "ko": "파편"
+    },
+    "aliases": {
+      "en": [
+        "shard"
+      ],
+      "ko": [
+        "조각"
+      ]
+    }
+  },
+  "droplet": {
+    "label": {
+      "en": "Droplet",
+      "ko": "물방울"
+    },
+    "aliases": {
+      "en": [
+        "drop"
+      ],
+      "ko": [
+        "방울"
+      ]
+    }
+  },
+  "object": {
+    "label": {
+      "en": "Object",
+      "ko": "사물"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "silhouette": {
+    "label": {
+      "en": "Silhouette",
+      "ko": "실루엣"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "spike": {
+    "label": {
+      "en": "Spike",
+      "ko": "가시"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "송곳니"
+      ]
+    }
+  },
+  "bubble": {
+    "label": {
+      "en": "Bubble",
+      "ko": "거품"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "비눗방울"
+      ]
+    }
+  }
+}

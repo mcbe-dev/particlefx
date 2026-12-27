@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Barrel Hoop",
+    "ko": "통 조이기"
+  },
+  "description": {
+    "en": "Metal bands lock around a wooden barrel.",
+    "ko": "나무통 밑면에서 호출하면 철테 조각들이 둥글게 맞물리고 맨 앞 이음새에 못이 들어갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal",
+    "wood"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "barrel",
+      "hoop"
+    ],
+    "ko": [
+      "통",
+      "조이기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check for a solid patch where the paths converge.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

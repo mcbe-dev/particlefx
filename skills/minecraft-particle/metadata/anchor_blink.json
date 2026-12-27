@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Anchor Blink",
+    "ko": "귀환 표식"
+  },
+  "description": {
+    "en": "Violet traces gather on a return mark.",
+    "ko": "바닥의 귀환 표식에 보랏빛 점멸 흔적이 모입니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "anchor",
+      "blink"
+    ],
+    "ko": [
+      "귀환",
+      "표식"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check for a solid patch where the paths converge.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

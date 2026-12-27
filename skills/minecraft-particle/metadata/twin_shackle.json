@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Twin Shackle",
+    "ko": "쌍사슬 속박"
+  },
+  "description": {
+    "en": "Two steel chains fly from the shoulders and bind the target before retracting.",
+    "ko": "어깨에서 뻗은 두 사슬이 대상을 묶은 뒤 돌아옵니다."
+  },
+  "purpose": [
+    "connection",
+    "debuff"
+  ],
+  "shape": [
+    "chain"
+  ],
+  "motion": [
+    "forward",
+    "converge",
+    "return"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "between",
+    "target"
+  ],
+  "color": [
+    "silver",
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "bind"
+    ],
+    "ko": [
+      "속박"
+    ]
+  },
+  "learning": {
+    "en": "Trigger the wrap separately from the travelling chains.",
+    "ko": "날아가는 사슬과 적중 후 감기는 동작을 이벤트로 나눕니다."
+  }
+}

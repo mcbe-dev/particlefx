@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Glacier Trap",
+    "ko": "살얼음 포획"
+  },
+  "description": {
+    "en": "Thin ice closes over a trap.",
+    "ko": "여덟 방향에서 서리가 접혀 들어오며 중심에 작은 얼음 덩이를 만들고 바깥쪽부터 부스러집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "glacier",
+      "trap"
+    ],
+    "ko": [
+      "살얼음",
+      "포획"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.058 s per index. Each motion takes 0.98 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.058초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.98초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Water Table",
+    "ko": "지하수 신호"
+  },
+  "description": {
+    "en": "Water emerges to signal a buried spring.",
+    "ko": "모래 속에서 일렁이는 푸른 물빛이 세 군데서 좁혀져 한 지점에 물방울로 솟습니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "water",
+      "table"
+    ],
+    "ko": [
+      "지하수",
+      "신호"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

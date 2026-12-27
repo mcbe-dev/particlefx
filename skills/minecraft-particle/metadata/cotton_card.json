@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cotton Card",
+    "ko": "솜 틔우기"
+  },
+  "description": {
+    "en": "Compressed cotton fluffs up between the hands.",
+    "ko": "양손 사이에서 눌렸던 솜이 폭신하게 갈라지고 무게가 가벼운 잔털은 가운데서 천천히 떠오릅니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "silver",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "cotton",
+      "card"
+    ],
+    "ko": [
+      "솜",
+      "틔우기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

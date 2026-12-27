@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Torch March",
+    "ko": "이정표 점화"
+  },
+  "description": {
+    "en": "Torches light in sequence as waypoints.",
+    "ko": "안쪽으로 이어진 길 양옆의 작은 화로가 가까운 곳부터 한 쌍씩 켜지고 먼 쪽만 잠시 더 남습니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "orange",
+    "gray",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "torch",
+      "march"
+    ],
+    "ko": [
+      "이정표",
+      "점화"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.238 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.238초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

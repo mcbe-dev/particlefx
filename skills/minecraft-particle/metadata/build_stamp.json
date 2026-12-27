@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Build Stamp",
+    "ko": "설치 미리보기"
+  },
+  "description": {
+    "en": "Placement preview: mint brackets rise from the four corners of a single block.",
+    "ko": "블록 네 모서리에서 민트색 모서리 표시가 올라옵니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "build",
+      "stamp"
+    ],
+    "ko": [
+      "설치",
+      "미리보기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

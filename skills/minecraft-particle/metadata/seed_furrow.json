@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Seed Furrow",
+    "ko": "줄뿌림"
+  },
+  "description": {
+    "en": "Seeds settle in a row along a furrow.",
+    "ko": "손에서 날아간 씨앗이 고랑을 따라 앞쪽부터 하나씩 땅에 박히고 흙이 살짝 덮입니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "seed",
+      "furrow"
+    ],
+    "ko": [
+      "줄뿌림"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.1 s plus 0.119 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.1초와 번호당 0.119초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

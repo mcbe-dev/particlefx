@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Charge Fork",
+    "ko": "갈라진 전극"
+  },
+  "description": {
+    "en": "Blue charge bridges a pair of electrodes.",
+    "ko": "장치 양쪽 끝에서 푸른 전하가 차오르고 짧은 전류가 가운데 틈을 두 번 건너며 자줏빛으로 바뀝니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "between"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "charge",
+      "fork"
+    ],
+    "ko": [
+      "갈라진",
+      "전극"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

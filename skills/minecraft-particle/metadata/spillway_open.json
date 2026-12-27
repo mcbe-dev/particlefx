@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spillway Open",
+    "ko": "수문 개방"
+  },
+  "description": {
+    "en": "Water rushes through an opening sluice.",
+    "ko": "수문 아래에서 가느다란 물줄기가 솟구쳐 앞으로 쏟아지고 땅에 닿은 곳에서 흰 포말로 흩어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "spillway",
+      "open"
+    ],
+    "ko": [
+      "수문",
+      "개방"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.064 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.064초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dragon Current",
+    "ko": "용맥 흡수"
+  },
+  "description": {
+    "en": "Golden energy streams into the caster.",
+    "ko": "전방에서 흘러든 금빛 기운과 청록빛 기운이 양손을 엇갈려 감으며 작은 빛을 남깁니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dragon",
+      "current"
+    ],
+    "ko": [
+      "용맥",
+      "흡수"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.106 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.106초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

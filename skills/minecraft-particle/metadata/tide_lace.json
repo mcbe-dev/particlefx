@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tide Lace",
+    "ko": "밀려오는 포말"
+  },
+  "description": {
+    "en": "Lace-like foam rolls in.",
+    "ko": "해안선에 하얀 거품 띠가 밀려왔다가 군데군데 끊기며 바다로 되돌아갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "tide",
+      "lace"
+    ],
+    "ko": [
+      "밀려오는",
+      "포말"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.058 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.058초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

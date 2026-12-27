@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Latch Click",
+    "ko": "잠금 해제"
+  },
+  "description": {
+    "en": "A latch springs open.",
+    "ko": "잠겨 있던 황동 자물쇠의 고리가 튕겨 열리고 열쇠 구멍 옆으로 빛이 한 번 번쩍입니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "white",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "latch",
+      "click"
+    ],
+    "ko": [
+      "잠금",
+      "해제"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.13 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
+  }
+}

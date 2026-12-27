@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chain Spark Lane",
+    "ko": "연쇄 번개 사격"
+  },
+  "description": {
+    "en": "Lightning jumps from the hand between staggered targets.",
+    "ko": "손끝을 떠난 번개가 왼쪽 첫 지점과 오른쪽 두 번째 지점을 지그재그로 잇고 전방으로 파고듭니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "chain",
+      "spark",
+      "lane"
+    ],
+    "ko": [
+      "연쇄",
+      "번개",
+      "사격"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.06 s per index. Each motion takes 0.87 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.06초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.87초에 걸쳐 진행됩니다."
+  }
+}

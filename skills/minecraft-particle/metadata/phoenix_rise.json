@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Phoenix Rise",
+    "ko": "불사조 비상"
+  },
+  "description": {
+    "en": "A firebird rises out of embers, spreads its wings and dissolves into sparks.",
+    "ko": "불씨에서 솟은 불사조가 날개를 펼친 뒤 불티로 흩어집니다."
+  },
+  "purpose": [
+    "summon"
+  ],
+  "shape": [
+    "silhouette",
+    "spark"
+  ],
+  "motion": [
+    "rise",
+    "scatter"
+  ],
+  "element": [
+    "fire",
+    "animal"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "orange",
+    "yellow",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "firebird"
+    ],
+    "ko": [
+      "불새"
+    ]
+  },
+  "learning": {
+    "en": "Open the wings near the top of the ascent.",
+    "ko": "상승이 끝날 무렵 날개를 펼쳐 윤곽을 강조합니다."
+  }
+}

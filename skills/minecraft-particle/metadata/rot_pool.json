@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rot Pool",
+    "ko": "오염된 물웅덩이"
+  },
+  "description": {
+    "en": "A contaminated pool bubbles.",
+    "ko": "맑은 물 위에 자줏빛 막이 혈관처럼 퍼지고 검은 얼룩을 남깁니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "purple",
+    "cyan",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "rot",
+      "pool"
+    ],
+    "ko": [
+      "오염된",
+      "물웅덩이"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.129 s plus 0.09 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.129초와 번호당 0.09초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

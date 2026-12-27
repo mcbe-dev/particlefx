@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Slumber Haze",
+    "ko": "잠안개"
+  },
+  "description": {
+    "en": "Soft lilac curls hang in the air with drifting stars and crescent motes.",
+    "ko": "연보라 나선과 작은 별이 공중에 떠다닙니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "slumber",
+      "haze"
+    ],
+    "ko": [
+      "잠안개"
+    ]
+  },
+  "learning": {
+    "en": "Watch for overlap between drifting silhouettes. Compare the first frame with the preview near 0.21 s.",
+    "ko": "떠다니는 윤곽이 겹치는지 확인합니다. 첫 화면과 미리보기 0.21초 부근을 비교합니다."
+  }
+}

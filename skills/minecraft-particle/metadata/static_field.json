@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Static Field",
+    "ko": "전류 지대"
+  },
+  "description": {
+    "en": "Three quick pulses of forked static fill the impact area, leaving scattered charged motes.",
+    "ko": "갈라진 전류가 타격 범위에 세 번 번쩍입니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target",
+    "area"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "static",
+      "field"
+    ],
+    "ko": [
+      "전류",
+      "지대"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.11 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.11초 부근을 비교합니다."
+  }
+}

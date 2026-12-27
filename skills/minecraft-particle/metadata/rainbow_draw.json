@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rainbow Draw",
+    "ko": "최고 희귀도"
+  },
+  "description": {
+    "en": "Five colors fan from the palm into a white flash.",
+    "ko": "손바닥을 떠난 빛 한 점이 위로 튀어나오며 다섯 색의 꼬리를 부채처럼 펼쳤다가 정점에서 하얗게 터집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "white",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "rainbow",
+      "draw"
+    ],
+    "ko": [
+      "최고",
+      "희귀도"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

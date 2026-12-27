@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mana Leak",
+    "ko": "마력 누출"
+  },
+  "description": {
+    "en": "Mana leaks away from the body.",
+    "ko": "어깨와 옆구리에서 새어 나온 푸른 결정이 아래로 처지며 잘게 부서집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "mana",
+      "leak"
+    ],
+    "ko": [
+      "마력",
+      "누출"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.12 s plus 0.112 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.12초와 번호당 0.112초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

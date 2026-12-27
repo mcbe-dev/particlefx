@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Glacier Breath",
+    "ko": "빙하의 숨구멍"
+  },
+  "description": {
+    "en": "Cold vapor rises from a glacial vent.",
+    "ko": "땅에서 올라온 작은 기포 안에 서리가 끼고 여섯 갈래의 얼음 결정으로 바뀝니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "ice",
+    "steam"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "glacier",
+      "breath"
+    ],
+    "ko": [
+      "빙하의",
+      "숨구멍"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.092 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.092초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

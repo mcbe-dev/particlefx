@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ridge Draft",
+    "ko": "절벽 상승풍"
+  },
+  "description": {
+    "en": "Air streams up the cliff face.",
+    "ko": "신발 근처에서 옅은 줄무늬가 생겨 허리부터 양옆으로 벌어지고 어깨 위에서 곧게 솟아오릅니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "ridge",
+      "draft"
+    ],
+    "ko": [
+      "절벽",
+      "상승풍"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.118 s and stagger the others by 0.153 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.118초부터 0.153초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

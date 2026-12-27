@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mud Brake",
+    "ko": "진창 급제동"
+  },
+  "description": {
+    "en": "Braking feet throw mud forward.",
+    "ko": "발끝에서 밀린 진흙이 전방에 턱을 이루고 양끝부터 다시 낮게 주저앉습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "mud",
+      "brake"
+    ],
+    "ko": [
+      "진창",
+      "급제동"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.052 s per index. Each motion takes 0.92 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.052초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.92초에 걸쳐 진행됩니다."
+  }
+}

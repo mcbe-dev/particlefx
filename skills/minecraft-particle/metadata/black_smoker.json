@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Black Smoker",
+    "ko": "해저 열수 분출"
+  },
+  "description": {
+    "en": "A dark mineral plume rises from a seabed vent.",
+    "ko": "해저 틈에서 검은 광물 연기가 가늘게 뻗습니다. 위쪽에서 물살에 걸려 옆으로 퍼질 때 가루가 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "black",
+      "smoker"
+    ],
+    "ko": [
+      "해저",
+      "열수",
+      "분출"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.086 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.086초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

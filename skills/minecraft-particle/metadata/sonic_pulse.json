@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sonic Pulse",
+    "ko": "음파 발사"
+  },
+  "description": {
+    "en": "Three expanding wavefronts launch forward from the caster.",
+    "ko": "세 겹의 파동이 앞으로 날아가며 퍼집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward",
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "sonic",
+      "pulse"
+    ],
+    "ko": [
+      "음파",
+      "발사"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the path driver. Check the line of travel from above and from the caster.",
+    "ko": "path 방식에서 두 지점의 간격을 바꿔 봅니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

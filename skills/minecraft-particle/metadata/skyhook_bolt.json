@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Skyhook Bolt",
+    "ko": "공중 구속살"
+  },
+  "description": {
+    "en": "Three rings and a gold mark rise at impact.",
+    "ko": "적중 위치에서 세 겹의 고리와 금빛 표시가 솟습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "skyhook",
+      "bolt"
+    ],
+    "ko": [
+      "공중",
+      "구속살"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the clearance above the emitter as the effect rises.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

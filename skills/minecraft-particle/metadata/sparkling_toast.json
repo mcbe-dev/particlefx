@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sparkling Toast",
+    "ko": "축배의 거품"
+  },
+  "description": {
+    "en": "Bubbles sparkle above a raised drink.",
+    "ko": "손을 든 자리에 쌓인 금빛 거품이 넘쳐 흐르고 투명한 방울들이 위로 솟습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "sparkling",
+      "toast"
+    ],
+    "ko": [
+      "축배의",
+      "거품"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.069 s plus 0.083 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.069초와 번호당 0.083초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Realization",
+    "ko": "뒤늦은 깨달음"
+  },
+  "description": {
+    "en": "A late realization flashes into view.",
+    "ko": "한쪽 귀에서 시작한 작은 불빛이 머리 뒤를 스쳐 반대쪽 관자놀이에서 세 가닥으로 팍 튑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "realization"
+    ],
+    "ko": [
+      "뒤늦은",
+      "깨달음"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

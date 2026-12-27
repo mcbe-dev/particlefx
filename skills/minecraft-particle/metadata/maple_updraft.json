@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Maple Updraft",
+    "ko": "단풍 상승기류"
+  },
+  "description": {
+    "en": "Autumn leaves spiral into a rising wind column at a point ahead. Cast from the feet.",
+    "ko": "단풍잎이 바람 기둥을 따라 나선형으로 올라갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "plant",
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "maple",
+      "updraft"
+    ],
+    "ko": [
+      "단풍",
+      "상승기류"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.17 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.17초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Helix Wisp",
+    "ko": "나선 혼불"
+  },
+  "description": {
+    "en": "Violet and lilac wisps spiral along opposite sides of the aim line before collapsing into a star.",
+    "ko": "보라색 혼불 두 개가 서로 반대편에서 나선으로 전진합니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "helix",
+      "wisp"
+    ],
+    "ko": [
+      "나선",
+      "혼불"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the converge driver. Check the line of travel from above and from the caster.",
+    "ko": "converge 방식에서 두 지점의 간격을 바꿔 봅니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Freezing",
+    "ko": "빙결"
+  },
+  "description": {
+    "en": "Freezing: ice crystals that branch out, turn slowly and shatter.",
+    "ko": "얼음 결정이 가지를 뻗고 회전합니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "grow",
+    "rotate"
+  ],
+  "color": [
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "freezing"
+    ],
+    "ko": [
+      "빙결"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

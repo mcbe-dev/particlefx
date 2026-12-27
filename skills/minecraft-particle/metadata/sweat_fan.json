@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sweat Fan",
+    "ko": "진땀 폭발"
+  },
+  "description": {
+    "en": "Sweat sprays out in a fan.",
+    "ko": "이마에 맺혀 떨리던 커다란 땀이 튕겨 나가며 관자놀이 너머로 세 방울씩 갈라집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "sweat",
+      "fan"
+    ],
+    "ko": [
+      "진땀",
+      "폭발"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the gaps between fragments as they separate.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 조각이 흩어질 때 사이에 생기는 여백을 확인합니다."
+  }
+}

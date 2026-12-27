@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Catch Gravel",
+    "ko": "미끄럼 방지"
+  },
+  "description": {
+    "en": "Gravel piles against the toes as a slide stops.",
+    "ko": "모래 위로 미끄러진 양발이 멈추는 순간 앞코에 자갈이 모였다가 옆으로 굴러갑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "catch",
+      "gravel"
+    ],
+    "ko": [
+      "미끄럼",
+      "방지"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.056 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.056초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

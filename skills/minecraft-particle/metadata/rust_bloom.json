@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rust Bloom",
+    "ko": "갑옷 녹 번짐"
+  },
+  "description": {
+    "en": "Rust spreads across armor.",
+    "ko": "비에 젖은 가슴판 아래쪽에 붉은 녹이 번지고 가장자리가 조각조각 일어나 떨어집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "rust",
+      "bloom"
+    ],
+    "ko": [
+      "갑옷",
+      "녹",
+      "번짐"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.161 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.161초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

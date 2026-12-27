@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rain Gutter",
+    "ko": "처마 낙수"
+  },
+  "description": {
+    "en": "Water drops from the eaves.",
+    "ko": "일정한 간격으로 처마를 따라 빗줄기가 흘러내려 지면에 작은 물보라를 세웁니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rain",
+      "gutter"
+    ],
+    "ko": [
+      "처마",
+      "낙수"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.077 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.077초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

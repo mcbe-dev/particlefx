@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Twin Shard",
+    "ko": "쌍결정 탄환"
+  },
+  "description": {
+    "en": "Twin diamond bolts fly directly from the shoulders into one piercing hit.",
+    "ko": "양어깨에서 다이아몬드 탄환 두 발이 직선으로 날아갑니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "twin",
+      "shard"
+    ],
+    "ko": [
+      "쌍결정",
+      "탄환"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the converge driver. Check the line of travel from above and from the caster.",
+    "ko": "converge 방식에서 두 지점의 간격을 바꿔 봅니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

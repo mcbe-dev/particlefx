@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Magma Cuff",
+    "ko": "용암 접촉"
+  },
+  "description": {
+    "en": "Lava flares around the ankles.",
+    "ko": "발목을 스친 용암이 굵은 방울로 늘어지다 끊어집니다. 바닥에 떨어지는 순간 한 번 더 튀며 검게 굳습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "magma",
+      "cuff"
+    ],
+    "ko": [
+      "용암",
+      "접촉"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.093 s and offset each motion by 0.086 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.093초부터 0.086초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

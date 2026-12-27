@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crimson Fount",
+    "ko": "붉은 샘"
+  },
+  "description": {
+    "en": "Red energy rises from the edge of a fountain.",
+    "ko": "지면 가장자리의 붉은 기운이 잇달아 중앙으로 몰려 위로 감아 오릅니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "blood"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "red",
+    "pink",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "crimson",
+      "fount"
+    ],
+    "ko": [
+      "붉은",
+      "샘"
+    ]
+  },
+  "learning": {
+    "en": "Use particle_random_1 as a stable seed. Scale it by 20 to vary the motion without flickering between frames. Check the clearance above the emitter as the effect rises.",
+    "ko": "particle_random_1에 20을 곱해 개별 동작에 차이를 줍니다. 입자마다 같은 난숫값을 유지해 프레임 사이의 떨림을 막습니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

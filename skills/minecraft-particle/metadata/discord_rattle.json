@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Discord Rattle",
+    "ko": "불협화음"
+  },
+  "description": {
+    "en": "Three violet strands radiate from a discordant hit.",
+    "ko": "명중점에서 퍼진 세 가닥의 보라색 떨림이 서로 다른 높이로 흔들리다 한꺼번에 끊깁니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "discord",
+      "rattle"
+    ],
+    "ko": [
+      "불협화음"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.054 s per index. Each motion takes 0.62 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.054초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.62초에 걸쳐 진행됩니다."
+  }
+}

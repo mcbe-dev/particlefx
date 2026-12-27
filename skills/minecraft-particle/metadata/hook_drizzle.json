@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hook Drizzle",
+    "ko": "낚아채기"
+  },
+  "description": {
+    "en": "Twin blue hooks pull spray back to the hand.",
+    "ko": "멀리서 푸른 갈고리 빛이 쌍으로 오므라들고 시전자 손까지 물보라를 끌어옵니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand",
+    "front"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "converge",
+    "return"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "hook",
+      "drizzle"
+    ],
+    "ko": [
+      "낚아채기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.115 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.115초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

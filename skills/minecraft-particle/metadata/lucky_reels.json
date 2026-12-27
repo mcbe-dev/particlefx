@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lucky Reels",
+    "ko": "세 칸 당첨"
+  },
+  "description": {
+    "en": "Three reels line up for a win.",
+    "ko": "머리 위의 작은 세 칸이 서로 다른 속도로 돌다가 왼쪽부터 차례로 같은 금별에 멈춥니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "pink",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "lucky",
+      "reels"
+    ],
+    "ko": [
+      "세",
+      "칸",
+      "당첨"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the turning silhouette from two angles.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

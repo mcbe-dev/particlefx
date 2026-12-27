@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Raid Omen",
+    "ko": "습격 징조"
+  },
+  "description": {
+    "en": "Raid omen: tusked beast heads that form in crimson haze, roar with red eyes and break up.",
+    "ko": "붉은 기운 속에 엄니가 달린 짐승 머리가 나타납니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "gray",
+    "red",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "raid",
+      "omen"
+    ],
+    "ko": [
+      "습격",
+      "징조"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 12×12 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×12픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rivet Set",
+    "ko": "리벳 고정"
+  },
+  "description": {
+    "en": "A rivet locks into place.",
+    "ko": "갑옷 가슴 앞에서 불에 달군 못 네 개가 안쪽으로 박히고 은빛 머리만 남았다가 식습니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "rivet",
+      "set"
+    ],
+    "ko": [
+      "리벳",
+      "고정"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.14 s and offset each motion by 0.16 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.14초부터 0.16초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

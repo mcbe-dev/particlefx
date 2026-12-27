@@ -1,0 +1,238 @@
+{
+  "static": {
+    "label": {
+      "en": "Static",
+      "ko": "정지"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "rise": {
+    "label": {
+      "en": "Rise",
+      "ko": "상승"
+    },
+    "aliases": {
+      "en": [
+        "rising"
+      ],
+      "ko": [
+        "솟아오르는",
+        "올라가는"
+      ]
+    }
+  },
+  "fall": {
+    "label": {
+      "en": "Fall",
+      "ko": "낙하"
+    },
+    "aliases": {
+      "en": [
+        "falling"
+      ],
+      "ko": [
+        "떨어지는"
+      ]
+    }
+  },
+  "forward": {
+    "label": {
+      "en": "Forward",
+      "ko": "전진"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "expand": {
+    "label": {
+      "en": "Expand",
+      "ko": "확산"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "퍼지는"
+      ]
+    }
+  },
+  "converge": {
+    "label": {
+      "en": "Converge",
+      "ko": "수렴"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "흡수",
+        "모이는"
+      ]
+    }
+  },
+  "rotate": {
+    "label": {
+      "en": "Rotate",
+      "ko": "자전"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "회전"
+      ]
+    }
+  },
+  "orbit": {
+    "label": {
+      "en": "Orbit",
+      "ko": "공전"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "spiral": {
+    "label": {
+      "en": "Spiral",
+      "ko": "나선 이동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "pulse": {
+    "label": {
+      "en": "Pulse",
+      "ko": "맥동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "펄스"
+      ]
+    }
+  },
+  "oscillate": {
+    "label": {
+      "en": "Oscillate",
+      "ko": "진동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "scatter": {
+    "label": {
+      "en": "Scatter",
+      "ko": "흩어짐"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "흩어지는"
+      ]
+    }
+  },
+  "float": {
+    "label": {
+      "en": "Float",
+      "ko": "부유"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "bounce": {
+    "label": {
+      "en": "Bounce",
+      "ko": "튕김"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "curve": {
+    "label": {
+      "en": "Curve",
+      "ko": "곡선 이동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "follow": {
+    "label": {
+      "en": "Follow",
+      "ko": "추종"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "추적"
+      ]
+    }
+  },
+  "home": {
+    "label": {
+      "en": "Home",
+      "ko": "유도"
+    },
+    "aliases": {
+      "en": [
+        "homing"
+      ],
+      "ko": []
+    }
+  },
+  "grow": {
+    "label": {
+      "en": "Grow",
+      "ko": "성장"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "shrink": {
+    "label": {
+      "en": "Shrink",
+      "ko": "축소"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "sweep": {
+    "label": {
+      "en": "Sweep",
+      "ko": "휩쓸기"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "return": {
+    "label": {
+      "en": "Return",
+      "ko": "복귀"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "돌아오는"
+      ]
+    }
+  }
+}

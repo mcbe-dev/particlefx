@@ -2,17 +2,19 @@
 
 [Open the 3D playground](https://mcbe-dev.github.io/particlefx/) · [Browse the recipes](skills/minecraft-particle/library/) · [Make a particle](skills/minecraft-particle/SKILL.md)
 
-The playground includes 982 Minecraft Bedrock particle effects. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
+The playground includes 979 approved Minecraft Bedrock particle effects. **[CC0 particles](skills/minecraft-particle/library/LICENSE)** are free to use, modify and redistribute in personal and commercial projects without attribution. Each Python recipe draws a pixel texture, defines the Bedrock particle JSON and describes how to preview the effect. Use the playground to tune and download individual effects, or export a set directly into a resource pack with Python.
 
 [![Gale Cut sweeping across the player in front, diagonal and overhead views](docs/gale-cut.gif)](https://mcbe-dev.github.io/particlefx/#gale-cut?mode=three)
 
 ## Find an effect
 
-Choose a visual style or search for a name, identifier stem, description or tag. Each effect appears once under its primary style in **All**. It also appears under each matching filter, so tag counts overlap.
+Search by name, full ID, description or technique. Try `green healing ground area`, `mcfx:healing_field`, `similar:gale_cut` or `style:trail -element:fire`. Open **Filters** for counts and additional constraints. Select several options in a group to match any of them. Different groups apply together. See the [search guide](skills/minecraft-particle/docs/search.md) for CLI commands and query syntax.
+
+Choose a visual style to narrow the list. Each effect appears once under its primary style in **All**. It also appears under each matching filter, so tag counts overlap.
 
 Toggle **newest** to see recent additions first, including within a style or search. The order follows Git additions, so editing a recipe keeps its place. Use a full Git checkout for complete history. Builds without history hide this toggle.
 
-The address bar tracks the category and sort order. Copy the URL to share a list such as [newest trails](https://mcbe-dev.github.io/particlefx/?category=trail&sort=newest). Back and Forward restore these selections. Opening a particle keeps them in its link.
+The address bar tracks the query, filters, similar effect, category and sort order. Copy the URL to share a list such as [newest trails](https://mcbe-dev.github.io/particlefx/?category=trail&sort=newest). Back and Forward restore these selections. Opening a particle keeps them in its link.
 
 | Look for | Tags | Examples |
 |---|---|---|
@@ -27,11 +29,11 @@ The address bar tracks the category and sort order. Copy the URL to share a list
 - Adjust **Motion** and **Colors**. Under **View**, change the backdrop, playback speed, zoom and reference model. Choose **none**, **player**, **1 point** or **2 points**. Copy the URL to share a preset. Changes update the current history entry.
 - Drag in **Free** or start **Orbit**. Dragging during Orbit switches to Free. Pause freezes the effect and camera together.
 - Choose **3-view** for synchronized front, diagonal and overhead cameras. Press it again to switch between a row and a wide view above two smaller views. Resizing preserves your choice.
-- Open **Info** to see the techniques used by a particle. Search the shelf for a technique name or `script api`. See [targeted particle previews](docs/targeting.md) for the controls and integration examples.
+- Open **Info** for techniques, clickable tags, related effects, recipe links and **Copy for AI**. Search the shelf for a technique name or `script api`. See [targeted particle previews](docs/targeting.md) for the controls and integration examples.
 - Choose **4-view** for a synchronized 2×2 grid. The top left looks forward along +Z from 1.68 blocks above the player’s feet. It hides the body. Linked point previews aim from behind the source toward the target. The other panels show the front, diagonal and overhead views. This is a camera approximation without hands or a weapon model.
 - Open **Files** or right-click or long-press the preview. Keyboard users can focus the canvas and press **Shift+F10**. Copy the identifier, command or JSON, or download the JSON and texture.
 - For linked effects, use **All effects → ZIP** and extract both directories into your resource pack. Trigger the parent once. Individual JSON and texture buttons save only the parent.
-- On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP contents are unchanged.
+- On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP downloads use the original textures and include the particle license notice.
 - **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
 ## Use in Bedrock
@@ -46,7 +48,7 @@ python skills/minecraft-particle/tools/fx.py list --tag trail
 python skills/minecraft-particle/tools/fx.py export gale_cut heavy_landing --out path/to/resource_pack
 ```
 
-Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` into an existing resource pack. Activate the pack in your world and trigger the effect at the intended origin.
+Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` into an existing resource pack. For library exports it also adds `ParticleFX-CC0.txt` at the pack root. This notice covers only the ParticleFX assets. Activate the pack in your world and trigger the effect at the intended origin.
 
 ```mcfunction
 /particle mcfx:gale_cut ~ ~ ~
@@ -54,19 +56,29 @@ Export writes `particles/<name>.json` and `textures/particle/mcfx/<name>.png` in
 
 Gale Cut starts at the wielder's feet and defaults to yaw 0. To follow a particular facing, supply `variable.yaw` in degrees from the caller. Check each recipe for its origin and inputs. Effects such as `crit`, `soul` and `spell` use host variables for direction or color. The particle files provide visuals. The caller handles targeting, damage and other gameplay.
 
+## Reference catalog
+
+The public build writes `dist/catalog.json` and `dist/taxonomy.json` alongside the standalone page. Both the page and the CLI use the same approved library. Candidate recipes stay private. The [metadata guide](skills/minecraft-particle/docs/metadata.md) covers the bilingual descriptions and classifications for every visible effect. People approved the effects. AI drafted the annotations, which can be [reviewed separately](skills/minecraft-particle/docs/metadata.md#review-the-classification). The English interface accepts English and Korean search terms.
+
 ## Author and verify
 
 The web preview supports creation, timeline and expiration events on emitters and particles for local `mcfx:` children of type `emitter`. Use a sibling recipe named after the child identifier and set `INTERNAL = True` to hide it from the shelf. The CLI export includes dependencies. The offline Python preview does not run events. Bound emitters, manual particle events, collision events, sounds and randomized event branches are outside this preview's scope.
 
 Start with [the particle skill](skills/minecraft-particle/SKILL.md), [18 reviewed field effects](skills/minecraft-particle/docs/field-effects.md) and [pixel art and motion guidelines](skills/minecraft-particle/docs/style.md). The skill folder includes the library, tools and references. For Claude Code, copy `skills/minecraft-particle` into `~/.claude/skills/`. Keep the repository available for the web renderer and [standalone review pages](skills/minecraft-particle/docs/live-review.md).
 
-1. Put a recipe in `candidates/<name>.py`. Add an ordered `TAGS` list. The existing catalog uses [styles.json](skills/minecraft-particle/tools/styles.json). A local draft with the same name takes precedence in the playground.
-2. Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`. Use `render` with the same path for offline sprite and timing checks.
+Install `jsonschema>=4.18` for validation and catalog builds. Use original or CC0-compatible material for all particle assets.
+
+1. Put a recipe in `candidates/<name>.py`. Add an ordered `TAGS` list. The existing catalog uses [styles.json](skills/minecraft-particle/tools/styles.json). Run `python web/build.py --drafts` and open `out/drafts.html` to preview candidates. Only this private build lets a local draft override a library entry.
+2. Add `candidates/<name>.meta.json` following the [metadata guide](skills/minecraft-particle/docs/metadata.md). Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py`. Use `--recipe-only` for an early draft. Use `render` with the same path for offline sprite and timing checks.
 3. Build the playground and open `dist/index.html`. Review the first play and repeats from multiple angles. Use Node.js for the tests below.
 
 ```sh
+python -m pip install "jsonschema>=4.18"
+python skills/minecraft-particle/tools/test_catalog.py
+python -X utf8 skills/minecraft-particle/tools/test_rounds.py
 npm ci --prefix web --ignore-scripts
 python web/build.py --with-codecs
+python web/search_parity.py
 node --test web/renderer.test.js web/optimizer.test.js
 python web/parity.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
@@ -79,14 +91,15 @@ To test list history and shared links in Chromium after building, run the option
 ```sh
 npm install --prefix web --no-save --package-lock=false playwright-core
 node web/node_modules/playwright-core/cli.js install chromium
-node --test web/navigation.browser.js
+python -X utf8 skills/minecraft-particle/tools/review.py --metadata
+node --test web/navigation.browser.js web/search.browser.js web/review.browser.js
 ```
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.
 
 The tests cover renderer behavior and compare authored Python recipes with the compiled JSON running in JavaScript. The offline renderer simplifies directed faces. [Chain tests on Bedrock for Windows](docs/chain-rendering.md) document the in-game checks and their limits. The [billboard study](docs/bedrock-billboards.md) covers the 138-recipe audit and 15 in-game effects. The full catalog has not been verified in game.
 
-After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe into the library. Remove the identical draft after verifying the copy. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
+After approval, `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` copies the checked recipe to `library/` and its companion to `metadata/<name>.json`. Verify both before removing the drafts. Pushes to `main` run the [Pages workflow](.github/workflows/playground.yml) to test, build and publish the playground.
 
 ## Credits
 
@@ -99,4 +112,6 @@ Not an official Minecraft product. Not approved by or associated with Mojang or 
 
 ## License
 
-[MIT](LICENSE), except the sprites in `skills/minecraft-particle/sprites/snowstorm/`, which are CC0 1.0.
+- **[CC0 1.0 Universal](skills/minecraft-particle/library/LICENSE)** covers the particle recipes, generated textures, Bedrock JSON, Molang, child events and the particle logic in exported Script API drivers. See the [legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode).
+- **[MIT](LICENSE)** covers the rest of the original project, including the website, renderer, tools, annotations and documentation.
+- Third-party materials keep their original terms. See [Snowstorm sprite credits](skills/minecraft-particle/sprites/snowstorm/SOURCE.md) and the [codec notices](web/codecs.txt).

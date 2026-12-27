@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Static Spasm",
+    "ko": "감전 경련"
+  },
+  "description": {
+    "en": "Short jolts jump between shoulders and knees in two pulses.",
+    "ko": "어깨와 무릎 사이로 짧은 전류가 두 차례 튑니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "shape": [
+    "line",
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "yellow",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "paralysis"
+    ],
+    "ko": [
+      "마비"
+    ]
+  },
+  "learning": {
+    "en": "Leave a visible gap between alternating arcs.",
+    "ko": "전류 사이에 짧은 공백을 두어 두 번의 경련을 구분합니다."
+  }
+}

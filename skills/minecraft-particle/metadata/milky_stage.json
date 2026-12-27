@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Milky Stage",
+    "ko": "은하수 퇴장"
+  },
+  "description": {
+    "en": "Stars curl into a band behind the stage.",
+    "ko": "양팔 아래에서 퍼진 별무리가 위로 감기며 무대 뒤편에 은하수 같은 띠를 만들고 끝에서부터 사라집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "space"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "spiral"
+  ],
+  "color": [
+    "purple",
+    "blue",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "milky",
+      "stage"
+    ],
+    "ko": [
+      "은하수",
+      "퇴장"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.117 s and stagger the others by 0.136 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.117초부터 0.136초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

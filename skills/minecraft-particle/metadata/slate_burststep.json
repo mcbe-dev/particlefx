@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Slate Burststep",
+    "ko": "돌판 박차기"
+  },
+  "description": {
+    "en": "A stone slab splinters under a launching foot.",
+    "ko": "오른발 앞에서 납작한 돌판이 튀어 올라 뒷면을 보이며 옆으로 돌아가고 부서진 조각만 낮게 남습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "slate",
+      "burststep"
+    ],
+    "ko": [
+      "돌판",
+      "박차기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.056 s per index. Each motion takes 0.73 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.056초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.73초에 걸쳐 진행됩니다."
+  }
+}

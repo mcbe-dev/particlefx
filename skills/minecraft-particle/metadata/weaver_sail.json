@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Weaver Sail",
+    "ko": "거미줄 돛"
+  },
+  "description": {
+    "en": "A web sail opens.",
+    "ko": "접힌 거미줄이 정면으로 날아가는 동안 바깥 가닥까지 펼쳐지고 중앙부터 뜯어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "weaver",
+      "sail"
+    ],
+    "ko": [
+      "거미줄",
+      "돛"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fire Resistance Flames",
+    "ko": "화염 저항 불씨"
+  },
+  "description": {
+    "en": "Fire resistance: flames that go out against the body and leave a wisp of smoke.",
+    "ko": "몸에 닿은 불꽃이 꺼집니다."
+  },
+  "purpose": [
+    "buff",
+    "status",
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "fire",
+      "resistance",
+      "flames"
+    ],
+    "ko": [
+      "화염",
+      "저항",
+      "불씨"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

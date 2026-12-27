@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blast",
+    "ko": "폭발 연기"
+  },
+  "description": {
+    "en": "Explosion puff: a grey dot swells to a white disc, opens off-centre and thins into a crescent.",
+    "ko": "회색 점이 흰 원판으로 부풀고 한쪽부터 뚫려 고리로 흩어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "disc",
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "blast"
+    ],
+    "ko": [
+      "폭발",
+      "연기"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 16 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 16프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Riptide Cushion",
+    "ko": "낙하 구조 물기둥"
+  },
+  "description": {
+    "en": "A water column rises to catch a falling ally.",
+    "ko": "발아래 겹겹이 받치던 물기둥이 납작하게 눌립니다. 눌린 물이 바깥으로 퍼졌다가 뒤집힌 파도처럼 솟습니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "riptide",
+      "cushion"
+    ],
+    "ko": [
+      "낙하",
+      "구조",
+      "물기둥"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.115 s and stagger the others by 0.11 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.115초부터 0.11초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

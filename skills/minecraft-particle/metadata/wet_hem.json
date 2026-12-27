@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wet Hem",
+    "ko": "젖은 옷단"
+  },
+  "description": {
+    "en": "Water drips from a wet hem.",
+    "ko": "물에서 나왔을 때 어깨와 소매 끝에 맺힌 물방울이 차례로 떨어져 발치에 작게 튑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "wet",
+      "hem"
+    ],
+    "ko": [
+      "젖은",
+      "옷단"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.096 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.096초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Flash Chisel",
+    "ko": "정밀 관통"
+  },
+  "description": {
+    "en": "Repeated blue hits narrow to a piercing point.",
+    "ko": "점 하나에 연속으로 박힌 푸른 타격 흔적이 점점 가늘어지며 뒤쪽으로 관통합니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "flash",
+      "chisel"
+    ],
+    "ko": [
+      "정밀",
+      "관통"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.148 s per index. Each motion takes 0.51 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.148초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.51초에 걸쳐 진행됩니다."
+  }
+}

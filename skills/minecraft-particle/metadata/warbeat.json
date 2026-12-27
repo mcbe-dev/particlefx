@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Warbeat",
+    "ko": "전쟁 북소리"
+  },
+  "description": {
+    "en": "A war drum sends out rhythmic pulses.",
+    "ko": "짧게 세 번 울리는 박자에 맞춰 양팔 바깥의 붉은 잔광이 위로 튀어 오릅니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "warbeat"
+    ],
+    "ko": [
+      "전쟁",
+      "북소리"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

@@ -63,23 +63,27 @@ For a first attempt, copy the closest recipe into `candidates/<new_name>.py`. Ch
 
 ### Before handing off
 
-Use the [live review workflow](live-review.md) from the repository root. Run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py` and `python skills/minecraft-particle/tools/review.py out/<batch>.json`. Test at phone width. Inspect first appearance, the strongest frame, breakup and the next loop. Fix clipping by changing the trajectory. Keep the original four cameras. Check that the list and copied results keep the given numbers. Show only new or revised proposals. Use a new HTML filename and review ID so earlier notes still work.
+Use the [live review workflow](live-review.md) from the repository root. Write the [metadata companion](metadata.md) beside each draft before review. For independent batches run `python skills/minecraft-particle/tools/fx.py check candidates/<name>.py` and `python skills/minecraft-particle/tools/review.py out/<batch>.json`. Use the same Field-Live file for ongoing rounds. Test at phone width. Inspect first appearance, the strongest frame, breakup and the next loop. Fix clipping by changing the trajectory. Keep the original four cameras. Check copied JSON against identifiers, including after changes to the list.
 
-Keep a private mapping of number, recipe name, verdict and correction per batch. When incorporating feedback, carry a generalizable correction into these examples or [the style guide](style.md). Preserve the parts that passed. Do not infer that an unexplained rejection bans a colour, theme or entire technique.
+Keep a private mapping of identifier, reviewed revision, verdict and correction. When incorporating feedback, carry a generalizable correction into these examples or [the style guide](style.md). Preserve the parts that passed. Do not infer that an unexplained rejection bans a colour, theme or entire technique.
 
 ## Publish an approved selection
 
 This repository's maintainer wants publication on every approval. When part of a batch passes, release those entries before continuing the next batch. A request to hold publication overrides this default. Other projects using this skill need their own publication instructions.
 
-1. Match the numbers to the reviewed batch and revision. Compare the exported particle JSON and PNG with the reviewed payload. Run `python skills/minecraft-particle/tools/fx.py accept candidates/<name>.py` for each approved recipe. Verify the library copy before removing its identical draft. Preserve all unrelated changes.
-2. Check `git status -sb` and `git fetch origin main`. Stage the explicit approved paths, required dependencies and the verified README count. The playground also reads tracked candidates and excludes internal children. Derive the count from a clean production build. Keep private HTML, backups, pending variants and rejected files out of the commit. Inspect the staged diff.
+1. Match the full identifiers to the reviewed revision. For [rolling reviews](live-review.md#rolling-queue), use the frozen paths from `rounds.py plan`. Compare the exported particle JSON, PNG and [annotation](metadata.md) with the reviewed payload. For older frozen items without metadata, use the [legacy procedure](live-review.md#build). Run `python skills/minecraft-particle/tools/fx.py accept <reviewed-path>.py` for each approved recipe. Verify both the library and metadata copies. Preserve all unrelated changes.
+2. Check `git status -sb` and `git fetch origin main`. Stage the approved library and metadata paths, required dependencies and the verified README count. The public build lists only library entries and excludes internal children. Use `python web/build.py --drafts` for local previews. Derive the count from a clean production build. Keep private HTML, backups, pending variants and rejected files out of the commit. Inspect the staged diff.
 3. Test the release commit in a clean checkout when the workspace has other drafts. Follow [the Pages workflow](../../../.github/workflows/playground.yml) with Python, Pillow, Node and these commands from the repository root.
 
    ~~~sh
+   python -m pip install "jsonschema>=4.18"
+   python skills/minecraft-particle/tools/test_catalog.py
+   python -X utf8 skills/minecraft-particle/tools/test_rounds.py
    npm ci --prefix web --ignore-scripts --no-audit --no-fund
    node --test web/renderer.test.js web/optimizer.test.js
    python web/parity.py
    python web/build.py --with-codecs
+   python web/search_parity.py
    ~~~
 
 4. Check that the commit descends from current `origin/main` and contains only intended changes. Push with `git push origin HEAD:main`. If main moved, integrate the approved change on top of it and repeat the checks. Never force-push.

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Tongs",
+    "ko": "불씨 집어던지기"
+  },
+  "description": {
+    "en": "A hand plucks and throws three clumps of embers.",
+    "ko": "오른손이 앞에 떠 있는 불씨를 순서대로 집어 들고 세 덩이를 곧바로 적에게 튕겨 냅니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "ember",
+      "tongs"
+    ],
+    "ko": [
+      "불씨",
+      "집어던지기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the line of travel from above and from the caster.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

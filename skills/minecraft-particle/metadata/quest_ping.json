@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Quest Ping",
+    "ko": "퀘스트 알림"
+  },
+  "description": {
+    "en": "A gold exclamation mark bobs above a mint chevron and breaks into sparks.",
+    "ko": "민트색 화살표 위에서 금빛 느낌표가 흔들리다 불티로 흩어집니다."
+  },
+  "purpose": [
+    "notification",
+    "interaction"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate",
+    "scatter"
+  ],
+  "element": [
+    "light"
+  ],
+  "placement": [
+    "air",
+    "overhead"
+  ],
+  "color": [
+    "gold",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "quest"
+    ],
+    "ko": [
+      "퀘스트"
+    ]
+  },
+  "learning": {
+    "en": "Separate the pointer and punctuation by color.",
+    "ko": "방향 표시와 느낌표를 서로 다른 색으로 구분합니다."
+  }
+}

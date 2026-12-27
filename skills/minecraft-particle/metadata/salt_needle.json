@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Salt Needle",
+    "ko": "소금 결정 찌르기"
+  },
+  "description": {
+    "en": "A salt crystal thrusts like a needle.",
+    "ko": "오른손의 짧은 찌르기 끝에서 소금 결정이 벌어지며 흰 가루가 손등 쪽으로 되튑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "salt",
+      "needle"
+    ],
+    "ko": [
+      "소금",
+      "결정",
+      "찌르기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the line of travel from above and from the caster.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

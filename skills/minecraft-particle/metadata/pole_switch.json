@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pole Switch",
+    "ko": "극성 전환"
+  },
+  "description": {
+    "en": "Magnetic poles reverse direction.",
+    "ko": "왼편의 푸른빛과 오른편의 붉은빛이 몸을 반 바퀴 돌아 서로 자리를 바꿉니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "red",
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "pole",
+      "switch"
+    ],
+    "ko": [
+      "극성",
+      "전환"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.112 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.112초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

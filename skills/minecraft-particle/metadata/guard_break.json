@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Guard Break",
+    "ko": "방패 파괴"
+  },
+  "description": {
+    "en": "Guard break. An iron-bound oak shield cracks through the stud and bursts into splinters.",
+    "ko": "철로 두른 참나무 방패가 갈라집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal",
+    "wood"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "brown",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "guard",
+      "break"
+    ],
+    "ko": [
+      "방패",
+      "파괴"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lotus Refuge",
+    "ko": "연꽃 보호막"
+  },
+  "description": {
+    "en": "Layers of pink petals close around the body above jade leaves.",
+    "ko": "비취색 잎 위로 분홍 연꽃잎이 겹겹이 몸을 감쌉니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "shape": [
+    "object",
+    "ring"
+  ],
+  "motion": [
+    "grow",
+    "rise"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "ground",
+    "body"
+  ],
+  "color": [
+    "pink",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "lotus"
+    ],
+    "ko": [
+      "연꽃"
+    ]
+  },
+  "learning": {
+    "en": "Stagger the petal layers around the body.",
+    "ko": "몸 주위에 꽃잎을 여러 겹으로 나누어 피웁니다."
+  }
+}

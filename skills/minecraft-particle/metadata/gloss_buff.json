@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gloss Buff",
+    "ko": "유물 광택"
+  },
+  "description": {
+    "en": "A highlight sweeps over a polished relic.",
+    "ko": "청동 유물 표면을 따라 녹청 조각이 떨어지고 그 사이로 닦인 금속의 반사광이 지나갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "brown",
+    "green",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "gloss",
+      "buff"
+    ],
+    "ko": [
+      "유물",
+      "광택"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

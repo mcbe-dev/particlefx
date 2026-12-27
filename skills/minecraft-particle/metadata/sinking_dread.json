@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sinking Dread",
+    "ko": "철렁한 심장"
+  },
+  "description": {
+    "en": "A heart drops in sudden dread.",
+    "ko": "가슴에 붉은 심장이 한 번 크게 뛴 뒤 파랗게 질려 아랫배까지 뚝 떨어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "blue",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sinking",
+      "dread"
+    ],
+    "ko": [
+      "철렁한",
+      "심장"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the falling edge with the intended contact height.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

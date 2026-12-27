@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Borax Bloom",
+    "ko": "융제 뿌리기"
+  },
+  "description": {
+    "en": "White flux melts into beads on hot metal.",
+    "ko": "뜨거운 철판 위에 떨어진 흰 가루가 알갱이로 녹고 그 자리에서 작은 불꽃이 핍니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "metal",
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "white",
+    "gold",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "borax",
+      "bloom"
+    ],
+    "ko": [
+      "융제",
+      "뿌리기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

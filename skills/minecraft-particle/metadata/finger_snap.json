@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Finger Snap",
+    "ko": "불씨 튕기기"
+  },
+  "description": {
+    "en": "A finger snap flicks out an ember.",
+    "ko": "모아 둔 불씨가 손끝에서 한 번 터진 뒤 중앙의 한 점만 빠르게 전방으로 날아갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "red",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "finger",
+      "snap"
+    ],
+    "ko": [
+      "불씨",
+      "튕기기"
+    ]
+  },
+  "learning": {
+    "en": "Hold the spark for 0.37 s, then send the first particle forward and let the rest fall in short arcs.",
+    "ko": "0.37초 뒤 첫 불티만 멀리 쏘고 나머지는 짧은 포물선을 그리며 떨어뜨립니다."
+  }
+}

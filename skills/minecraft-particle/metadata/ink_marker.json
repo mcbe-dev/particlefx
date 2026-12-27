@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ink Marker",
+    "ko": "수중 위치 염료"
+  },
+  "description": {
+    "en": "A dye plume marks a position underwater.",
+    "ko": "허리 옆에서 터진 주황색 염료가 머리 위로 솟구친 뒤 두세 가닥으로 나뉘어 수면에 퍼집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "orange",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "ink",
+      "marker"
+    ],
+    "ko": [
+      "수중",
+      "위치",
+      "염료"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.094 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.094초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

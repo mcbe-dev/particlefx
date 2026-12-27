@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wick Snare",
+    "ko": "도화선 올가미"
+  },
+  "description": {
+    "en": "A burning fuse tightens into a snare.",
+    "ko": "앞쪽 바닥에서 불붙은 심지가 양쪽으로 타들어 가다 발목 높이에서 한꺼번에 튑니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "orange",
+    "yellow",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "wick",
+      "snare"
+    ],
+    "ko": [
+      "도화선",
+      "올가미"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

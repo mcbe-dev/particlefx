@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sunflower Turn",
+    "ko": "해바라기 나침반"
+  },
+  "description": {
+    "en": "A sunflower turns like a compass.",
+    "ko": "해바라기 세 송이가 한쪽으로 고개를 돌렸다가 차례로 꽃잎을 떨굽니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "gold",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "sunflower",
+      "turn"
+    ],
+    "ko": [
+      "해바라기",
+      "나침반"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.23 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.23초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

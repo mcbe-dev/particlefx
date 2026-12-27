@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Nova",
+    "ko": "서리 폭발"
+  },
+  "description": {
+    "en": "White flash that opens into an icy ring with spikes, then snaps into shards: freezing blasts.",
+    "ko": "흰 섬광이 가시 돋친 얼음 고리로 퍼집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "ring",
+    "spike"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "frost",
+      "nova"
+    ],
+    "ko": [
+      "서리",
+      "폭발"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 8 frames of 24×24 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "24×24픽셀 크기의 8프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

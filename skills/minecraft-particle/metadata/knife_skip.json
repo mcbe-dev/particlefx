@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Knife Skip",
+    "ko": "옆걸음 흘리기"
+  },
+  "description": {
+    "en": "A slanted knife trail brushes past a sidestep.",
+    "ko": "오른쪽으로 기울어지는 칼자국이 몸 앞을 스치고 옆에 남은 잔상부터 짧게 끊어집니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "knife",
+      "skip"
+    ],
+    "ko": [
+      "옆걸음",
+      "흘리기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.105 s per index. Each motion takes 0.51 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.105초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.51초에 걸쳐 진행됩니다."
+  }
+}

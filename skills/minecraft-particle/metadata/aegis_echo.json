@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Aegis Echo",
+    "ko": "보호막 피격"
+  },
+  "description": {
+    "en": "Blue hexagons spread from the shield impact.",
+    "ko": "맞은 곳에서 푸른 육각 무늬가 번지고 가장자리부터 빛이 꺼집니다."
+  },
+  "purpose": [
+    "defense",
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "aegis",
+      "echo"
+    ],
+    "ko": [
+      "보호막",
+      "피격"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

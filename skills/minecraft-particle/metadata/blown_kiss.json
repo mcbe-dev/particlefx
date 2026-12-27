@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blown Kiss",
+    "ko": "손키스"
+  },
+  "description": {
+    "en": "A heart drops to the palm and floats forward.",
+    "ko": "입술에서 작은 하트가 손바닥까지 내려앉았다가 앞으로 한 번 튀어 오르며 두 조각의 반짝임으로 갈라집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head",
+    "hand"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "fall",
+    "forward"
+  ],
+  "color": [
+    "red",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "blown",
+      "kiss"
+    ],
+    "ko": [
+      "손키스"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the falling edge with the intended contact height.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

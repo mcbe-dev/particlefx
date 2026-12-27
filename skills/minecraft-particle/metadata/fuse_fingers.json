@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fuse Fingers",
+    "ko": "불린 심지"
+  },
+  "description": {
+    "en": "Two embers stretch into a single burning fuse.",
+    "ko": "양손에서 각각 솟은 불씨가 앞쪽으로 모이며 길게 늘어났다 심지가 끊기는 순간 주황빛 불꽃으로 솟습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "gold",
+    "red",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "fuse",
+      "fingers"
+    ],
+    "ko": [
+      "불린",
+      "심지"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.115 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.115초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

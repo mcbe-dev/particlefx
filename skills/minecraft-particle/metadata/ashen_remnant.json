@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ashen Remnant",
+    "ko": "잿가루 소멸"
+  },
+  "description": {
+    "en": "Charcoal flakes lift away from a fading silhouette.",
+    "ko": "대상 형체를 따라 아래에서 위로 작은 숯 조각이 날리고 끝에 남은 붉은 점이 바람을 따라 꺼집니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire",
+    "dust"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "scatter"
+  ],
+  "color": [
+    "gray",
+    "pink",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "ashen",
+      "remnant"
+    ],
+    "ko": [
+      "잿가루",
+      "소멸"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.061 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.061초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -12,9 +12,15 @@
   <h2 id="ko"></h2>
   <code id="keyname"></code>
   <p id="explain"></p>
+  <details id="annotation">
+    <summary>분류 및 제작 기법</summary>
+    <div id="annotationBody"></div>
+  </details>
   <a id="reference" target="_blank" rel="noopener"></a>
   <div class="bar" id="votes" role="group" aria-label="검토 판정">
-    <button>승인</button><button>수정</button><button>거절</button>
+    <button aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>승인</button>
+    <button aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd>수정</button>
+    <button aria-keyshortcuts="3"><kbd aria-hidden="true">3</kbd>거절</button>
   </div>
   <textarea
     hidden
@@ -28,6 +34,7 @@
     ><button id="forward">다음 ›</button>
   </div>
   <small id="saved"></small>
+  <small id="updates" role="status"></small>
 </aside>
 <dialog class="pop" id="library">
   <div class="bar">
@@ -52,13 +59,13 @@
   <p id="counts"></p>
   <div class="bar">
     <button id="copyall">결과 복사</button
-    ><button id="selectall">전체 선택</button><button id="txt">TXT 저장</button>
+    ><button id="selectall">전체 선택</button><button id="exportJson">JSON 저장</button>
   </div>
   <small id="copyhint" role="status"></small>
   <textarea id="summary" aria-label="복사용 결과" readonly></textarea>
   <p>
-    백업에는 미정 항목과 숨긴 의견도 포함됩니다. 다른 기기나 브라우저로 옮길 때
-    사용하세요.
+    판정한 시안만 결과에 포함됩니다. 다른 기기에서는 백업을 불러오면 미정 항목의
+    메모까지 이어서 검토할 수 있습니다.
   </p>
   <div class="bar">
     <button id="backup">JSON 백업</button

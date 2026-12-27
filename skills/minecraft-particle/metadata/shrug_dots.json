@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shrug Dots",
+    "ko": "어깨 으쓱"
+  },
+  "description": {
+    "en": "Dots rise with a shrug.",
+    "ko": "양쪽 어깨가 올라가는 자리에 짧은 곡선이 나타나고 머리 위에는 대답 대신 점 세 개가 차례로 떠오릅니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "shrug",
+      "dots"
+    ],
+    "ko": [
+      "어깨",
+      "으쓱"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

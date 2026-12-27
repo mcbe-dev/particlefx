@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fireflies",
+    "ko": "반딧불이"
+  },
+  "description": {
+    "en": "Yellow-green fireflies that wander slowly over grass and blink: summer nights, swamps, meadows.",
+    "ko": "황록색 반딧불이가 풀밭 위로 천천히 흘러갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal",
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "fireflies"
+    ],
+    "ko": [
+      "반딧불이"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 32 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 32프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

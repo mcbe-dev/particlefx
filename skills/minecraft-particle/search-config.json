@@ -1,0 +1,82 @@
+{
+  "weights": {
+    "purpose": 60,
+    "shape": 50,
+    "motion": 50,
+    "element": 45,
+    "placement": 40,
+    "style": 35,
+    "technique": 35,
+    "color": 20
+  },
+  "similarity": {
+    "shape": 25,
+    "motion": 25,
+    "purpose": 15,
+    "style": 15,
+    "placement": 10,
+    "element": 5,
+    "technique": 5
+  },
+  "drivers": {
+    "shackle": "Twin Shackle",
+    "grapple": "Adaptive Chain",
+    "snapshot": "Snapshot Aim",
+    "pursuit": "Live Pursuit",
+    "tether": "Live Tether",
+    "coil": "Tiled Discharge",
+    "siphon": "Live Transfer",
+    "chain": "Tiled Chain",
+    "converge": "Offset Volley",
+    "cross": "Radial Crop",
+    "fault": "Range Crop",
+    "tracks": "Step Spacing",
+    "path": "Snapshot Aim",
+    "relay": "Endpoint Relay",
+    "ground": "Ground Path",
+    "lane": "Range Crop"
+  },
+  "extras": {
+    "script": [
+      "none",
+      "optional",
+      "required",
+      "usable"
+    ],
+    "tested": [
+      "bedrock",
+      "partial",
+      "unknown",
+      "failed"
+    ]
+  },
+  "skip": [
+    "띄울",
+    "사용할",
+    "사용하는",
+    "있는",
+    "위한",
+    "the",
+    "a",
+    "an",
+    "with",
+    "and"
+  ],
+  "literalPhrases": [
+    "script api",
+    "twin shackle",
+    "adaptive chain",
+    "snapshot aim",
+    "live pursuit",
+    "live tether",
+    "tiled discharge",
+    "live transfer",
+    "tiled chain",
+    "offset volley",
+    "radial crop",
+    "range crop",
+    "step spacing",
+    "endpoint relay",
+    "ground path"
+  ]
+}

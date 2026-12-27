@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Void Crush",
+    "ko": "공허 압축"
+  },
+  "description": {
+    "en": "Gravity well: violet fragments spiral into a dark core, then recoil in a brief shock.",
+    "ko": "보랏빛 파편이 검은 중심을 향해 나선으로 모입니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "void",
+      "crush"
+    ],
+    "ko": [
+      "공허",
+      "압축"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.12 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

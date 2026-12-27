@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Extra Life",
+    "ko": "목숨 추가"
+  },
+  "description": {
+    "en": "An extra life appears above the player.",
+    "ko": "허리 양쪽에서 반쪽 하트가 솟아 머리 위에서 맞춰지고 흰 빛이 안쪽부터 붉은색으로 채워집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "extra",
+      "life"
+    ],
+    "ko": [
+      "목숨",
+      "추가"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

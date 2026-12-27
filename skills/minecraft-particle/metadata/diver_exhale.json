@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Diver Exhale",
+    "ko": "잠수 호흡"
+  },
+  "description": {
+    "en": "Air bubbles of different sizes rise from a diver's mouth.",
+    "ko": "입가에서 크기가 다른 공기방울 서너 개가 뭉쳐 나왔다가 위로 흩어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "diver",
+      "exhale"
+    ],
+    "ko": [
+      "잠수",
+      "호흡"
+    ]
+  },
+  "learning": {
+    "en": "Space the bubbles 0.137 s apart. Ease the rise while widening the side-to-side sway with age.",
+    "ko": "0.137초 간격으로 기포를 내보냅니다. 상승 속도는 줄이고 좌우 흔들림의 폭은 늘립니다."
+  }
+}

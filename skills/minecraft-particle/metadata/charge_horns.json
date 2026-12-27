@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Charge Horns",
+    "ko": "돌진 뿔받기"
+  },
+  "description": {
+    "en": "A horn strike throws bright fragments upward.",
+    "ko": "두 개의 단단한 뿔이 들이받은 자리에서 밝은 파편이 위로 솟고 무거운 가루가 뒤로 튕겨 갑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "orange",
+    "brown",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "charge",
+      "horns"
+    ],
+    "ko": [
+      "돌진",
+      "뿔받기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Mouth",
+    "ko": "흰 입김"
+  },
+  "description": {
+    "en": "A white breath cloud drifts from the mouth.",
+    "ko": "입에서 짧게 나온 하얀 숨이 앞으로 퍼지며 서서히 위로 말려 올라갑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "frost",
+      "mouth"
+    ],
+    "ko": [
+      "흰",
+      "입김"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.104 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.104초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

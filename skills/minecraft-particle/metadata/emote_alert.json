@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Alert",
+    "ko": "주의"
+  },
+  "description": {
+    "en": "A gold exclamation snaps up and settles.",
+    "ko": "금빛 느낌표가 솟았다가 멈춥니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "pink",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "alert"
+    ],
+    "ko": [
+      "주의"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.10 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.10초 부근을 비교합니다."
+  }
+}

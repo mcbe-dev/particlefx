@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heart Skip",
+    "ko": "심쿵"
+  },
+  "description": {
+    "en": "A heart skips a beat at the chest.",
+    "ko": "가슴 한쪽에 빠른 맥박이 찍히고 마지막 박자가 하트 모양으로 폴짝 튑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "heart",
+      "skip"
+    ],
+    "ko": [
+      "심쿵"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.076 s plus 0.206 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.076초와 번호당 0.206초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

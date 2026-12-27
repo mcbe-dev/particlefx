@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Carrot Crunch",
+    "ko": "당근 베어 물기"
+  },
+  "description": {
+    "en": "Orange crumbs and torn greens scatter on each bite at the muzzle.",
+    "ko": "주둥이 앞에서 주황색 부스러기와 초록 잎이 튑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "carrot",
+      "crunch"
+    ],
+    "ko": [
+      "당근",
+      "베어",
+      "물기"
+    ]
+  },
+  "learning": {
+    "en": "Check the gaps between fragments as they separate. Compare the first frame with the preview near 0.08 s.",
+    "ko": "조각이 흩어질 때 사이에 생기는 여백을 확인합니다. 첫 화면과 미리보기 0.08초 부근을 비교합니다."
+  }
+}

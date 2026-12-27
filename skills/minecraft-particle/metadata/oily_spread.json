@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Oily Spread",
+    "ko": "기름통 전소"
+  },
+  "description": {
+    "en": "Burning oil spreads from a barrel.",
+    "ko": "검은 기름이 세 갈래로 쏟아집니다. 기름이 지나간 길을 따라 끝에서부터 불이 거꾸로 들어옵니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "orange",
+    "purple",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "oily",
+      "spread"
+    ],
+    "ko": [
+      "기름통",
+      "전소"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.115 s plus 0.071 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.115초와 번호당 0.071초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mercy Stitch",
+    "ko": "상처 봉합"
+  },
+  "description": {
+    "en": "Two mint threads wind up the torso and meet at the chest.",
+    "ko": "민트색 빛 두 줄이 몸통을 감고 올라와 가슴에서 만납니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "shape": [
+    "spiral",
+    "spark"
+  ],
+  "motion": [
+    "rise",
+    "orbit",
+    "converge"
+  ],
+  "element": [
+    "light"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "suture"
+    ],
+    "ko": [
+      "상처"
+    ]
+  },
+  "learning": {
+    "en": "Start the paired strands together around one axis.",
+    "ko": "두 줄을 같은 축에서 동시에 출발시켜 대칭을 유지합니다."
+  }
+}

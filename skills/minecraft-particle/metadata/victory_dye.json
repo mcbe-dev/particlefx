@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Victory Dye",
+    "ko": "승리색 물결"
+  },
+  "description": {
+    "en": "Victory colors spread in a wave.",
+    "ko": "발밑에서 솟은 금빛이 파란 팀색을 타고 양어깨까지 오르고 머리 위로 색종이 조각이 흩어집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "gold",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "victory",
+      "dye"
+    ],
+    "ko": [
+      "승리색",
+      "물결"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.089 s and stagger the others by 0.136 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.089초부터 0.136초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

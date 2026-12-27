@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blink Stag",
+    "ko": "차원 사슴 도약"
+  },
+  "description": {
+    "en": "Violet dust gathers at a leaping stag's hooves.",
+    "ko": "네 발이 딛던 자리에서 보랏빛 가루가 몸 안쪽으로 감기며 사라지고 앞쪽에서 다시 흩어집니다."
+  },
+  "purpose": [
+    "teleport",
+    "movement"
+  ],
+  "placement": [
+    "body",
+    "feet"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "blink",
+      "stag"
+    ],
+    "ko": [
+      "차원",
+      "사슴",
+      "도약"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

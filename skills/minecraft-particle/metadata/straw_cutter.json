@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Straw Cutter",
+    "ko": "풀베기"
+  },
+  "description": {
+    "en": "A sweep cuts through grass.",
+    "ko": "낫이 지나간 쪽으로 풀잎의 윗부분이 잘려 날아가고 밑동이 드러납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "straw",
+      "cutter"
+    ],
+    "ko": [
+      "풀베기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.067 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.067초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

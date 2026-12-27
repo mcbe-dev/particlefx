@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spiral Triplet",
+    "ko": "회전 삼연사"
+  },
+  "description": {
+    "en": "Three wind trails follow an arrow and plunge to earth.",
+    "ko": "세 갈래 바람이 화살을 따라 연달아 치솟고 전방 위에서 좁혀지며 바닥으로 내리꽂힙니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "forward",
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "spiral",
+      "triplet"
+    ],
+    "ko": [
+      "회전",
+      "삼연사"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.058 s per index. Each motion takes 0.91 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.058초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.91초에 걸쳐 진행됩니다."
+  }
+}

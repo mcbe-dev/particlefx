@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wing Litter",
+    "ko": "날갯짓 낙엽"
+  },
+  "description": {
+    "en": "Dry leaves tumble outward and settle under the first downstroke.",
+    "ko": "첫 날갯짓에 마른 잎이 구르며 바깥으로 흩어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "gold",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "wing",
+      "litter"
+    ],
+    "ko": [
+      "날갯짓",
+      "낙엽"
+    ]
+  },
+  "learning": {
+    "en": "Check the gaps between fragments as they separate. Compare the first frame with the preview near 0.11 s.",
+    "ko": "조각이 흩어질 때 사이에 생기는 여백을 확인합니다. 첫 화면과 미리보기 0.11초 부근을 비교합니다."
+  }
+}

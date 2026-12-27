@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hop Square",
+    "ko": "안전 칸 도착"
+  },
+  "description": {
+    "en": "Mint corners light up on the safe landing tile.",
+    "ko": "착지한 칸의 네 모서리만 민트색으로 밝아지고 금빛이 차례로 꺾인 부분을 지나갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "hop",
+      "square"
+    ],
+    "ko": [
+      "안전",
+      "칸",
+      "도착"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Road Inlay",
+    "ko": "돌길 유도등"
+  },
+  "description": {
+    "en": "Inlaid lights trace a stone road.",
+    "ko": "돌길 틈에 묻힌 황동 쐐기들이 전방을 향해 잇달아 켜지고 안쪽 빛부터 소등됩니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "road",
+      "inlay"
+    ],
+    "ko": [
+      "돌길",
+      "유도등"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.203 s per index. Each motion takes 1.34 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.203초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.34초에 걸쳐 진행됩니다."
+  }
+}

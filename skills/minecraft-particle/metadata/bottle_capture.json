@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bottle Capture",
+    "ko": "빛 가두기"
+  },
+  "description": {
+    "en": "Floating lights squeeze through a bottle neck.",
+    "ko": "손에 든 빈 병 앞으로 떠다니던 불빛이 좁은 병목을 지날 때 길게 늘어나고 바닥에서 한 방울씩 빛나는 액체로 뭉칩니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "glass",
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "bottle",
+      "capture"
+    ],
+    "ko": [
+      "빛",
+      "가두기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.098 s and shift the local clock by 0.169 s per index. Each motion takes 1.23 s regardless of its start time.",
+    "ko": "0.098초부터 번호마다 시작을 0.169초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.23초에 걸쳐 진행됩니다."
+  }
+}

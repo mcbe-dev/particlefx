@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sweat Flick",
+    "ko": "땀 훔치기"
+  },
+  "description": {
+    "en": "A hand flicks sweat from the brow.",
+    "ko": "이마에 맺힌 땀이 손등을 따라 한꺼번에 오른쪽으로 밀리고 굵은 한 방울이 팔꿈치 아래까지 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "sweat",
+      "flick"
+    ],
+    "ko": [
+      "땀",
+      "훔치기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.097 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.097초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

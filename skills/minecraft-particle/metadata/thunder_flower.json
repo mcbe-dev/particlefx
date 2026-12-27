@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Thunder Flower",
+    "ko": "번개꽃 피격"
+  },
+  "description": {
+    "en": "Lightning branches like flower petals.",
+    "ko": "명중점에서 다섯 줄의 노란 전류가 순간적으로 벌어지고 끝이 연달아 두 가닥으로 튑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "thunder",
+      "flower"
+    ],
+    "ko": [
+      "번개꽃",
+      "피격"
+    ]
+  },
+  "learning": {
+    "en": "Set each pair 72° from the last. Rotate the two branches in opposite directions as the radius grows.",
+    "ko": "두 갈래씩 72도 간격으로 배치하고 반경을 키우며 각 쌍을 반대 방향으로 회전시킵니다."
+  }
+}

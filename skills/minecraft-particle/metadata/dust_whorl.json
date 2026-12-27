@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dust Whorl",
+    "ko": "모래 충격파"
+  },
+  "description": {
+    "en": "A sand shock rolls along the ground and peels up in short, gritty gusts.",
+    "ko": "모래 파도가 지면을 타고 가며 짧게 말려 올라갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "sand"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward",
+    "rise"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "dust",
+      "whorl"
+    ],
+    "ko": [
+      "모래",
+      "충격파"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.16 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.16초 부근을 비교합니다."
+  }
+}

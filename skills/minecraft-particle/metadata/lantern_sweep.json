@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lantern Sweep",
+    "ko": "경계등 수색"
+  },
+  "description": {
+    "en": "A searchlight sweeps the ground.",
+    "ko": "경비병 발밑에서 호출하면 좁은 등불 자국이 앞쪽 바닥을 좌우로 훑고 특정 지점에 잠시 머뭅니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "beam"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "lantern",
+      "sweep"
+    ],
+    "ko": [
+      "경계등",
+      "수색"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.063 s per index. Each motion takes 1.56 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.063초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.56초에 걸쳐 진행됩니다."
+  }
+}

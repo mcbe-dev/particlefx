@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Withered Heal",
+    "ko": "치유 봉쇄"
+  },
+  "description": {
+    "en": "A withering mark blocks recovery.",
+    "ko": "몸 양옆에 하나씩 떠오른 붉은 하트가 잿빛으로 굳어 부서집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "blue",
+    "red",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "withered",
+      "heal"
+    ],
+    "ko": [
+      "치유",
+      "봉쇄"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.17 s and shift the local clock by 0.16 s per index. Each motion takes 1.04 s regardless of its start time.",
+    "ko": "0.17초부터 번호마다 시작을 0.16초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.04초에 걸쳐 진행됩니다."
+  }
+}

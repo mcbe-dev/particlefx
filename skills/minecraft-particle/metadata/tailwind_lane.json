@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tailwind Lane",
+    "ko": "순풍 항로"
+  },
+  "description": {
+    "en": "A tailwind traces a lane.",
+    "ko": "지면에 바람깃 문양이 세 줄로 뻗습니다. 가운데 줄이 앞질러 먼 쪽의 꼬리까지 연달아 밝아집니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "tailwind",
+      "lane"
+    ],
+    "ko": [
+      "순풍",
+      "항로"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.13 s plus 0.107 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.13초와 번호당 0.107초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

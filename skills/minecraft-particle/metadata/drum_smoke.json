@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Drum Smoke",
+    "ko": "흑색화약 연막"
+  },
+  "description": {
+    "en": "A flash at the right hand releases gunpowder smoke.",
+    "ko": "오른손 앞에서 짧게 번쩍인 섬광이 앞으로 굴러가며 검은 화약 연기로 바뀝니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand",
+    "front"
+  ],
+  "element": [
+    "fire",
+    "smoke"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "drum",
+      "smoke"
+    ],
+    "ko": [
+      "흑색화약",
+      "연막"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Leave room for the outer edge as the effect expands.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Confession Beat",
+    "ko": "고백 직전"
+  },
+  "description": {
+    "en": "A tiny heart beats faster before a confession.",
+    "ko": "가슴께에서 작은 하트가 점점 빠르게 두근거리며 커지고 마지막 고동에 입술 앞으로 조심스레 떠오릅니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "confession",
+      "beat"
+    ],
+    "ko": [
+      "고백",
+      "직전"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spore Lint",
+    "ko": "포자 씻기"
+  },
+  "description": {
+    "en": "Spores wash away from the body.",
+    "ko": "어깨에 달라붙은 노란 포자가 맑은 물방울에 싸여 발 아래로 씻겨 내려갑니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "spore",
+      "lint"
+    ],
+    "ko": [
+      "포자",
+      "씻기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.1 s plus 0.074 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.1초와 번호당 0.074초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

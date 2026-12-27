@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heart Snow",
+    "ko": "마음에 내리는 눈"
+  },
+  "description": {
+    "en": "Snowflakes fall from a half-frozen heart.",
+    "ko": "가슴의 분홍 하트 한쪽이 얼어붙자 아래 끝에서 작은 눈송이가 떨어지며 흔들립니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "ice",
+    "snow"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "blue",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "heart",
+      "snow"
+    ],
+    "ko": [
+      "마음에",
+      "내리는",
+      "눈"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the falling edge with the intended contact height.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Paint Slap",
+    "ko": "먹물 내리치기"
+  },
+  "description": {
+    "en": "A downward strike splatters ink.",
+    "ko": "굵은 먹물 자국이 왼쪽 위에서 바닥을 향해 비스듬히 그어지고 아래쪽 먹방울이 길게 흘러내립니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "paint",
+      "slap"
+    ],
+    "ko": [
+      "먹물",
+      "내리치기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.057 s per index. Each motion takes 0.92 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.057초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.92초에 걸쳐 진행됩니다."
+  }
+}

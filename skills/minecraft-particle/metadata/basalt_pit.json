@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Basalt Pit",
+    "ko": "벌어지는 화구"
+  },
+  "description": {
+    "en": "A glowing crater splits open from the center.",
+    "ko": "붉게 달아오른 검은 바닥이 안쪽부터 찢어집니다. 나뉜 바위 틈 아래로 용암이 넘실거립니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "stone",
+    "fire"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "basalt",
+      "pit"
+    ],
+    "ko": [
+      "벌어지는",
+      "화구"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.137 s plus 0.103 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.137초와 번호당 0.103초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

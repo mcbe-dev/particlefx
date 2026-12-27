@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Trial Omen Keys",
+    "ko": "시련 열쇠"
+  },
+  "description": {
+    "en": "Trial omen: teal keys that burn with blue fire as they rise.",
+    "ko": "청록색 열쇠가 푸른 불꽃에 휩싸입니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire",
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "trial",
+      "omen",
+      "keys"
+    ],
+    "ko": [
+      "시련",
+      "열쇠"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mold Devour",
+    "ko": "곰팡이 침식"
+  },
+  "description": {
+    "en": "Mold creeps across a surface.",
+    "ko": "벽에 얼룩처럼 붙은 녹색 균사가 위로 퍼집니다. 둥근 갓이 돋아나며 벽돌을 덮습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "mold",
+      "devour"
+    ],
+    "ko": [
+      "곰팡이",
+      "침식"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.119 s and offset each motion by 0.091 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.119초부터 0.091초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

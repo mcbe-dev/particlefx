@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Starfall Splint",
+    "ko": "운석 박힘"
+  },
+  "description": {
+    "en": "Meteor fragments lodge in the ground.",
+    "ko": "부딪친 곳에서 검은 광석이 부서지고 금이 간 조각마다 주황빛 속살이 드러나 아래로 떨어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "starfall",
+      "splint"
+    ],
+    "ko": [
+      "운석",
+      "박힘"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

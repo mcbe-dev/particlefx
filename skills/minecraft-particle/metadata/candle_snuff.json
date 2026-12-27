@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Candle Snuff",
+    "ko": "촛불 끄기"
+  },
+  "description": {
+    "en": "A gust bends a candle flame into a smoking wick.",
+    "ko": "심지를 향해 바람을 불면 불꽃이 옆으로 눕고 작아진 심지 끝에서 실연기가 피어납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "fire",
+    "smoke"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "silver",
+    "gray",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "candle",
+      "snuff"
+    ],
+    "ko": [
+      "촛불",
+      "끄기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the last few pixels before the effect disappears.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 사라지기 직전에 남은 픽셀을 확인합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Healing Field",
+    "ko": "회복 지대"
+  },
+  "description": {
+    "en": "A wreath of green sprouts opens around a luminous cross and sheds motes.",
+    "ko": "빛나는 십자가 주변으로 초록 새싹이 원형으로 펼쳐지고 빛 알갱이가 흩어집니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "shape": [
+    "cross",
+    "ring"
+  ],
+  "motion": [
+    "expand",
+    "scatter"
+  ],
+  "element": [
+    "plant",
+    "light"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "sanctuary"
+    ],
+    "ko": [
+      "성역"
+    ]
+  },
+  "learning": {
+    "en": "Leave space inside the ring so the central cross stays legible.",
+    "ko": "고리 안쪽을 비워 중앙 십자가가 보이게 합니다."
+  }
+}

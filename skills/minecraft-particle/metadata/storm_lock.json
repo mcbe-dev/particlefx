@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Storm Lock",
+    "ko": "뇌전 감옥"
+  },
+  "description": {
+    "en": "A cube of crackling blue lightning rises around the target.",
+    "ko": "푸른 전류로 된 정육면체 감옥이 대상을 둘러싸며 솟습니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "cube",
+    "wall"
+  ],
+  "motion": [
+    "rise",
+    "pulse"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "placement": [
+    "body",
+    "target"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "cage"
+    ],
+    "ko": [
+      "감옥"
+    ]
+  },
+  "learning": {
+    "en": "Use distinct normals for the walls and lid.",
+    "ko": "벽면과 윗면에 서로 다른 법선을 지정합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Douse Coals",
+    "ko": "모닥불 소화"
+  },
+  "description": {
+    "en": "Campfire coals go dark from the edges.",
+    "ko": "남아 있던 숯불이 바깥부터 검어지고 꺼진 자리에서 짧은 수증기가 올라옵니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire",
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "gray",
+    "red",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "douse",
+      "coals"
+    ],
+    "ko": [
+      "모닥불",
+      "소화"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and offset each motion by 0.074 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.08초부터 0.074초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

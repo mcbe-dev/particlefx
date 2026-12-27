@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Temper Dip",
+    "ko": "담금질"
+  },
+  "description": {
+    "en": "Quenched metal releases steam.",
+    "ko": "뜨거운 날을 물에 넣은 자리에서 붉은빛이 사라지고 한 줄로 솟구친 수증기가 양옆으로 말립니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal",
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "temper",
+      "dip"
+    ],
+    "ko": [
+      "담금질"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.065 s and offset each motion by 0.048 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.065초부터 0.048초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spike Trap",
+    "ko": "가시 함정"
+  },
+  "description": {
+    "en": "Nine red warning slots flash before iron spikes spring up.",
+    "ko": "붉은 경고 홈 아홉 개가 번쩍인 뒤 쇠 가시가 솟습니다."
+  },
+  "purpose": [
+    "warning",
+    "attack"
+  ],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "pulse",
+    "rise"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "red",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "trap"
+    ],
+    "ko": [
+      "함정"
+    ]
+  },
+  "learning": {
+    "en": "Match every warning slot to a spike position.",
+    "ko": "각 예고선에 가시가 솟을 위치를 맞춥니다."
+  }
+}

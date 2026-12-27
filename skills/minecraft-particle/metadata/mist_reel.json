@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mist Reel",
+    "ko": "물안개 걷기"
+  },
+  "description": {
+    "en": "Strands of mist reel inward.",
+    "ko": "두 팔을 벌려 전방의 안개를 끌어당기면 안개가 손끝에 이슬처럼 맺혀 아래로 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "mist",
+      "reel"
+    ],
+    "ko": [
+      "물안개",
+      "걷기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.111 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.111초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Water Skip",
+    "ko": "물수제비"
+  },
+  "description": {
+    "en": "A crown of spray breaks into falling beads on a shallow landing.",
+    "ko": "수면에서 솟은 물보라가 작은 방울로 갈라져 떨어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "white",
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "water",
+      "skip"
+    ],
+    "ko": [
+      "물수제비"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 6×6 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "6×6픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

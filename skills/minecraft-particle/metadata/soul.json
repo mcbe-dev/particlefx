@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Soul",
+    "ko": "영혼"
+  },
+  "description": {
+    "en": "A pale cyan spirit emerges as a brown husk burns away.",
+    "ko": "갈색 껍질이 아래부터 사라지며 청록빛 영혼이 드러납니다."
+  },
+  "purpose": [
+    "death",
+    "environment"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "element": [
+    "soul"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "cyan",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "spirit"
+    ],
+    "ko": [
+      "혼불"
+    ]
+  },
+  "learning": {
+    "en": "Reveal a second silhouette under the fading shell.",
+    "ko": "겉껍질이 사라지는 자리에 다른 윤곽을 드러냅니다."
+  }
+}

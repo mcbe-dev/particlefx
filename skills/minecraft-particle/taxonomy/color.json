@@ -1,0 +1,194 @@
+{
+  "red": {
+    "label": {
+      "en": "Red",
+      "ko": "빨강"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "빨간색",
+        "붉은",
+        "빨간",
+        "적색"
+      ]
+    }
+  },
+  "orange": {
+    "label": {
+      "en": "Orange",
+      "ko": "주황"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "주황색"
+      ]
+    }
+  },
+  "yellow": {
+    "label": {
+      "en": "Yellow",
+      "ko": "노랑"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "노란",
+        "노란색"
+      ]
+    }
+  },
+  "green": {
+    "label": {
+      "en": "Green",
+      "ko": "초록"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "녹색",
+        "초록색",
+        "초록색의"
+      ]
+    }
+  },
+  "cyan": {
+    "label": {
+      "en": "Cyan",
+      "ko": "청록"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "청록색"
+      ]
+    }
+  },
+  "blue": {
+    "label": {
+      "en": "Blue",
+      "ko": "파랑"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "푸른",
+        "파란색",
+        "파란",
+        "청색"
+      ]
+    }
+  },
+  "purple": {
+    "label": {
+      "en": "Purple",
+      "ko": "보라"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "보라색"
+      ]
+    }
+  },
+  "pink": {
+    "label": {
+      "en": "Pink",
+      "ko": "분홍"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "핑크",
+        "분홍색"
+      ]
+    }
+  },
+  "white": {
+    "label": {
+      "en": "White",
+      "ko": "흰색"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "하양",
+        "하얀",
+        "흰"
+      ]
+    }
+  },
+  "gray": {
+    "label": {
+      "en": "Gray",
+      "ko": "회색"
+    },
+    "aliases": {
+      "en": [
+        "grey"
+      ],
+      "ko": []
+    }
+  },
+  "black": {
+    "label": {
+      "en": "Black",
+      "ko": "검정"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "검은색",
+        "검정색",
+        "검은"
+      ]
+    }
+  },
+  "brown": {
+    "label": {
+      "en": "Brown",
+      "ko": "갈색"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "gold": {
+    "label": {
+      "en": "Gold",
+      "ko": "금색"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "황금색"
+      ]
+    }
+  },
+  "silver": {
+    "label": {
+      "en": "Silver",
+      "ko": "은색"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "multicolor": {
+    "label": {
+      "en": "Multicolor",
+      "ko": "다색"
+    },
+    "aliases": {
+      "en": [
+        "rainbow"
+      ],
+      "ko": [
+        "무지개"
+      ]
+    }
+  }
+}

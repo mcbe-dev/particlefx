@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Notch",
+    "ko": "서리 홈 베기"
+  },
+  "description": {
+    "en": "A sweeping cut leaves a frosty groove.",
+    "ko": "오른손에서 뻗은 한기가 베인 자리를 타고 왼쪽 아래까지 얼렸다가 자잘한 얼음가루로 떨어집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "frost",
+      "notch"
+    ],
+    "ko": [
+      "서리",
+      "홈",
+      "베기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.057 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.057초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

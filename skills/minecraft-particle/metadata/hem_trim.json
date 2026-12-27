@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hem Trim",
+    "ko": "옷단 자르기"
+  },
+  "description": {
+    "en": "Cut threads fall from a garment hem.",
+    "ko": "발밑에서 부르면 허리선을 따라 가위가 지나간 자리에 남색 천 오라기가 하나씩 잘려 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "hem",
+      "trim"
+    ],
+    "ko": [
+      "옷단",
+      "자르기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.064 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.064초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

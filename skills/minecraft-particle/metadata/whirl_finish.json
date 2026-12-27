@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whirl Finish",
+    "ko": "회오리 마무리"
+  },
+  "description": {
+    "en": "A whirl finishes the strike.",
+    "ko": "마지막 타격을 중심으로 바람 칼날 세 장이 한 바퀴 휘감습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "whirl",
+      "finish"
+    ],
+    "ko": [
+      "회오리",
+      "마무리"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Compare the turning silhouette from two angles.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

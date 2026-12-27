@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Degauss Pad",
+    "ko": "접지판 방전"
+  },
+  "description": {
+    "en": "Current drains down both arms into a grounding pad.",
+    "ko": "양쪽 팔을 따라 흐르던 전기가 발밑 접지판으로 흘러내립니다. 발치에 닿은 전류는 두 방향으로 튀어나가 꺼집니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "body",
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "green",
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "degauss",
+      "pad"
+    ],
+    "ko": [
+      "접지판",
+      "방전"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.113 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.113초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

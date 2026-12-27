@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Phase Fold",
+    "ko": "차원 접기"
+  },
+  "description": {
+    "en": "Twin seams narrow and reopen beyond the shoulders.",
+    "ko": "정면 양옆이 가늘게 갈라지며 시전자 쪽으로 좁혀졌다가 양 어깨 너머로 빠르게 벌어집니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge",
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "phase",
+      "fold"
+    ],
+    "ko": [
+      "차원",
+      "접기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.106 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.106초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

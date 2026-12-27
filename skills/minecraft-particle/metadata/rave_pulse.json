@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rave Pulse",
+    "ko": "야광봉 교차"
+  },
+  "description": {
+    "en": "Glow sticks cross to the beat.",
+    "ko": "양손의 두 야광봉이 빠르게 엇갈리며 자홍색과 하늘색 잔상을 남기고 좌우로 크게 열립니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "music",
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "pink",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rave",
+      "pulse"
+    ],
+    "ko": [
+      "야광봉",
+      "교차"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

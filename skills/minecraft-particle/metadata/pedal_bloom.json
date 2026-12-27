@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pedal Bloom",
+    "ko": "발바닥 꽃장단"
+  },
+  "description": {
+    "en": "Flowers open to the beat underfoot.",
+    "ko": "한쪽 발이 닿을 때마다 노랑 꽃잎이 차례로 벌어져 발바닥 아래 꽃 한 송이가 완성되고 다음 발로 박자가 옮겨갑니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "plant",
+    "music"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "pedal",
+      "bloom"
+    ],
+    "ko": [
+      "발바닥",
+      "꽃장단"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whistle Warp",
+    "ko": "휘파람 끝꺾기"
+  },
+  "description": {
+    "en": "A whistle bends at the end.",
+    "ko": "가늘게 뻗어 나간 휘파람이 끝에서 위로 한 번 휘며 두 겹의 잔물결을 남깁니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "whistle",
+      "warp"
+    ],
+    "ko": [
+      "휘파람",
+      "끝꺾기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.113 s and shift the local clock by 0.208 s per index. Each motion takes 0.925 s regardless of its start time.",
+    "ko": "0.113초부터 번호마다 시작을 0.208초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.925초에 걸쳐 진행됩니다."
+  }
+}

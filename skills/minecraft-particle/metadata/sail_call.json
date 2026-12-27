@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sail Call",
+    "ko": "순풍 밀어주기"
+  },
+  "description": {
+    "en": "A tailwind pushes a sail forward.",
+    "ko": "오른손에서 내민 연푸른 바람 두 줄이 전방을 향해 휘돌며 아군의 등을 떠밉니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "sail",
+      "call"
+    ],
+    "ko": [
+      "순풍",
+      "밀어주기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.106 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.106초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tnt Cross",
+    "ko": "십자 폭발 예고"
+  },
+  "description": {
+    "en": "A cross marks an impending explosion.",
+    "ko": "폭발이 지나갈 네 방향을 따라 노란 화살촉이 붉게 물듭니다. 폭발 직전 가장자리부터 하얗게 번쩍입니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "cross"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "tnt",
+      "cross"
+    ],
+    "ko": [
+      "십자",
+      "폭발",
+      "예고"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.127 s plus 0.066 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.127초와 번호당 0.066초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

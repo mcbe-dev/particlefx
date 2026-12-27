@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Loud Laugh",
+    "ko": "웃음 터짐"
+  },
+  "description": {
+    "en": "Laughter bursts from the mouth.",
+    "ko": "웃음을 참던 캐릭터의 양 볼 옆에서 밝은 탄성이 세 박자로 튀고 마지막 박자에 눈가에서 작은 물방울이 맺힙니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "loud",
+      "laugh"
+    ],
+    "ko": [
+      "웃음",
+      "터짐"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

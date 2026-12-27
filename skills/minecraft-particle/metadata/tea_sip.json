@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tea Sip",
+    "ko": "뜨거운 차 식히기"
+  },
+  "description": {
+    "en": "Breath blows steam off hot tea.",
+    "ko": "입김을 부는 순간 잔에서 오르던 김이 앞쪽으로 길게 기울어지고 끝에 남은 김은 다시 수직으로 올라옵니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "tea",
+      "sip"
+    ],
+    "ko": [
+      "뜨거운",
+      "차",
+      "식히기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.15 s per index. Each motion takes 0.85 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.15초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.85초에 걸쳐 진행됩니다."
+  }
+}

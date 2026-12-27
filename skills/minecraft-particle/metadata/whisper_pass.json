@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whisper Pass",
+    "ko": "귓속말"
+  },
+  "description": {
+    "en": "A whisper passes from mouth to ear.",
+    "ko": "말하는 캐릭터의 입 옆에서 작아지는 세 마디가 옆 사람의 귀 높이까지 옮겨가며 흩어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "whisper",
+      "pass"
+    ],
+    "ko": [
+      "귓속말"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.237 s per index. Each motion takes 1.03 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.237초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.03초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coin Tip",
+    "ko": "팁 던지기"
+  },
+  "description": {
+    "en": "A single coin flips up from the fingertips.",
+    "ko": "손끝의 동전 한 닢이 세로로 돌면서 앞으로 날아가 탁자 위에서 두 번 튕기고 눕습니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "rotate",
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "coin",
+      "tip"
+    ],
+    "ko": [
+      "팁",
+      "던지기"
+    ]
+  },
+  "learning": {
+    "en": "Compare the turning silhouette from two angles. Compare the first frame with the preview near 0.11 s.",
+    "ko": "회전하는 윤곽을 두 각도에서 비교합니다. 첫 화면과 미리보기 0.11초 부근을 비교합니다."
+  }
+}

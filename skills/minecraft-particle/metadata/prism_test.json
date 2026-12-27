@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Prism Test",
+    "ko": "분광 검사"
+  },
+  "description": {
+    "en": "A prism splits a beam into colors.",
+    "ko": "유리 표면의 가는 백색 선이 앞으로 빠져나가며 빨강·노랑·청록·파랑·보라의 다섯 갈래로 갈라집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "glass",
+    "light"
+  ],
+  "shape": [
+    "beam"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "prism",
+      "test"
+    ],
+    "ko": [
+      "분광",
+      "검사"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

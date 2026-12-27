@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sparkler Wand",
+    "ko": "손불꽃 놀이"
+  },
+  "description": {
+    "en": "A handheld sparkler scatters sparks.",
+    "ko": "불꽃놀이 막대를 든 손 옆에서 밝은 점들이 부채꼴로 터지고 짧은 불똥이 비스듬히 떨어집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "sparkler",
+      "wand"
+    ],
+    "ko": [
+      "손불꽃",
+      "놀이"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.071 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.071초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

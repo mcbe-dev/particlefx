@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Glass Break",
+    "ko": "유리 파쇄"
+  },
+  "description": {
+    "en": "Cyan glass shards flash as they spin away from the impact.",
+    "ko": "청록색 유리 조각이 회전하며 빛을 반사하고 흩어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rotate",
+    "scatter"
+  ],
+  "element": [
+    "glass"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "shatter"
+    ],
+    "ko": [
+      "파쇄"
+    ]
+  },
+  "learning": {
+    "en": "Vary the bright edges to suggest turning shards.",
+    "ko": "밝은 모서리를 바꾸며 유리 조각의 회전을 보여 줍니다."
+  }
+}

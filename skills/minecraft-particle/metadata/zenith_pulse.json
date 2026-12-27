@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Zenith Pulse",
+    "ko": "연속 충격"
+  },
+  "description": {
+    "en": "Four rapid impacts from the caster's feet to the rim of the sundial.",
+    "ko": "발밑에서 시작해 충격 네 번이 빠르게 이어집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "gold",
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "zenith",
+      "pulse"
+    ],
+    "ko": [
+      "연속",
+      "충격"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 1.27 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 1.27초 부근을 비교합니다."
+  }
+}

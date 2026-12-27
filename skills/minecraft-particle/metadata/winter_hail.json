@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Winter Hail",
+    "ko": "빙령의 탄막"
+  },
+  "description": {
+    "en": "Ice spirits launch a hail barrage.",
+    "ko": "먼저 날아가는 한 발을 따라 보랏빛 냉기탄이 지그재그로 쏟아집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "winter",
+      "hail"
+    ],
+    "ko": [
+      "빙령의",
+      "탄막"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the line of travel from above and from the caster.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

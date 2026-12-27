@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lock Slide",
+    "ko": "빗장 밀기"
+  },
+  "description": {
+    "en": "A metal bolt slides across a lock.",
+    "ko": "바닥의 두 빗장이 반대편으로 미끄러져 각자의 자리를 바꾸고 짝을 맞추듯 닫힙니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "lock",
+      "slide"
+    ],
+    "ko": [
+      "빗장",
+      "밀기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the line of travel from above and from the caster.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

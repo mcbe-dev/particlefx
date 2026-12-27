@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dry Throat",
+    "ko": "메마른 목"
+  },
+  "description": {
+    "en": "The last moisture escapes a dry throat.",
+    "ko": "목에서 빠져나온 마지막 수분이 입술 앞에서 작은 방울로 뭉쳤다가 마른 입김 속에 사라집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "gold",
+    "white",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dry",
+      "throat"
+    ],
+    "ko": [
+      "메마른",
+      "목"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.143 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.143초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

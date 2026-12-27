@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pressure Vent",
+    "ko": "숨은 압력판"
+  },
+  "description": {
+    "en": "A vent reveals a hidden pressure plate.",
+    "ko": "발판이 내려앉는 순간 네 변의 틈에서 먼지가 수평으로 뿜어져 나와 빠르게 걷힙니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "pressure",
+      "vent"
+    ],
+    "ko": [
+      "숨은",
+      "압력판"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.053 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.053초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

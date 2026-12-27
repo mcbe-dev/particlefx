@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stampede Dust",
+    "ko": "발굽 쇄도"
+  },
+  "description": {
+    "en": "A stampede drives dust forward.",
+    "ko": "세 갈래 발굽 자국이 전방으로 질주하며 흙먼지를 뒷발로 걷어 올립니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "stampede",
+      "dust"
+    ],
+    "ko": [
+      "발굽",
+      "쇄도"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.071 s per index. Each motion takes 0.61 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.071초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.61초에 걸쳐 진행됩니다."
+  }
+}

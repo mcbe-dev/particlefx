@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sawback Cut",
+    "ko": "톱날 베기"
+  },
+  "description": {
+    "en": "A serrated edge sweeps across the front.",
+    "ko": "무기 끝이 옆으로 휘며 흰 칼자국을 긋고 안쪽에 남은 붉은 톱니부터 끊깁니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "white",
+    "red",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "sawback",
+      "cut"
+    ],
+    "ko": [
+      "톱날",
+      "베기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

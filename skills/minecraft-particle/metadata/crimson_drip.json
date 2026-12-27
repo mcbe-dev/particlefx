@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bleeding",
+    "ko": "출혈"
+  },
+  "description": {
+    "en": "A dark red drop falls from a wound and splashes on the floor.",
+    "ko": "상처에서 핏방울이 떨어져 바닥에 작게 튑니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall",
+    "scatter"
+  ],
+  "element": [
+    "blood"
+  ],
+  "placement": [
+    "body",
+    "ground"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "bleed"
+    ],
+    "ko": [
+      "출혈"
+    ]
+  },
+  "learning": {
+    "en": "Switch from drop to splash at floor contact.",
+    "ko": "지면 도달 시점에 물방울을 튀는 모양으로 전환합니다."
+  }
+}

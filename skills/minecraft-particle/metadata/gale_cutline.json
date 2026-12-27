@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gale Cutline",
+    "ko": "칼바람 연격"
+  },
+  "description": {
+    "en": "Successive wind cuts sweep the front.",
+    "ko": "정면에 세운 얇은 바람의 날이 세 차례 번갈아 기울면서 먼 곳까지 차례로 뻗습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "gale",
+      "cutline"
+    ],
+    "ko": [
+      "칼바람",
+      "연격"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

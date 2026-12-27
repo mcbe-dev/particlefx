@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cypress Knees",
+    "ko": "늪나무 숨뿌리"
+  },
+  "description": {
+    "en": "Bent roots emerge from the swamp floor.",
+    "ko": "늪 바닥에서 굽은 뿌리가 솟고 뿌리 둘레의 젖은 이끼가 드러납니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "cypress",
+      "knees"
+    ],
+    "ko": [
+      "늪나무",
+      "숨뿌리"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.123 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.123초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

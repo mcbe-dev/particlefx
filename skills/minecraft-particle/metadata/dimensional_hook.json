@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dimensional Hook",
+    "ko": "아공간 절단"
+  },
+  "description": {
+    "en": "A passing hand cuts a short dimensional slit.",
+    "ko": "오른손이 가로지른 곳에 짧은 검은 틈이 열리며 보랏빛 가장자리가 갈래져 사라집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand",
+    "front"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "dimensional",
+      "hook"
+    ],
+    "ko": [
+      "아공간",
+      "절단"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

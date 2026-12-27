@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Reed Whistle",
+    "ko": "협곡 바람길"
+  },
+  "description": {
+    "en": "Wind traces a route through the canyon.",
+    "ko": "바위틈에 갇힌 먼지가 가느다랗게 밀려 나옵니다. 틈 끝에서 흩어지며 어느 쪽으로 바람이 부는지 보여 줍니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "reed",
+      "whistle"
+    ],
+    "ko": [
+      "협곡",
+      "바람길"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.114 s plus 0.083 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.114초와 번호당 0.083초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ink Veil",
+    "ko": "먹물 장막"
+  },
+  "description": {
+    "en": "Dense ink wells up in dark plumes, then breaks into sinking violet droplets.",
+    "ko": "짙은 먹물 기둥이 솟아 잘게 흩어집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "blue",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "ink",
+      "veil"
+    ],
+    "ko": [
+      "먹물",
+      "장막"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.20 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.20초 부근을 비교합니다."
+  }
+}

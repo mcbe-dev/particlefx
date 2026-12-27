@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stage Bass",
+    "ko": "저음 떨림"
+  },
+  "description": {
+    "en": "Bass pulses shake the stage.",
+    "ko": "낮은 음과 함께 가슴 앞의 굵은 보랏빛 진동이 아래로 쏠리며 양옆으로 울려 나갑니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "stage",
+      "bass"
+    ],
+    "ko": [
+      "저음",
+      "떨림"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.117 s and stagger the others by 0.252 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.117초부터 0.252초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

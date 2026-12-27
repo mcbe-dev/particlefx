@@ -1,0 +1,271 @@
+{
+  "attack": {
+    "label": {
+      "en": "Attack",
+      "ko": "공격"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "impact": {
+    "label": {
+      "en": "Impact",
+      "ko": "타격"
+    },
+    "aliases": {
+      "en": [
+        "hit"
+      ],
+      "ko": [
+        "충격"
+      ]
+    }
+  },
+  "projectile": {
+    "label": {
+      "en": "Projectile",
+      "ko": "투사체"
+    },
+    "aliases": {
+      "en": [
+        "missile"
+      ],
+      "ko": [
+        "발사체"
+      ]
+    }
+  },
+  "warning": {
+    "label": {
+      "en": "Warning",
+      "ko": "공격 예고"
+    },
+    "aliases": {
+      "en": [
+        "telegraph"
+      ],
+      "ko": [
+        "전조",
+        "경고",
+        "위험 구역"
+      ]
+    }
+  },
+  "defense": {
+    "label": {
+      "en": "Defense",
+      "ko": "방어"
+    },
+    "aliases": {
+      "en": [
+        "shield"
+      ],
+      "ko": [
+        "방어막",
+        "쉴드"
+      ]
+    }
+  },
+  "counter": {
+    "label": {
+      "en": "Counter",
+      "ko": "반격"
+    },
+    "aliases": {
+      "en": [
+        "parry"
+      ],
+      "ko": [
+        "패링"
+      ]
+    }
+  },
+  "healing": {
+    "label": {
+      "en": "Healing",
+      "ko": "회복"
+    },
+    "aliases": {
+      "en": [
+        "heal",
+        "regeneration"
+      ],
+      "ko": [
+        "힐",
+        "치유",
+        "체력 회복",
+        "재생"
+      ]
+    }
+  },
+  "buff": {
+    "label": {
+      "en": "Buff",
+      "ko": "강화"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "debuff": {
+    "label": {
+      "en": "Debuff",
+      "ko": "약화"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "디버프"
+      ]
+    }
+  },
+  "status": {
+    "label": {
+      "en": "Status",
+      "ko": "상태 표시"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "상태",
+        "상태 이상"
+      ]
+    }
+  },
+  "movement": {
+    "label": {
+      "en": "Movement",
+      "ko": "이동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "이동기"
+      ]
+    }
+  },
+  "teleport": {
+    "label": {
+      "en": "Teleport",
+      "ko": "순간이동"
+    },
+    "aliases": {
+      "en": [
+        "blink"
+      ],
+      "ko": [
+        "텔포"
+      ]
+    }
+  },
+  "summon": {
+    "label": {
+      "en": "Summon",
+      "ko": "소환"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "death": {
+    "label": {
+      "en": "Death",
+      "ko": "사망"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "죽음",
+        "소멸"
+      ]
+    }
+  },
+  "interaction": {
+    "label": {
+      "en": "Interaction",
+      "ko": "상호작용"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "notification": {
+    "label": {
+      "en": "Notification",
+      "ko": "알림"
+    },
+    "aliases": {
+      "en": [
+        "alert"
+      ],
+      "ko": []
+    }
+  },
+  "environment": {
+    "label": {
+      "en": "Environment",
+      "ko": "환경"
+    },
+    "aliases": {
+      "en": [
+        "ambient"
+      ],
+      "ko": []
+    }
+  },
+  "decoration": {
+    "label": {
+      "en": "Decoration",
+      "ko": "장식"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "connection": {
+    "label": {
+      "en": "Connection",
+      "ko": "연결"
+    },
+    "aliases": {
+      "en": [
+        "link"
+      ],
+      "ko": [
+        "연결하는"
+      ]
+    }
+  },
+  "transformation": {
+    "label": {
+      "en": "Transformation",
+      "ko": "변신"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "변화"
+      ]
+    }
+  },
+  "cleanse": {
+    "label": {
+      "en": "Cleanse",
+      "ko": "정화"
+    },
+    "aliases": {
+      "en": [
+        "dispel"
+      ],
+      "ko": [
+        "해주"
+      ]
+    }
+  }
+}

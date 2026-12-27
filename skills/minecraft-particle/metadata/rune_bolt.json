@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rune Bolt",
+    "ko": "룬 화살"
+  },
+  "description": {
+    "en": "A violet bolt charges in a four-point seal and shoots forward.",
+    "ko": "네 갈래 문양 속에 보랏빛이 모여 전방으로 발사됩니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "shape": [
+    "star",
+    "symbol"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "placement": [
+    "front",
+    "target"
+  ],
+  "color": [
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "rune"
+    ],
+    "ko": [
+      "룬"
+    ]
+  },
+  "learning": {
+    "en": "Hold the seal in place while the bolt pulls away.",
+    "ko": "탄환이 날아갈 때 발사 문양을 제자리에 남깁니다."
+  }
+}

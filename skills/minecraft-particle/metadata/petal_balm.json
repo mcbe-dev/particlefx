@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Petal Balm",
+    "ko": "꽃잎 연고"
+  },
+  "description": {
+    "en": "Petals rise in a rosy cloud with scattered heart sparks above the healed area.",
+    "ko": "장밋빛 꽃잎 구름에서 하트가 섞여 올라옵니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "white",
+    "pink",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "petal",
+      "balm"
+    ],
+    "ko": [
+      "꽃잎",
+      "연고"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.17 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.17초 부근을 비교합니다."
+  }
+}

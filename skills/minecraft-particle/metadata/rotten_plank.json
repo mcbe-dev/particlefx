@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rotten Plank",
+    "ko": "썩은 발판"
+  },
+  "description": {
+    "en": "A rotten plank gives way.",
+    "ko": "발밑의 삭은 나무가 결을 따라 길게 쪼개지고 두 갈래로 꺾여 나갑니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "wood"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "rotten",
+      "plank"
+    ],
+    "ko": [
+      "썩은",
+      "발판"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.077 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.077초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

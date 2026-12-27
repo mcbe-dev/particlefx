@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Thin Purse",
+    "ko": "잔액 부족"
+  },
+  "description": {
+    "en": "An empty purse signals insufficient funds.",
+    "ko": "구매자 머리 위에서 돈주머니가 뒤집히고 동전 한 닢 대신 빈 구멍만 보입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "thin",
+      "purse"
+    ],
+    "ko": [
+      "잔액",
+      "부족"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.12 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

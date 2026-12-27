@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!--LICENSE-->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -14,13 +15,17 @@
 <body>
 <header class="head">
   <h1><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#3ee07a" d="M3 3h1v1H3z"/></svg>particlefx.</h1>
-  <nav><a href="https://mcbe-dev.github.io/model-lab/">model-lab</a> <a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
+  <nav><a class="rights" href="https://github.com/mcbe-dev/particlefx#license" target="_blank" rel="noopener" title="CC0 particles · MIT site and renderer">CC0</a><a href="https://mcbe-dev.github.io/model-lab/">model-lab</a> <a href="https://github.com/mcbe-dev/particlefx" target="_blank" rel="noopener">github</a></nav>
 </header>
-<div class="bar"><div>
-  <button type="button" id="newest" aria-pressed="false" hidden>newest</button>
-  <div class="chips" id="groups" role="toolbar" aria-label="Visual styles"></div>
+<div class="bar"><div class="query">
   <input id="search" type="search" placeholder=" " aria-label="Search particles and styles" autocomplete="off" enterkeyhint="search">
-</div></div>
+  <button type="button" id="filters" aria-expanded="false" aria-controls="facets" hidden>Filters</button>
+  <button type="button" id="newest" aria-pressed="false" hidden>newest</button>
+</div>
+<div class="chips" id="groups" role="toolbar" aria-label="Visual styles"></div>
+<div id="facets" hidden></div>
+<div id="resultSummary" hidden><output id="total"></output><div id="active"></div><button id="clear">Clear all</button></div>
+</div>
 <main id="shelf"></main>
 <p id="none" hidden>No matches</p>
 <dialog id="sheet" aria-labelledby="name">
@@ -56,6 +61,9 @@
 <script>/*STAGE*/</script>
 <script>/*GIF*/</script>
 <script>const PARTICLES = /*DATA*/;</script>
+<script>const TERMS = /*TERMS*/;</script>
+<script>/*SEARCH*/</script>
+<script>/*BROWSE*/</script>
 <script>/*APP*/</script>
 </body>
 </html>

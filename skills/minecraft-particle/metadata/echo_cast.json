@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Echo Cast",
+    "ko": "마력 복창"
+  },
+  "description": {
+    "en": "A spell seal splits into three copies.",
+    "ko": "한 문양이 세 겹으로 복제되며 앞으로 메아리칩니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "echo",
+      "cast"
+    ],
+    "ko": [
+      "마력",
+      "복창"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Leave room for the outer edge as the effect expands.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

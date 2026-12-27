@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spindle Pull",
+    "ko": "실 뽑기"
+  },
+  "description": {
+    "en": "Thread draws out from a spindle.",
+    "ko": "방추 끝에서 솜뭉치가 길게 풀리고 한 올씩 가늘어져 바퀴 쪽으로 빨려 들어갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "spindle",
+      "pull"
+    ],
+    "ko": [
+      "실",
+      "뽑기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and shift the local clock by 0.13 s per index. Each motion takes 0.68 s regardless of its start time.",
+    "ko": "0.1초부터 번호마다 시작을 0.13초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.68초에 걸쳐 진행됩니다."
+  }
+}

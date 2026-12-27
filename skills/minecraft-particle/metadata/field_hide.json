@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Field Hide",
+    "ko": "수렵 위장"
+  },
+  "description": {
+    "en": "Foliage conceals a hunter.",
+    "ko": "무릎 밑에서 말려 올라온 갈색 잎이 몸에 붙으며 새잎 색으로 바뀝니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "green",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "field",
+      "hide"
+    ],
+    "ko": [
+      "수렵",
+      "위장"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

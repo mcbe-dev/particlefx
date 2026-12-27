@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Melt Parry",
+    "ko": "화살 녹이기"
+  },
+  "description": {
+    "en": "A parry melts an incoming arrow.",
+    "ko": "정면에서 붉게 달아오른 촉이 아래로 늘어져 녹고 작은 쇳물이 바닥에 튑니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "blue",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "melt",
+      "parry"
+    ],
+    "ko": [
+      "화살",
+      "녹이기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and offset each motion by 0.064 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.08초부터 0.064초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

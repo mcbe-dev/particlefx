@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Marsh Sink",
+    "ko": "늪으로 침몰"
+  },
+  "description": {
+    "en": "Mud closes over a sinking body.",
+    "ko": "가운데로 휩쓸린 진흙이 한 번 움푹 가라앉고 가장자리의 거품이 바깥쪽부터 터집니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "marsh",
+      "sink"
+    ],
+    "ko": [
+      "늪으로",
+      "침몰"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.055 s per index. Each motion takes 0.81 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.055초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.81초에 걸쳐 진행됩니다."
+  }
+}

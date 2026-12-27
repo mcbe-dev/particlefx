@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Life Siphon",
+    "ko": "생명력 흡수"
+  },
+  "description": {
+    "en": "Drain life from ahead into a heart near the caster.",
+    "ko": "전방에서 빨아들인 생명력이 시전자 곁 하트로 모입니다."
+  },
+  "purpose": [
+    "connection",
+    "healing"
+  ],
+  "placement": [
+    "between"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "life",
+      "siphon"
+    ],
+    "ko": [
+      "생명력",
+      "흡수"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the siphon driver. Check for a solid patch where the paths converge.",
+    "ko": "siphon 방식에서 두 지점의 간격을 바꿔 봅니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

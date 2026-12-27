@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Faint Soul",
+    "ko": "혼이 쏙 빠짐"
+  },
+  "description": {
+    "en": "A small soul slips out in shock.",
+    "ko": "벌어진 입에서 눈과 꼬리가 달린 작은 혼이 비집고 나와 입가를 돌아보고 위로 빠르게 달아납니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "faint",
+      "soul"
+    ],
+    "ko": [
+      "혼이",
+      "쏙",
+      "빠짐"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.14 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.14초 부근을 비교합니다."
+  }
+}

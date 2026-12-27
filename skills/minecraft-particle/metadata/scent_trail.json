@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scent Trail",
+    "ko": "향수 뿌리기"
+  },
+  "description": {
+    "en": "Perfume drifts in a scented trail.",
+    "ko": "손끝에서 옅은 장밋빛 안개가 사선으로 퍼지며 꽃잎 같은 작은 향 입자가 남습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "red",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "scent",
+      "trail"
+    ],
+    "ko": [
+      "향수",
+      "뿌리기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Watch for overlap between drifting silhouettes.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 떠다니는 윤곽이 겹치는지 확인합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Distill Coil",
+    "ko": "냉각관 응축"
+  },
+  "description": {
+    "en": "Vapor condenses inside a cooling coil.",
+    "ko": "냉각관 꼭대기에서 희뿌연 증기가 타래를 따라 내려오며 푸른 액체로 뭉쳐 아래로 똑똑 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "steam",
+    "water"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "distill",
+      "coil"
+    ],
+    "ko": [
+      "냉각관",
+      "응축"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.235 s per index. Each motion takes 1.44 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.235초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.44초에 걸쳐 진행됩니다."
+  }
+}

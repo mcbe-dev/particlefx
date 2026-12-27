@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gum Pop",
+    "ko": "풍선껌 터짐"
+  },
+  "description": {
+    "en": "A bubblegum bubble swells and pops.",
+    "ko": "입 앞에 분홍색 풍선껌이 천천히 부풀다 한쪽이 먼저 터지고 볼에 붙은 껌이 짧게 늘어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "gum",
+      "pop"
+    ],
+    "ko": [
+      "풍선껌",
+      "터짐"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

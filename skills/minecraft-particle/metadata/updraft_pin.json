@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Updraft Pin",
+    "ko": "난기류 속박"
+  },
+  "description": {
+    "en": "Turbulent air pins the target.",
+    "ko": "부딪친 자리의 얇은 기류가 휘돌며 위로 솟았다 옅어지면서 동시에 아래로 빠집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "updraft",
+      "pin"
+    ],
+    "ko": [
+      "난기류",
+      "속박"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check for a solid patch where the paths converge.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

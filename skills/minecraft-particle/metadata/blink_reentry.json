@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blink Reentry",
+    "ko": "귀환 직후"
+  },
+  "description": {
+    "en": "Violet tails whip past the shoulders on reentry.",
+    "ko": "어깨 너머로 길게 처진 보라색 꼬리가 몸을 앞질러 나오다 발끝에서 작은 빛으로 뭉칩니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "blink",
+      "reentry"
+    ],
+    "ko": [
+      "귀환",
+      "직후"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.15 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.15초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

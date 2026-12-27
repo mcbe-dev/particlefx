@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Disco Steps",
+    "ko": "디스코 스텝"
+  },
+  "description": {
+    "en": "Offset pairs of lights flash under dancing feet.",
+    "ko": "발밑에 서로 어긋난 세 쌍의 발광 타일이 왼발과 오른발 순서로 켜졌다가 마지막에 함께 하얗게 번쩍입니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "disco",
+      "steps"
+    ],
+    "ko": [
+      "디스코",
+      "스텝"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

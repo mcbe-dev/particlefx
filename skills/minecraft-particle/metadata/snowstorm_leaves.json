@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Snowstorm Leaves",
+    "ko": "잎사귀"
+  },
+  "description": {
+    "en": "Green leaves that rock and turn as they fall: trees, forests.",
+    "ko": "초록 잎이 흔들리고 돌며 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rotate",
+    "fall"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "leaves"
+    ],
+    "ko": [
+      "잎사귀"
+    ]
+  },
+  "learning": {
+    "en": "Compare the turning silhouette from two angles. Compare the first frame with the preview near 0.83 s.",
+    "ko": "회전하는 윤곽을 두 각도에서 비교합니다. 첫 화면과 미리보기 0.83초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Powder Bleach",
+    "ko": "가루독 씻기"
+  },
+  "description": {
+    "en": "Poison powder washes away.",
+    "ko": "몸 표면의 노란 포자가 위에서 아래로 맑은 물방울로 바뀌며 발밑에 떨어집니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "green",
+    "blue",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "powder",
+      "bleach"
+    ],
+    "ko": [
+      "가루독",
+      "씻기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.071 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.071초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

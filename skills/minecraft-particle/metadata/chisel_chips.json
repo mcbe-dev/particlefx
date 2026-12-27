@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chisel Chips",
+    "ko": "끌 자국"
+  },
+  "description": {
+    "en": "A chisel peels thin wood shavings.",
+    "ko": "끌을 댄 목재에서 얇은 대팻밥이 앞으로 말려 올라가다 가닥으로 풀립니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "wood"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "brown",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "chisel",
+      "chips"
+    ],
+    "ko": [
+      "끌",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.132 s per index. Each motion takes 0.73 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.132초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.73초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Petals",
+    "ko": "벚꽃잎"
+  },
+  "description": {
+    "en": "Pink petals spin as they drift down and sideways.",
+    "ko": "분홍 꽃잎이 회전하며 옆으로 흘러내립니다."
+  },
+  "purpose": [
+    "environment",
+    "decoration"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall",
+    "rotate",
+    "float"
+  ],
+  "element": [
+    "plant",
+    "wind"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "cherry"
+    ],
+    "ko": [
+      "벚꽃"
+    ]
+  },
+  "learning": {
+    "en": "Offset sideways drift from the downward motion.",
+    "ko": "낙하에 옆으로 흐르는 움직임을 더합니다."
+  }
+}

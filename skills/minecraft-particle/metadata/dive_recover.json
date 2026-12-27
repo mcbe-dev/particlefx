@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dive Recover",
+    "ko": "급강하 제동"
+  },
+  "description": {
+    "en": "Two air trails bend to brake a dive.",
+    "ko": "낮게 가라앉은 두 줄의 기류가 정면을 막아서듯 치솟으며 넓게 좌우로 펼쳐집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "dive",
+      "recover"
+    ],
+    "ko": [
+      "급강하",
+      "제동"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

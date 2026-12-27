@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Juggle Pass",
+    "ko": "공 저글링"
+  },
+  "description": {
+    "en": "Juggling balls arc between the hands.",
+    "ko": "공연자의 왼손과 오른손에서 번갈아 나온 공이 머리 위를 넘어 반대쪽 손에 안깁니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "cyan",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "juggle",
+      "pass"
+    ],
+    "ko": [
+      "공",
+      "저글링"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.271 s per index. Each motion takes 0.91 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.271초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.91초에 걸쳐 진행됩니다."
+  }
+}

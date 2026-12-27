@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Haste",
+    "ko": "성급함"
+  },
+  "description": {
+    "en": "Haste: small gold pickaxes that swing fast.",
+    "ko": "금 곡괭이가 빠르게 움직입니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "brown",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "haste"
+    ],
+    "ko": [
+      "성급함"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

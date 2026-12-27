@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Higanbana",
+    "ko": "피안 칼꽃"
+  },
+  "description": {
+    "en": "Six petal-like slashes cross around a fixed blade.",
+    "ko": "고정한 도신 주위로 꽃잎처럼 교차하는 여섯 칼자국"
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "higanbana"
+    ],
+    "ko": [
+      "피안",
+      "칼꽃"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the leading edge of the sweep in first person.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

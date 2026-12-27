@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pressure Glass",
+    "ko": "금 간 조준경"
+  },
+  "description": {
+    "en": "Cracks spread across a sight lens.",
+    "ko": "명중점에 청록색 유리 금이 번지고 길게 갈라진 면이 차례로 비틀리며 떨어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "glass"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "pressure",
+      "glass"
+    ],
+    "ko": [
+      "금",
+      "간",
+      "조준경"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.061 s per index. Each motion takes 0.97 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.061초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.97초에 걸쳐 진행됩니다."
+  }
+}

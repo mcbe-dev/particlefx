@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Skin Prickle",
+    "ko": "소름 돋기"
+  },
+  "description": {
+    "en": "Goosebumps rise on the skin.",
+    "ko": "양쪽 손등에서 돋은 작은 잔털이 팔을 타고 목덜미까지 빠르게 번지고 끝에서 한 번 곤두섭니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "skin",
+      "prickle"
+    ],
+    "ko": [
+      "소름",
+      "돋기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.109 s and stagger the others by 0.126 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.109초부터 0.126초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

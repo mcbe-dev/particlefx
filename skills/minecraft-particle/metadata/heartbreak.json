@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heartbreak",
+    "ko": "실연"
+  },
+  "description": {
+    "en": "Heart that pops up, cracks and falls apart in two halves: rejection, a lost pet, a broken bond.",
+    "ko": "솟아오른 하트가 갈라져 두 조각으로 떨어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "heartbreak"
+    ],
+    "ko": [
+      "실연"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 8 frames of 14×14 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "14×14픽셀 크기의 8프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Podium Flash",
+    "ko": "단상 사진 촬영"
+  },
+  "description": {
+    "en": "Camera flashes light the podium.",
+    "ko": "카메라 섬광이 앞쪽 양옆에서 짧게 번갈아 터지고 마지막 한 번은 머리 위쪽까지 잔광을 남깁니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "podium",
+      "flash"
+    ],
+    "ko": [
+      "단상",
+      "사진",
+      "촬영"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.089 s and shift the local clock by 0.207 s per index. Each motion takes 0.549 s regardless of its start time.",
+    "ko": "0.089초부터 번호마다 시작을 0.207초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.549초에 걸쳐 진행됩니다."
+  }
+}

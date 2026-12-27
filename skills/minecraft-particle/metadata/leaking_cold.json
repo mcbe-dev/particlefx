@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Leaking Cold",
+    "ko": "냉기 누출"
+  },
+  "description": {
+    "en": "Cold vapor leaks from a seam.",
+    "ko": "손끝에서 찬 입김 같은 냉기가 새어 아래로 흐르고 작은 얼음 결정으로 바뀌어 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "leaking",
+      "cold"
+    ],
+    "ko": [
+      "냉기",
+      "누출"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.093 s per index. Each motion takes 0.86 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.093초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.86초에 걸쳐 진행됩니다."
+  }
+}

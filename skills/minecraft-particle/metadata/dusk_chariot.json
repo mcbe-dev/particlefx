@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dusk Chariot",
+    "ko": "유령 마차"
+  },
+  "description": {
+    "en": "Twin rows of ghost lights trace chariot wheels.",
+    "ko": "희미한 혼불 두 줄이 수레바퀴 간격으로 빠르게 지나가며 남은 연기가 안쪽으로 휩니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "green",
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "dusk",
+      "chariot"
+    ],
+    "ko": [
+      "유령",
+      "마차"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

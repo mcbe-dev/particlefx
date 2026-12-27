@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sprinkler Fan",
+    "ko": "회전 살수"
+  },
+  "description": {
+    "en": "A sprinkler rotates a fan of droplets.",
+    "ko": "바닥에서 솟은 물줄기가 한 바퀴 돌면서 부채처럼 여러 갈래로 퍼지고 내려앉습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "sprinkler",
+      "fan"
+    ],
+    "ko": [
+      "회전",
+      "살수"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.053 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.053초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

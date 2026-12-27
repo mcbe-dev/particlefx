@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blindness",
+    "ko": "실명"
+  },
+  "description": {
+    "en": "A red slash crosses two open eyes as their whites turn grey.",
+    "ko": "하얀 눈이 열리면 붉은 사선이 눈을 가로지르고 흰자가 회색으로 변합니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "white",
+    "red",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "blindness"
+    ],
+    "ko": [
+      "실명"
+    ]
+  },
+  "learning": {
+    "en": "Keep the eyes aligned across seven frames. Draw the slash before fading the iris so the order reads at small sizes.",
+    "ko": "일곱 프레임에서 눈의 위치를 고정합니다. 홍채가 흐려지기 전에 사선을 그려 작은 크기에서도 순서가 읽히게 합니다."
+  }
+}

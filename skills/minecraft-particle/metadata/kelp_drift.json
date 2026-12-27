@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Kelp Drift",
+    "ko": "해초 수류"
+  },
+  "description": {
+    "en": "Kelp sways in the current.",
+    "ko": "물풀의 잎이 물살에 따라 휘어졌다 제자리로 돌아옵니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "kelp",
+      "drift"
+    ],
+    "ko": [
+      "해초",
+      "수류"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.1 s plus 0.068 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.1초와 번호당 0.068초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dune Throat",
+    "ko": "모래 늪"
+  },
+  "description": {
+    "en": "Fine sand funnels into a sinking pit.",
+    "ko": "고운 모래가 한쪽으로 말려들면서 검은 구멍이 열리고 가장자리 모래까지 빨려 들어갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "sand"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "dune",
+      "throat"
+    ],
+    "ko": [
+      "모래",
+      "늪"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.18 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.18초 부근을 비교합니다."
+  }
+}

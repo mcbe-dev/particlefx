@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Slush Reap",
+    "ko": "진눈깨비 베기"
+  },
+  "description": {
+    "en": "A blade sweeps through sleet.",
+    "ko": "오른손에서 뻗는 물기 어린 칼날이 정면을 베어 지나가며 날 뒤로 얼음 알갱이를 흩뿌립니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "snow"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "slush",
+      "reap"
+    ],
+    "ko": [
+      "진눈깨비",
+      "베기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

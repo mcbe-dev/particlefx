@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lava Stride",
+    "ko": "용암 건너기"
+  },
+  "description": {
+    "en": "A path forms across lava.",
+    "ko": "발바닥이 닿을 때마다 용암이 옆으로 튀고 밟은 곳의 검은 돌껍질이 잘게 부서집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "pink",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "lava",
+      "stride"
+    ],
+    "ko": [
+      "용암",
+      "건너기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

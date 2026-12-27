@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sea Mirror",
+    "ko": "물거울 잔상"
+  },
+  "description": {
+    "en": "A watery mirror holds a wavering afterimage.",
+    "ko": "몸 앞을 덮은 물방울이 좌우로 밀려난 뒤 위아래로 어긋난 두 줄의 물안개로 남습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "sea",
+      "mirror"
+    ],
+    "ko": [
+      "물거울",
+      "잔상"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

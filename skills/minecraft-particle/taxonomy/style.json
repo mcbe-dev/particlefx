@@ -1,0 +1,110 @@
+{
+  "burst": {
+    "label": {
+      "en": "Burst",
+      "ko": "분출"
+    },
+    "aliases": {
+      "en": [
+        "explosion"
+      ],
+      "ko": [
+        "폭발"
+      ]
+    }
+  },
+  "trail": {
+    "label": {
+      "en": "Trail",
+      "ko": "잔상"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "궤적"
+      ]
+    }
+  },
+  "glow": {
+    "label": {
+      "en": "Glow",
+      "ko": "발광"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "drift": {
+    "label": {
+      "en": "Drift",
+      "ko": "부유"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "cloud": {
+    "label": {
+      "en": "Cloud",
+      "ko": "입자군"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "구름"
+      ]
+    }
+  },
+  "magic": {
+    "label": {
+      "en": "Magic",
+      "ko": "마법"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "icon": {
+    "label": {
+      "en": "Icon",
+      "ko": "아이콘"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "structure": {
+    "label": {
+      "en": "Structure",
+      "ko": "구조물"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "orbit": {
+    "label": {
+      "en": "Orbit",
+      "ko": "공전"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "creature": {
+    "label": {
+      "en": "Creature",
+      "ko": "생물"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  }
+}

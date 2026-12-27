@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dance Pinwheel",
+    "ko": "양손 불꽃춤"
+  },
+  "description": {
+    "en": "Flames circle in opposite hands.",
+    "ko": "한 손은 위로 다른 손은 아래로 크게 원을 그려 두 색의 불꽃 꼬리가 몸 양옆을 번갈아 밝힙니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "red",
+    "blue",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dance",
+      "pinwheel"
+    ],
+    "ko": [
+      "양손",
+      "불꽃춤"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.133 s and stagger the others by 0.149 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.133초부터 0.149초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

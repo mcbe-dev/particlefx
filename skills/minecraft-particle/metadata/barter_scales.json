@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Barter Scales",
+    "ko": "거래 성립"
+  },
+  "description": {
+    "en": "A green gem tips the scales above the trader.",
+    "ko": "상인 발밑에서 호출하면 머리 위 저울에 초록 보석이 올라가고 기울어진 두 접시가 평형을 이룹니다."
+  },
+  "purpose": [
+    "notification",
+    "interaction"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "gold",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "barter",
+      "scales"
+    ],
+    "ko": [
+      "거래",
+      "성립"
+    ]
+  },
+  "learning": {
+    "en": "Compare the two extremes of the swing. Compare the first frame with the preview near 0.12 s.",
+    "ko": "흔들리는 양 끝 지점을 비교합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

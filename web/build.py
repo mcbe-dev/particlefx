@@ -4,7 +4,6 @@ import base64
 import io
 import json
 import shutil
-import subprocess
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -14,11 +13,13 @@ ROOT = WEB.parent
 sys.path.insert(0, str(ROOT / "skills" / "minecraft-particle" / "tools"))
 
 from fx import LIBRARY, Recipe, dependencies
+import catalog as references
 
 
-def recipes():
+def recipes(*, drafts=False):
     paths = {path.stem: path for path in sorted(LIBRARY.glob("*.py"))}
-    paths.update((path.stem, path) for path in sorted((ROOT / "candidates").rglob("*.py")))
+    if drafts:
+        paths.update((path.stem, path) for path in sorted((ROOT / "candidates").rglob("*.py")))
     return [Recipe(path) for path in paths.values()]
 
 
@@ -38,35 +39,35 @@ def entry(recipe):
     }
 
 
-def addition_order():
-    # One history walk, newest additions first. Edits must not promote an effect.
-    try:
-        paths = subprocess.check_output(
-            ["git", "log", "--format=", "--name-only", "--diff-filter=A", "--no-renames",
-             "--", "skills/minecraft-particle/library", "candidates"],
-            cwd=ROOT, text=True, encoding="utf-8", stderr=subprocess.DEVNULL,
-        )
-    except (OSError, subprocess.CalledProcessError):
-        return {}
-    order = {}
-    for line in paths.splitlines():
-        if line.endswith(".py"):
-            order.setdefault(Path(line).stem, len(order))
-    return order
+def catalog(selection=None, public_dir=None):
+    if selection is not None:
+        if public_dir is not None:
+            raise ValueError("Private selections cannot produce a public catalog")
+        for recipe in selection:
+            if not getattr(recipe.module, "INTERNAL", False):
+                yield render_entry(recipe, dependencies(recipe))
+        return
 
-
-def catalog(selection=None):
-    order = addition_order() if selection is None else {}
-    for recipe in (recipes() if selection is None else selection):
-        if getattr(recipe.module, "INTERNAL", False):
-            continue
-        item = entry(recipe)
-        if recipe.name in order:
-            item["added"] = order[recipe.name]
-        children = dependencies(recipe)
-        if children:
-            item["children"] = [entry(child) for child in children]
+    rows = list(references.approved())
+    index, terms = references.compile_catalog(rows)
+    for (recipe, children), record in zip(rows, index["entries"], strict=True):
+        item = render_entry(recipe, children)
+        item["particle_license"] = record["particle_license"]
+        item["technical"] = record["technical"]
+        item["review"] = record["review"]
+        if record["added"] is not None:
+            item["added"] = record["added"]
+        item["metadata"] = record["metadata"]
         yield item
+    if public_dir is not None:
+        references.write(public_dir, index, terms)
+
+
+def render_entry(recipe, children):
+    item = entry(recipe)
+    if children:
+        item["children"] = [entry(child) for child in children]
+    return item
 
 
 def copy_codecs(target):
@@ -110,9 +111,16 @@ def metadata(count):
 <meta name="twitter:image:alt" content="{alt}">"""
 
 
-def build(with_codecs=False, *, selection=None):
-    entries = list(catalog(selection))
+def build(with_codecs=False, *, selection=None, public_dir=None):
+    entries = list(catalog(selection, public_dir))
+    terms = references.taxonomy() if selection is None else None
+    if terms:
+        terms["particleNotice"] = (LIBRARY / "LICENSE").read_text(encoding="utf8")
     parts = {
+        "<!--LICENSE-->": "<!--\n" + (ROOT / "LICENSE").read_text(encoding="utf-8") + "-->",
+        "/*SEARCH*/": (WEB / "search.js").read_text(encoding="utf-8"),
+        "/*BROWSE*/": (WEB / "browse.js").read_text(encoding="utf-8"),
+        "/*TERMS*/": json.dumps(terms, separators=(",", ":")).replace("</", "<\\/"),
         "<!--METADATA-->": metadata(len(entries)) if selection is None else "<title>particlefx</title>",
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*RIG*/": (WEB / "rig.js").read_text(encoding="utf-8"),
@@ -132,11 +140,18 @@ def build(with_codecs=False, *, selection=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--with-codecs", action="store_true", help="Copy browser optimizers installed by npm ci --prefix web")
-    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "index.html")
+    parser.add_argument("--drafts", action="store_true", help="Private preview including candidates, under out/")
+    parser.add_argument("--out", type=Path)
     arguments = parser.parse_args()
+    if arguments.out is None:
+        arguments.out = ROOT / ("out/drafts.html" if arguments.drafts else "dist/index.html")
+    if arguments.drafts and arguments.out.resolve().is_relative_to((ROOT / "dist").resolve()):
+        parser.error("Use a private path outside dist/ for --drafts")
     arguments.out.parent.mkdir(parents=True, exist_ok=True)
     if arguments.with_codecs:
         copy_codecs(arguments.out.parent / "codecs")
         shutil.copyfile(WEB / "share.png", arguments.out.parent / "share.png")
-    arguments.out.write_text(build(arguments.with_codecs),encoding="utf-8", newline="\n")
+    page = build(arguments.with_codecs, selection=recipes(drafts=True) if arguments.drafts else None,
+                 public_dir=None if arguments.drafts else arguments.out.parent)
+    arguments.out.write_text(page, encoding="utf-8", newline="\n")
     print(arguments.out, arguments.out.stat().st_size)

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Resin Draw",
+    "ko": "수액 채취"
+  },
+  "description": {
+    "en": "Resin stretches into a falling drop.",
+    "ko": "나무를 긁은 곳에 호박색 수액이 맺혀 가느다란 실처럼 늘어지다 끊어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "resin",
+      "draw"
+    ],
+    "ko": [
+      "수액",
+      "채취"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.135 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.135초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

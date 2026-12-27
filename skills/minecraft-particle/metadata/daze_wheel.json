@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Daze Wheel",
+    "ko": "현기증"
+  },
+  "description": {
+    "en": "Stars and dots weave above the head.",
+    "ko": "별과 작은 점이 머리 위를 엇갈려 맴돕니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "daze",
+      "wheel"
+    ],
+    "ko": [
+      "현기증"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the orbit against the body from above.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위에서 몸과 공전 궤도 사이의 간격을 확인합니다."
+  }
+}

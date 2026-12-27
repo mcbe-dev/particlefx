@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jump Boost",
+    "ko": "점프 강화"
+  },
+  "description": {
+    "en": "Jump boost: sky blue and white double arrows that spring up from the ground and hang.",
+    "ko": "하늘색과 흰색의 이중 화살표가 올라갑니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "jump",
+      "boost"
+    ],
+    "ko": [
+      "점프",
+      "강화"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×10 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×10픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

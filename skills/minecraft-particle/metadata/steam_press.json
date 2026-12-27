@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Steam Press",
+    "ko": "증기 손날"
+  },
+  "description": {
+    "en": "Steam follows a knife-hand strike.",
+    "ko": "두 손 사이에서 잔물방울이 한동안 떨리다가 손을 펼치는 순간 뜨거운 증기 두 줄로 밀려나갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "steam",
+      "press"
+    ],
+    "ko": [
+      "증기",
+      "손날"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

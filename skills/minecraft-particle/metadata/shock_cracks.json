@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shock Cracks",
+    "ko": "머릿속이 쩍"
+  },
+  "description": {
+    "en": "A crack splits across the head.",
+    "ko": "양 관자놀이에서 뻗은 검은 금이 위로 갈라지고 꼭대기에서 흰 섬광이 터집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "shock",
+      "cracks"
+    ],
+    "ko": [
+      "머릿속이",
+      "쩍"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

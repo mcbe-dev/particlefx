@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cinder Bite",
+    "ko": "불티 재점화"
+  },
+  "description": {
+    "en": "Dark embers reignite at the waist.",
+    "ko": "허리 양옆에 달라붙은 검붉은 불씨가 번갈아 되살아나고 불꽃 끝이 회색 재로 떨어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "pink",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "cinder",
+      "bite"
+    ],
+    "ko": [
+      "불티",
+      "재점화"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.223 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.223초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

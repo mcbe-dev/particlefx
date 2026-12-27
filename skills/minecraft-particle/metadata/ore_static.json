@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ore Static",
+    "ko": "낙뢰 직전 정전기"
+  },
+  "description": {
+    "en": "Static builds on ore before a strike.",
+    "ko": "팔을 따라 작은 푸른 전류가 위로 타고 오릅니다. 어깨 위에서 두 번 갈라지며 밝게 번쩍입니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "ore",
+      "static"
+    ],
+    "ko": [
+      "낙뢰",
+      "직전",
+      "정전기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.1 s and stagger the others by 0.143 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.1초부터 0.143초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pack Overload",
+    "ko": "짐 과적"
+  },
+  "description": {
+    "en": "A heavy pack sags under its load.",
+    "ko": "걷기 힘들어진 캐릭터의 어깨 양쪽에서 갈색 끈이 아래로 처지고 굵은 주홍 화살표가 따라 내려갑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "pack",
+      "overload"
+    ],
+    "ko": [
+      "짐",
+      "과적"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.28 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.28초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

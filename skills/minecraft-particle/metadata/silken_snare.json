@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silken Snare",
+    "ko": "거미줄 덫"
+  },
+  "description": {
+    "en": "A web tightens around its catch.",
+    "ko": "발치에서 여덟 가닥이 퍼지고 그 사이에 실이 엮입니다. 풀릴 때는 안쪽부터 끊깁니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "silken",
+      "snare"
+    ],
+    "ko": [
+      "거미줄",
+      "덫"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.15 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.15초 부근을 비교합니다."
+  }
+}

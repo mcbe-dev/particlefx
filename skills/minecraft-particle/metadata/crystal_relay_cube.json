@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crystal Relay Cube",
+    "ko": "수정 중계탑"
+  },
+  "description": {
+    "en": "A violet cube sends pulses of light to a cyan cube on a second pedestal.",
+    "ko": "보랏빛 정육면체가 맞은편 푸른 수정으로 빛을 보냅니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "shape": [
+    "cube"
+  ],
+  "motion": [
+    "rotate",
+    "pulse"
+  ],
+  "element": [
+    "crystal",
+    "light"
+  ],
+  "placement": [
+    "between"
+  ],
+  "color": [
+    "purple",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "relay"
+    ],
+    "ko": [
+      "중계"
+    ]
+  },
+  "learning": {
+    "en": "Keep the pedestals still so each transfer has clear endpoints.",
+    "ko": "받침대를 고정해 빛의 출발점과 도착점을 구분합니다."
+  }
+}

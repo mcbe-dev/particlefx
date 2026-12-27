@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tear Brim",
+    "ko": "그렁그렁"
+  },
+  "description": {
+    "en": "Tears gather at the eyelids.",
+    "ko": "아랫눈꺼풀에 맺힌 물기가 떨리다 한쪽 눈물만 볼을 타고 흘러내립니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "tear",
+      "brim"
+    ],
+    "ko": [
+      "그렁그렁"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

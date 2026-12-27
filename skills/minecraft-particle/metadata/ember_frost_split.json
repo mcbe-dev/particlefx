@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Frost Split",
+    "ko": "냉열 균열"
+  },
+  "description": {
+    "en": "Frost and fire collapse into steam at the center.",
+    "ko": "왼쪽은 얼어붙고 오른쪽은 타오르던 충돌 자국이 중앙부터 흰 증기로 무너집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "fire",
+    "ice",
+    "steam"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "ember",
+      "frost",
+      "split"
+    ],
+    "ko": [
+      "냉열",
+      "균열"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.105 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.105초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

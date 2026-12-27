@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Slipstream Dash",
+    "ko": "질풍 돌진"
+  },
+  "description": {
+    "en": "Air streaks follow a dash.",
+    "ko": "양옆으로 갈라진 바람 자국이 등 뒤에서 어깨를 스치고 전방으로 길게 빠져나갑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "slipstream",
+      "dash"
+    ],
+    "ko": [
+      "질풍",
+      "돌진"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.155 s and stagger the others by 0.135 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.155초부터 0.135초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wailing Flight",
+    "ko": "통곡의 관통살"
+  },
+  "description": {
+    "en": "A wailing arrow pierces forward.",
+    "ko": "무거운 영혼 화살이 느리게 전진하며 뒤에 옅은 해골 잔상을 남깁니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "wailing",
+      "flight"
+    ],
+    "ko": [
+      "통곡의",
+      "관통살"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the line of travel from above and from the caster.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

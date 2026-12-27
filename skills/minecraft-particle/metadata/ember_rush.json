@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Rush",
+    "ko": "화염 돌진"
+  },
+  "description": {
+    "en": "A wall of orange flame races forward from the caster.",
+    "ko": "주황색 불길이 시전자 앞에서 전방으로 빠르게 밀려갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward",
+    "rise"
+  ],
+  "element": [
+    "fire"
+  ],
+  "placement": [
+    "front",
+    "path",
+    "ground"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "blaze"
+    ],
+    "ko": [
+      "불길"
+    ]
+  },
+  "learning": {
+    "en": "Advance the flame front while older embers fade behind it.",
+    "ko": "불길의 앞부분은 전진하고 뒤쪽 불씨는 사라지게 합니다."
+  }
+}

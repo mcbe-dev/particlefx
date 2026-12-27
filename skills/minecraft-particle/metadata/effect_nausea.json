@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Nausea",
+    "ko": "멀미"
+  },
+  "description": {
+    "en": "Nausea: queasy green stomachs that lurch from side to side and gurgle.",
+    "ko": "초록색 위가 양옆으로 흔들립니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "nausea"
+    ],
+    "ko": [
+      "멀미"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 10×10 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "10×10픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

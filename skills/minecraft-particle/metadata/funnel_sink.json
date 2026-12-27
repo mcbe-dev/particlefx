@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Funnel Sink",
+    "ko": "회오리 침강"
+  },
+  "description": {
+    "en": "A wide vortex collapses to one point on the floor.",
+    "ko": "공중을 크게 휘젓던 회오리의 줄기들이 전방 한 점으로 빨려 들어가 바닥에서 멎습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "funnel",
+      "sink"
+    ],
+    "ko": [
+      "회오리",
+      "침강"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and shift the local clock by 0.054 s per index. Each motion takes 1.06 s regardless of its start time.",
+    "ko": "0.1초부터 번호마다 시작을 0.054초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.06초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Granite Sunder",
+    "ko": "화강암 파쇄"
+  },
+  "description": {
+    "en": "Granite breaks into flying shards.",
+    "ko": "전방 바닥에서 다섯 줄의 불그스름한 균열이 부채꼴로 뻗어 나가며 손에 가까운 쪽부터 식습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "granite",
+      "sunder"
+    ],
+    "ko": [
+      "화강암",
+      "파쇄"
+    ]
+  },
+  "learning": {
+    "en": "Check the gaps between fragments as they separate. Compare the first frame with the preview near 0.10 s.",
+    "ko": "조각이 흩어질 때 사이에 생기는 여백을 확인합니다. 첫 화면과 미리보기 0.10초 부근을 비교합니다."
+  }
+}

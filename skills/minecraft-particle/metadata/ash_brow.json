@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ash Brow",
+    "ko": "화산재 뒤집어쓰기"
+  },
+  "description": {
+    "en": "Ash settles across the brow and cheeks.",
+    "ko": "검은 재가 머리 위로 떨어지며 이마와 양 볼에 그을음이 묻습니다. 턱 아래로 흘러내린 재만 바람에 흩어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall",
+    "scatter"
+  ],
+  "color": [
+    "purple",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "ash",
+      "brow"
+    ],
+    "ko": [
+      "화산재",
+      "뒤집어쓰기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.102 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.102초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

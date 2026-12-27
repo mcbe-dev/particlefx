@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whale Blow",
+    "ko": "고래 숨기둥"
+  },
+  "description": {
+    "en": "A whale sends up a water spout.",
+    "ko": "좁은 물기둥이 높게 솟아오른 뒤 두 갈래로 휘며 하얀 물안개가 됩니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "whale",
+      "blow"
+    ],
+    "ko": [
+      "고래",
+      "숨기둥"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.07 s plus 0.052 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.07초와 번호당 0.052초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

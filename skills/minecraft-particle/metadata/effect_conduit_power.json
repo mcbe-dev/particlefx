@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Conduit Power",
+    "ko": "전달체의 힘"
+  },
+  "description": {
+    "en": "Conduit power: sea hearts inside a turning cyan frame that orbit the body.",
+    "ko": "바다의 심장 주위에서 청록색 테두리가 회전합니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "brown",
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "conduit",
+      "power"
+    ],
+    "ko": [
+      "전달체의",
+      "힘"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

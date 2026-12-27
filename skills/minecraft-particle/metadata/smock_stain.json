@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Smock Stain",
+    "ko": "앞치마 물감"
+  },
+  "description": {
+    "en": "Paint stains spread across an apron.",
+    "ko": "붓을 턴 사람의 앞치마에 빨강과 노랑 물감이 튀고 몇 줄은 아래로 흘러내립니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "smock",
+      "stain"
+    ],
+    "ko": [
+      "앞치마",
+      "물감"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.064 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.064초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

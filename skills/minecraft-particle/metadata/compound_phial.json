@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Compound Phial",
+    "ko": "혼합 시약 반응"
+  },
+  "description": {
+    "en": "Two reagent colors meet at impact.",
+    "ko": "착탄점에서 두 색의 방울이 교차하며 기포를 뿜습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "pink",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "compound",
+      "phial"
+    ],
+    "ko": [
+      "혼합",
+      "시약",
+      "반응"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check for a solid patch where the paths converge.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jackpot Twist",
+    "ko": "잭팟"
+  },
+  "description": {
+    "en": "Gold foil rises from both pockets and tumbles down.",
+    "ko": "당첨자의 양쪽 주머니에서 말린 금박이 높이 솟구쳐 조각마다 뒤집히며 천천히 떨어집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "fall"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "jackpot",
+      "twist"
+    ],
+    "ko": [
+      "잭팟"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

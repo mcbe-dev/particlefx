@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fern Spore Line",
+    "ko": "포자 밟기"
+  },
+  "description": {
+    "en": "Footsteps release a line of spores.",
+    "ko": "발끝에 닿은 둥근 포자주머니가 반으로 갈라집니다. 보라색 가루가 낮게 퍼지고 노란 씨점만 잠시 남습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "pink",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "fern",
+      "spore",
+      "line"
+    ],
+    "ko": [
+      "포자",
+      "밟기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

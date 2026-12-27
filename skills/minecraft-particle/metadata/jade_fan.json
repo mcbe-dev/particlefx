@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jade Fan",
+    "ko": "비취 부채"
+  },
+  "description": {
+    "en": "Five jade blades fan out and tip forward into a single marked point. Cast from the feet.",
+    "ko": "다섯 비취 칼날이 부채꼴로 벌어져 앞으로 기울어집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "green",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "jade",
+      "fan"
+    ],
+    "ko": [
+      "비취",
+      "부채"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

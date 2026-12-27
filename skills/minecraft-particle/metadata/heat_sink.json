@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heat Sink",
+    "ko": "냉각판 개방"
+  },
+  "description": {
+    "en": "Cooling fins open to release heat.",
+    "ko": "등 양옆의 붉은 열기가 짧게 솟더니 흰 증기로 바뀌어 어깨 바깥으로 밀려납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "mechanical"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "heat",
+      "sink"
+    ],
+    "ko": [
+      "냉각판",
+      "개방"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.124 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.124초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Floe Cover",
+    "ko": "유빙 방패"
+  },
+  "description": {
+    "en": "Ice floes form a shield.",
+    "ko": "세 갈래 얼음판이 허리 앞에서 빈틈없이 맞물려 한 칸 밀려나고 아래부터 으스러집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "floe",
+      "cover"
+    ],
+    "ko": [
+      "유빙",
+      "방패"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

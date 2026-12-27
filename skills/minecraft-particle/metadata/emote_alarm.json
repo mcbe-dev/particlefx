@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Alarm",
+    "ko": "경보"
+  },
+  "description": {
+    "en": "A hazard triangle jolts up and flashes at the sides.",
+    "ko": "경고 삼각형이 튀어 오르며 깜빡입니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "pink",
+    "gold",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "alarm"
+    ],
+    "ko": [
+      "경보"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.13 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
+  }
+}

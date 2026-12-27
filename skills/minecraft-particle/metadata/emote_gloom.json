@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Gloom",
+    "ko": "침울"
+  },
+  "description": {
+    "en": "Three blue stress lines sink in a staggered cluster.",
+    "ko": "푸른 선 세 개가 차례로 내려옵니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "gloom"
+    ],
+    "ko": [
+      "침울"
+    ]
+  },
+  "learning": {
+    "en": "Compare the falling edge with the intended contact height. Compare the first frame with the preview near 0.12 s.",
+    "ko": "낙하하는 끝부분과 목표 높이를 비교합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fox Wisp",
+    "ko": "여우불 꼬리"
+  },
+  "description": {
+    "en": "A tail of fox fire sweeps behind the body.",
+    "ko": "허리 뒤에서 모인 불티 세 갈래가 여우 꼬리처럼 벌어지고 끝부터 푸른 불이 붙습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "soul",
+    "fire"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "fox",
+      "wisp"
+    ],
+    "ko": [
+      "여우불",
+      "꼬리"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

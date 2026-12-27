@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Eclipse Pitch",
+    "ko": "그림자 탄성"
+  },
+  "description": {
+    "en": "A dark elastic band stretches in front of the eyes.",
+    "ko": "눈앞으로 늘어난 먹빛 고무줄 두 가닥이 팽팽해졌다 놓이며 시전자 양옆을 지나 뒤로 튕깁니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "eclipse",
+      "pitch"
+    ],
+    "ko": [
+      "그림자",
+      "탄성"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.114 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.114초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

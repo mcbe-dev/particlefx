@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Defeat Flag",
+    "ko": "백기 들기"
+  },
+  "description": {
+    "en": "A white flag unfurls from one hand.",
+    "ko": "한쪽 손에서 흰 천의 매듭이 펼쳐지고 두 번 좌우로 흔들리던 깃발이 힘없이 아래로 기웁니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "orange",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "defeat",
+      "flag"
+    ],
+    "ko": [
+      "백기",
+      "들기"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.15 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.15초 부근을 비교합니다."
+  }
+}

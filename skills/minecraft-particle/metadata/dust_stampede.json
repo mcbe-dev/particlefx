@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dust Stampede",
+    "ko": "기병대 돌파"
+  },
+  "description": {
+    "en": "Three staggered hoof tracks charge ahead.",
+    "ko": "세 줄의 발굽이 짧은 시차를 두고 바닥을 치며 흙먼지가 서로 다른 길이로 날립니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "brown",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dust",
+      "stampede"
+    ],
+    "ko": [
+      "기병대",
+      "돌파"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.058 s per index. Each motion takes 0.69 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.058초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.69초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hazmat Spill",
+    "ko": "위험물질 누출"
+  },
+  "description": {
+    "en": "A hazardous spill spreads across the floor.",
+    "ko": "검은 기름 위로 노란빛이 올라옵니다. 세 방향의 독성 경고 무늬가 맞물리고 바깥부터 기름에 잠깁니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "hazmat",
+      "spill"
+    ],
+    "ko": [
+      "위험물질",
+      "누출"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.121 s plus 0.109 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.121초와 번호당 0.109초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

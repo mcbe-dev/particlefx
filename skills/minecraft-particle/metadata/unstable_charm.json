@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Unstable Charm",
+    "ko": "뒤집힌 호감"
+  },
+  "description": {
+    "en": "A heart flips over and spills violet drops.",
+    "ko": "머리 위의 온전한 하트가 갑자기 뒤집혀 어두워지고 속에서 쏟아진 보랏빛 방울이 양어깨로 떨어집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "purple",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "unstable",
+      "charm"
+    ],
+    "ko": [
+      "뒤집힌",
+      "호감"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the turning silhouette from two angles.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

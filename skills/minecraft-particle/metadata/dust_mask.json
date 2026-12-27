@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dust Mask",
+    "ko": "모래바람 가리기"
+  },
+  "description": {
+    "en": "Windblown sand sweeps past a covered face.",
+    "ko": "얼굴 높이로 불어온 모래가 양옆으로 비껴가면서 어깨 뒤로 가라앉습니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "sand",
+    "wind"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "dust",
+      "mask"
+    ],
+    "ko": [
+      "모래바람",
+      "가리기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.09 s and stagger the others by 0.119 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.09초부터 0.119초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

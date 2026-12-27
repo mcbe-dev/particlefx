@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jitter Smile",
+    "ko": "어색한 미소"
+  },
+  "description": {
+    "en": "An awkward smile trembles.",
+    "ko": "억지로 올린 입꼬리가 덜덜 떨리며 귀 옆에서 작은 땀방울이 옆으로 미끄러집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "red",
+    "pink",
+    "blue",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "jitter",
+      "smile"
+    ],
+    "ko": [
+      "어색한",
+      "미소"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the two extremes of the swing.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 흔들리는 양 끝 지점을 비교합니다."
+  }
+}

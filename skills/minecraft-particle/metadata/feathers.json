@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Feathers",
+    "ko": "흰 깃털"
+  },
+  "description": {
+    "en": "White feathers that rock from side to side as they sink: angels, birds, slow falling.",
+    "ko": "흰 깃털이 좌우로 흔들리며 내려옵니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate",
+    "fall"
+  ],
+  "color": [
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "feathers"
+    ],
+    "ko": [
+      "흰",
+      "깃털"
+    ]
+  },
+  "learning": {
+    "en": "Compare the two extremes of the swing. Compare the first frame with the preview near 0.21 s.",
+    "ko": "흔들리는 양 끝 지점을 비교합니다. 첫 화면과 미리보기 0.21초 부근을 비교합니다."
+  }
+}

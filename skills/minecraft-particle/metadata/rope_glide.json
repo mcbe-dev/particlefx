@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rope Glide",
+    "ko": "강하 유도선"
+  },
+  "description": {
+    "en": "A guide line marks the descent.",
+    "ko": "높은 전방 지점에서 묵직한 매듭이 사선으로 줄지어 빠르게 내려와 손 앞으로 접힙니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "white",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "rope",
+      "glide"
+    ],
+    "ko": [
+      "강하",
+      "유도선"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.07 s per index. Each motion takes 0.67 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.07초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.67초에 걸쳐 진행됩니다."
+  }
+}

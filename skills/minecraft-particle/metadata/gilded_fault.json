@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gilded Fault",
+    "ko": "광맥 탐지"
+  },
+  "description": {
+    "en": "A gold seam lights up in cracked ground.",
+    "ko": "바닥의 틈을 따라 금빛 광맥이 드러나고 각 갈래의 금 알갱이가 차례로 빛납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "gold",
+    "red",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "gilded",
+      "fault"
+    ],
+    "ko": [
+      "광맥",
+      "탐지"
+    ]
+  },
+  "learning": {
+    "en": "Watch the fixed edge as the silhouette grows. Compare the first frame with the preview near 0.16 s.",
+    "ko": "윤곽이 커지는 동안 고정된 가장자리를 확인합니다. 첫 화면과 미리보기 0.16초 부근을 비교합니다."
+  }
+}

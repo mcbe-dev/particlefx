@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Level Flare",
+    "ko": "등급 돌파"
+  },
+  "description": {
+    "en": "A flare marks a new rank.",
+    "ko": "새 등급을 얻은 순간 발치에서 시작한 금빛 선 두 가닥이 어깨를 타고 올라 머리 위에서 마주치며 한 점으로 터집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "level",
+      "flare"
+    ],
+    "ko": [
+      "등급",
+      "돌파"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

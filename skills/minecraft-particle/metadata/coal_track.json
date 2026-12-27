@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coal Track",
+    "ko": "불붙은 발걸음"
+  },
+  "description": {
+    "en": "Ash ignites in a trail of footprints.",
+    "ko": "발에 묻은 재가 걸음을 따라 좌우로 한 움큼씩 떨어지고 바닥에 닿은 자리에서 불티가 잠깐 살아납니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "coal",
+      "track"
+    ],
+    "ko": [
+      "불붙은",
+      "발걸음"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.143 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.143초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crosswind Shunt",
+    "ko": "횡풍 밀치기"
+  },
+  "description": {
+    "en": "A broad whirlwind shoves sideways.",
+    "ko": "넓은 회오리의 마디가 왼쪽에서부터 전방을 가로질러 차례로 오른쪽으로 넘어갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "crosswind",
+      "shunt"
+    ],
+    "ko": [
+      "횡풍",
+      "밀치기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.11 s per index. Each motion takes 0.67 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.11초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.67초에 걸쳐 진행됩니다."
+  }
+}

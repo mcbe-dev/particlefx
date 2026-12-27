@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcbe-dev.github.io/particlefx/schemas/catalog.schema.json",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "identifier": {
+            "type": "string",
+            "pattern": "^mcfx:[a-z0-9_]+$"
+          },
+          "style": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "minItems": 1
+          },
+          "summary": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "added": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "metadata": {
+            "$ref": "metadata.schema.json"
+          },
+          "technical": {
+            "type": "object",
+            "properties": {
+              "features": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9_]*$"
+                }
+              },
+              "driver": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "script": {
+                "enum": [
+                  "none",
+                  "optional",
+                  "required"
+                ]
+              },
+              "facing": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "inputs": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "dependencies": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "texture": {
+                "type": "object",
+                "properties": {
+                  "width": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "height": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "flipbook": {
+                    "type": "boolean"
+                  },
+                  "max_frame": {
+                    "type": [
+                      "number",
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "width",
+                  "height",
+                  "flipbook",
+                  "max_frame"
+                ],
+                "additionalProperties": false
+              },
+              "emitter": {
+                "type": "object",
+                "properties": {
+                  "rate": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    }
+                  },
+                  "shape": {
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_]*$"
+                    }
+                  }
+                },
+                "required": [
+                  "rate",
+                  "shape"
+                ],
+                "additionalProperties": false
+              },
+              "offline_warnings": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "required": [
+              "features",
+              "driver",
+              "script",
+              "facing",
+              "inputs",
+              "dependencies",
+              "texture",
+              "emitter",
+              "offline_warnings"
+            ],
+            "additionalProperties": false
+          },
+          "review": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved"
+                ]
+              },
+              "vanilla_reference": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "bedrock": {
+                "type": "object",
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "unknown",
+                      "passed",
+                      "partial",
+                      "failed"
+                    ]
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "status",
+                  "version",
+                  "evidence"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "status",
+              "vanilla_reference",
+              "bedrock"
+            ],
+            "additionalProperties": false
+          },
+          "particle_license": {
+            "const": "CC0-1.0"
+          }
+        },
+        "required": [
+          "id",
+          "identifier",
+          "style",
+          "summary",
+          "added",
+          "metadata",
+          "technical",
+          "review",
+          "particle_license"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "entries"
+  ],
+  "additionalProperties": false
+}

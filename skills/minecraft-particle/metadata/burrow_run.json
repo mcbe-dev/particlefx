@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Burrow Run",
+    "ko": "모래 잠행"
+  },
+  "description": {
+    "en": "A low ridge races forward and sheds pebbles to either side.",
+    "ko": "앞으로 이어지는 모래 둔덕에서 자갈이 양옆으로 굴러 떨어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "wave",
+    "fragment"
+  ],
+  "motion": [
+    "forward",
+    "fall",
+    "scatter"
+  ],
+  "element": [
+    "sand",
+    "stone"
+  ],
+  "placement": [
+    "ground",
+    "path",
+    "front"
+  ],
+  "color": [
+    "brown",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "tunnel"
+    ],
+    "ko": [
+      "잠행"
+    ]
+  },
+  "learning": {
+    "en": "Start the next mound before the last pebbles land.",
+    "ko": "자갈이 떨어지기 전에 다음 둔덕을 솟게 합니다."
+  }
+}

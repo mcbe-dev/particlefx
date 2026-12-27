@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Venom Lob",
+    "ko": "독액 투척"
+  },
+  "description": {
+    "en": "A green glob arcs forward and bursts into bubbling drops on the ground.",
+    "ko": "초록색 독액이 포물선을 그리며 날아가 지면에서 거품으로 튑니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack",
+    "impact"
+  ],
+  "shape": [
+    "sphere",
+    "droplet"
+  ],
+  "motion": [
+    "curve",
+    "fall",
+    "scatter"
+  ],
+  "element": [
+    "poison"
+  ],
+  "placement": [
+    "front",
+    "target",
+    "ground"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "acid"
+    ],
+    "ko": [
+      "산성"
+    ]
+  },
+  "learning": {
+    "en": "Switch from a single glob to scattered droplets on impact.",
+    "ko": "착지 순간 큰 덩어리를 여러 방울로 나눕니다."
+  }
+}

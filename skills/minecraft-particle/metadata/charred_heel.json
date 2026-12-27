@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Charred Heel",
+    "ko": "발뒤축 점화"
+  },
+  "description": {
+    "en": "A scraping heel ignites the ground.",
+    "ko": "앞쪽 바닥을 짧게 긁는 불길이 멈추면서 탄 흙이 시전자 양옆으로 튑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "charred",
+      "heel"
+    ],
+    "ko": [
+      "발뒤축",
+      "점화"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.063 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.063초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

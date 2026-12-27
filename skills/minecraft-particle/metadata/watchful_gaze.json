@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Revealed",
+    "ko": "은신 발각"
+  },
+  "description": {
+    "en": "An amber eye opens, looks both ways and shuts.",
+    "ko": "머리 위 호박색 눈이 열려 좌우를 살핀 뒤 감깁니다."
+  },
+  "purpose": [
+    "status",
+    "notification"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "element": [],
+  "placement": [
+    "overhead"
+  ],
+  "color": [
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "detection"
+    ],
+    "ko": [
+      "감지"
+    ]
+  },
+  "learning": {
+    "en": "Move the pupil inside a fixed outline.",
+    "ko": "눈의 외곽을 고정하고 동공만 움직입니다."
+  }
+}

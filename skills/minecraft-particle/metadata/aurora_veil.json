@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Aurora Veil",
+    "ko": "극광 장막"
+  },
+  "description": {
+    "en": "Green curtains ripple across the sky with violet tips.",
+    "ko": "하늘에 초록색 빛이 늘어져 보랏빛 끝자락을 남기고 물결처럼 걷힙니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "cyan",
+    "green",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "aurora",
+      "veil"
+    ],
+    "ko": [
+      "극광",
+      "장막"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.077 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.077초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Live Wire Path",
+    "ko": "번개 길 열기"
+  },
+  "description": {
+    "en": "Electricity opens a path ahead.",
+    "ko": "발앞에서 튄 번개가 정면 바닥을 지그재그로 가르며 갈림길마다 잔전류를 흘립니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "live",
+      "wire",
+      "path"
+    ],
+    "ko": [
+      "번개",
+      "길",
+      "열기"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.10 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.10초 부근을 비교합니다."
+  }
+}

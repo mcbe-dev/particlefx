@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stone Barrage",
+    "ko": "돌팔매 세례"
+  },
+  "description": {
+    "en": "A barrage of stones flies forward.",
+    "ko": "바닥에서 차례로 들린 돌멩이가 높이를 맞춘 뒤 꼬리를 물고 전방으로 날아갑니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "stone",
+      "barrage"
+    ],
+    "ko": [
+      "돌팔매",
+      "세례"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.105 s per index. Each motion takes 1.13 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.105초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.13초에 걸쳐 진행됩니다."
+  }
+}

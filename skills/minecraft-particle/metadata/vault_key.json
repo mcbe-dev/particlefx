@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Vault Key",
+    "ko": "금고 열쇠"
+  },
+  "description": {
+    "en": "Treasure reveal: a gold key springs up, flashes along its teeth and scatters into stars.",
+    "ko": "금빛 열쇠가 튀어 오르며 반짝입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "brown",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "vault",
+      "key"
+    ],
+    "ko": [
+      "금고",
+      "열쇠"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

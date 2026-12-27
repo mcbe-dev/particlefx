@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Night Cereus",
+    "ko": "달빛 선인장"
+  },
+  "description": {
+    "en": "A cactus blooms in moonlight.",
+    "ko": "작은 가시밭에 하얀 꽃이 잇달아 피었다가 밤이 지나면 안으로 오므라듭니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "night",
+      "cereus"
+    ],
+    "ko": [
+      "달빛",
+      "선인장"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.18 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.18초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

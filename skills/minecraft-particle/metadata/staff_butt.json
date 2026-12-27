@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Staff Butt",
+    "ko": "지팡이 밑동 찍기"
+  },
+  "description": {
+    "en": "A staff butt strikes the ground.",
+    "ko": "오른편 바닥의 작은 접점에서 흙먼지가 튀고 뒤이어 옅은 마력이 한 줄기 솟습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "wood"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "staff",
+      "butt"
+    ],
+    "ko": [
+      "지팡이",
+      "밑동",
+      "찍기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.07 s plus 0.056 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.07초와 번호당 0.056초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

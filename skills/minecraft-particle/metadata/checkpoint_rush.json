@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Checkpoint Rush",
+    "ko": "중간 기록 통과"
+  },
+  "description": {
+    "en": "Three green chevrons race ahead from a checkpoint.",
+    "ko": "발밑의 출발점에서 초록빛 꺾쇠 세 개가 전방으로 연달아 달리고 마지막 표식은 한 번 금빛으로 변합니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "checkpoint",
+      "rush"
+    ],
+    "ko": [
+      "중간",
+      "기록",
+      "통과"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.189 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.189초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

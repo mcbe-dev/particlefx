@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Arcane Leap",
+    "ko": "비전 이단 도약"
+  },
+  "description": {
+    "en": "Blue shards kick off the soles and curl upward.",
+    "ko": "발뒤꿈치 근처에 떠 있던 푸른 조각이 발바닥을 받쳤다가 양옆으로 쪼개지며 위로 감아오릅니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "spiral",
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "arcane",
+      "leap"
+    ],
+    "ko": [
+      "비전",
+      "이단",
+      "도약"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

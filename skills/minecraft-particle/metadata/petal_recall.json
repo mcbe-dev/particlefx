@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Petal Recall",
+    "ko": "소환수 꽃잎 귀환"
+  },
+  "description": {
+    "en": "Petals gather as a summoned companion returns.",
+    "ko": "사라지는 소환수 주위에 분홍 꽃잎이 한 차례 맴돌고 바닥을 스치며 흰 빛으로 모입니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "petal",
+      "recall"
+    ],
+    "ko": [
+      "소환수",
+      "꽃잎",
+      "귀환"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check for a solid patch where the paths converge.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

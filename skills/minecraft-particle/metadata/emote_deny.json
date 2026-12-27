@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Deny",
+    "ko": "거절"
+  },
+  "description": {
+    "en": "A coral cross taps left and right in two short bursts.",
+    "ko": "산호색 가위표가 좌우로 움직입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "pink",
+    "orange",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "deny"
+    ],
+    "ko": [
+      "거절"
+    ]
+  },
+  "learning": {
+    "en": "Compare the two extremes of the swing. Compare the first frame with the preview near 0.10 s.",
+    "ko": "흔들리는 양 끝 지점을 비교합니다. 첫 화면과 미리보기 0.10초 부근을 비교합니다."
+  }
+}

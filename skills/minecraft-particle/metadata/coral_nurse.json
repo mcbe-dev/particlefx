@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coral Nurse",
+    "ko": "산호 복원"
+  },
+  "description": {
+    "en": "Color returns to a bleached coral skeleton.",
+    "ko": "하얀 뼈대에 붉은 물이 오르고 가지 끝에서 새 산호가 뻗습니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "pink",
+    "silver",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "coral",
+      "nurse"
+    ],
+    "ko": [
+      "산호",
+      "복원"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.098 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.098초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

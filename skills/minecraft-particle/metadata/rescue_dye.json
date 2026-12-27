@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rescue Dye",
+    "ko": "설산 조난 연막"
+  },
+  "description": {
+    "en": "Colored rescue smoke rises over snow.",
+    "ko": "한 손에 쥔 조난 연막통에서 주황 연기가 올라옵니다. 강한 옆바람이 연기를 어깨 높이에서 바깥쪽으로 길게 끌고 갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "orange",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "rescue",
+      "dye"
+    ],
+    "ko": [
+      "설산",
+      "조난",
+      "연막"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.12 s plus 0.083 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.12초와 번호당 0.083초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

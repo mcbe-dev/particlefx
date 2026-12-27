@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spring Splash",
+    "ko": "샘물 튀기"
+  },
+  "description": {
+    "en": "A splash of foam and droplets bursts from the impact point and falls back as ripples.",
+    "ko": "충돌점에서 거품과 물방울이 터져 나옵니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "spring",
+      "splash"
+    ],
+    "ko": [
+      "샘물",
+      "튀기"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.11 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.11초 부근을 비교합니다."
+  }
+}

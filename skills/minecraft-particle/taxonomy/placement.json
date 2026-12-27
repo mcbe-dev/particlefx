@@ -1,0 +1,154 @@
+{
+  "ground": {
+    "label": {
+      "en": "Ground",
+      "ko": "지면"
+    },
+    "aliases": {
+      "en": [
+        "floor"
+      ],
+      "ko": [
+        "바닥",
+        "땅",
+        "땅에서"
+      ]
+    }
+  },
+  "air": {
+    "label": {
+      "en": "Air",
+      "ko": "공중"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "body": {
+    "label": {
+      "en": "Body",
+      "ko": "신체"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "몸",
+        "신체 주변"
+      ]
+    }
+  },
+  "head": {
+    "label": {
+      "en": "Head",
+      "ko": "머리"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "hand": {
+    "label": {
+      "en": "Hand",
+      "ko": "손"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "feet": {
+    "label": {
+      "en": "Feet",
+      "ko": "발"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "발밑"
+      ]
+    }
+  },
+  "front": {
+    "label": {
+      "en": "Front",
+      "ko": "전방"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "target": {
+    "label": {
+      "en": "Target",
+      "ko": "대상"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "between": {
+    "label": {
+      "en": "Between",
+      "ko": "두 지점 사이"
+    },
+    "aliases": {
+      "en": [
+        "two points"
+      ],
+      "ko": [
+        "두 지점",
+        "두 지점을",
+        "두 엔티티 사이",
+        "두 엔티티 사이를"
+      ]
+    }
+  },
+  "area": {
+    "label": {
+      "en": "Area",
+      "ko": "영역"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "path": {
+    "label": {
+      "en": "Path",
+      "ko": "경로"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "surface": {
+    "label": {
+      "en": "Surface",
+      "ko": "표면"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "overhead": {
+    "label": {
+      "en": "Overhead",
+      "ko": "머리 위"
+    },
+    "aliases": {
+      "en": [
+        "above head"
+      ],
+      "ko": [
+        "머리 위에"
+      ]
+    }
+  }
+}

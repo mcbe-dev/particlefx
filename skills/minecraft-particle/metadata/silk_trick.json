@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silk Trick",
+    "ko": "손수건 뽑기"
+  },
+  "description": {
+    "en": "A handkerchief slips out of the hand.",
+    "ko": "소매 끝에서 색색의 손수건이 매듭을 따라 연이어 뽑혀 길게 늘어집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "red",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "silk",
+      "trick"
+    ],
+    "ko": [
+      "손수건",
+      "뽑기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.098 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.098초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rift Wound",
+    "ko": "균열 상흔"
+  },
+  "description": {
+    "en": "A violet slit pulls the surrounding chips inward as it closes.",
+    "ko": "적중 지점의 보라색 틈이 파편을 끌어들이며 닫힙니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "shape": [
+    "line",
+    "fragment"
+  ],
+  "motion": [
+    "converge",
+    "shrink"
+  ],
+  "element": [
+    "void"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "fissure"
+    ],
+    "ko": [
+      "균열"
+    ]
+  },
+  "learning": {
+    "en": "Reverse the usual outward motion of impact debris.",
+    "ko": "타격 파편을 안쪽으로 당겨 흡입을 표현합니다."
+  }
+}

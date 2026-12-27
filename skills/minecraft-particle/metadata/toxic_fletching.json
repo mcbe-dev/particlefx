@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Toxic Fletching",
+    "ko": "독액 도포"
+  },
+  "description": {
+    "en": "Venom coats an arrow.",
+    "ko": "화살 끝에 독방울이 맺히고 발사 직후 초록 잔방울이 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "toxic",
+      "fletching"
+    ],
+    "ko": [
+      "독액",
+      "도포"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Watch the fixed edge as the silhouette grows.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

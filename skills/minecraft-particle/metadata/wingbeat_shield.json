@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wingbeat Shield",
+    "ko": "날개로 감싸기"
+  },
+  "description": {
+    "en": "Wings fold around the body.",
+    "ko": "어깨 뒤로 퍼진 큰 청록색 깃이 앞으로 휘었다 펼쳐지며 탑승자의 몸을 감쌉니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "wingbeat",
+      "shield"
+    ],
+    "ko": [
+      "날개로",
+      "감싸기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

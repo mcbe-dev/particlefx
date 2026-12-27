@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sling Arc",
+    "ko": "투석 궤적"
+  },
+  "description": {
+    "en": "A sling stone follows a curved path.",
+    "ko": "돌팔매가 손 옆을 한 바퀴 돌아 포물선을 그리고 착탄점에서 모래로 부서집니다."
+  },
+  "purpose": [
+    "projectile"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sling",
+      "arc"
+    ],
+    "ko": [
+      "투석",
+      "궤적"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.061 s per index. Each motion takes 1.05 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.061초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.05초에 걸쳐 진행됩니다."
+  }
+}

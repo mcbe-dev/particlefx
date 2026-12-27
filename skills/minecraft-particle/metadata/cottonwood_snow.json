@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cottonwood Snow",
+    "ko": "버드나무 꽃가루"
+  },
+  "description": {
+    "en": "Willow fluff drifts at different heights.",
+    "ko": "작은 솜털이 높이와 속도를 달리해 옆으로 흘러갑니다. 가끔 돌풍에 휘말린 한 줌만 되솟습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "white",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "cottonwood",
+      "snow"
+    ],
+    "ko": [
+      "버드나무",
+      "꽃가루"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Watch for overlap between drifting silhouettes.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 떠다니는 윤곽이 겹치는지 확인합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Resistance",
+    "ko": "저항"
+  },
+  "description": {
+    "en": "Resistance: slate shields scarred by a sword that circle the body and catch the light.",
+    "ko": "칼자국이 남은 회색 방패가 나타납니다."
+  },
+  "purpose": [
+    "buff",
+    "status",
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "resistance"
+    ],
+    "ko": [
+      "저항"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 10×10 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "10×10픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

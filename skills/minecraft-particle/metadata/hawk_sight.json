@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hawk Sight",
+    "ko": "매의 낙인"
+  },
+  "description": {
+    "en": "A hawk mark singles out the target.",
+    "ko": "가슴 높이에서 황금빛 눈꼬리가 펼쳐지고 가느다란 동공이 한 점을 조이며 감깁니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "orange",
+    "yellow",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "hawk",
+      "sight"
+    ],
+    "ko": [
+      "매의",
+      "낙인"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.12 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

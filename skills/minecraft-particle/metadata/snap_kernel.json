@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Snap Kernel",
+    "ko": "옥수수 알 터짐"
+  },
+  "description": {
+    "en": "A corn kernel pops open.",
+    "ko": "작은 옥수수 알들이 불 위에서 불규칙하게 튀며 하얗고 커다란 꽃 모양 팝콘으로 터집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "white",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "snap",
+      "kernel"
+    ],
+    "ko": [
+      "옥수수",
+      "알",
+      "터짐"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the height and timing of the rebound.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 튀어 오르는 높이와 시점을 확인합니다."
+  }
+}

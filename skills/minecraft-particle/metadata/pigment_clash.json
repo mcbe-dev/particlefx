@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pigment Clash",
+    "ko": "색가루 충돌"
+  },
+  "description": {
+    "en": "Two clouds of pigment collide.",
+    "ko": "양편에서 던진 파란 가루와 붉은 가루가 가운데서 만나 보랏빛으로 변하며 위로 크게 피어납니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "blue",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "pigment",
+      "clash"
+    ],
+    "ko": [
+      "색가루",
+      "충돌"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.103 s and stagger the others by 0.105 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.103초부터 0.105초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

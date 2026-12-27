@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ski Furrows",
+    "ko": "스키 활강 자국"
+  },
+  "description": {
+    "en": "Ski tracks carve twin furrows.",
+    "ko": "두 줄의 긴 홈이 눈 위에 나란히 패이고 바깥에 남은 눈 가장자리가 메워집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "snow"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "ski",
+      "furrows"
+    ],
+    "ko": [
+      "스키",
+      "활강",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.1 s and stagger the others by 0.121 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.1초부터 0.121초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

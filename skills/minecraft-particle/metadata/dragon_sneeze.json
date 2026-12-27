@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dragon Sneeze",
+    "ko": "꼬마 용의 재채기"
+  },
+  "description": {
+    "en": "A young dragon sneezes twice.",
+    "ko": "콧등에서 두 번 불씨가 깜박인 뒤 양 콧구멍에서 짧은 불꽃 두 가닥이 갈라져 앞으로 쏟아집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dragon",
+      "sneeze"
+    ],
+    "ko": [
+      "꼬마",
+      "용의",
+      "재채기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

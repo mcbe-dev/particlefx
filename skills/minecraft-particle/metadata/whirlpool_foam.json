@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whirlpool Foam",
+    "ko": "소용돌이 수면"
+  },
+  "description": {
+    "en": "Surface foam turns around a whirlpool.",
+    "ko": "바깥쪽 물거품이 나선으로 좁혀지고 마지막 거품이 가운데로 빨려 들어갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "whirlpool",
+      "foam"
+    ],
+    "ko": [
+      "소용돌이",
+      "수면"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.064 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.064초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

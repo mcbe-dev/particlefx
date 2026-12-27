@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mud Blisters",
+    "ko": "진흙 방울"
+  },
+  "description": {
+    "en": "Mud bubbles swell and break.",
+    "ko": "두꺼운 진흙막이 불룩 솟고 윗부분이 터지면서 테두리가 양옆으로 주저앉습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "mud",
+      "blisters"
+    ],
+    "ko": [
+      "진흙",
+      "방울"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.16 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.16초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rose Toss",
+    "ko": "무대로 던진 장미"
+  },
+  "description": {
+    "en": "A rose arcs toward the stage.",
+    "ko": "객석 쪽에서 날아온 세 송이 장미가 서로 다른 높이의 포물선을 그리며 발치에 내려앉습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "red",
+    "green",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "rose",
+      "toss"
+    ],
+    "ko": [
+      "무대로",
+      "던진",
+      "장미"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.083 s and shift the local clock by 0.223 s per index. Each motion takes 1.395 s regardless of its start time.",
+    "ko": "0.083초부터 번호마다 시작을 0.223초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.395초에 걸쳐 진행됩니다."
+  }
+}

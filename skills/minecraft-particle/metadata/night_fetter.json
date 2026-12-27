@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shadow Snare",
+    "ko": "그림자 발목덫"
+  },
+  "description": {
+    "en": "Four violet hooks close around the ankles.",
+    "ko": "보랏빛 갈고리 네 개가 발밑에서 솟아 양다리를 조입니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "rise",
+    "converge"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "root"
+    ],
+    "ko": [
+      "속박"
+    ]
+  },
+  "learning": {
+    "en": "Close the hooks low enough to leave the torso visible.",
+    "ko": "갈고리를 발목에 모아 몸통을 가리지 않습니다."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dusk Chakram",
+    "ko": "황혼 원반"
+  },
+  "description": {
+    "en": "Dusk chakram. A spinning star blade cuts outward and curves back to the opposite hand.",
+    "ko": "회전하는 별 모양 칼날이 휘어져 돌아옵니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "rotate",
+    "curve",
+    "return"
+  ],
+  "color": [
+    "pink",
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "dusk",
+      "chakram"
+    ],
+    "ko": [
+      "황혼",
+      "원반"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the ground driver. Compare the turning silhouette from two angles.",
+    "ko": "ground 방식에서 두 지점의 간격을 바꿔 봅니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

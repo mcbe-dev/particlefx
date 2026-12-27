@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Foam Gallop",
+    "ko": "여울을 건너는 말"
+  },
+  "description": {
+    "en": "A galloping horse kicks up river foam.",
+    "ko": "앞발과 뒷발이 번갈아 물을 차고 네 갈래의 하얀 물갈기가 뒤로 누워 가라앉습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "foam",
+      "gallop"
+    ],
+    "ko": [
+      "여울을",
+      "건너는",
+      "말"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the gaps between fragments as they separate.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 조각이 흩어질 때 사이에 생기는 여백을 확인합니다."
+  }
+}

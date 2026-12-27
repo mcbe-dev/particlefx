@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Triple Shot",
+    "ko": "세 발 사격"
+  },
+  "description": {
+    "en": "Three fletched arrows peel away from the bow in rapid succession. Supply variable.yaw at the feet.",
+    "ko": "깃 달린 화살 세 발이 활에서 연이어 날아갑니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "white",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "triple",
+      "shot"
+    ],
+    "ko": [
+      "세",
+      "발",
+      "사격"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the path driver. Check the line of travel from above and from the caster.",
+    "ko": "path 방식에서 두 지점의 간격을 바꿔 봅니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

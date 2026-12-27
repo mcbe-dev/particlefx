@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Field Overseer",
+    "ko": "뇌광 탐색파"
+  },
+  "description": {
+    "en": "A ground scan precedes lightning on both sides.",
+    "ko": "바닥의 탐색파에 이어 양쪽으로 번개가 떨어집니다."
+  },
+  "purpose": [
+    "warning",
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand",
+    "fall"
+  ],
+  "color": [
+    "purple",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "field",
+      "overseer"
+    ],
+    "ko": [
+      "뇌광",
+      "탐색파"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Leave room for the outer edge as the effect expands.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

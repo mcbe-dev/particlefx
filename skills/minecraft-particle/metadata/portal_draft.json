@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Portal Draft",
+    "ko": "숨은 바람구멍"
+  },
+  "description": {
+    "en": "A draft reveals a hidden vent.",
+    "ko": "지면에 흩어져 있던 얇은 먼지 조각이 떠올라 벽의 가느다란 세로 틈으로 빨려 들어갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "portal",
+      "draft"
+    ],
+    "ko": [
+      "숨은",
+      "바람구멍"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.113 s plus 0.097 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.113초와 번호당 0.097초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

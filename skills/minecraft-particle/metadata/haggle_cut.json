@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Haggle Cut",
+    "ko": "할인 제안"
+  },
+  "description": {
+    "en": "A discount sign signals a bargain.",
+    "ko": "상인 발밑에서 불러 머리 위 가격표의 숫자가 지워지고 초록 화살표가 내려가는 모습을 보여 줍니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "haggle",
+      "cut"
+    ],
+    "ko": [
+      "할인",
+      "제안"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.12 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

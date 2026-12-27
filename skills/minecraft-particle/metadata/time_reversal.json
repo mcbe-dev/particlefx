@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Time Reversal",
+    "ko": "시간 역행"
+  },
+  "description": {
+    "en": "Violet fragments retrace their paths into the chest.",
+    "ko": "몸에서 흩어지던 보랏빛 조각이 잠시 멈췄다가 원래 경로를 거꾸로 짚어 가슴으로 돌아옵니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "time",
+      "reversal"
+    ],
+    "ko": [
+      "시간",
+      "역행"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.053 s per index. Each motion takes 1.04 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.053초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.04초에 걸쳐 진행됩니다."
+  }
+}

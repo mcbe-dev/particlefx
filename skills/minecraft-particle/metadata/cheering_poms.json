@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cheering Poms",
+    "ko": "응원단 꽃술"
+  },
+  "description": {
+    "en": "Mint and purple pompoms bounce beside each hand.",
+    "ko": "자주색과 민트색 꽃술이 양손에서 차례로 솟아 펼쳐지고 박자에 맞춰 마구 흔들립니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "purple",
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "cheering",
+      "poms"
+    ],
+    "ko": [
+      "응원단",
+      "꽃술"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.126 s and shift the local clock by 0.131 s per index. Each motion takes 1.422 s regardless of its start time.",
+    "ko": "0.126초부터 번호마다 시작을 0.131초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.422초에 걸쳐 진행됩니다."
+  }
+}

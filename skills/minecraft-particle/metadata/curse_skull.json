@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Curse Skull",
+    "ko": "저주의 해골"
+  },
+  "description": {
+    "en": "Skull that condenses from purple haze, drops its jaw and burns away from below: curses, death marks.",
+    "ko": "자줏빛 안개가 해골로 모인 뒤 턱을 벌리고 타오릅니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "silver",
+    "brown",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "curse",
+      "skull"
+    ],
+    "ko": [
+      "저주의",
+      "해골"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 11 frames of 16×16 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "16×16픽셀 크기의 11프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

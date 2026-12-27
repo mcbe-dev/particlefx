@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Votive Train",
+    "ko": "봉헌 행렬"
+  },
+  "description": {
+    "en": "Candle flames advance and gather at one point.",
+    "ko": "손에서 출발한 촛불들이 높낮이를 달리하며 나아가 한곳에 밝은 불꽃을 모읍니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "votive",
+      "train"
+    ],
+    "ko": [
+      "봉헌",
+      "행렬"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.131 s per index. Each motion takes 1.07 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.131초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.07초에 걸쳐 진행됩니다."
+  }
+}

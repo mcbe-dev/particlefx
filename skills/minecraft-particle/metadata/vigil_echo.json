@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Vigil Echo",
+    "ko": "회전 불기둥"
+  },
+  "description": {
+    "en": "One sustained rotating fire plume that burns away from its base.",
+    "ko": "한 줄기 불기둥이 돌며 사라집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "cyan",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "vigil",
+      "echo"
+    ],
+    "ko": [
+      "회전",
+      "불기둥"
+    ]
+  },
+  "learning": {
+    "en": "Compare the turning silhouette from two angles. Compare the first frame with the preview near 2.12 s.",
+    "ko": "회전하는 윤곽을 두 각도에서 비교합니다. 첫 화면과 미리보기 2.12초 부근을 비교합니다."
+  }
+}

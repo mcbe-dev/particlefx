@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chill Shroud",
+    "ko": "한기 휘감기"
+  },
+  "description": {
+    "en": "Gray frost curls up from the feet.",
+    "ko": "앞쪽 발 밑에서 회색 서리가 피어오르고 날카로운 눈꽃이 되며 허리 높이를 감쌉니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "chill",
+      "shroud"
+    ],
+    "ko": [
+      "한기",
+      "휘감기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.063 s per index. Each motion takes 1.17 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.063초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.17초에 걸쳐 진행됩니다."
+  }
+}

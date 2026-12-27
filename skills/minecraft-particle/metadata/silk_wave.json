@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silk Wave",
+    "ko": "비단 소매춤"
+  },
+  "description": {
+    "en": "Silk sleeves sweep in waves.",
+    "ko": "양손에서 연분홍 비단이 피어오르며 한쪽을 높이 들 때 반대쪽이 낮아집니다. 마지막엔 양쪽이 동시에 가라앉습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "silk",
+      "wave"
+    ],
+    "ko": [
+      "비단",
+      "소매춤"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.114 s and stagger the others by 0.143 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.114초부터 0.143초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

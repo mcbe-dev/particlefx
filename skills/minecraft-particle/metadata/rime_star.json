@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rime Star",
+    "ko": "순간 결빙"
+  },
+  "description": {
+    "en": "A sudden freeze forms a star.",
+    "ko": "발밑 물웅덩이가 단숨에 얼어 여섯 갈래 눈 결정이 자랍니다. 뾰족한 끝이 먼저 부서져 나갑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "rime",
+      "star"
+    ],
+    "ko": [
+      "순간",
+      "결빙"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.124 s plus 0.081 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.124초와 번호당 0.081초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

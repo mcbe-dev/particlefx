@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Victory Laurel",
+    "ko": "월계관 수여"
+  },
+  "description": {
+    "en": "A laurel crown settles onto the winner.",
+    "ko": "두 갈래 월계수 잎이 귀 뒤부터 이마로 감기며 마지막 잎에만 금빛이 번쩍입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "victory",
+      "laurel"
+    ],
+    "ko": [
+      "월계관",
+      "수여"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.119 s and stagger the others by 0.136 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.119초부터 0.136초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sunward",
+    "ko": "태양 방패진"
+  },
+  "description": {
+    "en": "Sunward: six gilded shields rise into formation, intercept a hit and fly outwards.",
+    "ko": "금빛 방패 여섯 개가 솟아 대형을 이룹니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "blue",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sunward"
+    ],
+    "ko": [
+      "태양",
+      "방패진"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 1.33 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 1.33초 부근을 비교합니다."
+  }
+}

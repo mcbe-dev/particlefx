@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Step Through",
+    "ko": "순간 전이"
+  },
+  "description": {
+    "en": "A figure steps through a dimensional gap.",
+    "ko": "연속된 세 개의 문이 전방을 향해 차례로 열리고 닫힙니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "step",
+      "through"
+    ],
+    "ko": [
+      "순간",
+      "전이"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the line of travel from above and from the caster.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

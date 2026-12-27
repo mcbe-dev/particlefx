@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wax Barricade",
+    "ko": "밀랍 굳히기"
+  },
+  "description": {
+    "en": "Wax sets into a barricade.",
+    "ko": "양손에서 꿀빛 밀랍이 뭉쳐 밝게 굳고 한 차례 충격을 받은 곳부터 얇은 조각이 흘러내립니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "wax",
+      "barricade"
+    ],
+    "ko": [
+      "밀랍",
+      "굳히기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.09 s and stagger the others by 0.112 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.09초부터 0.112초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Anemone Shy",
+    "ko": "말미잘 움츠리기"
+  },
+  "description": {
+    "en": "An anemone recoils and extends its tentacles.",
+    "ko": "물결에 흔들리던 촉수가 가까운 쪽부터 움츠러들었다가 천천히 다시 뻗습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "shrink",
+    "grow"
+  ],
+  "color": [
+    "pink",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "anemone",
+      "shy"
+    ],
+    "ko": [
+      "말미잘",
+      "움츠리기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.068 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.068초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

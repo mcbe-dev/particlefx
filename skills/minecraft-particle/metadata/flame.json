@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Flame",
+    "ko": "작은 불꽃"
+  },
+  "description": {
+    "en": "A small yellow flame hangs in place and shrinks to an ember.",
+    "ko": "작은 노란 불꽃이 제자리에서 불씨로 줄어듭니다."
+  },
+  "purpose": [
+    "environment",
+    "decoration"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "static",
+    "shrink"
+  ],
+  "element": [
+    "fire"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "torch"
+    ],
+    "ko": [
+      "횃불"
+    ]
+  },
+  "learning": {
+    "en": "Shrink the flame without moving its center.",
+    "ko": "불꽃 중심을 고정한 채 크기만 줄입니다."
+  }
+}

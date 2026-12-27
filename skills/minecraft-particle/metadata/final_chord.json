@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Final Chord",
+    "ko": "마지막 화음"
+  },
+  "description": {
+    "en": "A final chord spreads across the performance area.",
+    "ko": "가슴 앞에서 묵직한 낮은음이 퍼지고 양어깨 위의 두 음이 동시에 울리며 은은한 금빛 잔향이 남습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "final",
+      "chord"
+    ],
+    "ko": [
+      "마지막",
+      "화음"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

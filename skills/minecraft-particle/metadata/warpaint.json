@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Warpaint",
+    "ko": "전투 분장"
+  },
+  "description": {
+    "en": "Battle paint sweeps across the face.",
+    "ko": "양 뺨 안쪽에서 시작한 붉은 물감이 바깥으로 쓸리고 손을 뗀 끝자리에서 한 방울씩 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "warpaint"
+    ],
+    "ko": [
+      "전투",
+      "분장"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

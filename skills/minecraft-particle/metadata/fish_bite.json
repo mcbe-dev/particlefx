@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fish Bite",
+    "ko": "물고기 입질"
+  },
+  "description": {
+    "en": "A silver trout leaps at a dipping float, trailing two sprays of water.",
+    "ko": "찌가 가라앉으며 은빛 송어가 물방울을 튀기고 뜁니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "fish",
+      "bite"
+    ],
+    "ko": [
+      "물고기",
+      "입질"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the height and timing of the rebound.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 튀어 오르는 높이와 시점을 확인합니다."
+  }
+}

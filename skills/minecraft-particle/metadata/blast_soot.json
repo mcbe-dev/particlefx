@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blast Soot",
+    "ko": "폭심지 탄흔"
+  },
+  "description": {
+    "en": "A jagged ring of soot blackens the blast site.",
+    "ko": "폭심지에서 불그스름한 재가 톱니처럼 퍼져나가고 검은 탄 자국만 차례로 식어갑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire",
+    "dust"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "blast",
+      "soot"
+    ],
+    "ko": [
+      "폭심지",
+      "탄흔"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.137 s plus 0.061 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.137초와 번호당 0.061초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

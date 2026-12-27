@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tumble Coal",
+    "ko": "튀는 불씨"
+  },
+  "description": {
+    "en": "Glowing coals bounce across the ground.",
+    "ko": "주먹만 한 숯덩이가 바닥에서 세 번 튀어 앞으로 구르며 매번 작은 불씨로 부서집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "tumble",
+      "coal"
+    ],
+    "ko": [
+      "튀는",
+      "불씨"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the height and timing of the rebound.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 튀어 오르는 높이와 시점을 확인합니다."
+  }
+}

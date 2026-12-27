@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Smoke",
+    "ko": "연기"
+  },
+  "description": {
+    "en": "A ragged gray puff rises and crumbles into dark flecks.",
+    "ko": "잿빛 연기가 피어오르며 검은 점으로 부서집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "scatter"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "gray",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "soot"
+    ],
+    "ko": [
+      "그을음"
+    ]
+  },
+  "learning": {
+    "en": "Break the silhouette into smaller patches as it rises.",
+    "ko": "떠오를수록 윤곽을 작은 덩어리로 나눕니다."
+  }
+}

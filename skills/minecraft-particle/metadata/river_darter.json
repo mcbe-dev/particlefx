@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "River Darter",
+    "ko": "물잠자리 사냥"
+  },
+  "description": {
+    "en": "A damselfly darts over the river.",
+    "ko": "푸른 잠자리가 허공에 멈춰 날갯짓하다가 한 번 아래로 급강하해 수면을 찍고 날아갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "river",
+      "darter"
+    ],
+    "ko": [
+      "물잠자리",
+      "사냥"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.07 s and shift the local clock by 0.36 s per index. Each motion takes 2.19 s regardless of its start time.",
+    "ko": "0.07초부터 번호마다 시작을 0.36초씩 늦춥니다. 시작 시점이 달라도 각 동작은 2.19초에 걸쳐 진행됩니다."
+  }
+}

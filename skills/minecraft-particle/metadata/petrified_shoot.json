@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Petrified Shoot",
+    "ko": "싹의 석화"
+  },
+  "description": {
+    "en": "Stone spreads over a young shoot.",
+    "ko": "바닥의 새싹이 뿌리부터 회색 돌로 굳어 잎이 갈라지고 마디가 부서집니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant",
+    "stone"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "petrified",
+      "shoot"
+    ],
+    "ko": [
+      "싹의",
+      "석화"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.114 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.114초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

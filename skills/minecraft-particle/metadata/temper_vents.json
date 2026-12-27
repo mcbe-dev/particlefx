@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Temper Vents",
+    "ko": "씩씩대는 콧김"
+  },
+  "description": {
+    "en": "Angry breath jets from the nostrils.",
+    "ko": "콧김 두 줄기가 사선으로 세게 뿜어져 옆으로 갈라지고 더 짧은 두 번째 숨이 뒤따릅니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "silver",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "temper",
+      "vents"
+    ],
+    "ko": [
+      "씩씩대는",
+      "콧김"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the line of travel from above and from the caster.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

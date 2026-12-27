@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bolt Root",
+    "ko": "벼락 맞은 땅"
+  },
+  "description": {
+    "en": "Electricity branches through the ground like roots.",
+    "ko": "땅에 박힌 전기가 나무뿌리처럼 네 갈래로 뻗어 나갑니다. 바깥부터 반짝이는 잔금이 사라집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "purple",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "bolt",
+      "root"
+    ],
+    "ko": [
+      "벼락",
+      "맞은",
+      "땅"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.119 s plus 0.063 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.119초와 번호당 0.063초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

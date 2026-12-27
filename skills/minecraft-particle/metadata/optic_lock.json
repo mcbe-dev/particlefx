@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Optic Lock",
+    "ko": "조준 고정"
+  },
+  "description": {
+    "en": "Red lens glint at target acquisition.",
+    "ko": "표적을 포착한 순간 렌즈에 붉은 빛이 반짝입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "optic",
+      "lock"
+    ],
+    "ko": [
+      "조준",
+      "고정"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.11 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.11초 부근을 비교합니다."
+  }
+}

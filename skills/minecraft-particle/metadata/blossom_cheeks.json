@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blossom Cheeks",
+    "ko": "꽃 피는 칭찬"
+  },
+  "description": {
+    "en": "Small flowers open across both cheeks.",
+    "ko": "양쪽 뺨에 조그맣게 돋아난 꽃이 입가에서 귀 쪽으로 번갈아 피고 낱잎으로 풀립니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "blossom",
+      "cheeks"
+    ],
+    "ko": [
+      "꽃",
+      "피는",
+      "칭찬"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.115 s and shift the local clock by 0.165 s per index. Each motion takes 1.063 s regardless of its start time.",
+    "ko": "0.115초부터 번호마다 시작을 0.165초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.063초에 걸쳐 진행됩니다."
+  }
+}

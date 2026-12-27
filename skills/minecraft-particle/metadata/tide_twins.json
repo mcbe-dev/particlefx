@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tide Twins",
+    "ko": "쌍둥이 비단잉어"
+  },
+  "description": {
+    "en": "Tide twins: a pair of luminous koi swim up opposite sides of the player, trailing foam.",
+    "ko": "빛나는 잉어 두 마리가 서로 반대편에서 헤엄쳐 올라갑니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "yellow",
+    "white",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "tide",
+      "twins"
+    ],
+    "ko": [
+      "쌍둥이",
+      "비단잉어"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 2.45 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 2.45초 부근을 비교합니다."
+  }
+}

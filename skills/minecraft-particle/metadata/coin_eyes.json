@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coin Eyes",
+    "ko": "눈독 들이기"
+  },
+  "description": {
+    "en": "Coins flash in a merchant's eyes.",
+    "ko": "값비싼 물건을 본 상인의 두 눈 앞에서 금빛 동전이 돌아가다가 반짝임만 남습니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "coin",
+      "eyes"
+    ],
+    "ko": [
+      "눈독",
+      "들이기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

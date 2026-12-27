@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rime Lashes",
+    "ko": "속눈썹 성에"
+  },
+  "description": {
+    "en": "Ice collects on the lashes.",
+    "ko": "눈가에 맺힌 성에가 뾰족하게 자라다 눈을 깜빡이는 순간 갈라져 떨어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "rime",
+      "lashes"
+    ],
+    "ko": [
+      "속눈썹",
+      "성에"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.06 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.06초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

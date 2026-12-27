@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Salt Crust",
+    "ko": "소금 결정"
+  },
+  "description": {
+    "en": "A salt crust crystallizes.",
+    "ko": "소금기가 마르는 바닥에서 네모난 결정이 군데군데 자라며 하얗게 부서집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "salt",
+      "crust"
+    ],
+    "ko": [
+      "소금",
+      "결정"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.064 s per index. Each motion takes 0.98 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.064초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.98초에 걸쳐 진행됩니다."
+  }
+}

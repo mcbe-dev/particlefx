@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Startle Hop",
+    "ko": "화들짝"
+  },
+  "description": {
+    "en": "A sudden fright triggers a hop.",
+    "ko": "예상치 못한 소리를 들은 순간 양 어깨 옆의 짧은 흰 선이 위로 튀고 관자놀이에서 땀방울 하나가 멀리 날아갑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "startle",
+      "hop"
+    ],
+    "ko": [
+      "화들짝"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the height and timing of the rebound.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 튀어 오르는 높이와 시점을 확인합니다."
+  }
+}

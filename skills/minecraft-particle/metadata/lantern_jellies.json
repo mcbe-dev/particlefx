@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lantern Jellies",
+    "ko": "해파리 야광"
+  },
+  "description": {
+    "en": "Luminous jellyfish drift in the water.",
+    "ko": "투명한 갓이 오므라들 때마다 해파리가 조금씩 떠오르고 다리 끝의 푸른 빛이 사라집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal",
+    "light"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "cyan",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "lantern",
+      "jellies"
+    ],
+    "ko": [
+      "해파리",
+      "야광"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.23 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.23초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

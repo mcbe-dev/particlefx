@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sand Ray",
+    "ko": "모래가오리 잠수"
+  },
+  "description": {
+    "en": "A sand ray dives underground.",
+    "ko": "모래 속으로 파고든 넓적한 몸을 따라 두 갈래 모래 둔덕이 길게 솟다가 꼬리 끝에서 합쳐집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "sand",
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sand",
+      "ray"
+    ],
+    "ko": [
+      "모래가오리",
+      "잠수"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.105 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.105초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

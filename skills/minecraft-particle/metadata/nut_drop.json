@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Nut Drop",
+    "ko": "도토리 낙과"
+  },
+  "description": {
+    "en": "Acorns drop from above.",
+    "ko": "도토리가 나뭇가지에서 떨어져 비스듬히 한 번 튀고 모자와 알맹이가 갈라집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "nut",
+      "drop"
+    ],
+    "ko": [
+      "도토리",
+      "낙과"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.16 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.16초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bonus Balloons",
+    "ko": "보너스 풍선"
+  },
+  "description": {
+    "en": "Balloons rise from the waist and pop near the shoulders.",
+    "ko": "허리 양쪽에서 올라오는 풍선들이 어깨와 머리 높이에서 차례로 터지고 금색 종잇조각이 쏟아집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "red",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "bonus",
+      "balloons"
+    ],
+    "ko": [
+      "보너스",
+      "풍선"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

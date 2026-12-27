@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Knot Wake",
+    "ko": "고속 항적"
+  },
+  "description": {
+    "en": "A white wake twists into a long braid.",
+    "ko": "뒤쪽 물보라가 흰 꽈배기 모양으로 꼬여 길게 늘어집니다. 추진이 멎으며 두 갈래로 풀립니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "knot",
+      "wake"
+    ],
+    "ko": [
+      "고속",
+      "항적"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.134 s and stagger the others by 0.136 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.134초부터 0.136초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

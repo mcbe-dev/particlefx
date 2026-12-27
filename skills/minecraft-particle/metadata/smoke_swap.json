@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Smoke Swap",
+    "ko": "연막 바꿔치기"
+  },
+  "description": {
+    "en": "Black and white smoke cross from shoulder to waist.",
+    "ko": "오른쪽 어깨의 검은 연기와 왼쪽 허리의 흰 연기가 서로 엇갈려 몸의 반대편으로 빠집니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "white",
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "smoke",
+      "swap"
+    ],
+    "ko": [
+      "연막",
+      "바꿔치기"
+    ]
+  },
+  "learning": {
+    "en": "Use opposite signs for the two starting positions and turns. Ease both paths through the center in 0.83 s.",
+    "ko": "두 시작점과 회전각의 부호를 반대로 두고 0.83초 동안 중앙을 교차하며 감속합니다."
+  }
+}

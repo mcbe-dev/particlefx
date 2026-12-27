@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Plume Buff",
+    "ko": "깃털 가속"
+  },
+  "description": {
+    "en": "Rising feathers signal acceleration.",
+    "ko": "가벼운 깃이 어깨를 스치고 발뒤꿈치로 모여 몸 뒤쪽 두 갈래 바람으로 풀립니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "plume",
+      "buff"
+    ],
+    "ko": [
+      "깃털",
+      "가속"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.122 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.122초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -191,7 +191,12 @@ def dependencies(recipe):
 def export(recipe, pack):
     for child in dependencies(recipe):
         write_effect(child, pack)
-    return write_effect(recipe, pack)
+    paths = write_effect(recipe, pack)
+    if recipe.path.resolve().parent == LIBRARY.resolve():
+        notice = Path(pack) / "ParticleFX-CC0.txt"
+        if not notice.exists():
+            shutil.copyfile(LIBRARY / "LICENSE", notice)
+    return paths
 
 
 def write_effect(recipe, pack):
@@ -253,6 +258,28 @@ def gallery(recipes, path, columns=10, panel=160, longest=6.4):
     save_gif(sheets, path)
 
 
+def accept(recipe, annotation_file):
+    """Install the checked sources together. Restore existing files if a write fails."""
+    targets = {LIBRARY / recipe.path.name: recipe.path}
+    if annotation_file is not None:
+        targets[LIBRARY.parent / "metadata" / (recipe.name + ".json")] = annotation_file
+    previous = {}
+    try:
+        for target, source in targets.items():
+            if source.resolve() == target.resolve():
+                continue
+            target.parent.mkdir(exist_ok=True, parents=True)
+            previous[target] = target.read_bytes() if target.exists() else None
+            shutil.copyfile(source, target)
+    except OSError:
+        for target, data in previous.items():
+            if data is None:
+                target.unlink(missing_ok=True)
+            else:
+                target.write_bytes(data)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="command", required=True)
@@ -261,6 +288,8 @@ def main():
                        ("accept", "copy approved recipes into the library")):
         command = commands.add_parser(name, help=text)
         command.add_argument("recipes", nargs="+", help="recipe .py paths, or names from the library")
+        if name == "check":
+            command.add_argument("--recipe-only", action="store_true", help="early draft check without metadata")
         if name in ("render", "export"):
             command.add_argument("--out", type=Path, default=Path("out" if name == "render" else "resource_pack"))
         if name == "render":
@@ -271,18 +300,37 @@ def main():
     command.add_argument("--tag", help="filter by visual style")
     command = commands.add_parser("gallery", help="animate the whole library in one GIF")
     command.add_argument("--out", type=Path, default=Path("out/gallery.gif"))
+    command = commands.add_parser("catalog", help="validate or build the approved reference catalog")
+    command.add_argument("action", choices=("check", "build"))
+    command.add_argument("--out", type=Path, default=Path("dist"))
+    import search
+    search.register(commands)
     arguments = parser.parse_args()
+    if getattr(arguments, "lookup", False):
+        if hasattr(sys.stdout, "reconfigure"):
+            sys.stdout.reconfigure(encoding="utf-8")
+        return search.run(arguments)
+    if arguments.command == "catalog":
+        from catalog import run
+        return run(arguments.action, arguments.out)
     if arguments.command == "gallery":
-        gallery([Recipe(path) for path in sorted(LIBRARY.glob("*.py"))], arguments.out)
+        recipes = map(Recipe, sorted(LIBRARY.glob("*.py")))
+        gallery([r for r in recipes if not getattr(r.module, "INTERNAL", False)], arguments.out)
         print(arguments.out)
         return 0
     if arguments.command == "list":
         for path in sorted(LIBRARY.glob("*.py")):
             recipe = Recipe(path)
+            if getattr(recipe.module, "INTERNAL", False):
+                continue
             if not arguments.tag or arguments.tag in recipe.tags:
                 tags = ", ".join(recipe.tags)
                 print(f"{path.stem} [{tags}]: {recipe.module.__doc__.strip().splitlines()[0]}")
         return 0
+    groups = None
+    if arguments.command in ("check", "accept") and not getattr(arguments, "recipe_only", False):
+        from catalog import annotation, annotation_path, taxonomy
+        groups = taxonomy()["groups"]
     failed = False
     for recipe in map(Recipe, arguments.recipes):
         if arguments.command == "render":
@@ -295,15 +343,19 @@ def main():
             found = problems(recipe)
         except (MolangError, KeyError) as error:
             found = [f"{type(error).__name__}: {error}"]
-        if arguments.command == "accept" and not recipe.tags:
-            found.append("assign visual TAGS before accepting")
+        metadata_file = None
+        if groups:
+            try:
+                if annotation(recipe, groups) is not None:
+                    metadata_file = annotation_path(recipe)
+            except (ValueError, OSError) as exc:
+                found.append(str(exc))
         for gap in preview_gaps(recipe):
             print(f"{recipe.name}: warning: {gap}, so check it in game")
         print(f"{recipe.name}: {'ok' if not found else ''}", *found, sep="\n  " if found else "")
         failed |= bool(found)
         if arguments.command == "accept" and not found:
-            LIBRARY.mkdir(exist_ok=True)
-            shutil.copyfile(recipe.path, LIBRARY / recipe.path.name)
+            accept(recipe, metadata_file)
             print(f"accepted into {LIBRARY / recipe.path.name}")
     return int(failed)
 

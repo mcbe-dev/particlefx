@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Emote Idea",
+    "ko": "발상"
+  },
+  "description": {
+    "en": "A light bulb pops on with two short flashes.",
+    "ko": "전구가 두 번 깜빡입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "pink",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "idea"
+    ],
+    "ko": [
+      "발상"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bright and quiet parts of the pulse distinct. Compare the first frame with the preview near 0.12 s.",
+    "ko": "밝은 순간과 잦아드는 순간을 구분합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wide Pupils",
+    "ko": "동공 지진"
+  },
+  "description": {
+    "en": "Wide pupils shake.",
+    "ko": "두 눈이 크게 뜨이면서 검은 동공이 점만큼 작아지고 떨립니다. 한 번 꾹 감았다 뜨면 커다란 눈이 원래대로 돌아옵니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "wide",
+      "pupils"
+    ],
+    "ko": [
+      "동공",
+      "지진"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the two extremes of the swing.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 흔들리는 양 끝 지점을 비교합니다."
+  }
+}

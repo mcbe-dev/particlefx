@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Simple Raid Omen",
+    "ko": "습격 가면"
+  },
+  "description": {
+    "en": "Simple raid omen: a small crimson mask with horns.",
+    "ko": "뿔이 달린 진홍색 가면이 나타납니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "raid",
+      "omen"
+    ],
+    "ko": [
+      "습격",
+      "가면"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 5 frames of 7×7 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "7×7픽셀 크기의 5프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

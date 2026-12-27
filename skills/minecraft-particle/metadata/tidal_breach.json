@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tidal Breach",
+    "ko": "돌고래 솟구침"
+  },
+  "description": {
+    "en": "A dolphin leaps through the surface.",
+    "ko": "수면이 한쪽으로 불룩해졌다가 이동 방향 뒤로 흰 물결을 높이 쏟아냅니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "tidal",
+      "breach"
+    ],
+    "ko": [
+      "돌고래",
+      "솟구침"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

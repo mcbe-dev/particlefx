@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Throat Gulp",
+    "ko": "마른침 꿀꺽"
+  },
+  "description": {
+    "en": "A nervous gulp travels down the throat.",
+    "ko": "턱 밑에서 살짝 떨리던 두 선이 목을 좁히듯 내려오고 가슴 위에서 한 번 벌어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "throat",
+      "gulp"
+    ],
+    "ko": [
+      "마른침",
+      "꿀꺽"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the falling edge with the intended contact height.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

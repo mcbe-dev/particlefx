@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hollow Tile",
+    "ko": "빈 바닥 울림"
+  },
+  "description": {
+    "en": "A hollow floor tile sends out a ringing pulse.",
+    "ko": "밟은 타일의 네 모서리에 먼지가 모입니다. 속이 빈 타일만 모서리가 한 번 더 들썩여 위치를 알립니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "hollow",
+      "tile"
+    ],
+    "ko": [
+      "빈",
+      "바닥",
+      "울림"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.061 s per index. Each motion takes 1.54 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.061초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.54초에 걸쳐 진행됩니다."
+  }
+}

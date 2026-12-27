@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Phase Scatter",
+    "ko": "위상 이탈"
+  },
+  "description": {
+    "en": "Fragments scatter as the body phases out.",
+    "ko": "다리에서 머리까지 청록색 픽셀이 떼어져 한 방향으로 밀려나며 사라집니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "phase",
+      "scatter"
+    ],
+    "ko": [
+      "위상",
+      "이탈"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.051 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.051초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Icefall Glitter",
+    "ko": "빙하 가루비"
+  },
+  "description": {
+    "en": "Glittering ice dust falls like rain.",
+    "ko": "차가운 공기 속에 가늘고 긴 얼음 결정이 생겨납니다. 기울어지는 순간마다 한 면만 빛나며 천천히 내려옵니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "icefall",
+      "glitter"
+    ],
+    "ko": [
+      "빙하",
+      "가루비"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

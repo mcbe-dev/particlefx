@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bow Wrap",
+    "ko": "선물 포장"
+  },
+  "description": {
+    "en": "Ribbons spiral up a gift and tie a bow.",
+    "ko": "선물 상자 위로 두 가닥이 감겨 올라가고 매듭 위에 빨간 리본 고리가 만들어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "spiral"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "bow",
+      "wrap"
+    ],
+    "ko": [
+      "선물",
+      "포장"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the spacing between turns from the side.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 옆에서 나선이 한 바퀴 돌 때마다 생기는 간격을 확인합니다."
+  }
+}

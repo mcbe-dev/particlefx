@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gum Patch",
+    "ko": "점액 자국"
+  },
+  "description": {
+    "en": "A sticky patch spreads across the ground.",
+    "ko": "끈적한 점액이 바닥을 따라 퍼졌다가 군데군데 구멍이 뚫리며 마릅니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "gum",
+      "patch"
+    ],
+    "ko": [
+      "점액",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.15 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.15초 부근을 비교합니다."
+  }
+}

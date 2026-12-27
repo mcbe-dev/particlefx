@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mist Unravel",
+    "ko": "안개 소실"
+  },
+  "description": {
+    "en": "A misty form unravels.",
+    "ko": "발목에 모인 잿빛 안개가 몸을 따라 어깨까지 순서대로 번진 뒤 바람에 옆으로 흩어집니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "blue",
+    "gray",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "mist",
+      "unravel"
+    ],
+    "ko": [
+      "안개",
+      "소실"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.1 s plus 0.063 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.1초와 번호당 0.063초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rain Curtain",
+    "ko": "빗발 장막"
+  },
+  "description": {
+    "en": "Dense rain forms a falling curtain.",
+    "ko": "정면에 물줄기가 엇갈려 내려와 시야를 남긴 채 막을 치고 위에서부터 걷힙니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rain",
+      "curtain"
+    ],
+    "ko": [
+      "빗발",
+      "장막"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.11 s per index. Each motion takes 1.35 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.11초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.35초에 걸쳐 진행됩니다."
+  }
+}

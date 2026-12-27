@@ -1,0 +1,150 @@
+{
+  "directed_plane": {
+    "label": {
+      "en": "Directed Plane",
+      "ko": "방향 평면"
+    },
+    "aliases": {
+      "en": [
+        "direction z"
+      ],
+      "ko": []
+    }
+  },
+  "camera_facing": {
+    "label": {
+      "en": "Camera Facing",
+      "ko": "카메라 정렬"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "flipbook": {
+    "label": {
+      "en": "Flipbook",
+      "ko": "플립북"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "dynamic_uv": {
+    "label": {
+      "en": "Dynamic UV",
+      "ko": "동적 UV"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "parametric_motion": {
+    "label": {
+      "en": "Parametric Motion",
+      "ko": "수식 이동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "dynamic_motion": {
+    "label": {
+      "en": "Dynamic Motion",
+      "ko": "물리 이동"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "collision": {
+    "label": {
+      "en": "Collision",
+      "ko": "충돌"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "curves": {
+    "label": {
+      "en": "Curves",
+      "ko": "곡선 보간"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "event_chain": {
+    "label": {
+      "en": "Event Chain",
+      "ko": "이벤트 연결"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "local_space": {
+    "label": {
+      "en": "Local Space",
+      "ko": "로컬 좌표"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "cast_yaw": {
+    "label": {
+      "en": "Cast Yaw",
+      "ko": "시전 방향"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "molang": {
+    "label": {
+      "en": "Molang",
+      "ko": "몰랑"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "emitter": {
+    "label": {
+      "en": "Emitter",
+      "ko": "발생기"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "tiling": {
+    "label": {
+      "en": "Tiling",
+      "ko": "무늬 반복"
+    },
+    "aliases": {
+      "en": [
+        "pixel tiling",
+        "adaptive tiling"
+      ],
+      "ko": [
+        "픽셀 반복",
+        "가변 반복"
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tinder Rail",
+    "ko": "화약 한 줌"
+  },
+  "description": {
+    "en": "A trail of gunpowder catches fire.",
+    "ko": "손에서 흩뿌린 검은 화약이 땅에 차례로 닿고 가장 가까운 가루부터 불이 붙어 멀리 번집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "pink",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "tinder",
+      "rail"
+    ],
+    "ko": [
+      "화약",
+      "한",
+      "줌"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.07 s and shift the local clock by 0.056 s per index. Each motion takes 0.84 s regardless of its start time.",
+    "ko": "0.07초부터 번호마다 시작을 0.056초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.84초에 걸쳐 진행됩니다."
+  }
+}

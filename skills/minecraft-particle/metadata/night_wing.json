@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Night Wing",
+    "ko": "작은 악마 날개"
+  },
+  "description": {
+    "en": "Small imp wings open.",
+    "ko": "등 뒤에서 검은 날개가 접힌 채 솟아납니다. 붉은 막이 팽팽하게 펼쳐지며 뾰족한 날개 끝이 한 번 내려찍습니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "night",
+      "wing"
+    ],
+    "ko": [
+      "작은",
+      "악마",
+      "날개"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

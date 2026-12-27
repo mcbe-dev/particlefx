@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Basalt Boat",
+    "ko": "용암선 항해"
+  },
+  "description": {
+    "en": "A boat breaks the crust along a lava wake.",
+    "ko": "배 양옆을 따라 검게 굳은 껍질이 깨지고 그 틈에서 뜨거운 용암 두 줄이 뒤로 튑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "stone",
+    "fire"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "pink",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "basalt",
+      "boat"
+    ],
+    "ko": [
+      "용암선",
+      "항해"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ruin Chime",
+    "ko": "유적 공명"
+  },
+  "description": {
+    "en": "A ruin answers with a ringing pulse.",
+    "ko": "세 돌기둥 위에 청록빛 문자가 하나씩 켜집니다. 마지막 문자가 켜지면 셋이 동시에 하얗게 빛납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "ruin",
+      "chime"
+    ],
+    "ko": [
+      "유적",
+      "공명"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.133 s plus 0.421 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.133초와 번호당 0.421초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

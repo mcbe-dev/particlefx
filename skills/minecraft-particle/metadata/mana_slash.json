@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mana Slash",
+    "ko": "결정 검기"
+  },
+  "description": {
+    "en": "A crystal blade sweeps across the front.",
+    "ko": "초승달의 볼록한 날을 앞세워 세 겹의 검기가 정면으로 나갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "white",
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "mana",
+      "slash"
+    ],
+    "ko": [
+      "결정",
+      "검기"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the leading edge of the sweep in first person.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Twin Leech",
+    "ko": "흡착탄 분열"
+  },
+  "description": {
+    "en": "A violet bolt bursts and sends red fragments spiraling back.",
+    "ko": "오른손을 떠난 보랏빛 탄이 전방에서 한 번 터지고 붉은 조각이 나선으로 돌아옵니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "purple",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "twin",
+      "leech"
+    ],
+    "ko": [
+      "흡착탄",
+      "분열"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.058 s per index. Each motion takes 0.92 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.058초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.92초에 걸쳐 진행됩니다."
+  }
+}

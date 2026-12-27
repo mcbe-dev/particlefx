@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Echo Step",
+    "ko": "발소리 감지"
+  },
+  "description": {
+    "en": "Two pairs of ripples spread out from a single footstep.",
+    "ko": "한 걸음의 중심에서 양쪽으로 잔물결이 두 번 퍼집니다."
+  },
+  "purpose": [
+    "notification",
+    "movement"
+  ],
+  "shape": [
+    "arc",
+    "wave"
+  ],
+  "motion": [
+    "expand",
+    "pulse"
+  ],
+  "element": [
+    "energy"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "footstep"
+    ],
+    "ko": [
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Mirror two arcs around one contact point.",
+    "ko": "발이 닿는 한 점을 기준으로 두 호를 대칭 배치합니다."
+  }
+}

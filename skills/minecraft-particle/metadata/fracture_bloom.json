@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fracture Bloom",
+    "ko": "틈새 개방"
+  },
+  "description": {
+    "en": "A violet rift unfolds and sheds bright shards.",
+    "ko": "명중점에서 길게 벌어진 자주색 틈이 세 갈래로 접히며 바깥에 밝은 파편을 쏟습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "fracture",
+      "bloom"
+    ],
+    "ko": [
+      "틈새",
+      "개방"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.14 s and shift the local clock by 0.054 s per index. Each motion takes 0.83 s regardless of its start time.",
+    "ko": "0.14초부터 번호마다 시작을 0.054초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.83초에 걸쳐 진행됩니다."
+  }
+}

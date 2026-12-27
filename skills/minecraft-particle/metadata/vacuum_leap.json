@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Vacuum Leap",
+    "ko": "공기 디딤"
+  },
+  "description": {
+    "en": "A midair step pushes out a ring of air.",
+    "ko": "전방 아래의 공기가 한 점으로 눌렸다가 시전자 주위를 따라 위로 크게 휘며 튕깁니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "vacuum",
+      "leap"
+    ],
+    "ko": [
+      "공기",
+      "디딤"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

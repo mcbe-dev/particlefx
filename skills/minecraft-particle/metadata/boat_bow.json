@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Boat Bow",
+    "ko": "뱃머리 물결"
+  },
+  "description": {
+    "en": "A bow wave parts into twin white wakes.",
+    "ko": "뱃머리에서 갈라진 물이 뒤로 밀리며 두 줄의 긴 하얀 물결을 만듭니다. 물결 끝은 작은 거품으로 끊깁니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "boat",
+      "bow"
+    ],
+    "ko": [
+      "뱃머리",
+      "물결"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.164 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.164초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

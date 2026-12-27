@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Acid Pit",
+    "ko": "금속 부식 자국"
+  },
+  "description": {
+    "en": "Acid pits a dark hole in the metal.",
+    "ko": "녹색 산방울이 닿은 곳이 누렇게 변하면서 금속 표면에 작은 구멍이 뚫리고 가장자리가 검게 남습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "metal",
+    "poison"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "acid",
+      "pit"
+    ],
+    "ko": [
+      "금속",
+      "부식",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.081 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.081초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

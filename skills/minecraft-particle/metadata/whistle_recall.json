@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whistle Recall",
+    "ko": "호루라기 호출"
+  },
+  "description": {
+    "en": "Two whistle waves turn into a paw print.",
+    "ko": "훈련사의 입 앞에서 짧은 호각 소리가 두 번 연달아 퍼지고 작은 발바닥 표시로 바뀝니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "gold",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "whistle",
+      "recall"
+    ],
+    "ko": [
+      "호루라기",
+      "호출"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

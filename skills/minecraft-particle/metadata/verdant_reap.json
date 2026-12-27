@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Verdant Reap",
+    "ko": "초록 수확"
+  },
+  "description": {
+    "en": "Reaping sweep followed by three motes drawn back to the caster. Feet origin, yaw in degrees.",
+    "ko": "넓게 휘두른 뒤 빛 알갱이 세 개가 시전자에게 돌아옵니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "verdant",
+      "reap"
+    ],
+    "ko": [
+      "초록",
+      "수확"
+    ]
+  },
+  "learning": {
+    "en": "Compare the outgoing path with the return path. Compare the first frame with the preview near 0.31 s.",
+    "ko": "출발 궤적과 복귀 궤적을 비교합니다. 첫 화면과 미리보기 0.31초 부근을 비교합니다."
+  }
+}

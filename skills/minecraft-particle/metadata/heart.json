@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heart",
+    "ko": "하트"
+  },
+  "description": {
+    "en": "A red heart pops up a short way and stops.",
+    "ko": "빨간 하트가 살짝 떠오른 뒤 멈춥니다."
+  },
+  "purpose": [
+    "interaction",
+    "healing"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "element": [],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "taming"
+    ],
+    "ko": [
+      "길들이기"
+    ]
+  },
+  "learning": {
+    "en": "Stop the rise early so the symbol can be read.",
+    "ko": "일찍 상승을 멈춰 기호를 읽을 시간을 둡니다."
+  }
+}

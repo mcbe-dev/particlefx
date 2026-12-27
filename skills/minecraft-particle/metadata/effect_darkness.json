@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Darkness",
+    "ko": "어둠"
+  },
+  "description": {
+    "en": "Darkness: black spirals that turn, tighten and swallow themselves.",
+    "ko": "검은 나선이 돌며 좁아집니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rotate",
+    "shrink"
+  ],
+  "color": [
+    "black",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "darkness"
+    ],
+    "ko": [
+      "어둠"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 8 frames of 12×12 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×12픽셀 크기의 8프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

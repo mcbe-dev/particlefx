@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Koi Current",
+    "ko": "비단잉어 물길"
+  },
+  "description": {
+    "en": "Koi trace a curving waterway.",
+    "ko": "붉은 잉어와 먹빛 잉어가 발밑을 돌며 꼬리 뒤로 잔물결을 남깁니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "koi",
+      "current"
+    ],
+    "ko": [
+      "비단잉어",
+      "물길"
+    ]
+  },
+  "learning": {
+    "en": "Check the bend from the side before adjusting range. Compare the first frame with the preview near 0.19 s.",
+    "ko": "사거리를 바꾸기 전에 옆에서 꺾임을 확인합니다. 첫 화면과 미리보기 0.19초 부근을 비교합니다."
+  }
+}

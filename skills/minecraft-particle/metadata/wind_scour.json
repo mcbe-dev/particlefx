@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wind Scour",
+    "ko": "눈더미 깎임"
+  },
+  "description": {
+    "en": "Wind scours a snowdrift.",
+    "ko": "지면을 핥는 눈바람이 쌓인 눈의 윗부분만 벗겨 줄지어 오른쪽으로 날려 보냅니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "snow",
+    "wind"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "wind",
+      "scour"
+    ],
+    "ko": [
+      "눈더미",
+      "깎임"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.091 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.091초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

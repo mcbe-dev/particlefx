@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Soul Conduit",
+    "ko": "영혼 도관"
+  },
+  "description": {
+    "en": "Blue wisps curve back and gather at a healing mark on the wrist.",
+    "ko": "푸른 혼이 굽은 궤도로 돌아와 손목의 회복 표식에 모입니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "shape": [
+    "point",
+    "arc"
+  ],
+  "motion": [
+    "curve",
+    "return",
+    "converge"
+  ],
+  "element": [
+    "soul"
+  ],
+  "placement": [
+    "hand",
+    "body"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "absorb"
+    ],
+    "ko": [
+      "흡수"
+    ]
+  },
+  "learning": {
+    "en": "Bring separate arcs to a single point near the wrist.",
+    "ko": "여러 곡선의 끝을 손목 근처 한 점에 모읍니다."
+  }
+}

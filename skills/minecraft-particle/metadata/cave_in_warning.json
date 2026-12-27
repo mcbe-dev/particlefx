@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cave In Warning",
+    "ko": "천장 낙진"
+  },
+  "description": {
+    "en": "Fine dirt gives way to falling stones overhead.",
+    "ko": "머리 위에서 마른 흙이 가느다란 줄로 새다가 굵은 돌멩이가 한꺼번에 떨어집니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "earth",
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "cave",
+      "in",
+      "warning"
+    ],
+    "ko": [
+      "천장",
+      "낙진"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.064 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.064초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

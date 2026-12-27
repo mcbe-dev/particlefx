@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Brine Snow",
+    "ko": "염수 침전"
+  },
+  "description": {
+    "en": "Salt crystals form in brine and sink together.",
+    "ko": "맑은 소금물 속에 작고 반듯한 결정들이 맺힙니다. 결정끼리 붙으면서 바닥으로 가라앉아 흰 층을 남깁니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "brine",
+      "snow"
+    ],
+    "ko": [
+      "염수",
+      "침전"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.078 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.078초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

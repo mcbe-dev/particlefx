@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gravity Braid",
+    "ko": "중력 교차포"
+  },
+  "description": {
+    "en": "Braided gravity bolts cross in flight.",
+    "ko": "양손에서 떠오른 보랏빛 돌무더기가 전방에서 서로를 추월하며 한 줄로 꿰뚫습니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "gravity",
+      "braid"
+    ],
+    "ko": [
+      "중력",
+      "교차포"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

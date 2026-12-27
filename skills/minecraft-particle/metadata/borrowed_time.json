@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Borrowed Time",
+    "ko": "시한 모래"
+  },
+  "description": {
+    "en": "An hourglass drains down to its last grain.",
+    "ko": "머리 위 모래시계가 비워지고 마지막 모래알이 떨어지면 황금 테두리가 부서집니다."
+  },
+  "purpose": [
+    "warning",
+    "status"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "sand"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "borrowed",
+      "time"
+    ],
+    "ko": [
+      "시한",
+      "모래"
+    ]
+  },
+  "learning": {
+    "en": "Compare the falling edge with the intended contact height. Compare the first frame with the preview near 0.16 s.",
+    "ko": "낙하하는 끝부분과 목표 높이를 비교합니다. 첫 화면과 미리보기 0.16초 부근을 비교합니다."
+  }
+}

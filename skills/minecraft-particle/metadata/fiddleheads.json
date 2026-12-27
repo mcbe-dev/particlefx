@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fiddleheads",
+    "ko": "고사리 새순"
+  },
+  "description": {
+    "en": "Young fern fronds uncoil.",
+    "ko": "돌돌 말려 있던 어린 고사리가 뻗어 오르며 양쪽 잎을 한 쌍씩 펼칩니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "fiddleheads"
+    ],
+    "ko": [
+      "고사리",
+      "새순"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.155 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.155초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

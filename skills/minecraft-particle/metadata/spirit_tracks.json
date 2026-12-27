@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spirit Tracks",
+    "ko": "영혼 발자국"
+  },
+  "description": {
+    "en": "Alternating spectral paw prints lead forward and dissolve toe by toe. Set variable.yaw at the feet.",
+    "ko": "희미한 동물 발자국이 번갈아 전방으로 이어집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "spirit",
+      "tracks"
+    ],
+    "ko": [
+      "영혼",
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the ground driver. Check the line of travel from above and from the caster.",
+    "ko": "ground 방식에서 두 지점의 간격을 바꿔 봅니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

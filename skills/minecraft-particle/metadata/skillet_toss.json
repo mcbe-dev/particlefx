@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Skillet Toss",
+    "ko": "팬 뒤집기"
+  },
+  "description": {
+    "en": "Food flips above a skillet.",
+    "ko": "팬 중앙에서 당근과 푸른 채소 조각이 뒤집힌 뒤 원래 팬으로 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "green",
+    "orange",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "skillet",
+      "toss"
+    ],
+    "ko": [
+      "팬",
+      "뒤집기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the bend from the side before adjusting range.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 사거리를 바꾸기 전에 옆에서 꺾임을 확인합니다."
+  }
+}

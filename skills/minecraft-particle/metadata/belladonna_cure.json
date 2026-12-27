@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Belladonna Cure",
+    "ko": "독안개 정화"
+  },
+  "description": {
+    "en": "Purple poison mist lifts away in pale strands.",
+    "ko": "대상 주위의 보라색 독안개가 한 줄기씩 위로 뽑히며 하얗게 바뀐 뒤 바람에 풀립니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "belladonna",
+      "cure"
+    ],
+    "ko": [
+      "독안개",
+      "정화"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.076 s per index. Each motion takes 1.01 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.076초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.01초에 걸쳐 진행됩니다."
+  }
+}

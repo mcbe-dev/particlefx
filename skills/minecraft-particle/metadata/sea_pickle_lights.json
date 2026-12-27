@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sea Pickle Lights",
+    "ko": "바다피클 발광"
+  },
+  "description": {
+    "en": "Sea pickles glow on the seabed.",
+    "ko": "잠든 바다피클이 한 마디씩 자라며 꼭대기의 초록 불빛이 차례로 켜지고 꺼집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "sea",
+      "pickle",
+      "lights"
+    ],
+    "ko": [
+      "바다피클",
+      "발광"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.101 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.101초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

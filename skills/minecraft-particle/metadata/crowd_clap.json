@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crowd Clap",
+    "ko": "관객 박수"
+  },
+  "description": {
+    "en": "Two palms clap above the crowd.",
+    "ko": "관객 머리 위에서 손바닥 두 개가 마주쳤다 두 번 벌어지고 손끝에서 작은 선이 튑니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "crowd",
+      "clap"
+    ],
+    "ko": [
+      "관객",
+      "박수"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

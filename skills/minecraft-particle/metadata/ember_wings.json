@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Wings",
+    "ko": "잿빛 날개"
+  },
+  "description": {
+    "en": "Fiery wings spread and shed ash feathers.",
+    "ko": "등의 두 불씨에서 옆으로 화염이 뻗으며 아래쪽부터 깃털 모양의 재가 떨어집니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "pink",
+    "orange",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "ember",
+      "wings"
+    ],
+    "ko": [
+      "잿빛",
+      "날개"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.15 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.15초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

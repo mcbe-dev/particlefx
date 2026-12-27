@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Claw Rend",
+    "ko": "발톱 할퀴기"
+  },
+  "description": {
+    "en": "Three red claw streaks cut diagonally across the front.",
+    "ko": "붉은 발톱 자국 세 줄이 전방을 비스듬히 가릅니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "scratch"
+    ],
+    "ko": [
+      "할퀴기"
+    ]
+  },
+  "learning": {
+    "en": "Offset parallel cuts while keeping their direction aligned.",
+    "ko": "평행한 세 궤적의 간격을 유지해 발톱을 표현합니다."
+  }
+}

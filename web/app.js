@@ -27,7 +27,8 @@
   const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
   const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const title = (item) => item.name.replace(/^(effect|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
+  let shelfSearch;
+  const title = (item) => item.metadata?.name.en || item.name.replace(/^(effect|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
   const slug = (name) => name.replaceAll("_", "-");
   const t = (key) => TEXT[key];
 
@@ -272,12 +273,15 @@
             <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h4v1h2v1h1v9h-1v1H2v-1H1V2h1V1h2zM5 1v1h2V1zM2 2v9h8V2H9v2H3V2zM4 6h4v1H4zM4 8h3v1H4z"/></svg>
           </button>
         </div></div>`
-        + fileActions();
+        + fileActions() + (TERMS ? '<p class="usage">Particles · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a> · Free for commercial use. No credit required. Site and renderer · MIT.</p>' : '');
     },
   };
   function panel() {
     $("panel").innerHTML = PANELS[tab]();
-    if (tab === "info") $("about").textContent = item.about;
+    if (tab === "info") {
+      $("about").textContent = item.metadata?.description.en || item.about;
+      shelfSearch?.detail(item, $("about"));
+    }
     if (tab === "files") $("identifier").value = identifier;
   }
   function head() {
@@ -437,8 +441,10 @@
     try {
       await navigator.clipboard.writeText(text);
       say(button, "copied");
+      return true;
     } catch {
       say(button, "blocked");
+      return false;
     }
   }
   function save(url, extension, stem = tuned.particle_effect.description.identifier.split(":")[1]) {
@@ -673,6 +679,7 @@
         ...Array(10).fill(0), ...u32(cursor), ...filename]));
       cursor += header.length + bytes.length;
     }
+    if (TERMS) add("ParticleFX-CC0.txt", encoder.encode(TERMS.particleNotice));
     for (const layer of [item, ...item.children]) {
       const file = layer === item ? tuned : layer.particle;
       const { identifier, basic_render_parameters } = file.particle_effect.description;
@@ -694,7 +701,7 @@
       turn("view");
     },
     models: () => turn("view"),
-    script: () => keep(new Blob([Rig.script(item.technique, tuned.particle_effect.description.identifier)], { type: "text/javascript" }), "js"),
+    script: () => keep(new Blob([TERMS ? "// SPDX-License-Identifier: CC0-1.0\n// https://creativecommons.org/publicdomain/zero/1.0/\n" : "", Rig.script(item.technique, tuned.particle_effect.description.identifier)], { type: "text/javascript" }), "js"),
     copyname: (button) => copy($("identifier").value, button),
     copyjson: (button) => copy(json(), button),
     copycommand: (button) => copy(`/particle ${tuned.particle_effect.description.identifier} ~ ~${item.preview.floor < 0.5 ? "" : 1} ~`, button),
@@ -892,6 +899,12 @@
     $("play").onclick = toggle;
     $("shuffle").onclick = shuffle;
     $("reset").onclick = () => { Object.assign(look, DEFAULT_VIEW); fresh(); cameraMode("free"); rebuild(); panel(); };
+    if (TERMS) {
+      shelfSearch = browseReferences(PARTICLES, TERMS, { copy, follow, open, title });
+      shelfSearch.start();
+      handle();
+      return;
+    }
     $("search").addEventListener("input", filter);
     $("search").addEventListener("keydown", (event) => { if (event.key === "Enter") event.target.blur(); });
     const grouped = PARTICLES.slice();
@@ -1038,7 +1051,7 @@
       $("shelf").append(section);
     }
     label();
-    filter();
+    if (!TERMS) filter();
     bind();
     follow();
     requestAnimationFrame(frame);

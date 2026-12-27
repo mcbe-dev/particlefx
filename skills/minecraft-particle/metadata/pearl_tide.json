@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pearl Tide",
+    "ko": "진주 채취"
+  },
+  "description": {
+    "en": "A pearl emerges from the tide.",
+    "ko": "조개가 입을 벌리고 분홍 진주를 띄워 올립니다. 껍데기가 닫히면 진주가 한 번 빛납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "pearl",
+      "tide"
+    ],
+    "ko": [
+      "진주",
+      "채취"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

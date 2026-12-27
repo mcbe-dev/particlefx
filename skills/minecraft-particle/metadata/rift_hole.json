@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rift Hole",
+    "ko": "차원 굴착"
+  },
+  "description": {
+    "en": "A dimensional bore opens in the floor.",
+    "ko": "겹친 검은 원이 벽 너머로 파고들며 안쪽에 작은 문이 남습니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "rift",
+      "hole"
+    ],
+    "ko": [
+      "차원",
+      "굴착"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Watch the fixed edge as the silhouette grows.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

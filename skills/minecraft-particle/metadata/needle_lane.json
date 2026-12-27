@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Needle Lane",
+    "ko": "일직선 관통"
+  },
+  "description": {
+    "en": "A single shot leaves three thin rupture lines.",
+    "ko": "한 발이 세 지점을 통과할 때마다 얇은 파열선이 남습니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "needle",
+      "lane"
+    ],
+    "ko": [
+      "일직선",
+      "관통"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the line of travel from above and from the caster.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

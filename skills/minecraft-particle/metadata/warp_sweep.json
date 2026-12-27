@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Warp Sweep",
+    "ko": "공간 세척"
+  },
+  "description": {
+    "en": "A white wave erases dark fog on contact.",
+    "ko": "전방의 검은 안개를 왼손의 하얀 파동이 가로지르며 닿은 자리부터 투명한 빛으로 지워냅니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "warp",
+      "sweep"
+    ],
+    "ko": [
+      "공간",
+      "세척"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.054 s per index. Each motion takes 0.87 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.054초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.87초에 걸쳐 진행됩니다."
+  }
+}

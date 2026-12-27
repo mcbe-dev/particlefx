@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Vent Latch",
+    "ko": "열기 봉쇄"
+  },
+  "description": {
+    "en": "Heat rises from the feet and cools into black stone.",
+    "ko": "발밑에서 번지던 열기에 푸른 결이 생겨 어깨 아래에서 검은 돌조각으로 식습니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire",
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "orange",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "vent",
+      "latch"
+    ],
+    "ko": [
+      "열기",
+      "봉쇄"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.16 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.16초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

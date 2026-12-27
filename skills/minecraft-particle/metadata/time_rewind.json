@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Time Rewind",
+    "ko": "되감는 모래시계"
+  },
+  "description": {
+    "en": "Time reversal. A brass hourglass pulls its sand and scattered grains back upward.",
+    "ko": "황동 모래시계가 흘러내린 모래를 되감습니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "sand",
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "purple",
+    "blue",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "time",
+      "rewind"
+    ],
+    "ko": [
+      "되감는",
+      "모래시계"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the outgoing path with the return path.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 출발 궤적과 복귀 궤적을 비교합니다."
+  }
+}

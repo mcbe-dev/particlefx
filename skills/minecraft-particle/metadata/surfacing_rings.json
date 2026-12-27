@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Surfacing Rings",
+    "ko": "수면 파문"
+  },
+  "description": {
+    "en": "A double ripple where a snout or fin breaks the water.",
+    "ko": "코끝이나 지느러미가 수면을 뚫으며 두 겹의 파문을 만듭니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "surfacing",
+      "rings"
+    ],
+    "ko": [
+      "수면",
+      "파문"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.12 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

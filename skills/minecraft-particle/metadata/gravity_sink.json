@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gravity Sink",
+    "ko": "무게 폭증"
+  },
+  "description": {
+    "en": "Heavy downward streaks signal a sudden weight increase.",
+    "ko": "충돌 지점의 무거운 검보라색 입자가 갑자기 아래로 쏠리며 바닥 높이에서 납작하게 퍼집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "gravity",
+      "sink"
+    ],
+    "ko": [
+      "무게",
+      "폭증"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

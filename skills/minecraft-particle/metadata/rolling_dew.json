@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rolling Dew",
+    "ko": "회전 물살"
+  },
+  "description": {
+    "en": "Water rolls around one arm and sweeps across.",
+    "ko": "오른팔을 바깥쪽으로 감아 올리며 모은 물줄기가 앞을 돌아 반대쪽으로 길게 퍼집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rolling",
+      "dew"
+    ],
+    "ko": [
+      "회전",
+      "물살"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.055 s per index. Each motion takes 0.9 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.055초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.9초에 걸쳐 진행됩니다."
+  }
+}

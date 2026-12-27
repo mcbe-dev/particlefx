@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rising Eq",
+    "ko": "박자 타는 불빛"
+  },
+  "description": {
+    "en": "Light bars climb to the beat.",
+    "ko": "발뒤꿈치 양쪽에서 짧은 청록색 막대들이 박자에 맞춰 높낮이를 바꾸며 위쪽부터 노랗게 달아오릅니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "music",
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "rising",
+      "eq"
+    ],
+    "ko": [
+      "박자",
+      "타는",
+      "불빛"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

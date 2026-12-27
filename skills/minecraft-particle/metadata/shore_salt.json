@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shore Salt",
+    "ko": "바닷바람 침식"
+  },
+  "description": {
+    "en": "Salt wind wears fragments off the shore.",
+    "ko": "바닷물이 스친 회색 돌틈에서 흰 소금이 돋고 부서진 알갱이가 바람을 타고 옆으로 흘러갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "water",
+    "wind"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "shore",
+      "salt"
+    ],
+    "ko": [
+      "바닷바람",
+      "침식"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.12 s plus 0.061 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.12초와 번호당 0.061초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

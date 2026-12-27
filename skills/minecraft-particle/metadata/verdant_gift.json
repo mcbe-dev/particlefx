@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Verdant Gift",
+    "ko": "초록빛 선물"
+  },
+  "description": {
+    "en": "A stream of leaves reaches the recipient and opens into a flower.",
+    "ko": "잎사귀가 수신자에게 흘러가 꽃으로 피어납니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "forward",
+    "grow"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "between",
+    "target"
+  ],
+  "color": [
+    "green",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "blossom"
+    ],
+    "ko": [
+      "개화"
+    ]
+  },
+  "learning": {
+    "en": "Align the final bloom with the end of the leaf stream.",
+    "ko": "잎사귀 흐름의 끝에 개화 위치를 맞춥니다."
+  }
+}

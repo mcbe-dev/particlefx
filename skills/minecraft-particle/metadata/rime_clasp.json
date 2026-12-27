@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rime Clasp",
+    "ko": "서리 족쇄"
+  },
+  "description": {
+    "en": "Frost closes around the ankles.",
+    "ko": "발목 높이에서 얼음이 맞물리고 얇은 성에가 위로 퍼집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rime",
+      "clasp"
+    ],
+    "ko": [
+      "서리",
+      "족쇄"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check for a solid patch where the paths converge.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ash Breath",
+    "ko": "뜨거운 입김"
+  },
+  "description": {
+    "en": "Embers trail into curling smoke below the mouth.",
+    "ko": "입가 아래에서 내뿜은 짧은 숨에 불티가 섞였다가 끝부분에 남은 회색 연기가 위쪽으로 휘어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "fire",
+    "smoke"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "curve",
+    "rise"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "ash",
+      "breath"
+    ],
+    "ko": [
+      "뜨거운",
+      "입김"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the bend from the side before adjusting range.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 사거리를 바꾸기 전에 옆에서 꺾임을 확인합니다."
+  }
+}

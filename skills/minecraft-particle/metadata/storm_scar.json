@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Storm Scar",
+    "ko": "낙뢰 그을음"
+  },
+  "description": {
+    "en": "A lightning strike leaves a branching scorch mark.",
+    "ko": "번개가 떨어진 자리에 흰 섬광이 번지고 갈라진 그을음만 남았다가 식습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "lightning",
+    "dust"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "storm",
+      "scar"
+    ],
+    "ko": [
+      "낙뢰",
+      "그을음"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.17 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.17초 부근을 비교합니다."
+  }
+}

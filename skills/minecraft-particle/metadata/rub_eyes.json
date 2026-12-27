@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rub Eyes",
+    "ko": "눈 비비기"
+  },
+  "description": {
+    "en": "Hands rub at tired eyes.",
+    "ko": "양쪽 눈가가 번갈아 찡그려지며 작은 물기가 눈꼬리에 맺혔다가 사라집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rub",
+      "eyes"
+    ],
+    "ko": [
+      "눈",
+      "비비기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and offset each motion by 0.246 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.09초부터 0.246초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

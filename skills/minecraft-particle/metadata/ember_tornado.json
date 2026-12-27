@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ember Tornado",
+    "ko": "불기둥 회오리"
+  },
+  "description": {
+    "en": "Fire spirals off the ground into a column.",
+    "ko": "불이 바닥을 훑으며 한데 모입니다. 곧게 말려 올라간 불줄기가 서로 벌어져 연기가 됩니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spiral",
+    "column"
+  ],
+  "motion": [
+    "spiral",
+    "rise"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "ember",
+      "tornado"
+    ],
+    "ko": [
+      "불기둥",
+      "회오리"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.115 s plus 0.066 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.115초와 번호당 0.066초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

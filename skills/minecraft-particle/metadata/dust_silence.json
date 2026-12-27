@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dust Silence",
+    "ko": "침묵 가루"
+  },
+  "description": {
+    "en": "Yellow powder collapses into a silence mark.",
+    "ko": "노란 가루가 안으로 빠르게 오므라들며 보랏빛 주문을 덮고 한 줄로 가늘게 가라앉습니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dust",
+      "silence"
+    ],
+    "ko": [
+      "침묵",
+      "가루"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check for a solid patch where the paths converge.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

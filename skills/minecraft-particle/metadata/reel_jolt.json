@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Reel Jolt",
+    "ko": "벼락 낚아채기"
+  },
+  "description": {
+    "en": "Lightning catches a point and reels it toward the hand.",
+    "ko": "정면 양옆에 뻗은 번개가 한 점을 물고 오른손으로 끌려오며 점점 짧아집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "reel",
+      "jolt"
+    ],
+    "ko": [
+      "벼락",
+      "낚아채기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

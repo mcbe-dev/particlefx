@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Starburst Turn",
+    "ko": "성광 굴절"
+  },
+  "description": {
+    "en": "Compressed gold light rebounds in three narrow rays.",
+    "ko": "한 점에서 압축된 금빛이 바늘처럼 가늘어지며 위쪽 세 방향으로 짧게 되튑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "orange",
+    "gold",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "starburst",
+      "turn"
+    ],
+    "ko": [
+      "성광",
+      "굴절"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the height and timing of the rebound.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 튀어 오르는 높이와 시점을 확인합니다."
+  }
+}

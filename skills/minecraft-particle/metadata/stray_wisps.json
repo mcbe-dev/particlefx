@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stray Wisps",
+    "ko": "떠도는 넋"
+  },
+  "description": {
+    "en": "Three cyan spirits drift up from a fallen creature and unravel tail first.",
+    "ko": "쓰러진 자리에 혼불 셋이 떠오르며 꼬리부터 풀립니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise",
+    "float"
+  ],
+  "element": [
+    "soul"
+  ],
+  "placement": [
+    "air",
+    "target"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "ghost"
+    ],
+    "ko": [
+      "유령"
+    ]
+  },
+  "learning": {
+    "en": "Stagger three liftoffs to keep their tails readable.",
+    "ko": "세 혼불의 상승 시점을 엇갈려 꼬리가 구분되게 합니다."
+  }
+}

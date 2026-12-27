@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rail Zap",
+    "ko": "전기 울타리 접촉"
+  },
+  "description": {
+    "en": "An electric fence sparks on contact.",
+    "ko": "손끝이 닿은 높이에서 수평 전류가 터집니다. 한 줄기는 손등 쪽으로 되튀고 나머지는 울타리를 따라 양옆으로 퍼집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "rail",
+      "zap"
+    ],
+    "ko": [
+      "전기",
+      "울타리",
+      "접촉"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.107 s and offset each motion by 0.061 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.107초부터 0.061초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

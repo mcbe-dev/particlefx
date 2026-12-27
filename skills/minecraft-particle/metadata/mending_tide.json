@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mending Tide",
+    "ko": "회복의 물결"
+  },
+  "description": {
+    "en": "A healing wave spreads across the area.",
+    "ko": "금빛 잎 무늬를 두른 초록 파동 세 겹과 회복 십자가가 솟아오릅니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "mending",
+      "tide"
+    ],
+    "ko": [
+      "회복의",
+      "물결"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Leave room for the outer edge as the effect expands.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crab Skit",
+    "ko": "게의 옆걸음"
+  },
+  "description": {
+    "en": "A small crab scuttles sideways across mud.",
+    "ko": "갯벌을 건드린 자리에서 작은 게가 집게를 들고 옆으로 달아나다 모래에 숨습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "crab",
+      "skit"
+    ],
+    "ko": [
+      "게의",
+      "옆걸음"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.13 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
+  }
+}

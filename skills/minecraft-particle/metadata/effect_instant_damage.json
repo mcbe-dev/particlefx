@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Instant Damage",
+    "ko": "즉시 피해"
+  },
+  "description": {
+    "en": "Instant damage: dark red slashes that cut across the body and split apart.",
+    "ko": "어두운 붉은 검기가 몸을 가릅니다."
+  },
+  "purpose": [
+    "impact",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "white",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "instant",
+      "damage"
+    ],
+    "ko": [
+      "즉시",
+      "피해"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

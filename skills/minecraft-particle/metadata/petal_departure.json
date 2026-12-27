@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Petal Departure",
+    "ko": "꽃잎으로 돌아가기"
+  },
+  "description": {
+    "en": "A silhouette dissolves into petals.",
+    "ko": "발치에서부터 옅은 꽃잎들이 솟아 몸의 윤곽을 따라 드러나고 한쪽으로 기울며 날아갑니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "pink",
+    "white",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "petal",
+      "departure"
+    ],
+    "ko": [
+      "꽃잎으로",
+      "돌아가기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.07 s plus 0.061 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.07초와 번호당 0.061초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

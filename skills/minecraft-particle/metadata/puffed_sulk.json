@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Puffed Sulk",
+    "ko": "심통 난 볼"
+  },
+  "description": {
+    "en": "Sulky cheeks puff outward.",
+    "ko": "두 볼 옆의 둥근 선이 도톰해졌다가 한쪽부터 푹 꺼지며 작은 콧김이 샙니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "puffed",
+      "sulk"
+    ],
+    "ko": [
+      "심통",
+      "난",
+      "볼"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

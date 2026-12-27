@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jelly Burst",
+    "ko": "젤리 파열"
+  },
+  "description": {
+    "en": "Mint slime splatters bounce twice and break into tiny flecks on the floor.",
+    "ko": "민트색 점액이 두 번 튄 뒤 작은 방울로 갈라집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "jelly",
+      "burst"
+    ],
+    "ko": [
+      "젤리",
+      "파열"
+    ]
+  },
+  "learning": {
+    "en": "Check the height and timing of the rebound. Compare the first frame with the preview near 0.14 s.",
+    "ko": "튀어 오르는 높이와 시점을 확인합니다. 첫 화면과 미리보기 0.14초 부근을 비교합니다."
+  }
+}

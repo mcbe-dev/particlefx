@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crimson Draw",
+    "ko": "핏빛 수렴"
+  },
+  "description": {
+    "en": "A crimson field opens over the ground and draws ruby motes back to the center.",
+    "ko": "지면의 붉은 장막이 펼쳐지고 루비빛 입자가 안으로 모입니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "red",
+    "pink",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "crimson",
+      "draw"
+    ],
+    "ko": [
+      "핏빛",
+      "수렴"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.15 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.15초 부근을 비교합니다."
+  }
+}

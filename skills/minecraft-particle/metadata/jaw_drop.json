@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jaw Drop",
+    "ko": "입이 떡"
+  },
+  "description": {
+    "en": "A jaw drops open in surprise.",
+    "ko": "입이 천천히 벌어지다가 깜짝 놀란 순간 아래턱이 뚝 떨어지고 두 줄의 흰 충격선이 딸려 나옵니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "pink",
+    "white",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "jaw",
+      "drop"
+    ],
+    "ko": [
+      "입이",
+      "떡"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the falling edge with the intended contact height.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

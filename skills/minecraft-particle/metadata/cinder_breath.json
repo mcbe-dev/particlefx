@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cinder Breath",
+    "ko": "연기 흡입"
+  },
+  "description": {
+    "en": "Black smoke draws inward toward the throat.",
+    "ko": "검은 연기가 목 가까이 들어왔다가 코앞에서 잿빛 연기 두 갈래로 짧게 빠져나갑니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "gray",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "cinder",
+      "breath"
+    ],
+    "ko": [
+      "연기",
+      "흡입"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.141 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.141초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

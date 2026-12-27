@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crossbow Kick",
+    "ko": "쇠뇌 반동"
+  },
+  "description": {
+    "en": "A crossbow kicks back at both tips.",
+    "ko": "발사 순간 쇠뇌 양끝에서 짧은 강철 불티가 튕기며 반동을 따라 손 쪽으로 휘어집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "crossbow",
+      "kick"
+    ],
+    "ko": [
+      "쇠뇌",
+      "반동"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

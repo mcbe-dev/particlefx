@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shade Shift",
+    "ko": "그림자 이동"
+  },
+  "description": {
+    "en": "Violet smoke folds into a narrow seam that flashes shut.",
+    "ko": "보랏빛 연기가 가느다란 틈으로 모여 번쩍이며 닫힙니다."
+  },
+  "purpose": [
+    "teleport",
+    "movement"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge",
+    "shrink"
+  ],
+  "element": [
+    "smoke",
+    "darkness"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "purple",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "blink"
+    ],
+    "ko": [
+      "점멸"
+    ]
+  },
+  "learning": {
+    "en": "Collapse a broad cloud into a thin line for a quick departure.",
+    "ko": "넓은 연기를 가는 선으로 모아 순간이동의 출발을 표현합니다."
+  }
+}

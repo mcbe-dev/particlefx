@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crystal Relay",
+    "ko": "수정 중계"
+  },
+  "description": {
+    "en": "Mana relay: a violet source crystal transfers three luminous pulses into a dormant crystal.",
+    "ko": "보랏빛 수정에서 빛의 맥동 세 번이 반대편 수정으로 건너갑니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "placement": [
+    "between"
+  ],
+  "element": [
+    "crystal",
+    "light"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "purple",
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "crystal",
+      "relay"
+    ],
+    "ko": [
+      "수정",
+      "중계"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the relay driver. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "relay 방식에서 두 지점의 간격을 바꿔 봅니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

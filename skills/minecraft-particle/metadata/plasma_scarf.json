@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Plasma Scarf",
+    "ko": "전하 흘리기"
+  },
+  "description": {
+    "en": "Charge winds from neck to opposite fingertips.",
+    "ko": "목덜미 곁에 맺힌 전하가 허리 쪽으로 비스듬히 돌아 반대편 손끝에서 멀리 튑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "plasma",
+      "scarf"
+    ],
+    "ko": [
+      "전하",
+      "흘리기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.061 s per index. Each motion takes 0.79 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.061초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.79초에 걸쳐 진행됩니다."
+  }
+}

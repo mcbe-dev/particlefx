@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Beam Mesh",
+    "ko": "광선 그물"
+  },
+  "description": {
+    "en": "A mesh of beams fires forward and unfolds vertically.",
+    "ko": "가느다란 그물코가 전방으로 쏘아져 세로로 벌어진 뒤 한가운데부터 찢어집니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "wall",
+    "line"
+  ],
+  "motion": [
+    "forward",
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "beam",
+      "mesh"
+    ],
+    "ko": [
+      "광선",
+      "그물"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the line of travel from above and from the caster.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

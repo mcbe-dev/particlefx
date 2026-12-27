@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shared Cocoa",
+    "ko": "따뜻한 코코아"
+  },
+  "description": {
+    "en": "Warm steam rises from shared cocoa.",
+    "ko": "양손 사이에 떠오른 하얀 김 두 줄이 서로 마주 보며 말려 올라가 빈 하트 하나를 그립니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "food",
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "white",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "shared",
+      "cocoa"
+    ],
+    "ko": [
+      "따뜻한",
+      "코코아"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

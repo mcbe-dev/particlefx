@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Steam Ears",
+    "ko": "뜨거운 국물 한입"
+  },
+  "description": {
+    "en": "Steam escapes by the ears after hot soup.",
+    "ko": "뜨거운 국물이 입을 타고 내려가자 양 볼에 주홍빛이 돌고 귓구멍에서 압력솥처럼 뾰족한 김이 솟습니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "white",
+    "blue",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "steam",
+      "ears"
+    ],
+    "ko": [
+      "뜨거운",
+      "국물",
+      "한입"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

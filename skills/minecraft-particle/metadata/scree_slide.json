@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scree Slide",
+    "ko": "잔돌 사태"
+  },
+  "description": {
+    "en": "Small stones tumble down a slope.",
+    "ko": "사면 한쪽에서 떨어진 돌이 바닥을 치고 앞으로 튀며 작은 부스러기로 갈라집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "scree",
+      "slide"
+    ],
+    "ko": [
+      "잔돌",
+      "사태"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.065 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.065초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

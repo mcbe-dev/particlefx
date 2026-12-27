@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Resonant Heal",
+    "ko": "공명 치유"
+  },
+  "description": {
+    "en": "Three green waves overlap on their way to an ally.",
+    "ko": "세 가닥 연두빛 파동이 겹쳐 울리며 시전자 앞에서 아군 쪽으로 퍼집니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "resonant",
+      "heal"
+    ],
+    "ko": [
+      "공명",
+      "치유"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the line of travel from above and from the caster.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

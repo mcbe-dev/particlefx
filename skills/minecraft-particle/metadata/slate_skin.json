@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Slate Skin",
+    "ko": "돌가죽"
+  },
+  "description": {
+    "en": "Stone plates cover the skin.",
+    "ko": "발치의 돌조각이 몸에 달라붙어 갑옷처럼 굳고, 동시에 금이 가며 떨어집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "slate",
+      "skin"
+    ],
+    "ko": [
+      "돌가죽"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

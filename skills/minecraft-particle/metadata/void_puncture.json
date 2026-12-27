@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Void Puncture",
+    "ko": "공허 탄착"
+  },
+  "description": {
+    "en": "A void shot punctures the target.",
+    "ko": "명중점의 작은 틈에서 검보라색 실금이 바깥으로 번졌다가 찢긴 가장자리를 안쪽으로 잡아당깁니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "void",
+      "puncture"
+    ],
+    "ko": [
+      "공허",
+      "탄착"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.055 s per index. Each motion takes 0.74 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.055초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.74초에 걸쳐 진행됩니다."
+  }
+}

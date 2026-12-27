@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Zenith Lance",
+    "ko": "천정의 창"
+  },
+  "description": {
+    "en": "Gold targeting rails charge before a cyan beam flashes down the lane.",
+    "ko": "금빛 조준선이 충전된 뒤 청록색 광선이 전방을 가릅니다."
+  },
+  "purpose": [
+    "warning",
+    "attack"
+  ],
+  "shape": [
+    "line",
+    "beam"
+  ],
+  "motion": [
+    "forward",
+    "pulse"
+  ],
+  "element": [
+    "energy",
+    "metal"
+  ],
+  "placement": [
+    "front",
+    "ground",
+    "path"
+  ],
+  "color": [
+    "cyan",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "laser"
+    ],
+    "ko": [
+      "레이저"
+    ]
+  },
+  "learning": {
+    "en": "Preview the beam width with parallel guide rails.",
+    "ko": "평행한 예고선으로 광선이 지날 폭을 먼저 보여 줍니다."
+  }
+}

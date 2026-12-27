@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Shatter",
+    "ko": "얼음 파쇄"
+  },
+  "description": {
+    "en": "A frozen shell bursts into pale blue splinters.",
+    "ko": "얼음 껍질이 깨지며 푸른 파편이 사방으로 튑니다."
+  },
+  "purpose": [
+    "impact",
+    "attack"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter",
+    "expand"
+  ],
+  "element": [
+    "ice"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "splinter"
+    ],
+    "ko": [
+      "파쇄"
+    ]
+  },
+  "learning": {
+    "en": "Mix large shards and small flecks to show the blast radius.",
+    "ko": "크기가 다른 얼음 조각으로 폭발 반경을 보여 줍니다."
+  }
+}

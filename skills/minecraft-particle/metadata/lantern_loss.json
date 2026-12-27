@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lantern Loss",
+    "ko": "꺼지는 생기"
+  },
+  "description": {
+    "en": "Blue light escapes the chest and shoulders before darkening.",
+    "ko": "가슴과 양 어깨의 푸른빛이 차례로 빠져나와 위로 뻗고 끝부터 검게 식어 사라집니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "purple",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "lantern",
+      "loss"
+    ],
+    "ko": [
+      "꺼지는",
+      "생기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

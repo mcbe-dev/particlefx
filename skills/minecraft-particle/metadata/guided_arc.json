@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Guided Arc",
+    "ko": "과전류 우회"
+  },
+  "description": {
+    "en": "Current bypasses the torso and grounds beside the ankles.",
+    "ko": "머리 위를 친 전류가 몸 양옆을 타고 내리며 발목 바깥 땅으로 빠집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "guided",
+      "arc"
+    ],
+    "ko": [
+      "과전류",
+      "우회"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

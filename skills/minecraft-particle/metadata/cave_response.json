@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cave Response",
+    "ko": "동굴 발자국 반향"
+  },
+  "description": {
+    "en": "Short bars shoot toward a wall and echo back.",
+    "ko": "발뒤꿈치에서 짧은 줄무늬가 벽 쪽으로 쏘아집니다. 끝에서 더 가늘게 갈라진 뒤 무릎 높이로 되돌아옵니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "green",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "cave",
+      "response"
+    ],
+    "ko": [
+      "동굴",
+      "발자국",
+      "반향"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.113 s and stagger the others by 0.139 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.113초부터 0.139초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

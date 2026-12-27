@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Invisibility",
+    "ko": "투명화"
+  },
+  "description": {
+    "en": "Invisibility: pale ghosts that lose their fill, then their outline.",
+    "ko": "유령의 내부부터 비어 갑니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "invisibility"
+    ],
+    "ko": [
+      "투명화"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

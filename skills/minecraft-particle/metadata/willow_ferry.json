@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Willow Ferry",
+    "ko": "혼백의 뱃길"
+  },
+  "description": {
+    "en": "Spirit lights trace a ferry route.",
+    "ko": "보랏빛 파도가 배 양옆에서 갈라지고 뒤쪽에서는 작은 혼불이 순서대로 떠오릅니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "willow",
+      "ferry"
+    ],
+    "ko": [
+      "혼백의",
+      "뱃길"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.113 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.113초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

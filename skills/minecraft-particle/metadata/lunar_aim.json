@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lunar Aim",
+    "ko": "달맞이 빙궁"
+  },
+  "description": {
+    "en": "Three ice arrows converge on a crescent.",
+    "ko": "얼음 화살 세 개가 양옆으로 벌어졌다가 초승달에서 합쳐집니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "lunar",
+      "aim"
+    ],
+    "ko": [
+      "달맞이",
+      "빙궁"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check for a solid patch where the paths converge.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

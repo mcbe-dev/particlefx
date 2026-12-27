@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spell",
+    "ko": "마법 소용돌이"
+  },
+  "description": {
+    "en": "A violet curl rises and winds inward.",
+    "ko": "보랏빛 곡선이 떠오르며 안쪽으로 감깁니다."
+  },
+  "purpose": [
+    "status",
+    "decoration"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rise",
+    "shrink"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "potion"
+    ],
+    "ko": [
+      "물약"
+    ]
+  },
+  "learning": {
+    "en": "Use a closing curl to end a floating sprite.",
+    "ko": "곡선 끝을 안으로 감으며 부유 동작을 마무리합니다."
+  }
+}

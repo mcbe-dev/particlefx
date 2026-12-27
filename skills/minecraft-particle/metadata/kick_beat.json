@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Kick Beat",
+    "ko": "북 울림"
+  },
+  "description": {
+    "en": "A bass drum beat sends rings outward.",
+    "ko": "북 가죽 중앙에서 한 번 칠 때 눌린 잔상이 양쪽으로 밀려나고 넓은 여진이 따라갑니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "kick",
+      "beat"
+    ],
+    "ko": [
+      "북",
+      "울림"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.08 s and stagger the others by 0.156 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.08초부터 0.156초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

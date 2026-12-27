@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Starry Pact",
+    "ko": "별빛 계약"
+  },
+  "description": {
+    "en": "Three golden lights circle the chest and flare at shoulder height.",
+    "ko": "작은 금빛 세 개가 가슴을 돌며 차례로 흰 꼬리를 늘이고 양어깨 높이에서 밝게 빛납니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "yellow",
+    "white",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "starry",
+      "pact"
+    ],
+    "ko": [
+      "별빛",
+      "계약"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.061 s per index. Each motion takes 1.08 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.061초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.08초에 걸쳐 진행됩니다."
+  }
+}

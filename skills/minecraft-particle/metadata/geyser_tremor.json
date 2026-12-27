@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Geyser Tremor",
+    "ko": "간헐천 폭발"
+  },
+  "description": {
+    "en": "A geyser erupts from trembling ground.",
+    "ko": "수면이 불룩해지며 작은 거품이 터진 뒤 세찬 물줄기가 수직으로 솟아오릅니다. 꼭대기에서 물방울이 흩어져 내려옵니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water",
+    "steam"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "geyser",
+      "tremor"
+    ],
+    "ko": [
+      "간헐천",
+      "폭발"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

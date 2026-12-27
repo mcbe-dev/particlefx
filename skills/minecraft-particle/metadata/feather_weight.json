@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Feather Weight",
+    "ko": "몸이 가벼워짐"
+  },
+  "description": {
+    "en": "Feathers shoot past the shoulders and fall back.",
+    "ko": "양 발목에서 흰 깃조각들이 위로 빨려 올라가다 어깨를 넘어가는 순간 갑자기 중력을 되찾고 떨어집니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise",
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "feather",
+      "weight"
+    ],
+    "ko": [
+      "몸이",
+      "가벼워짐"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.077 s and stagger the others by 0.194 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.077초부터 0.194초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

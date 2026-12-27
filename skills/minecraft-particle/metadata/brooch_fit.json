@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Brooch Fit",
+    "ko": "브로치 장착"
+  },
+  "description": {
+    "en": "Golden wings unfold around a brooch.",
+    "ko": "가슴 앞에서 금빛 날개 장식이 좌우로 펼쳐지며 중앙의 청록색 원석을 물고 고정됩니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal",
+    "light"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "cyan",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "brooch",
+      "fit"
+    ],
+    "ko": [
+      "브로치",
+      "장착"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.10 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.10초 부근을 비교합니다."
+  }
+}

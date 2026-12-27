@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Loud Whisper",
+    "ko": "험담"
+  },
+  "description": {
+    "en": "A whispered rumor trails away.",
+    "ko": "입 옆에서 새까만 낙서 같은 웃음 세 개가 빠르게 자라나며 비스듬히 위로 흩어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "loud",
+      "whisper"
+    ],
+    "ko": [
+      "험담"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.072 s and shift the local clock by 0.183 s per index. Each motion takes 0.831 s regardless of its start time.",
+    "ko": "0.072초부터 번호마다 시작을 0.183초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.831초에 걸쳐 진행됩니다."
+  }
+}

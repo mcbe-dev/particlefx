@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ears Ringing",
+    "ko": "귀 먹먹함"
+  },
+  "description": {
+    "en": "Rings vibrate beside both ears after a loud sound.",
+    "ko": "큰 소리가 난 뒤 귀 양옆에서 짧은 흰 선들이 촘촘히 떨리다가 마지막 한 번 길게 늘어지고 멎습니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ears",
+      "ringing"
+    ],
+    "ko": [
+      "귀",
+      "먹먹함"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the two extremes of the swing.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 흔들리는 양 끝 지점을 비교합니다."
+  }
+}

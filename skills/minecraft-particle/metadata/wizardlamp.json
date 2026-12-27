@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wizardlamp",
+    "ko": "별등"
+  },
+  "description": {
+    "en": "A small lantern rises inside a rotating halo.",
+    "ko": "작은 등불이 피어오르고 빛 테두리가 천천히 회전합니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "wizardlamp"
+    ],
+    "ko": [
+      "별등"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Compare the turning silhouette from two angles.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

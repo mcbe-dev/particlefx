@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sealed Mail",
+    "ko": "우편 도착"
+  },
+  "description": {
+    "en": "A sealed envelope signals incoming mail.",
+    "ko": "머리 위에서 붉은 봉인이 풀리고 편지지가 봉투 밖으로 올라옵니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "sealed",
+      "mail"
+    ],
+    "ko": [
+      "우편",
+      "도착"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.15 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.15초 부근을 비교합니다."
+  }
+}

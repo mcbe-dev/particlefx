@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Glow Mycelium",
+    "ko": "발광 균사망"
+  },
+  "description": {
+    "en": "Glowing fungal threads spread across the floor.",
+    "ko": "접촉점에서 가느다란 균사가 여러 갈래로 뻗습니다. 끝마다 빛이 켜지고 중심부부터 식습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant",
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "glow",
+      "mycelium"
+    ],
+    "ko": [
+      "발광",
+      "균사망"
+    ]
+  },
+  "learning": {
+    "en": "Watch the fixed edge as the silhouette grows. Compare the first frame with the preview near 0.19 s.",
+    "ko": "윤곽이 커지는 동안 고정된 가장자리를 확인합니다. 첫 화면과 미리보기 0.19초 부근을 비교합니다."
+  }
+}

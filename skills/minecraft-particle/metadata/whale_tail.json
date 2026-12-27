@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whale Tail",
+    "ko": "고래 꼬리치기"
+  },
+  "description": {
+    "en": "A whale tail drives a wave outward.",
+    "ko": "큰 꼬리로 물을 내리친 자리에서 넓은 부채꼴 물보라가 뒤로 밀려나며 가운데가 갈라집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "whale",
+      "tail"
+    ],
+    "ko": [
+      "고래",
+      "꼬리치기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Leave room for the outer edge as the effect expands.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

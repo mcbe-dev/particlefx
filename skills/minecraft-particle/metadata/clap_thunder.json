@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Clap Thunder",
+    "ko": "우레 같은 박수"
+  },
+  "description": {
+    "en": "Applause rolls past both sides of the performer.",
+    "ko": "공연자 양옆에서 연속으로 터지는 굵은 박수 파장이 서로 다른 높이에서 마지막 한 박자에 맞춰 크게 퍼집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "clap",
+      "thunder"
+    ],
+    "ko": [
+      "우레",
+      "같은",
+      "박수"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.116 s and stagger the others by 0.257 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.116초부터 0.257초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

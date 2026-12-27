@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Twin Cinders",
+    "ko": "불씨 맞교환"
+  },
+  "description": {
+    "en": "Embers pass in opposite directions.",
+    "ko": "왼쪽 불씨가 낮게 가로지르고 오른쪽에서 뛰어오른 불씨가 같은 자리로 내리꽂힙니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "between"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "gold",
+    "red",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "twin",
+      "cinders"
+    ],
+    "ko": [
+      "불씨",
+      "맞교환"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.121 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.121초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

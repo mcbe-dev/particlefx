@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mire Spores",
+    "ko": "늪 포자"
+  },
+  "description": {
+    "en": "A low rolling blanket of sour green bubbles, with small spores rising above the surface.",
+    "ko": "연둣빛 기포가 낮은 층을 이루며 늪을 덮습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "mire",
+      "spores"
+    ],
+    "ko": [
+      "늪",
+      "포자"
+    ]
+  },
+  "learning": {
+    "en": "Watch for overlap between drifting silhouettes. Compare the first frame with the preview near 0.19 s.",
+    "ko": "떠다니는 윤곽이 겹치는지 확인합니다. 첫 화면과 미리보기 0.19초 부근을 비교합니다."
+  }
+}

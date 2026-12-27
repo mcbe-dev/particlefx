@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spell Hush",
+    "ko": "마력 억제"
+  },
+  "description": {
+    "en": "Magic fades under suppression.",
+    "ko": "몸 양쪽에 감긴 보랏빛 마력이 팔꿈치 쪽으로 짓눌려 회색 가루로 빠집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "purple",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "spell",
+      "hush"
+    ],
+    "ko": [
+      "마력",
+      "억제"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.117 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.117초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

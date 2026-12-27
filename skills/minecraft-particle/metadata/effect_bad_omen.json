@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bad Omen",
+    "ko": "흉조"
+  },
+  "description": {
+    "en": "Bad omen: black haze in which a pair of red eyes lights up, stares and fades.",
+    "ko": "검은 안개 속에서 붉은 눈이 나타납니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "bad",
+      "omen"
+    ],
+    "ko": [
+      "흉조"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 12×12 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×12픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

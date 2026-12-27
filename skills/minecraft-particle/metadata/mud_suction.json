@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mud Suction",
+    "ko": "진흙 수렁"
+  },
+  "description": {
+    "en": "Mud stretches from the feet and falls back.",
+    "ko": "대상 양발에 붙은 진흙이 번갈아 늘어졌다가 바닥으로 툭 떨어지며 옆으로 퍼집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "mud",
+      "suction"
+    ],
+    "ko": [
+      "진흙",
+      "수렁"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.148 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.148초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

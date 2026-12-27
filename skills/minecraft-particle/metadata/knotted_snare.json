@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Knotted Snare",
+    "ko": "발목 실매듭"
+  },
+  "description": {
+    "en": "Threads knot around the ankles.",
+    "ko": "대상 발목에 엉성하게 감긴 실이 한 번 팽팽하게 조여지고 매듭 끝부터 풀려나갑니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "knotted",
+      "snare"
+    ],
+    "ko": [
+      "발목",
+      "실매듭"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.057 s per index. Each motion takes 1.13 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.057초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.13초에 걸쳐 진행됩니다."
+  }
+}

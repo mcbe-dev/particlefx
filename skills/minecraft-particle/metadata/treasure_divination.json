@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Treasure Divination",
+    "ko": "보물 탐침"
+  },
+  "description": {
+    "en": "A probe signals buried treasure.",
+    "ko": "나침반의 바늘이 회전한 뒤 멈춘 방향에 보석이 반짝입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "orange",
+    "brown",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "treasure",
+      "divination"
+    ],
+    "ko": [
+      "보물",
+      "탐침"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

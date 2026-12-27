@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dandelion Breath",
+    "ko": "민들레 숨결"
+  },
+  "description": {
+    "en": "Cream seeds ride the breeze above a patch of golden pollen.",
+    "ko": "발밑의 황금 꽃가루 위로 민들레 씨앗이 바람을 탑니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "shape": [
+    "point",
+    "object"
+  ],
+  "motion": [
+    "rise",
+    "scatter",
+    "float"
+  ],
+  "element": [
+    "plant",
+    "wind"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "gold",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "pollen"
+    ],
+    "ko": [
+      "꽃가루"
+    ]
+  },
+  "learning": {
+    "en": "Keep pollen low and use the seeds to show wind direction.",
+    "ko": "꽃가루로 범위를 표시하고 씨앗으로 바람 방향을 보여 줍니다."
+  }
+}

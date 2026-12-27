@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Helmet Hail",
+    "ko": "투구의 우박"
+  },
+  "description": {
+    "en": "Hail bounces off a helmet.",
+    "ko": "투구 꼭대기에 단단한 우박이 부딪힙니다. 납작하게 깨진 조각이 양옆으로 튀어 어깨를 지나갑니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "ice",
+    "metal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "helmet",
+      "hail"
+    ],
+    "ko": [
+      "투구의",
+      "우박"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.107 s plus 0.124 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.107초와 번호당 0.124초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

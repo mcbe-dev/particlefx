@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bog Lash",
+    "ko": "늪지 끌어내리기"
+  },
+  "description": {
+    "en": "A tongue of mud curls back toward the ground.",
+    "ko": "높이 튀어오른 진흙 줄기가 안으로 휘며 앞쪽 땅을 세게 내리칩니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "yellow",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "bog",
+      "lash"
+    ],
+    "ko": [
+      "늪지",
+      "끌어내리기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and offset each motion by 0.103 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.13초부터 0.103초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

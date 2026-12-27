@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Thorn Return",
+    "ko": "장미 반격"
+  },
+  "description": {
+    "en": "Rose thorns strike back.",
+    "ko": "피격 지점에서 장미가 활짝 핀 뒤 붉은 꽃잎이 하나씩 앞으로 튕겨 나갑니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "thorn",
+      "return"
+    ],
+    "ko": [
+      "장미",
+      "반격"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the outgoing path with the return path.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 출발 궤적과 복귀 궤적을 비교합니다."
+  }
+}

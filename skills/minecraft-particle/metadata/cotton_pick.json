@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cotton Pick",
+    "ko": "목화 따기"
+  },
+  "description": {
+    "en": "A brown husk opens to release cotton.",
+    "ko": "갈색 껍질이 벌어져 솜뭉치가 빠져나오고 길게 늘어진 섬유가 가닥가닥 끊깁니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "brown",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "cotton",
+      "pick"
+    ],
+    "ko": [
+      "목화",
+      "따기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.14 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.14초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

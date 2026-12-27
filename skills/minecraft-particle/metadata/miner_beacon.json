@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Miner Beacon",
+    "ko": "채굴자 위치 신호"
+  },
+  "description": {
+    "en": "A beacon marks a miner's position.",
+    "ko": "양쪽 장화에서 호박색 빛이 올라와 손목을 지나고 투구 옆의 두 점만 두 번 짧게 깜빡입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "miner",
+      "beacon"
+    ],
+    "ko": [
+      "채굴자",
+      "위치",
+      "신호"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

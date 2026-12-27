@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hammer Quake",
+    "ko": "망치 충격"
+  },
+  "description": {
+    "en": "Hammer impact. A broken shock front and stone chips erupt ahead of the feet. Set variable.yaw.",
+    "ko": "끊어진 충격파와 돌조각이 타격점에서 퍼집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "wave",
+    "fragment"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "white",
+    "red",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "hammer",
+      "quake"
+    ],
+    "ko": [
+      "망치",
+      "충격"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

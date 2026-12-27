@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Snap Trap",
+    "ko": "파리지옥"
+  },
+  "description": {
+    "en": "A flytrap snaps shut.",
+    "ko": "벌어진 두 잎이 지나가는 발목을 향해 한 번 맞물렸다가 다시 열립니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "snap",
+      "trap"
+    ],
+    "ko": [
+      "파리지옥"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.127 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.127초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

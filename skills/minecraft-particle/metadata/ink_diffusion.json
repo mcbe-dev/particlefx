@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ink Diffusion",
+    "ko": "물속 잉크 확산"
+  },
+  "description": {
+    "en": "Ink diffuses through water.",
+    "ko": "진한 먹물 한 방울이 수면 아래로 가라앉습니다. 가장자리가 갈라지며 물이 남보라색으로 물듭니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ink",
+      "diffusion"
+    ],
+    "ko": [
+      "물속",
+      "잉크",
+      "확산"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.086 s plus 0.073 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.086초와 번호당 0.073초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

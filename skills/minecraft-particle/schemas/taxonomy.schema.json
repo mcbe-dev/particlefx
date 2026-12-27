@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcbe-dev.github.io/particlefx/schemas/taxonomy.schema.json",
+  "type": "object",
+  "minProperties": 1,
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_]*$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "ko": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "en",
+          "ko"
+        ],
+        "additionalProperties": false
+      },
+      "aliases": {
+        "type": "object",
+        "properties": {
+          "en": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "ko": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          }
+        },
+        "required": [
+          "en",
+          "ko"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "label",
+      "aliases"
+    ],
+    "additionalProperties": false
+  }
+}

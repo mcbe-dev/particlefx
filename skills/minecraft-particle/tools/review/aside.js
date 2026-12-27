@@ -5,17 +5,31 @@ let ix = 0,
   notes = {},
   category = "전체",
   status = "전체 판정";
+function matchingNotes(source) {
+  const found = {};
+  for (const a of atlas) {
+    const r = source?.[a.identifier] ?? source?.[a.name];
+    if (!r || r.revision !== a.revision) continue;
+    if (![0, 1, 2, 3].includes(r.v) || typeof r.text !== "string") throw Error();
+    found[a.identifier] = r;
+  }
+  return found;
+}
 try {
   const data = JSON.parse(localStorage.getItem(storage));
   if (data) {
-    notes = data.notes;
+    notes = matchingNotes(data.notes);
     ix = Math.max(
       0,
-      atlas.findIndex((a) => a.name === data.active),
+      atlas.findIndex((a) => a.identifier === data.active || a.name === data.active),
     );
   }
 } catch {}
-const record = (i) => notes[atlas[i].name] || { v: 0, text: "" };
+if (batch.annotations) {
+  $("opinion").placeholder = "바꿀 분류, 번역 또는 설명을 적어 주세요.";
+}
+const record = (i) => notes[atlas[i].identifier] || { v: 0, text: "", revision: atlas[i].revision };
+let savedLocally = false;
 const votes = Array.from($("votes").children),
   count = (v) => atlas.filter((a, i) => record(i).v === v).length;
 function save() {
@@ -25,10 +39,12 @@ function save() {
   try {
     localStorage.setItem(
       storage,
-      JSON.stringify({ notes, active: atlas[ix].name }),
+      JSON.stringify({ notes, active: atlas[ix].identifier }),
     );
+    savedLocally = true;
     $("saved").textContent = "이 브라우저에 자동 저장됨";
   } catch {
+    savedLocally = false;
     $("saved").textContent = "저장 불가 · 닫기 전에 결과에서 백업하세요";
   }
 }
@@ -44,7 +60,7 @@ votes.forEach(
     (b.onclick = () => {
       const r = record(ix);
       r.v = r.v === i + 1 ? 0 : i + 1;
-      notes[atlas[ix].name] = r;
+      notes[atlas[ix].identifier] = r;
       mark();
       if (r.v >= 2) $("opinion").scrollIntoView({ block: "nearest" });
     }),
@@ -53,6 +69,19 @@ $("opinion").oninput = (e) => {
   record(ix).text = e.target.value;
   save();
 };
+document.addEventListener("keydown", (event) => {
+  if (
+    event.defaultPrevented || event.repeat || event.isComposing ||
+    event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+    !$("sheet").open || $("sheet").classList.contains("adjust") ||
+    $("library").open || $("report").open || !$("canvas-files").hidden ||
+    event.target.isContentEditable || event.target.closest?.("input, textarea, select")
+  ) return;
+  const button = votes.find((b) => b.getAttribute("aria-keyshortcuts") === event.key);
+  if (!button) return;
+  event.preventDefault();
+  button.click();
+});
 function controls() {
   $("freeze").textContent = playing ? "일시정지" : "재생";
   $("slow").textContent = look.pace + "×";
@@ -70,6 +99,28 @@ function jump(i) {
   $("reference").textContent = a.ref + " ↗";
   $("reference").href = a.url;
   $("explain").textContent = a.desc;
+  const m = a.metadata, box = $("annotationBody");
+  $("annotation").open = !!batch.annotations;
+  box.replaceChildren();
+  const field = (label, value) => {
+    const p = document.createElement("p"), b = document.createElement("b");
+    b.textContent = label;
+    p.append(b, document.createTextNode(value));
+    box.append(p);
+  };
+  if (m) {
+    field(m.name.en, m.description.en);
+    if (a.title !== m.name.ko || a.desc !== m.description.ko) field(m.name.ko, m.description.ko);
+    field("스타일", a.styles.join(" · "));
+    for (const [key, label] of Object.entries({ purpose:"용도", placement:"위치", shape:"형태",
+      motion:"동작", element:"소재", color:"색상" })) field(label, m[key].join(" · ") || "—");
+    if (m.origin) field("발생점", m.origin);
+    field("키워드", [...m.keywords.en, ...m.keywords.ko].join(" · "));
+    field("학습 포인트", m.learning.ko);
+    field("Technique", m.learning.en);
+  } else {
+    field("분류 미등록", "기존 초안입니다. 승인 반영 전에 분류 파일과 함께 다시 검토하세요.");
+  }
   $("review").scrollTop = 0;
   mark();
   controls();
@@ -105,6 +156,7 @@ $("tune").onclick = () => {
 $("close").onclick = () => {
   $("sheet").classList.remove("adjust");
   controls();
+  $("tune").focus({ preventScroll: true });
 };
 $("close").title = "검토로 돌아가기";
 for (const d of [$("report"), $("library")])
@@ -124,9 +176,11 @@ function buttons(id, labels, active, fn) {
   );
 }
 function list() {
+  const groups = new Set(atlas.map((a) => a.group));
+  const revisions = groups.delete("수정안") ? ["수정안"] : [];
   buttons(
     "schools",
-    ["전체", ...new Set(atlas.map((a) => a.group))],
+    ["전체", ...revisions, ...groups],
     category,
     (v) => (category = v),
   );
@@ -144,7 +198,7 @@ function list() {
     if (
       q &&
       !(
-        [a.name, a.title, a.origin, a.ref, a.desc]
+        [a.identifier, a.title, a.origin, a.ref, a.desc, a.styles, JSON.stringify(a.metadata)]
           .join(" ")
           .toLowerCase()
           .includes(q) || Number(q) === a.number
@@ -177,20 +231,16 @@ $("results").onclick = () => {
   $("counts").textContent = options
     .map((o, i) => o + " " + count(i))
     .join("　");
-  const lines = [batch.title + " · " + atlas.length + "종"];
-  for (const v of [1, 2, 3, 0]) {
-    const ids = atlas.flatMap((_, i) =>
-      record(i).v === v ? [atlas[i].number] : [],
-    );
-    if (ids.length) lines.push(options[v] + "　" + ids.join(", "));
-  }
+  const result = {};
   atlas.forEach((a, i) => {
     const r = record(i);
-    if (r.v >= 2 && r.text.trim())
-      lines.push(a.number + "번 " + a.title + "　" + r.text.trim());
+    if (!r.v) return;
+    const vote = { verdict: options[r.v], revision: a.revision };
+    if (r.v >= 2 && r.text.trim()) vote.note = r.text.trim();
+    result[a.identifier] = vote;
   });
-  $("summary").value = lines.join("\n");
-  $("copyhint").textContent =
+  $("summary").value = JSON.stringify(batch.annotations ? { annotations: result } : result, null, 2);
+  $("copyhint").textContent = batch.annotations ? "분류와 번역에 대한 검토입니다. 파티클 승인과 별개입니다." :
     "복사가 안 되면 아래 내용을 길게 눌러 복사하세요.";
   $("report").showModal();
 };
@@ -211,18 +261,18 @@ $("copyall").onclick = async () => {
   }
   $("copyhint").textContent = "결과를 복사했습니다.";
 };
-function download(ext, body) {
+function download(kind, body) {
   const link = document.createElement("a");
-  link.download = batch.id + "." + ext;
+  link.download = batch.id + "-" + kind + ".json";
   link.href = URL.createObjectURL(
-    new Blob([body], { type: "text/plain;charset=utf-8" }),
+    new Blob([body], { type: "application/json;charset=utf-8" }),
   );
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
-$("txt").onclick = () => download("txt", "\ufeff" + $("summary").value);
+$("exportJson").onclick = () => download("results", $("summary").value);
 $("backup").onclick = () =>
-  download("json", JSON.stringify({ id: storage, notes }, null, 2));
+  download("backup", JSON.stringify({ id: storage, notes }, null, 2));
 $("restoreall").onclick = () => $("upload").click();
 $("upload").onchange = async (e) => {
   const file = e.target.files[0];
@@ -230,24 +280,16 @@ $("upload").onchange = async (e) => {
   e.target.value = "";
   try {
     const data = JSON.parse(await file.text());
-    if (
-      data.id !== storage ||
-      !data.notes ||
-      Object.entries(data.notes).some(
-        ([k, r]) =>
-          !atlas.some((a) => a.name === k) ||
-          ![0, 1, 2, 3].includes(r.v) ||
-          typeof r.text !== "string",
-      )
-    )
-      throw Error();
+    if (data.id !== storage || !data.notes) throw Error();
+    const restored = matchingNotes(data.notes);
+    if (!Object.keys(restored).length) return alert("현재 시안과 일치하는 판정이 없습니다.");
     if (
       !confirm(
         "백업에 있는 항목의 판정과 의견을 덮어쓸까요? 나머지는 유지합니다.",
       )
     )
       return;
-    Object.assign(notes, data.notes);
+    Object.assign(notes, restored);
     mark();
     $("report").close();
     $("results").click();
@@ -258,3 +300,68 @@ $("upload").onchange = async (e) => {
 $("batchName").textContent = batch.title;
 look.mode = "four";
 jump(ix);
+// Keep the current scene, playback settings and selection across additions.
+// Read the same embedded data as a downloaded copy without running its scripts.
+async function refreshQueue() {
+  const res = await fetch("/version", { cache: "no-store" });
+  if (!res.ok || (await res.text()) === batch.version) return;
+  const busy = () => !savedLocally || $("report").open || $("library").open ||
+    $("sheet").classList.contains("adjust") || document.activeElement === $("opinion");
+  if (busy()) {
+    $("updates").textContent = " · 새 목록 대기 중";
+    return;
+  }
+  const page = await (await fetch("/", { cache: "no-store" })).text();
+  const readData = (prefix, end) => {
+    const start = page.indexOf(prefix);
+    if (start < 0) return null;
+    return JSON.parse(page.slice(start + prefix.length, page.indexOf(end, start)));
+  };
+  const next = readData("const batch=", ";\nconst atlas");
+  if (!next) return location.reload();
+  const data = readData("const PARTICLES = ", ";<\/script>");
+  const older = new Map(atlas.map((a, i) => [a.identifier, i]));
+  const fresh = await Promise.all(next.items.map(async (a, i) => {
+    const previous = older.get(a.identifier);
+    if (previous !== undefined && atlas[previous].revision === a.revision)
+      return PARTICLES[previous];
+    const entry = data[i];
+    await loadImages(entry);
+    shelve(entry, watcher);
+    return entry;
+  }));
+  if (busy()) return;
+  const current = fresh.indexOf(PARTICLES[ix]);
+  const active = atlas[ix].identifier;
+  const remaining = new Set(next.items.map((a) => a.identifier));
+  const successor = atlas.slice(ix + 1).find((a) => remaining.has(a.identifier));
+  batch.version = next.version;
+  PARTICLES.splice(0, PARTICLES.length, ...fresh);
+  atlas.splice(0, atlas.length, ...next.items);
+  notes = matchingNotes(notes);
+  if (!atlas.some((a) => a.group === category)) category = "전체";
+  if (current >= 0) {
+    ix = current;
+    $("serial").textContent = "#" + String(atlas[ix].number).padStart(3, "0");
+    save();
+  } else {
+    const target = remaining.has(active) ? active : successor?.identifier;
+    const replacement = atlas.findIndex((a) => a.identifier === target);
+    jump(replacement < 0 ? Math.max(0, atlas.findIndex((a, i) => !record(i).v)) : replacement);
+  }
+  $("updates").textContent = " · 목록 갱신됨";
+}
+if (batch.version && location.protocol === "http:" && location.hostname === "127.0.0.1") {
+  let syncing = false;
+  setInterval(async () => {
+    if (document.hidden || syncing) return;
+    syncing = true;
+    try {
+      await refreshQueue();
+    } catch {
+      $("updates").textContent = " · 연결 대기 중";
+    } finally {
+      syncing = false;
+    }
+  }, 8000);
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Centrifuge Slag",
+    "ko": "쇳물 원심 분리"
+  },
+  "description": {
+    "en": "Spinning molten metal throws dark slag outward.",
+    "ko": "둥글게 돌던 노란 쇳물에서 검은 불순물이 밀려나 바깥으로 흩어집니다. 한가운데 순금만 뭉칩니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "red",
+    "pink",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "centrifuge",
+      "slag"
+    ],
+    "ko": [
+      "쇳물",
+      "원심",
+      "분리"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.119 s plus 0.077 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.119초와 번호당 0.077초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

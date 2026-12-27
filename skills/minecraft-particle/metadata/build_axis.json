@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Build Axis",
+    "ko": "설치 방향"
+  },
+  "description": {
+    "en": "Dotted axes reveal the placement direction.",
+    "ko": "중앙 블록에서 세 면의 점선이 걷힙니다. 실제로 놓일 방향만 선명한 푸른 화살표로 늘어납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "static"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "build",
+      "axis"
+    ],
+    "ko": [
+      "설치",
+      "방향"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.118 s plus 0.077 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.118초와 번호당 0.077초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

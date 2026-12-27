@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Levitation",
+    "ko": "공중 부양"
+  },
+  "description": {
+    "en": "Levitation: small white clouds that puff up at the feet and float away overhead.",
+    "ko": "하얀 구름이 피어오릅니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "levitation"
+    ],
+    "ko": [
+      "공중",
+      "부양"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 12×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×8픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

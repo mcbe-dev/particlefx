@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silence",
+    "ko": "침묵"
+  },
+  "description": {
+    "en": "A red stroke crosses a speech bubble above the head.",
+    "ko": "머리 위 말풍선에 붉은 사선이 그어집니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "shape": [
+    "symbol",
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "element": [],
+  "placement": [
+    "overhead"
+  ],
+  "color": [
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "mute"
+    ],
+    "ko": [
+      "음소거"
+    ]
+  },
+  "learning": {
+    "en": "Delay the slash until the bubble is legible.",
+    "ko": "말풍선이 보인 뒤 사선을 그어 침묵을 표현합니다."
+  }
+}

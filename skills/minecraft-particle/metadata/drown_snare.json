@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Drown Snare",
+    "ko": "수중 감옥"
+  },
+  "description": {
+    "en": "Twin streams wrap the waist and arms.",
+    "ko": "두 줄기 물살이 허리와 팔을 동시에 감습니다. 물살이 조여든 뒤 맺혀 있던 기포가 위로 흩어집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "drown",
+      "snare"
+    ],
+    "ko": [
+      "수중",
+      "감옥"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.119 s and stagger the others by 0.113 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.119초부터 0.113초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

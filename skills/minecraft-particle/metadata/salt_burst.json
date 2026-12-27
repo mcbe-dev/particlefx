@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Salt Burst",
+    "ko": "염결정 박리"
+  },
+  "description": {
+    "en": "Salt crystals peel away in a burst.",
+    "ko": "뿌연 결정이 전방에서 층층이 겹쳐졌다가 얇은 껍질부터 벗겨져 위로 날립니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "salt",
+      "burst"
+    ],
+    "ko": [
+      "염결정",
+      "박리"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.056 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.056초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

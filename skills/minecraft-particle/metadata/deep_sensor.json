@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Deep Sensor",
+    "ko": "심층 감응"
+  },
+  "description": {
+    "en": "Three vibrating rings signal a deep tremor.",
+    "ko": "세 개의 작은 진동 고리가 먼 곳에서 돌아와 귀 모양의 표식에 모입니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "deep",
+      "sensor"
+    ],
+    "ko": [
+      "심층",
+      "감응"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

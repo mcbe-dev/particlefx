@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ion Current",
+    "ko": "이온 밀물"
+  },
+  "description": {
+    "en": "Current folds into a wave across the ground.",
+    "ko": "양손 앞을 맴도는 옅은 전류가 넓게 접히며 물결 모양으로 바닥을 훑습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "hand",
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "ion",
+      "current"
+    ],
+    "ko": [
+      "이온",
+      "밀물"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

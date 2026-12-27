@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Split Current",
+    "ko": "물살 가르기"
+  },
+  "description": {
+    "en": "Two blue crests part and roll forward, breaking into spray.",
+    "ko": "푸른 파도가 양옆으로 갈라져 전진하며 꼭대기부터 물보라로 풀립니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "wave",
+    "droplet"
+  ],
+  "motion": [
+    "forward",
+    "scatter"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "front",
+    "path"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "surf"
+    ],
+    "ko": [
+      "물보라"
+    ]
+  },
+  "learning": {
+    "en": "Mirror the crests and their normals to preserve the outward curl.",
+    "ko": "물결의 UV와 법선을 함께 뒤집어 바깥으로 말리는 모양을 유지합니다."
+  }
+}

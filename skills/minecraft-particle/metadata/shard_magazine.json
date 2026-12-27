@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shard Magazine",
+    "ko": "결정 탄띠"
+  },
+  "description": {
+    "en": "Six crystals move to the right hand and fire in sequence.",
+    "ko": "여섯 개의 마력 결정이 왼편에서 오른손으로 옮겨가며 하나씩 앞을 향해 발사됩니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "shard",
+      "magazine"
+    ],
+    "ko": [
+      "결정",
+      "탄띠"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the line of travel from above and from the caster.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

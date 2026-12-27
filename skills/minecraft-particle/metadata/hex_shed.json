@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hex Shed",
+    "ko": "해주"
+  },
+  "description": {
+    "en": "Violet chips turn pale and peel away from ankles to shoulders.",
+    "ko": "발목부터 어깨까지 보랏빛 조각이 하얗게 변하며 떨어집니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "scatter"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "curse"
+    ],
+    "ko": [
+      "저주"
+    ]
+  },
+  "learning": {
+    "en": "Change color just as each chip detaches.",
+    "ko": "조각이 떨어지는 순간 색을 바꿔 해제 동작을 강조합니다."
+  }
+}

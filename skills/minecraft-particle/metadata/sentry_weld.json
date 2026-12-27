@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sentry Weld",
+    "ko": "자동 수리 광선"
+  },
+  "description": {
+    "en": "Two repair rays alternate over a point and shed green sparks.",
+    "ko": "오른손에서 나온 두 갈래 빛이 전방의 한 점을 번갈아 훑으며 작은 녹색 불티를 흘립니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "placement": [
+    "hand",
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "beam"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "sentry",
+      "weld"
+    ],
+    "ko": [
+      "자동",
+      "수리",
+      "광선"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.116 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.116초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

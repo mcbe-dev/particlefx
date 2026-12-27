@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hood Drip",
+    "ko": "후드 끝 빗물"
+  },
+  "description": {
+    "en": "Rain drips from the edge of a hood.",
+    "ko": "후드 챙에 빗물이 맺혀 양쪽 끝으로 몰렸다가 볼 옆을 스치며 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "hood",
+      "drip"
+    ],
+    "ko": [
+      "후드",
+      "끝",
+      "빗물"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.241 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.241초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

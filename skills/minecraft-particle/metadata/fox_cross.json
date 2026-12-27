@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fox Cross",
+    "ko": "교차 여우불"
+  },
+  "description": {
+    "en": "A pair of fox flames weave across each other and close on the mark.",
+    "ko": "두 줄기 여우불이 서로 교차하며 한 점에 모입니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "orange",
+    "white",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "fox",
+      "cross"
+    ],
+    "ko": [
+      "교차",
+      "여우불"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the converge driver. Check for a solid patch where the paths converge.",
+    "ko": "converge 방식에서 두 지점의 간격을 바꿔 봅니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

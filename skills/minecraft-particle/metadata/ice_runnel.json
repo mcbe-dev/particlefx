@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ice Runnel",
+    "ko": "녹은 물길"
+  },
+  "description": {
+    "en": "Meltwater cuts a narrow runnel.",
+    "ko": "막혀 있던 얼음 틈이 앞에서 뒤로 터지고 녹은 물이 푸른 줄을 그리며 낮은 쪽으로 흐릅니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "ice",
+    "water"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ice",
+      "runnel"
+    ],
+    "ko": [
+      "녹은",
+      "물길"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.137 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.137초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

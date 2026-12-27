@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ice Thought",
+    "ko": "머리가 꽁꽁"
+  },
+  "description": {
+    "en": "Ice forms around a frozen thought.",
+    "ko": "한쪽 관자놀이에 작은 눈꽃이 피어 이마 위로 결정 가지를 뻗습니다. 끝에서부터 깨진 서리가 양쪽으로 날립니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "cube"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ice",
+      "thought"
+    ],
+    "ko": [
+      "머리가",
+      "꽁꽁"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Arc Chain",
+    "ko": "연쇄 번개"
+  },
+  "description": {
+    "en": "A jagged blue discharge jumps through three bright nodes.",
+    "ko": "세 개의 밝은 점을 따라 푸른 번개가 꺾여 이어집니다."
+  },
+  "purpose": [
+    "connection",
+    "attack"
+  ],
+  "shape": [
+    "line",
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "placement": [
+    "between",
+    "front"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "discharge"
+    ],
+    "ko": [
+      "방전"
+    ]
+  },
+  "learning": {
+    "en": "Break the connection at a middle node for a sharp bend.",
+    "ko": "중간 지점에서 연결 방향을 바꿔 날카로운 꺾임을 만듭니다."
+  }
+}

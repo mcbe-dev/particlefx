@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scalding Burst",
+    "ko": "과열 파열"
+  },
+  "description": {
+    "en": "Overheating releases a burst of steam.",
+    "ko": "두꺼운 철편이 한꺼번에 바깥으로 젖혀지고 틈에서 붉은 불꽃이 터집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "pink",
+    "purple",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "scalding",
+      "burst"
+    ],
+    "ko": [
+      "과열",
+      "파열"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.14 s and shift the local clock by 0.056 s per index. Each motion takes 0.71 s regardless of its start time.",
+    "ko": "0.14초부터 번호마다 시작을 0.056초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.71초에 걸쳐 진행됩니다."
+  }
+}

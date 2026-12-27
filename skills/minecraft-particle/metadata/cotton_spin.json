@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cotton Spin",
+    "ko": "솜사탕 감기"
+  },
+  "description": {
+    "en": "Pink sugar strands wind around a stick.",
+    "ko": "가느다란 분홍 실이 회전하는 끝점으로 휘어 들어가며 안쪽부터 둥실둥실한 솜으로 뭉칩니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "white",
+    "orange",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "cotton",
+      "spin"
+    ],
+    "ko": [
+      "솜사탕",
+      "감기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.108 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.108초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

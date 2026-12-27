@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Astral Weave",
+    "ko": "천체의 궤적"
+  },
+  "description": {
+    "en": "Astral weave: a crescent and a sun draw interlocking gold and violet paths around the caster.",
+    "ko": "초승달과 태양이 몸 주위에 금빛과 보랏빛 궤도를 그립니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "space",
+    "light"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "astral",
+      "weave"
+    ],
+    "ko": [
+      "천체의",
+      "궤적"
+    ]
+  },
+  "learning": {
+    "en": "Check the orbit against the body from above. Compare the first frame with the preview near 2.45 s.",
+    "ko": "위에서 몸과 공전 궤도 사이의 간격을 확인합니다. 첫 화면과 미리보기 2.45초 부근을 비교합니다."
+  }
+}

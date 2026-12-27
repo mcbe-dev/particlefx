@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silence Breaker",
+    "ko": "파열음"
+  },
+  "description": {
+    "en": "A violet sound wave splits vertically and breaks.",
+    "ko": "좁은 자주색 음파가 앞에서 한 번 크게 요동치며 위아래로 분리된 뒤 끊어집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "silence",
+      "breaker"
+    ],
+    "ko": [
+      "파열음"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.111 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.111초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

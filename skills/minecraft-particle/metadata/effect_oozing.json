@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Oozing",
+    "ko": "점액화"
+  },
+  "description": {
+    "en": "Oozing: little slimes that drop off the body and splat on the floor.",
+    "ko": "작은 슬라임이 몸에서 떨어집니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "oozing"
+    ],
+    "ko": [
+      "점액화"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 8 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 8프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Caramel Blush",
+    "ko": "설탕 캐러멜화"
+  },
+  "description": {
+    "en": "Sugar melts outward from the hot center.",
+    "ko": "팬에 고르게 뿌린 흰 설탕이 열을 받은 가운데부터 녹아 황갈색으로 변하고 마지막에 작은 기포가 터집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "caramel",
+      "blush"
+    ],
+    "ko": [
+      "설탕",
+      "캐러멜화"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.071 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.071초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

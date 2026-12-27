@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bloom Step",
+    "ko": "풀꽃 자취"
+  },
+  "description": {
+    "en": "Tiny flowers open in a footprint and lose their petals before their stems.",
+    "ko": "발자국에 작은 꽃이 피었다가 꽃잎과 줄기 순으로 사라집니다."
+  },
+  "purpose": [
+    "movement",
+    "decoration"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "color": [
+    "green",
+    "pink",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "footprint"
+    ],
+    "ko": [
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Anchor the stems to a common baseline as the sprites change.",
+    "ko": "프레임이 바뀌어도 줄기 밑동의 높이를 유지합니다."
+  }
+}

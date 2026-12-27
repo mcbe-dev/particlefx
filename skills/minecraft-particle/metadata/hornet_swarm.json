@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hornet Swarm",
+    "ko": "말벌 떼"
+  },
+  "description": {
+    "en": "Hornets swarm in a buzzing cloud.",
+    "ko": "말벌들이 대상 바깥을 돌다 한 마리씩 파고든 뒤 사방으로 흩어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "black",
+    "gold",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "hornet",
+      "swarm"
+    ],
+    "ko": [
+      "말벌",
+      "떼"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.12 s plus 0.066 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.12초와 번호당 0.066초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

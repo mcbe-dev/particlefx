@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crit",
+    "ko": "치명타"
+  },
+  "description": {
+    "en": "Pale four-point spark thrown off a hit that reddens as it drops. The host sets variable.direction.",
+    "ko": "네 갈래 섬광이 충돌 지점에서 튀고 떨어지며 붉어집니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "orange",
+    "brown",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "crit"
+    ],
+    "ko": [
+      "치명타"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 8 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 8프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

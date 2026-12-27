@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Lantern Bug",
+    "ko": "반딧불 길잡이"
+  },
+  "description": {
+    "en": "A firefly leads the way.",
+    "ko": "갈림길 바닥에서 불빛 세 마리가 날개를 펴고 진행 방향으로 지그재그 날아갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "animal",
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green",
+    "gold",
+    "cyan",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "lantern",
+      "bug"
+    ],
+    "ko": [
+      "반딧불",
+      "길잡이"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.24 s per index. Each motion takes 1.45 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.24초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.45초에 걸쳐 진행됩니다."
+  }
+}

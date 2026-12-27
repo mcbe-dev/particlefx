@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Oath Tear",
+    "ko": "계약선 파열"
+  },
+  "description": {
+    "en": "Gold and violet threads bind a point and snap apart.",
+    "ko": "금빛과 보랏빛 실이 한 점을 묶었다가 반대 방향으로 끊어지며 서로 다른 색의 잔광을 남깁니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "oath",
+      "tear"
+    ],
+    "ko": [
+      "계약선",
+      "파열"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.105 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.105초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

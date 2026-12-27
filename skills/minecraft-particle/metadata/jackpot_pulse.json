@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jackpot Pulse",
+    "ko": "대박 예고"
+  },
+  "description": {
+    "en": "Light gathers twice before bursting through the chest seam.",
+    "ko": "상자 중앙의 틈으로 빛이 두 차례 빨려 들어가고 모인 빛이 열린 틈을 따라 위로 터집니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge",
+    "rise"
+  ],
+  "color": [
+    "purple",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "jackpot",
+      "pulse"
+    ],
+    "ko": [
+      "대박",
+      "예고"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check for a solid patch where the paths converge.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

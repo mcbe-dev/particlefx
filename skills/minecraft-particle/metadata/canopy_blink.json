@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Canopy Blink",
+    "ko": "수풀 속 올빼미"
+  },
+  "description": {
+    "en": "Golden owl eyes blink from the canopy.",
+    "ko": "수풀 속에서 한 쌍의 금빛 눈이 번쩍 뜨입니다. 부리를 살짝 드러내고 옆을 살핀 뒤 눈을 감춥니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "canopy",
+      "blink"
+    ],
+    "ko": [
+      "수풀",
+      "속",
+      "올빼미"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and offset each motion by 0.52 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.08초부터 0.52초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

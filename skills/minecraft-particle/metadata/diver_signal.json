@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Diver Signal",
+    "ko": "잠수 수신호"
+  },
+  "description": {
+    "en": "A diver signals with bubbles from both hands.",
+    "ko": "잠수부가 신호를 보내면 양 손목에서 큰 공기 방울 두 개가 솟아올라 잘게 나뉩니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "diver",
+      "signal"
+    ],
+    "ko": [
+      "잠수",
+      "수신호"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.17 s per index. Each motion takes 1.26 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.17초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.26초에 걸쳐 진행됩니다."
+  }
+}

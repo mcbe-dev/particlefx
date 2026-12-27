@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wither Roses",
+    "ko": "위더 장미"
+  },
+  "description": {
+    "en": "Wither: black roses that droop, shed their petals and turn to ash.",
+    "ko": "검은 장미가 고개를 숙이고 꽃잎을 떨어뜨립니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness",
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "green",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "wither",
+      "roses"
+    ],
+    "ko": [
+      "위더",
+      "장미"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

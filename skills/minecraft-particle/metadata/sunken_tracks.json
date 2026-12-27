@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sunken Tracks",
+    "ko": "모래에 묻힌 발자국"
+  },
+  "description": {
+    "en": "Sand covers a line of footprints.",
+    "ko": "깊게 파인 발자국 위로 모래가 비스듬히 흘러들어 오래된 자국부터 메워집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "sand"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "sunken",
+      "tracks"
+    ],
+    "ko": [
+      "모래에",
+      "묻힌",
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.107 s plus 0.201 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.107초와 번호당 0.201초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

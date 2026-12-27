@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Palm Mirror",
+    "ko": "거울 반사"
+  },
+  "description": {
+    "en": "A palm mirror reflects the incoming light.",
+    "ko": "손바닥 앞에 마름모 거울이 번쩍이고 가느다란 은빛 조각들이 적을 향해 되쏘아집니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "glass",
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "return"
+  ],
+  "color": [
+    "white",
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "palm",
+      "mirror"
+    ],
+    "ko": [
+      "거울",
+      "반사"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the outgoing path with the return path.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 출발 궤적과 복귀 궤적을 비교합니다."
+  }
+}

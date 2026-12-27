@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sulfur Vent",
+    "ko": "유황 분기공"
+  },
+  "description": {
+    "en": "Sulfurous vapor rises from a vent.",
+    "ko": "바위틈에서 노란 가스가 낮게 새어 나오다가 한 차례 높이 솟구쳐 흩어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "yellow",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "sulfur",
+      "vent"
+    ],
+    "ko": [
+      "유황",
+      "분기공"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.07 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.07초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

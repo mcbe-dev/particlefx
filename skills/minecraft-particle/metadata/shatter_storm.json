@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Shatter Storm",
+    "ko": "파편 폭풍"
+  },
+  "description": {
+    "en": "Shards whirl in a storm.",
+    "ko": "오른손에서 돌던 수정 조각이 전방의 회오리로 커졌다가 일제히 앞으로 뻗습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "glass"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "shatter",
+      "storm"
+    ],
+    "ko": [
+      "파편",
+      "폭풍"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.052 s per index. Each motion takes 0.88 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.052초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.88초에 걸쳐 진행됩니다."
+  }
+}

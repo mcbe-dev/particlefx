@@ -102,6 +102,20 @@ small,
   min-height: 49px;
   font-size: 16px;
 }
+#votes kbd {
+  display: inline-block;
+  margin-right: 8px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  min-width: 1.4em;
+  font: 600 13px/1.35 Consolas, monospace;
+  opacity: 0.76;
+}
+@media (pointer: coarse), (max-width: 480px) {
+  #votes kbd {
+    display: none;
+  }
+}
 #review #votes button[aria-pressed="true"],
 .pop button[aria-pressed="true"],
 #report #copyall,
@@ -164,6 +178,15 @@ small,
   display: flex;
   gap: 5px;
   flex-wrap: wrap;
+}
+#schools {
+  max-height: min(18dvh, 151px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 4px;
+}
+#library #choices {
+  min-height: 88px;
 }
 #library :is(#schools, #states) button {
   font-size: 13px;
@@ -271,3 +294,8 @@ body > #none {
     font-size: 12px;
   }
 }
+
+#annotation { margin: 12px 0; font-size: 13px; color: #cad5df; }
+#annotation summary { color: var(--spark); cursor: pointer; padding: 7px 0; }
+#annotationBody p { margin: 5px 0; }
+#annotationBody b { color: #fff; margin-right: 9px; }

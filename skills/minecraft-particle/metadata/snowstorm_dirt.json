@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Snowstorm Dirt",
+    "ko": "흙덩이"
+  },
+  "description": {
+    "en": "Clods of earth thrown up from the ground that tumble back down: digging, impacts.",
+    "ko": "땅에서 튄 흙덩이가 구르며 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "dirt"
+    ],
+    "ko": [
+      "흙덩이"
+    ]
+  },
+  "learning": {
+    "en": "Check the clearance above the emitter as the effect rises. Compare the first frame with the preview near 0.32 s.",
+    "ko": "상승할 때 발생기 위에 필요한 공간을 확인합니다. 첫 화면과 미리보기 0.32초 부근을 비교합니다."
+  }
+}

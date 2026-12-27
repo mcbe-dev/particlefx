@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Start Lights",
+    "ko": "출발 신호"
+  },
+  "description": {
+    "en": "Start lights flash in sequence.",
+    "ko": "출발선 중앙에서 세 신호등이 하나씩 붉게 켜지고 모두 초록색으로 바뀝니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "start",
+      "lights"
+    ],
+    "ko": [
+      "출발",
+      "신호"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

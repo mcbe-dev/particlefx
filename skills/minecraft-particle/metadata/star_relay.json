@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Star Relay",
+    "ko": "연속 성공"
+  },
+  "description": {
+    "en": "Three stars mark a streak of successes.",
+    "ko": "첫 성공의 별이 오른쪽 어깨 위에서 튀고 다음 두 별이 머리 위를 차례로 건너며 마지막 별만 크게 빛납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "star"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "star",
+      "relay"
+    ],
+    "ko": [
+      "연속",
+      "성공"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.085 s plus 0.236 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.085초와 번호당 0.236초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Toxin Seep",
+    "ko": "독침이 남긴 자국"
+  },
+  "description": {
+    "en": "Poison seeps from a sting.",
+    "ko": "한 점에서 시작한 황록색 독이 가느다란 핏줄을 따라 번졌다가 보랏빛 멍으로 가라앉습니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "yellow",
+    "purple",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "toxin",
+      "seep"
+    ],
+    "ko": [
+      "독침이",
+      "남긴",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.067 s per index. Each motion takes 0.96 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.067초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.96초에 걸쳐 진행됩니다."
+  }
+}

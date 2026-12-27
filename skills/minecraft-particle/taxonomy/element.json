@@ -1,0 +1,376 @@
+{
+  "fire": {
+    "label": {
+      "en": "Fire",
+      "ko": "불"
+    },
+    "aliases": {
+      "en": [
+        "flame"
+      ],
+      "ko": [
+        "불꽃",
+        "화염",
+        "불타는"
+      ]
+    }
+  },
+  "water": {
+    "label": {
+      "en": "Water",
+      "ko": "물"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "ice": {
+    "label": {
+      "en": "Ice",
+      "ko": "얼음"
+    },
+    "aliases": {
+      "en": [
+        "frost"
+      ],
+      "ko": [
+        "빙결",
+        "서리"
+      ]
+    }
+  },
+  "lightning": {
+    "label": {
+      "en": "Lightning",
+      "ko": "번개"
+    },
+    "aliases": {
+      "en": [
+        "electricity"
+      ],
+      "ko": [
+        "전기",
+        "전류",
+        "감전"
+      ]
+    }
+  },
+  "wind": {
+    "label": {
+      "en": "Wind",
+      "ko": "바람"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "earth": {
+    "label": {
+      "en": "Earth",
+      "ko": "흙"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "stone": {
+    "label": {
+      "en": "Stone",
+      "ko": "돌"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "plant": {
+    "label": {
+      "en": "Plant",
+      "ko": "식물"
+    },
+    "aliases": {
+      "ko": [
+        "식물성"
+      ],
+      "en": [
+        "botanical"
+      ]
+    }
+  },
+  "metal": {
+    "label": {
+      "en": "Metal",
+      "ko": "금속"
+    },
+    "aliases": {
+      "ko": [
+        "금속성"
+      ],
+      "en": [
+        "metallic"
+      ]
+    }
+  },
+  "crystal": {
+    "label": {
+      "en": "Crystal",
+      "ko": "수정"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "결정"
+      ]
+    }
+  },
+  "dust": {
+    "label": {
+      "en": "Dust",
+      "ko": "먼지"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "smoke": {
+    "label": {
+      "en": "Smoke",
+      "ko": "연기"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "steam": {
+    "label": {
+      "en": "Steam",
+      "ko": "증기"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "sand": {
+    "label": {
+      "en": "Sand",
+      "ko": "모래"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "snow": {
+    "label": {
+      "en": "Snow",
+      "ko": "눈"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "wood": {
+    "label": {
+      "en": "Wood",
+      "ko": "나무"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "blood": {
+    "label": {
+      "en": "Blood",
+      "ko": "피"
+    },
+    "aliases": {
+      "en": [],
+      "ko": [
+        "혈액"
+      ]
+    }
+  },
+  "light": {
+    "label": {
+      "en": "Light",
+      "ko": "빛"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "darkness": {
+    "label": {
+      "en": "Darkness",
+      "ko": "어둠"
+    },
+    "aliases": {
+      "en": [
+        "shadow"
+      ],
+      "ko": [
+        "그림자"
+      ]
+    }
+  },
+  "soul": {
+    "label": {
+      "en": "Soul",
+      "ko": "영혼"
+    },
+    "aliases": {
+      "en": [
+        "spirit"
+      ],
+      "ko": [
+        "혼"
+      ]
+    }
+  },
+  "poison": {
+    "label": {
+      "en": "Poison",
+      "ko": "독"
+    },
+    "aliases": {
+      "en": [
+        "venom"
+      ],
+      "ko": [
+        "독성"
+      ]
+    }
+  },
+  "energy": {
+    "label": {
+      "en": "Energy",
+      "ko": "에너지"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "arcane": {
+    "label": {
+      "en": "Arcane",
+      "ko": "비전 마법"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "void": {
+    "label": {
+      "en": "Void",
+      "ko": "공허"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "space": {
+    "label": {
+      "en": "Space",
+      "ko": "우주"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "mechanical": {
+    "label": {
+      "en": "Mechanical",
+      "ko": "기계"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "music": {
+    "label": {
+      "en": "Music",
+      "ko": "음악"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "food": {
+    "label": {
+      "en": "Food",
+      "ko": "음식"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "animal": {
+    "label": {
+      "en": "Animal",
+      "ko": "동물"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "glass": {
+    "label": {
+      "en": "Glass",
+      "ko": "유리"
+    },
+    "aliases": {
+      "en": [],
+      "ko": []
+    }
+  },
+  "ink": {
+    "label": {
+      "en": "Ink",
+      "ko": "잉크"
+    },
+    "aliases": {
+      "en": [
+        "pigment",
+        "paint"
+      ],
+      "ko": [
+        "먹물",
+        "물감"
+      ]
+    }
+  },
+  "thread": {
+    "label": {
+      "en": "Thread",
+      "ko": "실"
+    },
+    "aliases": {
+      "en": [
+        "silk",
+        "yarn"
+      ],
+      "ko": [
+        "비단",
+        "실크",
+        "실가닥"
+      ]
+    }
+  }
+}

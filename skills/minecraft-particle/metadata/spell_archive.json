@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spell Archive",
+    "ko": "마법 서고"
+  },
+  "description": {
+    "en": "Spell archive: open grimoires turn their pages and release golden runes as a spell charges.",
+    "ko": "펼쳐진 마도서가 책장을 넘기며 돌아갑니다."
+  },
+  "purpose": [
+    "summon"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "white",
+    "red",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "spell",
+      "archive"
+    ],
+    "ko": [
+      "마법",
+      "서고"
+    ]
+  },
+  "learning": {
+    "en": "Compare the turning silhouette from two angles. Compare the first frame with the preview near 2.45 s.",
+    "ko": "회전하는 윤곽을 두 각도에서 비교합니다. 첫 화면과 미리보기 2.45초 부근을 비교합니다."
+  }
+}

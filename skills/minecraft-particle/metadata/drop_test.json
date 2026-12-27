@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Drop Test",
+    "ko": "시약 반응"
+  },
+  "description": {
+    "en": "A falling reagent drop triggers a reaction.",
+    "ko": "정체 모를 시료에 떨어진 시약 한 방울이 녹색에서 자홍색으로 변하며 거품이 튀어 오릅니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "drop",
+      "test"
+    ],
+    "ko": [
+      "시약",
+      "반응"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Compare the falling edge with the intended contact height.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 낙하하는 끝부분과 목표 높이를 비교합니다."
+  }
+}

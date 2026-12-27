@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Imp Horns",
+    "ko": "악동의 뿔"
+  },
+  "description": {
+    "en": "Mischievous horns sprout from the head.",
+    "ko": "정수리에서 두 뿔이 바깥으로 휘어 자랐다가 끝에 불이 붙으며 안쪽으로 말립니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "pink",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "imp",
+      "horns"
+    ],
+    "ko": [
+      "악동의",
+      "뿔"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

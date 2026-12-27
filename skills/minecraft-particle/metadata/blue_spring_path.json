@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blue Spring Path",
+    "ko": "해저 야광 물길"
+  },
+  "description": {
+    "en": "Blue lights line both edges of a seabed path.",
+    "ko": "캄캄한 해저 바닥 양쪽에 푸른 불빛이 맺힙니다. 두 불빛 사이에서 작은 기포가 올라오며 다음 지점을 비춥니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "water",
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "blue",
+      "spring",
+      "path"
+    ],
+    "ko": [
+      "해저",
+      "야광",
+      "물길"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.217 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.217초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,23 @@
+[
+  {
+    "version": "1.26.71",
+    "evidence": "docs/bedrock-billboards.md#observations",
+    "effects": [
+      "claw_rend",
+      "cross_fang",
+      "axe_cleave",
+      "rune_bolt",
+      "storm_lock",
+      "crystal_relay_cube",
+      "chain_bind",
+      "dragon_breath",
+      "gale_cut",
+      "basalt_rift",
+      "build_stamp",
+      "hammer_quake",
+      "healing_field",
+      "magma_strike",
+      "spike_trap"
+    ]
+  }
+]

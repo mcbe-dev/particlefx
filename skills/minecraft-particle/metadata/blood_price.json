@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Blood Price",
+    "ko": "체력 전환"
+  },
+  "description": {
+    "en": "Red light splits at the chest and runs down both arms.",
+    "ko": "가슴의 붉은 빛이 둘로 찢어져 양팔을 따라 흐르며 손끝에서 푸른 마력으로 바뀝니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "placement": [
+    "body",
+    "hand"
+  ],
+  "element": [
+    "blood"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "red",
+    "blue",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "blood",
+      "price"
+    ],
+    "ko": [
+      "체력",
+      "전환"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.124 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.124초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Essence Pickup",
+    "ko": "정수 회수"
+  },
+  "description": {
+    "en": "Essence gathers around the collector.",
+    "ko": "바닥에서 한 번 튄 연두빛 정수들이 곡선을 그리며 몸 안으로 빨려 들어갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "essence",
+      "pickup"
+    ],
+    "ko": [
+      "정수",
+      "회수"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.075 s plus 0.079 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.075초와 번호당 0.079초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Warp Shroud",
+    "ko": "차원 이탈"
+  },
+  "description": {
+    "en": "A shroud closes around a departing figure.",
+    "ko": "몸 가장자리부터 얇은 푸른 잔상이 생겨 시전자 머리 뒤의 한 점으로 빠르게 접힙니다."
+  },
+  "purpose": [
+    "teleport"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "void"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "warp",
+      "shroud"
+    ],
+    "ko": [
+      "차원",
+      "이탈"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.108 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.108초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

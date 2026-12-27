@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Zenith Trident",
+    "ko": "삼지창 광선"
+  },
+  "description": {
+    "en": "Keeper trident. Three gold vanes open into ten-block lanes at tick 24.",
+    "ko": "금빛 날개 세 개가 긴 광선으로 펼쳐집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "beam"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "cyan",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "zenith",
+      "trident"
+    ],
+    "ko": [
+      "삼지창",
+      "광선"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the lane driver. Leave room for the outer edge as the effect expands.",
+    "ko": "lane 방식에서 두 지점의 간격을 바꿔 봅니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

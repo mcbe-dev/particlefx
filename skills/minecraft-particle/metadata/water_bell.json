@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Water Bell",
+    "ko": "수중 음파 탐지"
+  },
+  "description": {
+    "en": "Sonar rings travel through water.",
+    "ko": "잠수부의 양팔 앞에서 물결 무늬가 넓게 벌어집니다. 멀리 있던 물체에 닿은 순간 흰 잔상이 되돌아옵니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "water",
+      "bell"
+    ],
+    "ko": [
+      "수중",
+      "음파",
+      "탐지"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.134 s and stagger the others by 0.259 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.134초부터 0.259초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Score Roar",
+    "ko": "승부가 난 순간"
+  },
+  "description": {
+    "en": "Red and blue bands meet above the winner.",
+    "ko": "발치 좌우에서 솟은 붉은빛과 푸른빛이 위로 꺾입니다. 정수리 뒤에서 만나면 붉은 띠가 끊기고 푸른 띠가 반대쪽까지 휘감습니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "score",
+      "roar"
+    ],
+    "ko": [
+      "승부가",
+      "난",
+      "순간"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check for a solid patch where the paths converge.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

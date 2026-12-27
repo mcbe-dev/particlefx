@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fern Walk",
+    "ko": "고사리 길"
+  },
+  "description": {
+    "en": "Ferns unfold along a healing path.",
+    "ko": "시전자 앞의 굽은 줄기에서 새잎이 좌우로 펼쳐지며 전방까지 회복 경로를 만듭니다."
+  },
+  "purpose": [
+    "healing",
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "fern",
+      "walk"
+    ],
+    "ko": [
+      "고사리",
+      "길"
+    ]
+  },
+  "learning": {
+    "en": "Watch the fixed edge as the silhouette grows. Compare the first frame with the preview near 0.13 s.",
+    "ko": "윤곽이 커지는 동안 고정된 가장자리를 확인합니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
+  }
+}

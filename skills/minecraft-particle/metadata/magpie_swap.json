@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Magpie Swap",
+    "ko": "까치 바꿔치기"
+  },
+  "description": {
+    "en": "A magpie swaps an item.",
+    "ko": "흰 비행 흔적과 검은 비행 흔적이 서로 두 번 자리를 바꾸며 앞을 향해 나란히 달립니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "magpie",
+      "swap"
+    ],
+    "ko": [
+      "까치",
+      "바꿔치기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.121 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.121초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

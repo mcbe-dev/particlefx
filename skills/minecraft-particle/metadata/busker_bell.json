@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Busker Bell",
+    "ko": "공연 시작 종"
+  },
+  "description": {
+    "en": "A bell swings overhead to start the performance.",
+    "ko": "공연자 머리 위에서 작은 종의 추가 좌우로 부딪히고 타격한 쪽에만 울림 표시가 납니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "busker",
+      "bell"
+    ],
+    "ko": [
+      "공연",
+      "시작",
+      "종"
+    ]
+  },
+  "learning": {
+    "en": "Compare the two extremes of the swing. Compare the first frame with the preview near 0.12 s.",
+    "ko": "흔들리는 양 끝 지점을 비교합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

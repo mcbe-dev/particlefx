@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stuck Boot",
+    "ko": "진흙 발빼기"
+  },
+  "description": {
+    "en": "A boot pulls free of mud.",
+    "ko": "발을 떼는 순간 땅에서 솟은 진흙 줄기가 팽팽해지다 중간이 끊어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "earth"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "stuck",
+      "boot"
+    ],
+    "ko": [
+      "진흙",
+      "발빼기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.071 s per index. Each motion takes 0.52 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.071초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.52초에 걸쳐 진행됩니다."
+  }
+}

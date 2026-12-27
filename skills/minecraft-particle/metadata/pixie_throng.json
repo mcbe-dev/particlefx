@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pixie Throng",
+    "ko": "꼬마 요정의 호위"
+  },
+  "description": {
+    "en": "Tiny fairies gather around their charge.",
+    "ko": "작은 요정 세 마리가 어깨 양쪽을 오가다 주인 위에서 옅은 빛을 흘리며 사라집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "green",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "pixie",
+      "throng"
+    ],
+    "ko": [
+      "꼬마",
+      "요정의",
+      "호위"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the orbit against the body from above.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 위에서 몸과 공전 궤도 사이의 간격을 확인합니다."
+  }
+}

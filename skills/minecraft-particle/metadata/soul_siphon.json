@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Soul Siphon",
+    "ko": "영혼 분리"
+  },
+  "description": {
+    "en": "A spirit separates from the target.",
+    "ko": "가슴에서 짜낸 청록빛 기운 두 줄이 목을 스쳐 양 갈래로 솟아오른 뒤 한 덩이로 뭉칩니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "soul",
+      "siphon"
+    ],
+    "ko": [
+      "영혼",
+      "분리"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.16 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.16초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

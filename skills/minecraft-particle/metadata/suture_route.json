@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Suture Route",
+    "ko": "틈새 봉쇄"
+  },
+  "description": {
+    "en": "Stitches draw a ground fissure shut.",
+    "ko": "전방 바닥 양옆에서 긴 실밥이 하나씩 당겨져 벌어진 틈을 꿰매고 가까운 쪽부터 풀립니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "suture",
+      "route"
+    ],
+    "ko": [
+      "틈새",
+      "봉쇄"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.14 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.14초 부근을 비교합니다."
+  }
+}

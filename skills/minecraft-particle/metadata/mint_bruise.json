@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mint Bruise",
+    "ko": "박하 짓이기기"
+  },
+  "description": {
+    "en": "Crushed mint sheds leaf fragments.",
+    "ko": "초록 잎이 접혀 터지면서 위로 말리는 연한 박하 향이 두 갈래로 피어납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "cyan",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "mint",
+      "bruise"
+    ],
+    "ko": [
+      "박하",
+      "짓이기기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.09 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.09초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

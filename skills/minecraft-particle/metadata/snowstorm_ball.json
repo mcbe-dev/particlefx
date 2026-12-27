@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Snowstorm Ball",
+    "ko": "푸른 공"
+  },
+  "description": {
+    "en": "Blue balls that pop up and bounce on the ground.",
+    "ko": "파란 공이 튀어 올라 바닥에서 통통 뜁니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ball"
+    ],
+    "ko": [
+      "푸른",
+      "공"
+    ]
+  },
+  "learning": {
+    "en": "Check the height and timing of the rebound. Compare the first frame with the preview near 0.94 s.",
+    "ko": "튀어 오르는 높이와 시점을 확인합니다. 첫 화면과 미리보기 0.94초 부근을 비교합니다."
+  }
+}

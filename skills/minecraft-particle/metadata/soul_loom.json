@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Soul Loom",
+    "ko": "혼백 엮기"
+  },
+  "description": {
+    "en": "Six strands curl inward to light a summoning site.",
+    "ko": "바닥 여섯 곳에서 빛의 실이 나와 안쪽으로 휘어 감기며 소환할 자리를 밝힙니다."
+  },
+  "purpose": [
+    "summon"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "soul",
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "soul",
+      "loom"
+    ],
+    "ko": [
+      "혼백",
+      "엮기"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.12 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

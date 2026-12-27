@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Poison",
+    "ko": "독"
+  },
+  "description": {
+    "en": "Poison: toxic green bubbles that swell until a skull shows, then pop.",
+    "ko": "초록 거품이 부풀어 오릅니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "poison"
+    ],
+    "ko": [
+      "독"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

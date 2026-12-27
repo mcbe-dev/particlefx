@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pitch Drop",
+    "ko": "횃불 잔불"
+  },
+  "description": {
+    "en": "Embers fall from a torch.",
+    "ko": "손에 든 횃불 끝에서 떨어진 숯덩이가 바닥에 닿아 납작하게 갈라지고 검게 식습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "red",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "pitch",
+      "drop"
+    ],
+    "ko": [
+      "횃불",
+      "잔불"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and shift the local clock by 0.29 s per index. Each motion takes 0.94 s regardless of its start time.",
+    "ko": "0.08초부터 번호마다 시작을 0.29초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.94초에 걸쳐 진행됩니다."
+  }
+}

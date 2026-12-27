@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Glass Ripple",
+    "ko": "유리막 휘기"
+  },
+  "description": {
+    "en": "A ripple bends a glass membrane.",
+    "ko": "손 앞의 투명한 막이 타격점을 따라 움푹 들어가고 가장자리로 주름이 밀려가며 유리 파편을 흘립니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "glass"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "glass",
+      "ripple"
+    ],
+    "ko": [
+      "유리막",
+      "휘기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and shift the local clock by 0.056 s per index. Each motion takes 0.83 s regardless of its start time.",
+    "ko": "0.11초부터 번호마다 시작을 0.056초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.83초에 걸쳐 진행됩니다."
+  }
+}

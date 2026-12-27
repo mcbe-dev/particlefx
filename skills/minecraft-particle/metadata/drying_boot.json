@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Drying Boot",
+    "ko": "젖은 장화 자국"
+  },
+  "description": {
+    "en": "Wet boots leave fading tracks on land.",
+    "ko": "물에서 뭍으로 올라오면 장화 밑창 무늬가 왼발과 오른발에 번갈아 남았다가 점차 마릅니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "drying",
+      "boot"
+    ],
+    "ko": [
+      "젖은",
+      "장화",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.195 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.195초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

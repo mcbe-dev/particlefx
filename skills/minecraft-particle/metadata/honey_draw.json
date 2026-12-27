@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Honey Draw",
+    "ko": "꿀 채취"
+  },
+  "description": {
+    "en": "Honey stretches into a thread as it is collected.",
+    "ko": "벌집의 채취구에서 꿀이 늘어진 뒤 목이 가늘어지며 굵은 방울이 떨어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "honey",
+      "draw"
+    ],
+    "ko": [
+      "꿀",
+      "채취"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and shift the local clock by 0.23 s per index. Each motion takes 0.92 s regardless of its start time.",
+    "ko": "0.1초부터 번호마다 시작을 0.23초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.92초에 걸쳐 진행됩니다."
+  }
+}

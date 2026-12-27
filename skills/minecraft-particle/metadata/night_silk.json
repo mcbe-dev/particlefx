@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Night Silk",
+    "ko": "은신 스며들기"
+  },
+  "description": {
+    "en": "Dark silk fades into stealth.",
+    "ko": "발끝에서 검은 비단 같은 기운이 감아 올라가며 머리 위에서 한 가닥으로 가늘어집니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "night",
+      "silk"
+    ],
+    "ko": [
+      "은신",
+      "스며들기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.107 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.107초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

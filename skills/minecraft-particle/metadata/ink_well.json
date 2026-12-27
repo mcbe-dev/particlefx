@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ink Well",
+    "ko": "잉크 흘림"
+  },
+  "description": {
+    "en": "Spilled ink pools on the surface.",
+    "ko": "펜촉이 내려앉은 책상 표면에서 검은 물방울 한 점이 튀며 가는 얼룩이 옆으로 번집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "ink"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "ink",
+      "well"
+    ],
+    "ko": [
+      "잉크",
+      "흘림"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

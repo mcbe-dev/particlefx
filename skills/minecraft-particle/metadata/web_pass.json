@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Web Pass",
+    "ko": "거미줄 통과"
+  },
+  "description": {
+    "en": "A passing body parts strands of web.",
+    "ko": "양쪽 팔에 걸린 흰 줄이 길게 당겨지다가 가운데부터 툭 끊어져 소매 뒤로 말려 올라갑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "thread"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "web",
+      "pass"
+    ],
+    "ko": [
+      "거미줄",
+      "통과"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.136 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.136초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

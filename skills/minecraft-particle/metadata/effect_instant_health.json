@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Instant Health",
+    "ko": "즉시 회복"
+  },
+  "description": {
+    "en": "Instant health: red hearts with a white cross that burst out of the body at once.",
+    "ko": "흰 십자가가 있는 붉은 하트가 나타납니다."
+  },
+  "purpose": [
+    "healing",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol",
+    "cross"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "instant",
+      "health"
+    ],
+    "ko": [
+      "즉시",
+      "회복"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

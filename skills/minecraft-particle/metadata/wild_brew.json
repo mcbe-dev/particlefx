@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wild Brew",
+    "ko": "들뜬 마력"
+  },
+  "description": {
+    "en": "Restless magic bubbles up.",
+    "ko": "서로 다른 색의 불빛이 어깨와 무릎 사이를 번갈아 뛰어다니다 양쪽 귀 끝에서 작은 불꽃으로 샙니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "arcane"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "color": [
+    "green",
+    "gold",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "wild",
+      "brew"
+    ],
+    "ko": [
+      "들뜬",
+      "마력"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.12 s plus 0.144 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.12초와 번호당 0.144초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

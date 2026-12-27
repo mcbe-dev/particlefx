@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dazed Spirals",
+    "ko": "빙글 도는 눈"
+  },
+  "description": {
+    "en": "Spirals turn over both eyes.",
+    "ko": "두 눈이 빙글빙글 말려 들어가다 일제히 가로로 납작해집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "dazed",
+      "spirals"
+    ],
+    "ko": [
+      "빙글",
+      "도는",
+      "눈"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Compare the turning silhouette from two angles.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 회전하는 윤곽을 두 각도에서 비교합니다."
+  }
+}

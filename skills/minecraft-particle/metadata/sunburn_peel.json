@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sunburn Peel",
+    "ko": "열기 벗기기"
+  },
+  "description": {
+    "en": "Heat peels away from the skin.",
+    "ko": "뜨거운 모래밭을 벗어나면 양쪽 어깨에 맺힌 열기가 얇은 아지랑이로 풀려 올라갑니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "sunburn",
+      "peel"
+    ],
+    "ko": [
+      "열기",
+      "벗기기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.153 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.153초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

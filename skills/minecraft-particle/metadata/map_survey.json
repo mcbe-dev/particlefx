@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Map Survey",
+    "ko": "미지의 지역 발견"
+  },
+  "description": {
+    "en": "A map unfolds and marks a red destination.",
+    "ko": "탐험가 발밑에서 호출하면 지도 양쪽이 펼쳐지고 점선 끝에 붉은 목적지가 찍힙니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "gold",
+    "white",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "map",
+      "survey"
+    ],
+    "ko": [
+      "미지의",
+      "지역",
+      "발견"
+    ]
+  },
+  "learning": {
+    "en": "Leave room for the outer edge as the effect expands. Compare the first frame with the preview near 0.12 s.",
+    "ko": "퍼지는 가장자리가 잘리지 않도록 여백을 둡니다. 첫 화면과 미리보기 0.12초 부근을 비교합니다."
+  }
+}

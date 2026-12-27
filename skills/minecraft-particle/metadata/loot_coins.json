@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Loot Coins",
+    "ko": "전리품 동전"
+  },
+  "description": {
+    "en": "Spinning gold coins spring up and turn to glints when a bounty drops.",
+    "ko": "금화가 돌면서 튀어 올라 반짝임으로 변합니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "rotate",
+    "rise"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "loot",
+      "coins"
+    ],
+    "ko": [
+      "전리품",
+      "동전"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 12 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 12프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

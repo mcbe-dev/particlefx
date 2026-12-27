@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Magma Fault",
+    "ko": "용암 단층"
+  },
+  "description": {
+    "en": "Three fiery vents erupt in order along a crack in the ground.",
+    "ko": "지면 균열을 따라 세 곳에서 차례로 불길이 솟습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "column",
+    "line"
+  ],
+  "motion": [
+    "rise",
+    "forward"
+  ],
+  "element": [
+    "fire",
+    "stone"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "color": [
+    "orange",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "lava"
+    ],
+    "ko": [
+      "용암"
+    ]
+  },
+  "learning": {
+    "en": "Time successive eruptions along one fissure.",
+    "ko": "한 균열 위에서 분출 시점을 순차적으로 늦춥니다."
+  }
+}

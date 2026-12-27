@@ -1,0 +1,14 @@
+{
+  "장판": [
+    "placement:ground",
+    "placement:area"
+  ],
+  "유도탄": [
+    "purpose:projectile",
+    "motion:home"
+  ],
+  "ground area": [
+    "placement:ground",
+    "placement:area"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heavy Landing",
+    "ko": "강한 착지"
+  },
+  "description": {
+    "en": "A low dust ring spreads from the feet as clods leap out.",
+    "ko": "발밑에서 먼지가 고리처럼 낮게 퍼지고 흙덩이가 튑니다."
+  },
+  "purpose": [
+    "impact",
+    "movement"
+  ],
+  "shape": [
+    "ring",
+    "fragment"
+  ],
+  "motion": [
+    "expand",
+    "scatter"
+  ],
+  "element": [
+    "dust",
+    "earth"
+  ],
+  "placement": [
+    "feet",
+    "ground"
+  ],
+  "color": [
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "landing"
+    ],
+    "ko": [
+      "착지"
+    ]
+  },
+  "learning": {
+    "en": "Keep the dust close to the floor while clods rise above it.",
+    "ko": "먼지는 낮게 퍼뜨리고 흙덩이는 위로 튀게 합니다."
+  }
+}

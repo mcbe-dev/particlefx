@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gale Cut",
+    "ko": "질풍 베기"
+  },
+  "description": {
+    "en": "A hooked white edge sweeps a broad turquoise wake across the front.",
+    "ko": "흰 칼날이 전방을 휘감으며 청록색 잔상을 남깁니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "slash",
+    "arc"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "element": [
+    "wind"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "sword"
+    ],
+    "ko": [
+      "칼날"
+    ]
+  },
+  "learning": {
+    "en": "Contrast a narrow edge with a broad fading wake.",
+    "ko": "얇은 날과 넓게 사라지는 잔상의 폭을 달리합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Resin Clamp",
+    "ko": "수액 조임"
+  },
+  "description": {
+    "en": "Sticky resin tightens around the target.",
+    "ko": "명중점 양쪽에서 늘어난 수액 줄이 꼬여 끈끈한 덩어리로 굳고 여분만 아래로 떨어집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "orange",
+    "brown",
+    "gold",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "resin",
+      "clamp"
+    ],
+    "ko": [
+      "수액",
+      "조임"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.14 s and stagger the others by 0.105 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.14초부터 0.105초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

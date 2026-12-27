@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Whirlwind",
+    "ko": "회오리바람"
+  },
+  "description": {
+    "en": "Curls of wind that climb around a widening funnel: tornadoes, dashes, wind magic.",
+    "ko": "넓어지는 깔때기 둘레로 바람이 말려 올라갑니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "whirlwind"
+    ],
+    "ko": [
+      "회오리바람"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 9 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 9프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

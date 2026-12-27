@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fracture Listen",
+    "ko": "배후 균열"
+  },
+  "description": {
+    "en": "Cracking stone races backward from the heels.",
+    "ko": "발뒤꿈치 근처에서 갈라진 돌조각이 등 뒤로 빠르게 이어지며 지나온 길의 붕괴를 알립니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "fracture",
+      "listen"
+    ],
+    "ko": [
+      "배후",
+      "균열"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.091 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.091초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

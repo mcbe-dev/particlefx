@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Nervous Tap",
+    "ko": "초조한 발장단"
+  },
+  "description": {
+    "en": "An anxious foot taps repeatedly.",
+    "ko": "한쪽 신발 앞코 옆 바닥이 세 번 두드려지고 마지막 박자에 모래가 조금 더 높게 튑니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "nervous",
+      "tap"
+    ],
+    "ko": [
+      "초조한",
+      "발장단"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.296 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.296초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

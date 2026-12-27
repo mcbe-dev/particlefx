@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rind Guard",
+    "ko": "나무껍질 방패"
+  },
+  "description": {
+    "en": "Layers of bark form a shield.",
+    "ko": "나무껍질이 정면에서 단단히 말려 충격을 받아내고 부서진 끝이 양옆으로 벗겨집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wood"
+  ],
+  "shape": [
+    "wall"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red",
+    "brown",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "rind",
+      "guard"
+    ],
+    "ko": [
+      "나무껍질",
+      "방패"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.052 s per index. Each motion takes 0.92 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.052초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.92초에 걸쳐 진행됩니다."
+  }
+}

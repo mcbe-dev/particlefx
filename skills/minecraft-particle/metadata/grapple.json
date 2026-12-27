@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Grapple",
+    "ko": "갈고리 사슬"
+  },
+  "description": {
+    "en": "A steel chain shoots out, catches and reels back.",
+    "ko": "강철 사슬이 뻗어 대상에 걸린 뒤 감겨 돌아옵니다."
+  },
+  "purpose": [
+    "connection",
+    "movement"
+  ],
+  "shape": [
+    "chain"
+  ],
+  "motion": [
+    "forward",
+    "return"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "between",
+    "front"
+  ],
+  "color": [
+    "silver",
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "hook"
+    ],
+    "ko": [
+      "갈고리"
+    ]
+  },
+  "learning": {
+    "en": "Feed links from the source while the tip travels.",
+    "ko": "끝부분이 이동하는 동안 출발점에서 고리를 공급합니다."
+  }
+}

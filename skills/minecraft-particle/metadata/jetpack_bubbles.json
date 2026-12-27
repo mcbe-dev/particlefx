@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Jetpack Bubbles",
+    "ko": "잠수 분사"
+  },
+  "description": {
+    "en": "An underwater jet leaves bubbles behind.",
+    "ko": "등에서 터진 공기방울이 양옆으로 크게 휘며 잠수자의 뒤로 밀려갑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "jetpack",
+      "bubbles"
+    ],
+    "ko": [
+      "잠수",
+      "분사"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.106 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.106초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

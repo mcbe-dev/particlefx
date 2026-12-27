@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Brush Hide",
+    "ko": "수풀 은신"
+  },
+  "description": {
+    "en": "Ferns open around the legs for cover.",
+    "ko": "발치에서 고사리가 펼쳐져 하체를 가렸다가 잎이 양옆으로 갈라지며 흩어집니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "placement": [
+    "feet",
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "brush",
+      "hide"
+    ],
+    "ko": [
+      "수풀",
+      "은신"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Watch the fixed edge as the silhouette grows.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

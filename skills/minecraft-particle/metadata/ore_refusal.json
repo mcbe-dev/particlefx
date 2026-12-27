@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ore Refusal",
+    "ko": "채굴 불가"
+  },
+  "description": {
+    "en": "A mark signals that mining is blocked.",
+    "ko": "희끗한 타격 자국이 네 방향으로 갈라집니다. 붉은 금속 결이 갈라진 자리를 다시 잡아당겨 단단하게 맞물립니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "ore",
+      "refusal"
+    ],
+    "ko": [
+      "채굴",
+      "불가"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.102 s plus 0.081 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.102초와 번호당 0.081초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

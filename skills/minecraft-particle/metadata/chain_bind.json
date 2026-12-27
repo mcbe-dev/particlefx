@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chain Bind",
+    "ko": "사슬 구속"
+  },
+  "description": {
+    "en": "An iron chain winds up the body and pulls tight.",
+    "ko": "쇠사슬이 몸을 나선형으로 감아 올라가며 조입니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "chain",
+    "spiral"
+  ],
+  "motion": [
+    "rise",
+    "orbit",
+    "converge"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "silver",
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "restraint"
+    ],
+    "ko": [
+      "속박"
+    ]
+  },
+  "learning": {
+    "en": "Reduce the coil radius at the end of the wrap.",
+    "ko": "감기 동작이 끝날 때 나선 반경을 줄입니다."
+  }
+}

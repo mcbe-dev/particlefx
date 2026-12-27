@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heart Mend",
+    "ko": "화해"
+  },
+  "description": {
+    "en": "A split heart joins back together.",
+    "ko": "서로 등진 반쪽 하트가 가슴 앞에서 조심스럽게 맞붙고 금이 사라진 자리에 작은 별이 뜹니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "red",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "heart",
+      "mend"
+    ],
+    "ko": [
+      "화해"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check for a solid patch where the paths converge.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

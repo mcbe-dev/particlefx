@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hiccup Pop",
+    "ko": "딸꾹질"
+  },
+  "description": {
+    "en": "A hiccup pops out of the mouth.",
+    "ko": "탄산을 마시자 가슴 아래에서 짧은 떨림이 올라오고 입 앞의 기포가 두 박자 간격으로 톡톡 터집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "hiccup",
+      "pop"
+    ],
+    "ko": [
+      "딸꾹질"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.09 s and shift the local clock by 0.49 s per index. Each motion takes 0.64 s regardless of its start time.",
+    "ko": "0.09초부터 번호마다 시작을 0.49초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.64초에 걸쳐 진행됩니다."
+  }
+}

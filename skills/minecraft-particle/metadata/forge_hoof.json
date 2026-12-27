@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Forge Hoof",
+    "ko": "불말의 발굽"
+  },
+  "description": {
+    "en": "Fiery hooves stamp out sparks.",
+    "ko": "말발굽이 찍힌 자리에 편자 모양의 불씨가 달아올랐다가 검은 재로 식습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "forge",
+      "hoof"
+    ],
+    "ko": [
+      "불말의",
+      "발굽"
+    ]
+  },
+  "learning": {
+    "en": "Check the gaps between fragments as they separate. Compare the first frame with the preview near 0.13 s.",
+    "ko": "조각이 흩어질 때 사이에 생기는 여백을 확인합니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
+  }
+}

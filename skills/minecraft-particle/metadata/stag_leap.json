@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stag Leap",
+    "ko": "사슴 도약"
+  },
+  "description": {
+    "en": "A stag springs off the ground.",
+    "ko": "뒷발로 땅을 박차자 풀잎이 위로 들렸다 뒤로 넘어가고 잔뿌리가 흙과 함께 가라앉습니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "brown",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "stag",
+      "leap"
+    ],
+    "ko": [
+      "사슴",
+      "도약"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Melt Crust",
+    "ko": "눈길 해빙"
+  },
+  "description": {
+    "en": "Snow crust melts along a path.",
+    "ko": "뜨거운 물이 지나간 자리의 눈이 가운데부터 녹아 갈색 땅과 푸른 물길이 드러납니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "snow",
+    "water"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "blue",
+    "brown",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "melt",
+      "crust"
+    ],
+    "ko": [
+      "눈길",
+      "해빙"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.11 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.11초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Leak Patch",
+    "ko": "누유 차단"
+  },
+  "description": {
+    "en": "A patch stops an oil leak.",
+    "ko": "갈라진 틈에서 검은 기름이 새어 나오다 황동 죔쇠가 양쪽에서 조이며 뚝 멎습니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "gold",
+    "blue",
+    "black",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "leak",
+      "patch"
+    ],
+    "ko": [
+      "누유",
+      "차단"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the last few pixels before the effect disappears.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 사라지기 직전에 남은 픽셀을 확인합니다."
+  }
+}

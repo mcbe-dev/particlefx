@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sluice Fountain",
+    "ko": "소화전 파열"
+  },
+  "description": {
+    "en": "A broken hydrant sends up a fountain.",
+    "ko": "구멍 위로 솟구친 굵은 물기둥이 꼭대기에서 좌우로 휩니다. 흩어진 물이 양쪽 바닥을 세차게 때립니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "sluice",
+      "fountain"
+    ],
+    "ko": [
+      "소화전",
+      "파열"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.114 s and stagger the others by 0.121 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.114초부터 0.121초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

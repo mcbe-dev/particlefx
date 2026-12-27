@@ -1,0 +1,20 @@
+ParticleFX particle assets
+SPDX-License-Identifier: CC0-1.0
+
+PresentKim dedicates the ParticleFX particle textures and particle behavior
+to the public domain under CC0 1.0 Universal, to the extent permitted by law.
+
+This covers ParticleFX recipes from skills/minecraft-particle/library/,
+their procedural texture and behavior definitions, exported PNG textures,
+Bedrock particle JSON (including Molang and child events), and exported
+particle-specific Script API drivers, including the driver logic shared with
+the preview. You may use, modify and redistribute these assets, including
+commercially, without credit. Other content in a resource pack is unaffected.
+
+CC0 1.0 Universal legal code
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+This dedication does not cover the site, renderer, authoring tools, catalog
+annotations or documentation. The rest of the original project uses the MIT
+license in the repository root. Third-party materials retain their own terms.
+The four Snowstorm sprites were already dedicated under CC0 by JannisX11.

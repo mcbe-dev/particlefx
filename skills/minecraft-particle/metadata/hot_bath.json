@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hot Bath",
+    "ko": "온탕 입수"
+  },
+  "description": {
+    "en": "Steam rises as a bather enters hot water.",
+    "ko": "물에 들어간 캐릭터의 허리 양옆에서 따뜻한 김이 피어나 어깨 뒤로 부드럽게 휘어집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "water",
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "white",
+    "blue",
+    "silver"
+  ],
+  "keywords": {
+    "en": [
+      "hot",
+      "bath"
+    ],
+    "ko": [
+      "온탕",
+      "입수"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.267 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.267초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

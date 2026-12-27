@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Brushfire Front",
+    "ko": "번지는 들불"
+  },
+  "description": {
+    "en": "Fire runs along dry grass and leaves charred tips.",
+    "ko": "마른 풀 끝에 옮겨붙은 불이 한 줄로 번지고 까맣게 탄 밑동만 남습니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "fire",
+    "plant"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "orange",
+    "yellow",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "brushfire",
+      "front"
+    ],
+    "ko": [
+      "번지는",
+      "들불"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and offset each motion by 0.115 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.1초부터 0.115초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pressure Spikes",
+    "ko": "심해 수압"
+  },
+  "description": {
+    "en": "Bubbles compress at both shoulders and burst upward.",
+    "ko": "양쪽 어깨 바깥쪽의 공기방울이 안쪽으로 찌그러집니다. 아래쪽부터 잇달아 터지며 좁은 물살이 위로 샙니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "pressure",
+      "spikes"
+    ],
+    "ko": [
+      "심해",
+      "수압"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.107 s and stagger the others by 0.193 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.107초부터 0.193초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

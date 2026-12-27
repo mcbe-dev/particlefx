@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Quartz Quake",
+    "ko": "수정 공명파"
+  },
+  "description": {
+    "en": "A shock wave travels through quartz.",
+    "ko": "낮게 뻗은 충격파를 따라 보라색 결정이 차례로 솟고 제각각 높이에서 산산이 부서집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "crystal"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "quartz",
+      "quake"
+    ],
+    "ko": [
+      "수정",
+      "공명파"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.055 s per index. Each motion takes 0.71 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.055초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.71초에 걸쳐 진행됩니다."
+  }
+}

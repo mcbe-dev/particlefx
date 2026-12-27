@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Recoil Spark",
+    "ko": "탄피 배출구"
+  },
+  "description": {
+    "en": "A casing kicks out of the ejection port.",
+    "ko": "오른손 옆에서 새는 불꽃이 세 번 짧게 뛰고 매번 회색 연기 한 줄기가 뒤를 따릅니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "gray",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "recoil",
+      "spark"
+    ],
+    "ko": [
+      "탄피",
+      "배출구"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the gaps between fragments as they separate.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 조각이 흩어질 때 사이에 생기는 여백을 확인합니다."
+  }
+}

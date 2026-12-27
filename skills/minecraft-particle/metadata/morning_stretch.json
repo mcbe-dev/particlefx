@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Morning Stretch",
+    "ko": "기지개"
+  },
+  "description": {
+    "en": "A morning stretch lengthens both sides.",
+    "ko": "일어서는 캐릭터 양 팔꿈치 옆에서 짧은 탄력선이 위로 뻗고 끝부터 끊어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "morning",
+      "stretch"
+    ],
+    "ko": [
+      "기지개"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.13 s and stagger the others by 0.16 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.13초부터 0.16초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

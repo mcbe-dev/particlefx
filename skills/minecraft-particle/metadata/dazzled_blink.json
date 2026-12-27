@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dazzled Blink",
+    "ko": "눈부심"
+  },
+  "description": {
+    "en": "A bright flash washes over the eyes.",
+    "ko": "눈가에 강한 빛이 한 번 번진 직후 눈이 가늘게 감기고 작은 잔상이 위로 날아갑니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "purple",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "dazzled",
+      "blink"
+    ],
+    "ko": [
+      "눈부심"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

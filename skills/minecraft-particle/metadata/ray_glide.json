@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ray Glide",
+    "ko": "가오리 유영"
+  },
+  "description": {
+    "en": "A ray glides through the water.",
+    "ko": "큰 지느러미의 두 끝에서 일어난 기포가 아래위로 굽이치고 꼬리 쪽으로 모입니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "ray",
+      "glide"
+    ],
+    "ko": [
+      "가오리",
+      "유영"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.109 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.109초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

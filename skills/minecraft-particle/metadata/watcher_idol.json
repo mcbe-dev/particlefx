@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Watcher Idol",
+    "ko": "석상의 눈이 뜨일 때"
+  },
+  "description": {
+    "en": "A stone idol opens its eyes.",
+    "ko": "양쪽 돌눈이 천천히 열립니다. 가운데 붉은 눈이 뜨이자 세 눈의 빛이 아래로 가늘게 흘러내립니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "blue",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "watcher",
+      "idol"
+    ],
+    "ko": [
+      "석상의",
+      "눈이",
+      "뜨일",
+      "때"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Watch the fixed edge as the silhouette grows.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

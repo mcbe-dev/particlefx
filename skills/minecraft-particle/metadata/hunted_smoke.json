@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hunted Smoke",
+    "ko": "사냥감 흔적"
+  },
+  "description": {
+    "en": "Purple smoke leaks from a marked shoulder twice.",
+    "ko": "대상 어깨에서 보랏빛 연기가 한쪽으로 얇게 새어 나오며 짧은 간격을 두고 두 번 짙어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "hunted",
+      "smoke"
+    ],
+    "ko": [
+      "사냥감",
+      "흔적"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Keep the bright and quiet parts of the pulse distinct.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 밝은 순간과 잦아드는 순간을 구분합니다."
+  }
+}

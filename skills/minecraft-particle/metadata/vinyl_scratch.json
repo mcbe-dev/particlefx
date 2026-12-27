@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Vinyl Scratch",
+    "ko": "스크래치 박자"
+  },
+  "description": {
+    "en": "A record scratches to the beat.",
+    "ko": "발밑에 짧은 호가 세 겹으로 그어집니다. 손으로 판을 밀듯 앞으로 휙 돌다가 두 번 뒤로 끊어 당깁니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "music"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "vinyl",
+      "scratch"
+    ],
+    "ko": [
+      "스크래치",
+      "박자"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.114 s and stagger the others by 0.124 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.114초부터 0.124초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

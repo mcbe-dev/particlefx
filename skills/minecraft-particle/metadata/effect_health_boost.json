@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Health Boost",
+    "ko": "생명력 강화"
+  },
+  "description": {
+    "en": "Health boost: a red heart that buds a second heart behind it.",
+    "ko": "하트 옆에 두 번째 하트가 자랍니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "health",
+      "boost"
+    ],
+    "ko": [
+      "생명력",
+      "강화"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 7 frames of 12×10 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "12×10픽셀 크기의 7프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

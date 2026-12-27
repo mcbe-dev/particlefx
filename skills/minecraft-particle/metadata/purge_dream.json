@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Purge Dream",
+    "ko": "나쁜 꿈 깨우기"
+  },
+  "description": {
+    "en": "Dark dream fragments break away.",
+    "ko": "귀 뒤에서 어두운 조각들이 끌려 나와 작은 박쥐가 되고 날이 밝듯 빛을 받으면 사라집니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "purge",
+      "dream"
+    ],
+    "ko": [
+      "나쁜",
+      "꿈",
+      "깨우기"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.184 s per index. Each motion takes 0.957 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.184초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.957초에 걸쳐 진행됩니다."
+  }
+}

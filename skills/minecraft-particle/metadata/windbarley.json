@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Windbarley",
+    "ko": "보리 물결"
+  },
+  "description": {
+    "en": "Wind rolls through barley.",
+    "ko": "들판에 바람이 불면 보리 이삭이 왼쪽부터 차례로 눕고 반동으로 살짝 일어섭니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant",
+    "wind"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "yellow",
+    "brown",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "windbarley"
+    ],
+    "ko": [
+      "보리",
+      "물결"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.11 s plus 0.075 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.11초와 번호당 0.075초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

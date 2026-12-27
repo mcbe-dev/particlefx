@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Echo Ribs",
+    "ko": "가슴 튕기기"
+  },
+  "description": {
+    "en": "Blue corners spring away from the chest.",
+    "ko": "가슴 중앙의 하늘색 모서리가 안으로 움츠렸다가 강박에 맞춰 세 겹으로 바깥에 퍼집니다."
+  },
+  "purpose": [
+    "defense"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "echo",
+      "ribs"
+    ],
+    "ko": [
+      "가슴",
+      "튕기기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

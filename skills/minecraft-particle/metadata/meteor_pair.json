@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Meteor Pair",
+    "ko": "쌍둥이 유성"
+  },
+  "description": {
+    "en": "Two staggered molten rocks arc above the target and strike in succession.",
+    "ko": "녹아내리는 바위 두 개가 시차를 두고 대상 위로 날아갑니다."
+  },
+  "purpose": [
+    "projectile",
+    "attack"
+  ],
+  "placement": [
+    "front",
+    "target"
+  ],
+  "element": [
+    "stone",
+    "fire"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "curve"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "pink",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "meteor",
+      "pair"
+    ],
+    "ko": [
+      "쌍둥이",
+      "유성"
+    ]
+  },
+  "learning": {
+    "en": "Try different spans with the converge driver. Check the bend from the side before adjusting range.",
+    "ko": "converge 방식에서 두 지점의 간격을 바꿔 봅니다. 사거리를 바꾸기 전에 옆에서 꺾임을 확인합니다."
+  }
+}

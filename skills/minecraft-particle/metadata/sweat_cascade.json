@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sweat Cascade",
+    "ko": "진땀 줄줄"
+  },
+  "description": {
+    "en": "Sweat streams down the face.",
+    "ko": "이마의 파란 땀줄기가 서로 다른 속도로 볼을 타고 내려와 턱 아래로 뚝뚝 떨어집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "sweat",
+      "cascade"
+    ],
+    "ko": [
+      "진땀",
+      "줄줄"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.117 s plus 0.135 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.117초와 번호당 0.135초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

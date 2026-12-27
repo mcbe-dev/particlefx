@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scribe Errata",
+    "ko": "기록관의 정정"
+  },
+  "description": {
+    "en": "Archive Scribe. Four pages snap shut.",
+    "ko": "종이 네 장이 한꺼번에 닫힙니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "gold",
+    "cyan",
+    "white",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "scribe",
+      "errata"
+    ],
+    "ko": [
+      "기록관의",
+      "정정"
+    ]
+  },
+  "learning": {
+    "en": "Check for a solid patch where the paths converge. Compare the first frame with the preview near 0.71 s.",
+    "ko": "궤적이 모이는 지점이 뭉치는지 확인합니다. 첫 화면과 미리보기 0.71초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ear Steam",
+    "ko": "귀까지 빨개짐"
+  },
+  "description": {
+    "en": "Hot steam escapes from red ears.",
+    "ko": "양쪽 귀가 빨개지더니 뜨거운 김이 양쪽에서 한 번씩 옆으로 새어 나와 위로 감깁니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "steam"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "silver",
+    "red",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "ear",
+      "steam"
+    ],
+    "ko": [
+      "귀까지",
+      "빨개짐"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.08 s and offset each motion by 0.137 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.08초부터 0.137초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

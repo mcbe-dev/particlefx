@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Basalt Rift",
+    "ko": "현무암 균열"
+  },
+  "description": {
+    "en": "Five basalt columns split the ground ahead of the caster.",
+    "ko": "시전자 앞의 땅이 갈라지며 현무암 기둥 다섯 개가 솟습니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "stone"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise",
+    "forward"
+  ],
+  "color": [
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "basalt",
+      "rift"
+    ],
+    "ko": [
+      "현무암",
+      "균열"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the clearance above the emitter as the effect rises.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

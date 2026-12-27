@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fatal Poison",
+    "ko": "치명적인 독"
+  },
+  "description": {
+    "en": "Fatal poison: toxic green skulls that melt from the jaw down.",
+    "ko": "녹색 해골이 녹아내립니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "poison"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "shrink"
+  ],
+  "color": [
+    "green",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "fatal",
+      "poison"
+    ],
+    "ko": [
+      "치명적인",
+      "독"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

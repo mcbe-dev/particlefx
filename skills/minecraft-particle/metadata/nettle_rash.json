@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Nettle Rash",
+    "ko": "쐐기풀 따가움"
+  },
+  "description": {
+    "en": "Nettle stings flare on the skin.",
+    "ko": "풀숲에 스친 다리에 붉은 반점이 돋고 가느다란 흰 가시가 밖으로 빠집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "nettle",
+      "rash"
+    ],
+    "ko": [
+      "쐐기풀",
+      "따가움"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.11 s and offset each motion by 0.058 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.11초부터 0.058초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

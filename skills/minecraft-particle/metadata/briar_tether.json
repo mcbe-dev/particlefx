@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Briar Tether",
+    "ko": "가시덩굴 연결"
+  },
+  "description": {
+    "en": "Two green stems with red buds twist between moving endpoints.",
+    "ko": "붉은 봉오리가 달린 초록 줄기 두 가닥이 두 지점을 잇습니다."
+  },
+  "purpose": [
+    "connection"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "follow"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "between"
+  ],
+  "color": [
+    "green",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "vine"
+    ],
+    "ko": [
+      "덩굴"
+    ]
+  },
+  "learning": {
+    "en": "Repeat the stem motif as the endpoints move apart.",
+    "ko": "두 지점의 거리에 맞춰 줄기 무늬를 반복합니다."
+  }
+}

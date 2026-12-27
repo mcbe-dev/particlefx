@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hail Scatter",
+    "ko": "우박 소나기"
+  },
+  "description": {
+    "en": "Hailstones shower down and scatter.",
+    "ko": "우박이 사선으로 떨어져 땅에 부딪히고 두 번 통통 튄 뒤 작은 얼음 알갱이로 깨집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "ice"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "hail",
+      "scatter"
+    ],
+    "ko": [
+      "우박",
+      "소나기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.08 s plus 0.068 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.08초와 번호당 0.068초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

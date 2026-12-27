@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Soap Rub",
+    "ko": "비누 거품"
+  },
+  "description": {
+    "en": "Soap bubbles grow between rubbing hands.",
+    "ko": "두 손이 맞닿는 가슴 아래에서 거품이 뭉치고 손을 비비는 박자에 맞춰 작은 비눗방울이 위로 떠오릅니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "soap",
+      "rub"
+    ],
+    "ko": [
+      "비누",
+      "거품"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Watch the fixed edge as the silhouette grows.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 윤곽이 커지는 동안 고정된 가장자리를 확인합니다."
+  }
+}

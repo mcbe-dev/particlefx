@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rainbow Bubbles",
+    "ko": "무지개 거품"
+  },
+  "description": {
+    "en": "Iridescent bubbles rise and pop at different heights.",
+    "ko": "무지갯빛 비눗방울이 떠오르며 서로 다른 높이에서 터집니다."
+  },
+  "purpose": [
+    "environment",
+    "decoration"
+  ],
+  "shape": [
+    "bubble",
+    "ring"
+  ],
+  "motion": [
+    "rise",
+    "expand"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "area",
+    "air"
+  ],
+  "color": [
+    "multicolor",
+    "cyan",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "soap"
+    ],
+    "ko": [
+      "비누"
+    ]
+  },
+  "learning": {
+    "en": "Vary bubble radius and break the outline on release.",
+    "ko": "거품 크기를 달리하고 터질 때 테두리를 끊습니다."
+  }
+}

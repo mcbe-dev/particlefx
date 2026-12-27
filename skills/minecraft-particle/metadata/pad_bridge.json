@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pad Bridge",
+    "ko": "수련잎 징검다리"
+  },
+  "description": {
+    "en": "Lily pads form a stepping path.",
+    "ko": "접힌 수련잎이 앞쪽으로 한 장씩 펴져 발 디딜 자리를 만들고 첫 잎부터 다시 접힙니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "pad",
+      "bridge"
+    ],
+    "ko": [
+      "수련잎",
+      "징검다리"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.1 s and shift the local clock by 0.214 s per index. Each motion takes 1.88 s regardless of its start time.",
+    "ko": "0.1초부터 번호마다 시작을 0.214초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.88초에 걸쳐 진행됩니다."
+  }
+}

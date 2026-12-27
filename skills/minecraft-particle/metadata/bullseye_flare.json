@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Bullseye Flare",
+    "ko": "한가운데 명중"
+  },
+  "description": {
+    "en": "Four golden arrows flash around a bullseye.",
+    "ko": "과녁의 중심을 파고든 흰 점에서 네 금빛 화살표가 바깥쪽으로 튄 뒤 다시 한가운데를 가리킵니다."
+  },
+  "purpose": [
+    "notification",
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "expand"
+  ],
+  "color": [
+    "yellow",
+    "gold",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "bullseye",
+      "flare"
+    ],
+    "ko": [
+      "한가운데",
+      "명중"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Leave room for the outer edge as the effect expands.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 퍼지는 가장자리가 잘리지 않도록 여백을 둡니다."
+  }
+}

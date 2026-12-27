@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tire Scuff",
+    "ko": "타이어 자국"
+  },
+  "description": {
+    "en": "One worn skid segment per tire contact.",
+    "ko": "바퀴가 닿을 때마다 닳은 미끄럼 자국이 한 칸씩 이어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "element": [
+    "dust"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "tire",
+      "scuff"
+    ],
+    "ko": [
+      "타이어",
+      "자국"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.14 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.14초 부근을 비교합니다."
+  }
+}

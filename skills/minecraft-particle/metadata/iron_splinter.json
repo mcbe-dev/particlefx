@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Iron Splinter",
+    "ko": "박힌 파편"
+  },
+  "description": {
+    "en": "A metal splinter lodges in the hit.",
+    "ko": "살에 박힌 쇠 파편이 붉게 물들었다가 하나씩 빠져나오며 피 한 방울을 떨굽니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "static"
+  ],
+  "color": [
+    "blue",
+    "red",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "iron",
+      "splinter"
+    ],
+    "ko": [
+      "박힌",
+      "파편"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and shift the local clock by 0.117 s per index. Each motion takes 1.01 s regardless of its start time.",
+    "ko": "0.12초부터 번호마다 시작을 0.117초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.01초에 걸쳐 진행됩니다."
+  }
+}

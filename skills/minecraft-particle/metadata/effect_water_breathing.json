@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Water Breathing",
+    "ko": "수중 호흡"
+  },
+  "description": {
+    "en": "Water breathing: light blue bubbles that leave the mouth, grow, wobble up and pop.",
+    "ko": "연한 파란 거품이 몸을 떠납니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "water",
+      "breathing"
+    ],
+    "ko": [
+      "수중",
+      "호흡"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

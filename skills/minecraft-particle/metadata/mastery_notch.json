@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mastery Notch",
+    "ko": "숙련 단계 상승"
+  },
+  "description": {
+    "en": "A notch lights up to mark mastery.",
+    "ko": "캐릭터의 양팔 바깥쪽을 따라 작은 갈매기표가 하나씩 위로 박히고 가장 높은 표식만 황금색으로 바뀝니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "mastery",
+      "notch"
+    ],
+    "ko": [
+      "숙련",
+      "단계",
+      "상승"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.11 s and stagger the others by 0.21 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.11초부터 0.21초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

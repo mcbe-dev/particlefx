@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heat Shimmer",
+    "ko": "열기 굴절"
+  },
+  "description": {
+    "en": "Heat ripples distort the air.",
+    "ko": "전방 위로 떠오르는 아지랑이가 좌우로 일그러지다 가장 뜨거운 끝에서 붉게 갈라집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "air"
+  ],
+  "element": [
+    "fire"
+  ],
+  "shape": [
+    "wave"
+  ],
+  "motion": [
+    "oscillate"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "red",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "heat",
+      "shimmer"
+    ],
+    "ko": [
+      "열기",
+      "굴절"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.077 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.077초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

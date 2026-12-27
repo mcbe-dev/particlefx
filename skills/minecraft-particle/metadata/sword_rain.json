@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sword Rain",
+    "ko": "심판의 검비"
+  },
+  "description": {
+    "en": "Judgment swords descend in succession, flash on contact and break into gold flecks.",
+    "ko": "검이 차례로 내려와 땅에 닿는 순간 번쩍입니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "area"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "white",
+    "gold",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "sword",
+      "rain"
+    ],
+    "ko": [
+      "심판의",
+      "검비"
+    ]
+  },
+  "learning": {
+    "en": "Compare the falling edge with the intended contact height. Compare the first frame with the preview near 0.72 s.",
+    "ko": "낙하하는 끝부분과 목표 높이를 비교합니다. 첫 화면과 미리보기 0.72초 부근을 비교합니다."
+  }
+}

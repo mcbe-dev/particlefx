@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heels Cross",
+    "ko": "교차 스텝"
+  },
+  "description": {
+    "en": "Crossed trails trace a dance step.",
+    "ko": "하늘색과 분홍색 구두 자국이 서로 엇갈려 지나고 마지막에 발끝을 맞대며 멈춥니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet"
+  ],
+  "element": [],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "red",
+    "cyan",
+    "blue",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "heels",
+      "cross"
+    ],
+    "ko": [
+      "교차",
+      "스텝"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.114 s and shift the local clock by 0.196 s per index. Each motion takes 0.724 s regardless of its start time.",
+    "ko": "0.114초부터 번호마다 시작을 0.196초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.724초에 걸쳐 진행됩니다."
+  }
+}

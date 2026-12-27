@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stun",
+    "ko": "기절"
+  },
+  "description": {
+    "en": "Stun: smiling yellow stars and pink dizzy spirals that circle the head while small bubbles pop: knockouts, daze.",
+    "ko": "노란 별과 분홍 소용돌이가 머리 위를 돕니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "placement": [
+    "overhead"
+  ],
+  "element": [],
+  "shape": [
+    "star",
+    "spiral"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "color": [
+    "pink",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "stun"
+    ],
+    "ko": [
+      "기절"
+    ]
+  },
+  "learning": {
+    "en": "Check the orbit against the body from above. Compare the first frame with the preview near 2.16 s.",
+    "ko": "위에서 몸과 공전 궤도 사이의 간격을 확인합니다. 첫 화면과 미리보기 2.16초 부근을 비교합니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Stride",
+    "ko": "서리 발걸음"
+  },
+  "description": {
+    "en": "Ice tiles form a path one step at a time and then crack apart.",
+    "ko": "얼음 발판이 한 걸음씩 이어져 길이 된 뒤 갈라집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "forward",
+    "grow"
+  ],
+  "element": [
+    "ice"
+  ],
+  "placement": [
+    "ground",
+    "feet",
+    "path"
+  ],
+  "color": [
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "footprint"
+    ],
+    "ko": [
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Stagger tile arrivals and hold the finished path.",
+    "ko": "발판을 차례로 만들고 완성된 길을 잠시 유지합니다."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Saturation",
+    "ko": "포화"
+  },
+  "description": {
+    "en": "Saturation: red apples that fly into the body and are eaten bite by bite.",
+    "ko": "붉은 사과가 몸 안으로 날아옵니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "food"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "saturation"
+    ],
+    "ko": [
+      "포화"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 6 frames of 8×8 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "8×8픽셀 크기의 6프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

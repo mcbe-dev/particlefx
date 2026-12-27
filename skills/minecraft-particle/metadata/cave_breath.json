@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cave Breath",
+    "ko": "동굴 숨결"
+  },
+  "description": {
+    "en": "Hazy air rises in a straight row of vents.",
+    "ko": "전방 일직선상의 분출구에서 뿌연 공기가 기둥으로 솟아오르고 위에서 뭉게뭉게 풀립니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "front",
+    "ground"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "cave",
+      "breath"
+    ],
+    "ko": [
+      "동굴",
+      "숨결"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

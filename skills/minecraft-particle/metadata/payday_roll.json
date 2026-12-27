@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Payday Roll",
+    "ko": "보너스 정산"
+  },
+  "description": {
+    "en": "A coin splits three ways and drops into pockets.",
+    "ko": "허리의 동전 한 닢이 튀어 올라 공중에서 세 갈래로 갈라지고 차례로 주머니 속에 들어갑니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "metal"
+  ],
+  "shape": [
+    "disc"
+  ],
+  "motion": [
+    "converge"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "payday",
+      "roll"
+    ],
+    "ko": [
+      "보너스",
+      "정산"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check for a solid patch where the paths converge.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 궤적이 모이는 지점이 뭉치는지 확인합니다."
+  }
+}

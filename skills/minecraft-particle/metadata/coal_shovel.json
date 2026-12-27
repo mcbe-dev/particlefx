@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Coal Shovel",
+    "ko": "석탄 투입"
+  },
+  "description": {
+    "en": "Coal chips fly from a shovel.",
+    "ko": "삽 끝에서 날아간 석탄 조각들이 화구에 떨어지는 순간 붉게 달아오르며 불티를 튀깁니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "hand"
+  ],
+  "element": [
+    "stone",
+    "fire"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "pink",
+    "purple",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "coal",
+      "shovel"
+    ],
+    "ko": [
+      "석탄",
+      "투입"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the line of travel from above and from the caster.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

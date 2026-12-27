@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Simple Absorption",
+    "ko": "흡수 하트"
+  },
+  "description": {
+    "en": "Simple absorption: a small golden heart.",
+    "ko": "작은 황금 하트가 떠오릅니다."
+  },
+  "purpose": [
+    "buff",
+    "status"
+  ],
+  "placement": [
+    "body"
+  ],
+  "element": [
+    "light"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "absorption"
+    ],
+    "ko": [
+      "흡수",
+      "하트"
+    ]
+  },
+  "learning": {
+    "en": "Stretch the 5 frames of 7×6 pixels over each particle’s lifetime so even a short-lived sprite reaches the final pose.",
+    "ko": "7×6픽셀 크기의 5프레임을 입자 수명에 맞춰 재생해 짧게 남는 입자도 마지막 장면까지 보여 줍니다."
+  }
+}

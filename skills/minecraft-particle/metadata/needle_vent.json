@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Needle Vent",
+    "ko": "쐐기 함정 분출"
+  },
+  "description": {
+    "en": "A trap vents sharp spikes.",
+    "ko": "바닥 틈에서 가는 독침이 일제히 솟고 무거운 가시는 도로 떨어지는 동안 독만 잠시 공중에 뜹니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "mechanical"
+  ],
+  "shape": [
+    "spike"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "green",
+    "gray",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "needle",
+      "vent"
+    ],
+    "ko": [
+      "쐐기",
+      "함정",
+      "분출"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Scoria Flare",
+    "ko": "용재 들끓기"
+  },
+  "description": {
+    "en": "Molten slag bubbles upward.",
+    "ko": "전방 바닥에서 용암 방울이 거품처럼 부풀어 터진 뒤 검게 식은 껍질이 다시 떨어집니다."
+  },
+  "purpose": [
+    "environment"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "fire",
+    "stone"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "pink",
+    "red",
+    "yellow",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "scoria",
+      "flare"
+    ],
+    "ko": [
+      "용재",
+      "들끓기"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

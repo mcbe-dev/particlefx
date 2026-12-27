@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Desert Sweat",
+    "ko": "더위에 흐르는 땀"
+  },
+  "description": {
+    "en": "Sweat beads at the temples and runs down.",
+    "ko": "관자놀이에 땀이 맺혀 턱선으로 흘러내리고 떨어지자마자 더운 공기 속에서 작아집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "desert",
+      "sweat"
+    ],
+    "ko": [
+      "더위에",
+      "흐르는",
+      "땀"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.096 s and offset each motion by 0.204 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.096초부터 0.204초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

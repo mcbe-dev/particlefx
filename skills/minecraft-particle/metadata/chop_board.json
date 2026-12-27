@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chop Board",
+    "ko": "채소 다지기"
+  },
+  "description": {
+    "en": "Vegetable bits scatter along a chopping board.",
+    "ko": "도마 왼쪽에서부터 칼이 닿는 박자에 맞춰 초록 대파의 둥근 단면과 잎조각이 번갈아 튑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "surface"
+  ],
+  "element": [
+    "plant",
+    "food"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "chop",
+      "board"
+    ],
+    "ko": [
+      "채소",
+      "다지기"
+    ]
+  },
+  "learning": {
+    "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.12 s and stagger the others by 0.156 s.",
+    "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.12초부터 0.156초 간격으로 각 쌍의 동작을 시작합니다."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Totem Of Permafrost",
+    "ko": "영구동토 토템"
+  },
+  "description": {
+    "en": "A frozen totem rises through falling snow.",
+    "ko": "중앙 문양에서 바깥 고리까지 선이 이어지고, 토템이 완성된 뒤에도 눈꽃이 계속 퍼집니다."
+  },
+  "purpose": [
+    "summon"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "ice",
+    "snow"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "brown",
+    "multicolor"
+  ],
+  "keywords": {
+    "en": [
+      "totem",
+      "of",
+      "permafrost"
+    ],
+    "ko": [
+      "영구동토",
+      "토템"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the clearance above the emitter as the effect rises.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

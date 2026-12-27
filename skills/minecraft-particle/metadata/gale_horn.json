@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gale Horn",
+    "ko": "돌풍 경적"
+  },
+  "description": {
+    "en": "Three wind rings of different sizes rush forward.",
+    "ko": "전방으로 크기가 다른 세 개의 바람 고리가 나아갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "front"
+  ],
+  "element": [
+    "wind"
+  ],
+  "shape": [
+    "ring"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "orange",
+    "yellow",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "gale",
+      "horn"
+    ],
+    "ko": [
+      "돌풍",
+      "경적"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Check the line of travel from above and from the caster.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 위와 시전자 시점에서 진행 방향을 비교합니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Droopy Gloom",
+    "ko": "시무룩"
+  },
+  "description": {
+    "en": "Three blue shadows droop from the temples.",
+    "ko": "관자놀이에서 푸른 그늘 세 줄이 하나씩 길어지고 어깨 너머로 축 처집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall"
+  ],
+  "color": [
+    "blue",
+    "purple"
+  ],
+  "keywords": {
+    "en": [
+      "droopy",
+      "gloom"
+    ],
+    "ko": [
+      "시무룩"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.061 s and shift the local clock by 0.128 s per index. Each motion takes 1.07 s regardless of its start time.",
+    "ko": "0.061초부터 번호마다 시작을 0.128초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.07초에 걸쳐 진행됩니다."
+  }
+}

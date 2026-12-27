@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tear Wipe",
+    "ko": "눈물 훔치기"
+  },
+  "description": {
+    "en": "A hand wipes tears away.",
+    "ko": "두 볼 위로 흐르던 눈물이 손으로 닦는 순간 한쪽으로 밀리고 작은 물방울 몇 개만 바깥으로 날아갑니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "tear",
+      "wipe"
+    ],
+    "ko": [
+      "눈물",
+      "훔치기"
+    ]
+  },
+  "learning": {
+    "en": "Add the birth time to particle age so particles emitted at different times follow a single clock. Check the leading edge of the sweep in first person.",
+    "ko": "생성 시각과 입자 나이를 더해 서로 다른 시점에 생성된 입자가 같은 시간을 따라가게 합니다. 일인칭에서 휘두르는 궤적의 앞쪽을 확인합니다."
+  }
+}

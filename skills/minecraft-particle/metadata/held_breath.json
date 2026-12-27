@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Held Breath",
+    "ko": "숨 참기 한계"
+  },
+  "description": {
+    "en": "Escaping bubbles signal the limit of a held breath.",
+    "ko": "입가에 맺힌 작은 기포가 한동안 떨리다 한꺼번에 터져 위로 새어 나갑니다."
+  },
+  "purpose": [
+    "warning"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "water"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "held",
+      "breath"
+    ],
+    "ko": [
+      "숨",
+      "참기",
+      "한계"
+    ]
+  },
+  "learning": {
+    "en": "Step through 137.51° per index for a repeatable spread of angles. Check the clearance above the emitter as the effect rises.",
+    "ko": "번호마다 각도를 137.51도씩 더하면 재생할 때마다 같은 각도로 분산됩니다. 상승할 때 발생기 위에 필요한 공간을 확인합니다."
+  }
+}

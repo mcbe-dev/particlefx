@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Night Flock",
+    "ko": "밤의 박쥐 떼"
+  },
+  "description": {
+    "en": "Brown bats spiral up around the player and fly apart.",
+    "ko": "갈색 박쥐 떼가 몸을 휘감아 올라간 뒤 흩어집니다."
+  },
+  "purpose": [
+    "summon"
+  ],
+  "shape": [
+    "silhouette",
+    "spiral"
+  ],
+  "motion": [
+    "orbit",
+    "rise",
+    "scatter"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "body",
+    "air"
+  ],
+  "color": [
+    "brown",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "bat"
+    ],
+    "ko": [
+      "박쥐"
+    ]
+  },
+  "learning": {
+    "en": "Combine wing beats with a rising orbit.",
+    "ko": "날갯짓에 높이가 변하는 공전 궤도를 결합합니다."
+  }
+}

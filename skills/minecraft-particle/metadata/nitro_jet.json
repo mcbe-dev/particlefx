@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Nitro Jet",
+    "ko": "가속 분사"
+  },
+  "description": {
+    "en": "Sustained cool jet.",
+    "ko": "뒤쪽 분사구에서 차가운 불빛이 이어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "path"
+  ],
+  "element": [
+    "energy"
+  ],
+  "shape": [
+    "cone"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "nitro",
+      "jet"
+    ],
+    "ko": [
+      "가속",
+      "분사"
+    ]
+  },
+  "learning": {
+    "en": "Check the line of travel from above and from the caster. Compare the first frame with the preview near 0.32 s.",
+    "ko": "위와 시전자 시점에서 진행 방향을 비교합니다. 첫 화면과 미리보기 0.32초 부근을 비교합니다."
+  }
+}

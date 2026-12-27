@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Plankton Step",
+    "ko": "야광충 발자국"
+  },
+  "description": {
+    "en": "Plankton lights up underfoot.",
+    "ko": "얕은 물에 발이 닿은 쪽에서 푸른 빛의 알갱이가 퍼지고 외곽부터 하나씩 꺼집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "placement": [
+    "feet",
+    "path"
+  ],
+  "element": [
+    "water",
+    "light"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "pulse"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "plankton",
+      "step"
+    ],
+    "ko": [
+      "야광충",
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.087 s plus 0.054 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.087초와 번호당 0.054초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

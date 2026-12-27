@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mosquito Whine",
+    "ko": "모기 쫓기"
+  },
+  "description": {
+    "en": "A mosquito buzzes past a swatting hand.",
+    "ko": "목덜미를 맴돌던 모기들이 뺨 옆으로 다가왔다가 한순간 사방으로 달아납니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "animal"
+  ],
+  "shape": [
+    "point"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "color": [
+    "blue",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "mosquito",
+      "whine"
+    ],
+    "ko": [
+      "모기",
+      "쫓기"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.13 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.13초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

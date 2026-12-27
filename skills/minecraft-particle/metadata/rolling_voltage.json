@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Rolling Voltage",
+    "ko": "지면 방전"
+  },
+  "description": {
+    "en": "A discharge runs along the ground.",
+    "ko": "양쪽 접지점을 잇는 전류가 발 앞부터 여섯 번 연달아 터지며 전진합니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "color": [
+    "cyan",
+    "white",
+    "blue"
+  ],
+  "keywords": {
+    "en": [
+      "rolling",
+      "voltage"
+    ],
+    "ko": [
+      "지면",
+      "방전"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.13 s and shift the local clock by 0.154 s per index. Each motion takes 0.32 s regardless of its start time.",
+    "ko": "0.13초부터 번호마다 시작을 0.154초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.32초에 걸쳐 진행됩니다."
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Moth Escape",
+    "ko": "밤나방 분산"
+  },
+  "description": {
+    "en": "Pale moths spread their wings and scatter from the body.",
+    "ko": "몸의 윤곽을 따라 나타난 나방이 날개를 펴며 흩어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "scatter"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "body",
+    "air"
+  ],
+  "color": [
+    "purple",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "dodge"
+    ],
+    "ko": [
+      "회피"
+    ]
+  },
+  "learning": {
+    "en": "Alternate folded and open wings during the outward flight.",
+    "ko": "흩어지는 동안 날개가 접히고 펴지는 프레임을 교차합니다."
+  }
+}

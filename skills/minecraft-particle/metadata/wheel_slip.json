@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wheel Slip",
+    "ko": "물레 흙물"
+  },
+  "description": {
+    "en": "Watery clay spins on a potter's wheel.",
+    "ko": "회전하는 물레 가장자리에서 묽은 흙방울이 접선 방향으로 튀어 바닥에 짧게 번집니다."
+  },
+  "purpose": [
+    "interaction"
+  ],
+  "placement": [
+    "target"
+  ],
+  "element": [
+    "earth",
+    "water"
+  ],
+  "shape": [
+    "droplet"
+  ],
+  "motion": [
+    "rotate"
+  ],
+  "color": [
+    "brown",
+    "orange",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "wheel",
+      "slip"
+    ],
+    "ko": [
+      "물레",
+      "흙물"
+    ]
+  },
+  "learning": {
+    "en": "Subtract 0.09 s plus 0.096 s per index from the shared clock. Use the resulting local time to coordinate motion and texture changes.",
+    "ko": "공통 시간에서 0.09초와 번호당 0.096초를 뺍니다. 이 값으로 동작과 텍스처가 바뀌는 시점을 맞춥니다."
+  }
+}

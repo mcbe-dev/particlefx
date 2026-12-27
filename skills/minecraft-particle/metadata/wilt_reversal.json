@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Wilt Reversal",
+    "ko": "시든 풀 회복"
+  },
+  "description": {
+    "en": "Wilted grass springs back to life.",
+    "ko": "갈색으로 축 처진 잎에 아래서부터 초록빛이 돌아오고 구부러진 줄기가 꼿꼿이 섭니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "placement": [
+    "ground"
+  ],
+  "element": [
+    "plant"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "grow"
+  ],
+  "color": [
+    "green",
+    "brown"
+  ],
+  "keywords": {
+    "en": [
+      "wilt",
+      "reversal"
+    ],
+    "ko": [
+      "시든",
+      "풀",
+      "회복"
+    ]
+  },
+  "learning": {
+    "en": "Start at 0.12 s and offset each motion by 0.117 s. Alternate the sign of the UV width to mirror the sprite.",
+    "ko": "0.12초부터 0.117초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Remote Eye",
+    "ko": "유체 시야"
+  },
+  "description": {
+    "en": "A spectral eye floats beyond the body.",
+    "ko": "눈동자가 떠나가며 먼 곳의 시야가 열립니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "placement": [
+    "head"
+  ],
+  "element": [
+    "soul"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "float"
+  ],
+  "color": [
+    "purple",
+    "white",
+    "pink"
+  ],
+  "keywords": {
+    "en": [
+      "remote",
+      "eye"
+    ],
+    "ko": [
+      "유체",
+      "시야"
+    ]
+  },
+  "learning": {
+    "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Watch for overlap between drifting silhouettes.",
+    "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 떠다니는 윤곽이 겹치는지 확인합니다."
+  }
+}
