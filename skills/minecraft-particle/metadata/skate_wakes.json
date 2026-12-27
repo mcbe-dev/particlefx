@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Water Sprint",
+    "ko": "수면 질주"
+  },
+  "description": {
+    "en": "Each footfall dents the water and leaves twin white wakes. The next step breaks the previous trails into curved flecks.",
+    "ko": "발이 닿은 지점마다 물이 납작하게 패이고 두 갈래 흰 꼬리가 뒤로 길어집니다. 다음 발이 닿으면 앞선 물자국이 둥글게 끊깁니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "line",
+    "wave"
+  ],
+  "motion": [
+    "expand",
+    "scatter"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "feet",
+    "surface",
+    "path"
+  ],
+  "color": [
+    "cyan",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "water running",
+      "footprints"
+    ],
+    "ko": [
+      "수면 질주",
+      "발자국"
+    ]
+  },
+  "learning": {
+    "en": "Alternate the center of each footprint while drawing two diverging wakes from that same center.",
+    "ko": "발자국 중심을 좌우로 번갈아 옮기고 매번 같은 중심에서 두 갈래 물살을 벌립니다."
+  },
+  "origin": "feet"
+}

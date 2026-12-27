@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Staccato Hops",
+    "ko": "스타카토"
+  },
+  "description": {
+    "en": "A dot appears under each dark note. The notes hop in short bursts and their dots linger for one more beat.",
+    "ko": "작은 검은 음표마다 아래쪽에 점 하나가 찍힙니다. 음표들이 공중에서 통통 끊어 뛰고 점만 한 박자 더 남습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "symbol",
+    "point"
+  ],
+  "motion": [
+    "bounce"
+  ],
+  "element": [
+    "music"
+  ],
+  "placement": [
+    "air",
+    "front"
+  ],
+  "color": [
+    "black",
+    "gray",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "short notes",
+      "articulation"
+    ],
+    "ko": [
+      "짧은 음",
+      "음표"
+    ]
+  },
+  "learning": {
+    "en": "End each hop with a frame containing only the dot to give the silence between notes a visible duration.",
+    "ko": "음표가 튀어 오른 뒤 점만 남기는 프레임으로 음 사이의 쉼을 보여 줍니다."
+  },
+  "origin": "feet"
+}

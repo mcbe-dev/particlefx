@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Moon Jelly Guides",
+    "ko": "해파리의 인도"
+  },
+  "description": {
+    "en": "Small jellyfish pulse beside the elbows and swim up past the head.",
+    "ko": "투명한 종 모양의 해파리가 양옆을 오르내리며 팔꿈치에서 머리 위까지 헤엄쳐 올라옵니다."
+  },
+  "purpose": [
+    "summon",
+    "buff"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise",
+    "oscillate"
+  ],
+  "element": [
+    "animal",
+    "water"
+  ],
+  "placement": [
+    "body",
+    "overhead"
+  ],
+  "color": [
+    "cyan",
+    "purple"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "jellyfish",
+      "swimming companion"
+    ],
+    "ko": [
+      "해파리",
+      "수중 동료"
+    ]
+  },
+  "learning": {
+    "en": "Cycle three bell poses during the ascent and save the last two frames for the trailing tentacles.",
+    "ko": "상승 중에는 갓 모양 세 장을 반복하고 마지막 두 장에 촉수가 풀리는 모습을 남깁니다."
+  }
+}

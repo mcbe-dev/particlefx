@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mimosa Footstep Alarm",
+    "ko": "발소리에 접히는 미모사"
+  },
+  "description": {
+    "en": "Paired leaflets fold inward from the toes, leaving a narrow green trail that disappears in sequence.",
+    "ko": "발끝 쪽부터 잎이 두 줄씩 안으로 접혀 가느다란 초록 자국을 남긴 뒤 사라집니다."
+  },
+  "purpose": [
+    "notification",
+    "interaction"
+  ],
+  "shape": [
+    "line",
+    "object"
+  ],
+  "motion": [
+    "rotate",
+    "converge"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "ground",
+    "feet",
+    "path"
+  ],
+  "color": [
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "sensitive plant",
+      "footfall"
+    ],
+    "ko": [
+      "미모사",
+      "발소리"
+    ]
+  },
+  "learning": {
+    "en": "Pull opposite leaflets toward the stem as they pivot to turn a broad frond into a narrow trail.",
+    "ko": "양쪽 잎을 회전시키며 줄기로 당겨 넓은 잎새가 가는 자국으로 접히게 합니다."
+  },
+  "origin": "feet"
+}

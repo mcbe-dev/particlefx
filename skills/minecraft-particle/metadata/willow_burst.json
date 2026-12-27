@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Weeping Willow Firework",
+    "ko": "버드나무 폭죽"
+  },
+  "description": {
+    "en": "Fine lime flames shoot up from one point and bend at the top, hanging like willow branches.",
+    "ko": "한 점에서 솟구친 길고 가느다란 연두색 불길이 정점에서 나뭇가지처럼 휘어 늘어집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "arc",
+    "line"
+  ],
+  "motion": [
+    "rise",
+    "expand",
+    "curve",
+    "fall"
+  ],
+  "element": [
+    "fire",
+    "light"
+  ],
+  "placement": [
+    "air"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "weeping branches",
+      "pyrotechnics"
+    ],
+    "ko": [
+      "수양버들",
+      "불꽃놀이"
+    ]
+  },
+  "learning": {
+    "en": "Delay the horizontal spread until the stems have risen, then switch to drooping tips at the crest.",
+    "ko": "줄기가 먼저 솟도록 좌우 확산을 늦추고 정점에서 끝이 늘어진 그림으로 바꿉니다."
+  }
+}

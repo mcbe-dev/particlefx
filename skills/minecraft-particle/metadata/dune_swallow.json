@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Quicksand Gulp",
+    "ko": "모래늪 삼키기"
+  },
+  "description": {
+    "en": "Sand spirals inward from the rim of a sinkhole, spurts up and settles.",
+    "ko": "모래 늪의 가장자리부터 안으로 쓸려 간 모래가 중심에서 잠깐 솟구쳤다가 가라앉습니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "spiral",
+    "disc"
+  ],
+  "motion": [
+    "spiral",
+    "converge",
+    "bounce"
+  ],
+  "element": [
+    "sand"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "brown",
+    "orange"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "quicksand",
+      "pitfall"
+    ],
+    "ko": [
+      "모래늪",
+      "낙하 함정"
+    ]
+  },
+  "learning": {
+    "en": "Shrink the spiral radius first and start the upward hop only halfway through the pull.",
+    "ko": "나선 반경을 먼저 좁히고 빨려 들어가는 동작의 절반이 지난 뒤에만 모래를 위로 튀깁니다."
+  }
+}

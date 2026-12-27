@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Electric Eel Discharge",
+    "ko": "뱀장어 방전"
+  },
+  "description": {
+    "en": "A blue and yellow current snakes forward, curls around its target and breaks upward.",
+    "ko": "물속을 헤엄치듯 굽은 번개가 목표를 한 번 감싸고 위로 풀려나갑니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "line",
+    "wave"
+  ],
+  "motion": [
+    "curve",
+    "forward",
+    "rise"
+  ],
+  "element": [
+    "lightning",
+    "water"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "yellow"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "eel",
+      "chain lightning"
+    ],
+    "ko": [
+      "뱀장어",
+      "연쇄 전류"
+    ]
+  },
+  "learning": {
+    "en": "Keep the side swing twice as wide as the vertical bob to make the bolt swim.",
+    "ko": "좌우 진폭을 상하 진폭의 두 배로 잡아 번개가 헤엄치듯 움직이게 합니다."
+  }
+}

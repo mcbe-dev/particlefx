@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Hands from the Grave",
+    "ko": "어깨를 누르는 손"
+  },
+  "description": {
+    "en": "Pale skeletal hands climb over both shoulders knuckle by knuckle. The fingers curl and press down before slipping back out of sight.",
+    "ko": "등 뒤에서 뼈마디가 하나씩 올라와 양쪽 어깨에 창백한 손이 얹힙니다. 손끝이 휘면서 양어깨를 꾹 누르고 등 뒤로 미끄러집니다."
+  },
+  "purpose": [
+    "status",
+    "decoration"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise",
+    "fall",
+    "return"
+  ],
+  "element": [
+    "darkness"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "gray",
+    "silver",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "haunting",
+      "skeleton"
+    ],
+    "ko": [
+      "유령",
+      "해골 손"
+    ]
+  },
+  "learning": {
+    "en": "Offset the two hands slightly in time and curl the fingertips at the top of the climb to sell the grip.",
+    "ko": "두 손이 올라오는 순간을 살짝 어긋나게 하고 어깨에 도달하면 손끝을 구부려 쥐는 힘을 표현합니다."
+  },
+  "origin": "feet"
+}

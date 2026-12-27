@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Reversing Shards",
+    "ko": "거슬러 박힌 파편"
+  },
+  "description": {
+    "en": "Gold shards fly out, plunge back through the hit and scatter as ash behind it.",
+    "ko": "멀어지던 금빛 파편이 원래의 구멍으로 다시 박혔다가 뒤쪽에서 작은 잿가루로 터집니다."
+  },
+  "purpose": [
+    "impact",
+    "projectile"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "scatter",
+    "return",
+    "converge"
+  ],
+  "element": [
+    "metal",
+    "dust"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "gold",
+    "orange",
+    "brown"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "delayed penetration",
+      "shrapnel"
+    ],
+    "ko": [
+      "지연 관통",
+      "재"
+    ]
+  },
+  "learning": {
+    "en": "Bring the radial spread back to zero before sending fragments through the impact plane.",
+    "ko": "파편이 명중면을 관통하기 직전에 퍼진 반경을 0으로 되돌립니다."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Solar Flash",
+    "ko": "섬광 초점"
+  },
+  "description": {
+    "en": "A concentrated flash of sunlight splits into eight uneven rays tipped with sparks.",
+    "ko": "한 점을 파고든 강한 햇빛이 길이가 다른 여덟 갈래로 부서지고 바깥에 작은 빛을 남깁니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "shape": [
+    "star",
+    "spark"
+  ],
+  "motion": [
+    "expand",
+    "scatter"
+  ],
+  "element": [
+    "light"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "white"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "sunburst",
+      "light impact"
+    ],
+    "ko": [
+      "햇빛",
+      "방사광"
+    ]
+  },
+  "learning": {
+    "en": "Stagger the eight spokes by up to two frames so the star opens unevenly.",
+    "ko": "여덟 갈래의 시작을 최대 두 프레임씩 어긋나게 해 섬광이 한쪽씩 열리게 합니다."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Echoing Hoofbeats",
+    "ko": "뒤늦은 발굽 소리"
+  },
+  "description": {
+    "en": "Pale hoofprints light up along a ghost horse's path and kick up dust a beat later.",
+    "ko": "앞서 간 발굽을 따라 창백한 불티가 차례로 켜지고 같은 자리에 흙먼지가 한 번 더 튑니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "object",
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "bounce"
+  ],
+  "element": [
+    "soul",
+    "dust"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "color": [
+    "cyan",
+    "brown"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "ghost horse",
+      "hoof dust"
+    ],
+    "ko": [
+      "유령마",
+      "흙먼지"
+    ]
+  },
+  "learning": {
+    "en": "Delay the dusty hop until the luminous hoof outline breaks apart at the same spot.",
+    "ko": "발굽 윤곽이 흩어진 뒤 같은 위치에서 흙먼지를 튀겨 두 번째 박자를 만듭니다."
+  }
+}

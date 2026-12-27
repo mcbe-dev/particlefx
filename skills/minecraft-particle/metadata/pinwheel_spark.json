@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Pinwheel Firework",
+    "ko": "바람개비 폭죽"
+  },
+  "description": {
+    "en": "Four curved flames whirl around a point beside the hand, tracing a blue and yellow pinwheel.",
+    "ko": "손 높이의 한 점을 축으로 네 갈래 불꽃이 휘어 돌며 파랑과 노랑 소용돌이를 그립니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "arc",
+    "spiral"
+  ],
+  "motion": [
+    "orbit",
+    "expand",
+    "shrink"
+  ],
+  "element": [
+    "fire",
+    "light"
+  ],
+  "placement": [
+    "hand",
+    "air"
+  ],
+  "color": [
+    "blue",
+    "yellow",
+    "gold"
+  ],
+  "keywords": {
+    "en": [
+      "Catherine wheel",
+      "festival"
+    ],
+    "ko": [
+      "회전 폭죽",
+      "축제"
+    ]
+  },
+  "learning": {
+    "en": "Space four curved sprites a quarter turn apart and tie each tilt to its orbital angle to keep the blades together.",
+    "ko": "휘어진 불꽃 네 장을 90도 간격으로 배치하고 공전 각도에 기울기를 연동해 날개가 맞물리게 합니다."
+  },
+  "origin": "feet"
+}

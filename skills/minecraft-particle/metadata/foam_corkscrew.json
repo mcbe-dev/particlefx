@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spiral Harpoon",
+    "ko": "나선 물작살"
+  },
+  "description": {
+    "en": "Three streams of water twist into a single jet and break into bubbles at its tip.",
+    "ko": "손앞에서 꼬인 세 줄의 물살이 하나로 합쳐지며 멀리 뻗고 끝에서 기포가 흩어집니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "shape": [
+    "spiral",
+    "bubble"
+  ],
+  "motion": [
+    "spiral",
+    "forward",
+    "converge"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "front",
+    "path"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "harpoon",
+      "water jet"
+    ],
+    "ko": [
+      "물작살",
+      "물줄기"
+    ]
+  },
+  "learning": {
+    "en": "Space the streams 120 degrees apart and reduce their radius before opening the spray at the tip.",
+    "ko": "물줄기를 120도 간격으로 두고 반경을 줄였다가 끝에서 다시 넓혀 물보라를 만듭니다."
+  }
+}

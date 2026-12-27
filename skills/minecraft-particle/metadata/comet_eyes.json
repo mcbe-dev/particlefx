@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Comet Eyes",
+    "ko": "눈꼬리의 별똥별"
+  },
+  "description": {
+    "en": "Tiny stars stream from the outer corners of the eyes and curl down the cheeks. Their bright tails flick upward just before fading.",
+    "ko": "두 눈꼬리에서 작은 별이 흘러나와 볼을 따라 휘어집니다. 밝은 꼬리가 뒤늦게 위로 젖혀져 사라집니다."
+  },
+  "purpose": [
+    "decoration",
+    "status"
+  ],
+  "shape": [
+    "star",
+    "arc"
+  ],
+  "motion": [
+    "curve",
+    "fall",
+    "rise"
+  ],
+  "element": [
+    "space",
+    "light"
+  ],
+  "placement": [
+    "head"
+  ],
+  "color": [
+    "purple",
+    "pink",
+    "cyan"
+  ],
+  "keywords": {
+    "en": [
+      "shooting stars",
+      "stardust"
+    ],
+    "ko": [
+      "유성",
+      "별가루"
+    ]
+  },
+  "learning": {
+    "en": "Mirror the stars across the cheeks and keep turning the tails upward after the lowest point of the arc.",
+    "ko": "두 볼의 별을 좌우로 반전하고 곡선의 최저점을 지난 뒤에도 꼬리를 위로 돌려 여운을 남깁니다."
+  },
+  "origin": "feet"
+}

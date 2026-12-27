@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Moon Guardian",
+    "ko": "달의 호위"
+  },
+  "description": {
+    "en": "A crescent circles the shoulders with a blue tail and grows full above the head.",
+    "ko": "작은 초승달이 어깨를 돌며 길고 푸른 꼬리를 남기고 머리 위로 올라가 둥근 보름달이 됩니다."
+  },
+  "purpose": [
+    "summon",
+    "buff"
+  ],
+  "shape": [
+    "object",
+    "silhouette"
+  ],
+  "motion": [
+    "orbit",
+    "rise"
+  ],
+  "element": [
+    "light",
+    "space"
+  ],
+  "placement": [
+    "body",
+    "overhead"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "familiar",
+      "moon phase"
+    ],
+    "ko": [
+      "사역마",
+      "초승달",
+      "보름달"
+    ]
+  },
+  "learning": {
+    "en": "Reserve the moon phases for the leading particle and give the followers only short glints.",
+    "ko": "선두에만 달의 위상 변화를 넣고 뒤따르는 입자에는 짧은 잔광만 배정합니다."
+  }
+}

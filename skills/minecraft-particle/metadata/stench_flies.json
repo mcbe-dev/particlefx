@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Flies Around a Stench",
+    "ko": "지독한 악취"
+  },
+  "description": {
+    "en": "Musty ocher fumes billow from the armpits. Two flies dart in erratic circles around the arms.",
+    "ko": "겨드랑이에서 눅눅한 황토색 냄새가 뭉게뭉게 피어오릅니다. 냄새를 맡은 파리 두 마리가 팔 주위를 어지럽게 맴돕니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "shape": [
+    "wave",
+    "silhouette"
+  ],
+  "motion": [
+    "rise",
+    "orbit",
+    "oscillate"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "green",
+    "brown",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "body odor",
+      "swarm"
+    ],
+    "ko": [
+      "체취",
+      "날파리"
+    ]
+  },
+  "learning": {
+    "en": "Add a second vertical frequency to the flies' orbits to break the regular rhythm of the rising fumes.",
+    "ko": "파리의 회전에 주기가 다른 상하 움직임을 더해 느리게 올라가는 냄새와 구별합니다."
+  },
+  "origin": "feet"
+}

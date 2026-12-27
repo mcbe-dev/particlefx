@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Banking Impact",
+    "ko": "선회 타격"
+  },
+  "description": {
+    "en": "A pale gust curls around a glancing hit and kicks upward as it turns.",
+    "ko": "빗겨 맞은 지점에서 바람이 반원을 그리고 위로 튀며 타격의 방향이 꺾입니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "curve",
+    "rise"
+  ],
+  "element": [
+    "wind"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "white",
+    "silver",
+    "blue"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "glancing blow",
+      "deflection"
+    ],
+    "ko": [
+      "빗맞음",
+      "방향 전환"
+    ]
+  },
+  "learning": {
+    "en": "Add a squared lift term to a circular path so the exit climbs more sharply than the entry.",
+    "ko": "원형 경로의 높이에 진행률의 제곱을 더하면 끝에서 더 가파르게 솟습니다."
+  }
+}

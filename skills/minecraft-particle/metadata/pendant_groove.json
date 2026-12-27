@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Swinging Gold Chain",
+    "ko": "힙합 목걸이"
+  },
+  "description": {
+    "en": "The two sides of a gold chain rise in turn. A heavy pendant swings toward the opposite shoulder and rocks twice before settling on the chest.",
+    "ko": "금목걸이의 양쪽 사슬이 번갈아 출렁입니다. 묵직한 금장식이 반대쪽 어깨까지 크게 튄 뒤 두 번 흔들리며 가슴에 닿습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "chain",
+    "object"
+  ],
+  "motion": [
+    "oscillate",
+    "curve"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "hip-hop",
+      "medallion"
+    ],
+    "ko": [
+      "힙합",
+      "펜던트"
+    ]
+  },
+  "learning": {
+    "en": "Place each chain link a fixed fraction of the way from shoulder to moving pendant so both strands stay attached.",
+    "ko": "어깨와 움직이는 펜던트 사이를 일정 비율로 나눠 고리를 놓으면 양쪽 사슬이 흔들려도 이어집니다."
+  },
+  "origin": "feet"
+}

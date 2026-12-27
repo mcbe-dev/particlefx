@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Golden Spark Curtain",
+    "ko": "금빛 낙화"
+  },
+  "description": {
+    "en": "Two lines of fuses burn inward overhead, spilling long trails of gold toward the ground.",
+    "ko": "머리 위 양쪽에서 불붙은 심지가 모이며 길게 처진 금빛 불티가 바닥을 향해 쏟아집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "line",
+    "spark"
+  ],
+  "motion": [
+    "converge",
+    "fall"
+  ],
+  "element": [
+    "fire",
+    "light"
+  ],
+  "placement": [
+    "overhead",
+    "air"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "spark shower",
+      "pyrotechnics"
+    ],
+    "ko": [
+      "불꽃비",
+      "불꽃놀이"
+    ]
+  },
+  "learning": {
+    "en": "Light each inward pair a little later and square its age to accelerate the fall.",
+    "ko": "양쪽에서 안쪽으로 갈수록 심지를 한 쌍씩 늦게 켜고 낙하 거리에 시간의 제곱을 적용합니다."
+  },
+  "origin": "feet"
+}

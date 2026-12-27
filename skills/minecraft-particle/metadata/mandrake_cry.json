@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mandrake Scream",
+    "ko": "맨드레이크의 비명"
+  },
+  "description": {
+    "en": "An uprooted mandrake opens its mouth wide. Two pulses of its shriek travel out to both sides.",
+    "ko": "땅에서 뽑힌 맨드레이크가 입을 크게 벌립니다. 귀를 찌르는 울음이 양쪽으로 두 번 울려 퍼집니다."
+  },
+  "purpose": [
+    "interaction",
+    "warning"
+  ],
+  "shape": [
+    "object",
+    "wave"
+  ],
+  "motion": [
+    "rise",
+    "pulse",
+    "expand"
+  ],
+  "element": [
+    "plant"
+  ],
+  "placement": [
+    "ground",
+    "air"
+  ],
+  "color": [
+    "brown",
+    "green",
+    "white"
+  ],
+  "keywords": {
+    "en": [
+      "herb harvest",
+      "sound waves"
+    ],
+    "ko": [
+      "약초 채집",
+      "음파"
+    ]
+  },
+  "learning": {
+    "en": "Shake the root in place and send paired white chevrons outward to separate the scream from the pull.",
+    "ko": "뿌리는 제자리에서 떨고 흰 꺾쇠는 양옆으로 나가게 해 뽑는 동작과 비명을 구분합니다."
+  }
+}

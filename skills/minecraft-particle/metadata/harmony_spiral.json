@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Singing in the Round",
+    "ko": "돌림노래"
+  },
+  "description": {
+    "en": "Three notes of different lengths echo a melody at different heights, circling the upper body once.",
+    "ko": "한 번 부른 선율을 서로 다른 길이의 세 음표가 다른 높이에서 따라 부르며 상체 주위를 느리게 한 번 감습니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "symbol",
+    "spiral"
+  ],
+  "motion": [
+    "orbit"
+  ],
+  "element": [
+    "music"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "blue",
+    "pink",
+    "yellow",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "canon",
+      "harmony"
+    ],
+    "ko": [
+      "화음",
+      "합창"
+    ]
+  },
+  "learning": {
+    "en": "Delay the entrance of each note by the same beat and give each voice its own height along the shared orbit.",
+    "ko": "음표마다 한 박자씩 출발을 늦추고 같은 궤도를 도는 성부마다 높이를 다르게 둡니다."
+  },
+  "origin": "feet"
+}
