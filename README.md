@@ -36,6 +36,23 @@ The address bar tracks the query, filters, similar effect, category and sort ord
 - On the hosted site, preview PNGs, texture PNGs and GIFs are optimized locally on download. The browser loads [OxiPNG or Gifsicle and omggif](web/codecs.txt) on demand. The GIF encoder keeps its existing palette and timing. The worker accepts a smaller file only after checking decoded pixels, including every GIF frame boundary, total duration and loop count. A busy worker, timeout, blocked module or failed check leaves the original export intact. ZIP downloads use the original textures and include the particle license notice.
 - **Files → Preview** saves the current view as a PNG or starts a GIF at the current frame. Orbit records a full turn. Both formats preserve the selected multi-view layout. Use **Texture** for the sprite sheet that goes into the pack.
 
+## Capture a WebGL preview
+
+Run these commands from the full repository with Python 3.10+, Pillow and Node.js 20+. Chromium only needs to be installed once per Playwright version.
+
+~~~sh
+npm ci --prefix web --ignore-scripts
+node web/node_modules/playwright-core/cli.js install chromium
+python skills/minecraft-particle/tools/fx.py preview gale_cut --views front,diagonal,top,first --frames 8 --seed 42
+python skills/minecraft-particle/tools/fx.py preview twin_shackle --at 0.2,0.75,1.3 --transparent --out out/shackle
+~~~
+
+Open `1-sheet.png` in `out/preview/gale_cut/`. Each row uses a playground camera. The tool also saves individual PNGs, the source textures including event children, and `manifest.json`. Pass `--json` for machine-readable stdout. Supply a trusted recipe path to inspect a draft without publishing it. Use separate output directories to keep earlier runs.
+
+The capture uses local scripts and headless Chromium. Set `--model player` to include the reference body. Transparent captures remove the floor, body and markers while keeping the same motion. Additive glow depends on the backdrop. Use an opaque capture to check its appearance. Use `--model two --span 4 --path still` for a fixed two-point cast.
+
+Samples use the center of each interval within one repeat or the specified `--seconds` window. The manifest distinguishes requested time from the simulated time in seconds. The renderer advances at `--fps` and keeps its internal fixed steps where required. Bounds are particle center ranges in blocks. Each view reports changed pixels against a frame without particles and an inclusive pixel box from the upper left. Empty views have a null box. Results are browser observations. Check gameplay and exact Bedrock behavior separately.
+
 ## Use in Bedrock
 
 For batch export, install Python 3.10+ and Pillow 9.1+.
@@ -89,10 +106,11 @@ Visit http://127.0.0.1:8000/ to test the worker. For the original standalone HTM
 To test list history and shared links in Chromium after building, run the optional browser test from the repository root.
 
 ```sh
-npm install --prefix web --no-save --package-lock=false playwright-core
+npm ci --prefix web --ignore-scripts
 node web/node_modules/playwright-core/cli.js install chromium
 python -X utf8 skills/minecraft-particle/tools/review.py --metadata
 node --test web/navigation.browser.js web/search.browser.js web/review.browser.js
+python -X utf8 skills/minecraft-particle/tools/test_preview.py
 ```
 
 Use the CLI or playground export for the final files. The recipe loader compiles billboard expressions for Bedrock. When updating an installed effect, replace both the JSON and the texture together.

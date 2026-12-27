@@ -1,0 +1,83 @@
+// Offline WebGL capture. Recipes are passed as data, never inserted into script text.
+const fs = require("node:fs");
+const path = require("node:path");
+const { chromium } = require("playwright-core");
+
+async function capture({ entries, settings, out }) {
+  const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  try {
+    const page = await browser.newPage({ offline: true });
+    await page.route("**/*", route => route.abort());
+    for (const file of ["engine.js", "rig.js", "stage.js", "preview.js"])
+      await page.addScriptTag({ path: path.join(__dirname, file) });
+    await page.evaluate(async ({ entries, settings }) => {
+      const timelines = await Promise.all(entries.map(entry => Preview.timeline(entry, settings)));
+      const canvas = document.createElement("canvas"), copy = document.createElement("canvas");
+      canvas.width = canvas.height = copy.width = copy.height = settings.size;
+      const render = Stage.create(canvas, true, settings.transparent);
+      if (!render) throw Error("WebGL is unavailable in Chromium");
+      const ctx = copy.getContext("2d", { willReadFrequently: true });
+      ctx.globalCompositeOperation = "copy";
+      const pixels = () => {
+        ctx.drawImage(canvas, 0, 0);
+        return ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      };
+      const duration = settings.seconds || Math.max(...timelines.map(t => t.duration));
+      const times = settings.at || Array.from({ length: settings.frames }, (_, i) =>
+        Math.max(1 / settings.fps, duration * (i + 0.5) / settings.frames));
+      window.plan = { duration, times, tracks: timelines.map(t => ({ options:t.options, repeat:t.duration })) };
+      window.sample = (track, time) => {
+        const frame = timelines[track].seek(time);
+        const positions = frame.shown.particles.map(p => p.position);
+        const bounds = positions.length ? [0, 1, 2].map(axis => {
+          const values = positions.map(p => p[axis]);
+          return [Math.min(...values), Math.max(...values)];
+        }) : null;
+        const views = {};
+        for (const view of settings.views) {
+          const opts = { transparent:settings.transparent, hideModel:settings.transparent };
+          frame.draw(render, view, { ...opts, hideParticles:true });
+          const base = pixels();
+          frame.draw(render, view, opts);
+          const current = pixels();
+          const size = settings.size;
+          let count = 0, left = size, top = size, right = -1, bottom = -1;
+          for (let i = 0; i < base.length; i += 4) {
+            if (base[i] === current[i] && base[i+1] === current[i+1] &&
+                base[i+2] === current[i+2] && base[i+3] === current[i+3]) continue;
+            const x = (i / 4) % size, y = Math.floor(i / 4 / size);
+            count++;
+            left = Math.min(x,left); right = Math.max(x,right);
+            top = Math.min(y,top); bottom = Math.max(y,bottom);
+          }
+          views[view] = { pixels:count, box:count ? [left,top,right,bottom] : null,
+            png:copy.toDataURL().split(",")[1] };
+        }
+        return { requested:time, time:frame.time, span:frame.span, particles:positions.length, bounds, views };
+      };
+    }, { entries, settings });
+    const plan = await page.evaluate(() => window.plan);
+    for (const [i, track] of plan.tracks.entries()) {
+      track.samples = [];
+      for (const [j, time] of plan.times.entries()) {
+        const result = await page.evaluate(([i, time]) => window.sample(i, time), [i,time]);
+        for (const [view, data] of Object.entries(result.views)) {
+          data.file = (i + 1) + "-" + view + "-" + String(j + 1).padStart(2,"0") + ".png";
+          fs.writeFileSync(path.join(out, data.file), Buffer.from(data.png, "base64"));
+          delete data.png;
+        }
+        track.samples.push(result);
+      }
+    }
+    return { ...plan, chromium:browser.version() };
+  } finally {
+    await browser.close();
+  }
+}
+
+capture(JSON.parse(fs.readFileSync(0, "utf8"))).then(result => {
+  process.stdout.write(JSON.stringify(result));
+}).catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

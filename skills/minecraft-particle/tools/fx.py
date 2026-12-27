@@ -304,8 +304,12 @@ def main():
     command.add_argument("action", choices=("check", "build"))
     command.add_argument("--out", type=Path, default=Path("dist"))
     import search
+    import preview
+    preview.register(commands)
     search.register(commands)
     arguments = parser.parse_args()
+    if getattr(arguments, "capture", False):
+        return preview.run(arguments)
     if getattr(arguments, "lookup", False):
         if hasattr(sys.stdout, "reconfigure"):
             sys.stdout.reconfigure(encoding="utf-8")

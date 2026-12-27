@@ -17,15 +17,11 @@
   const VIEW_RANGES = [ZOOM, ["span", 0.5, 12, 0.25, 4], ["pointSpeed", 0.5, 3, 0.5, 1], ["opacity", 0, 100, 5, 100]];
   const RANGES = new Map([...MOTION, ...SHADES, ...VIEW_RANGES].map((range) => [range[0], range]));
   const UNITS = { every: "s", span: " blocks", opacity: "%", hue: "", lift: "" };
-  const SCENES = { dusk: ["#3b3f52", "#2b2e3d"], day: ["#8fc0f2", "#6fa03c"], night: ["#141a33", "#22301f"], cave: ["#26262a", "#3a3a3e"], white: ["#ffffff", "#e4e4e4"] };
-  const BODY = [[-0.225, 1.35, 0.45, 0.45, "#a9a3ad", 0.45], [-0.225, 0.675, 0.45, 0.675, "#8b8590", 0.225], [-0.45, 0.675, 0.225, 0.675, "#99939e", 0.225],
-    [0.225, 0.675, 0.225, 0.675, "#7b7580", 0.225], [-0.225, 0, 0.225, 0.675, "#77717c", 0.225], [0, 0, 0.225, 0.675, "#68626d", 0.225]];
+  const { SCENES, BODY, hex, numbers, sheetOf, loadImages, simulation } = Preview;
   const ANGLE = { yaw: 25, pitch: 12 };
   const GIF = { side: 480, shortest: 1.5 };
   const VALID = /^[a-z0-9_.-]+:[a-z0-9_.-]+$/;
   const $ = (id) => document.getElementById(id);
-  const hex = (r, g, b) => `#${[r, g, b].map((c) => Math.round(c).toString(16).padStart(2, "0")).join("")}`;
-  const numbers = (code) => [1, 3, 5].map((i) => parseInt(code.slice(i, i + 2), 16));
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let shelfSearch;
   const title = (item) => item.metadata?.name.en || item.name.replace(/^(effect|snowstorm)_/, "").replaceAll("_", " ").replace(/^./, (c) => c.toUpperCase());
@@ -58,27 +54,6 @@
     return hex(...fromHsl((h + settings.hue + 360) % 360, Math.min(1, s * settings.saturation), Math.min(1, l * settings.light)));
   }
 
-  function sheetOf(entry, recolor) {
-    const canvas = document.createElement("canvas"), context = canvas.getContext("2d", { willReadFrequently: true });
-    const layers = [entry, ...(entry.children || [])], effects = new Map();
-    canvas.width = Math.max(...layers.map(({ image }) => image.width));
-    canvas.height = layers.reduce((sum, { image }) => sum + image.height, 0);
-    let offset = 0;
-    for (const layer of layers) {
-      context.drawImage(layer.image, 0, offset);
-      if (layer !== entry) effects.set(layer.particle.particle_effect.description.identifier, { file: layer.particle, offset });
-      offset += layer.image.height;
-    }
-    if (recolor) {
-      const pixels = context.getImageData(0, 0, canvas.width, canvas.height), { data } = pixels;
-      for (let i = 0; i < data.length; i += 4) {
-        if (!data[i + 3]) continue;
-        [data[i], data[i + 1], data[i + 2]] = numbers(recolor(hex(data[i], data[i + 1], data[i + 2])));
-      }
-      context.putImageData(pixels, 0, 0);
-    }
-    return { canvas, effects, tinted: new Map() };
-  }
   function paletteOf(entry) {
     const { canvas } = sheetOf(entry), { data } = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height), found = new Map();
     for (let i = 0; i < data.length; i += 4) {
@@ -116,13 +91,11 @@
     if (canvas.width !== width || canvas.height !== height) [canvas.width, canvas.height] = [width, height];
     return width > 0 && height > 0;
   }
-  function film(paint, canvas, shown, sheet, file, options) {
-    const target = options.body && shown.kind === "shackle"
-      ? BODY.map(box => [...box.slice(0, 5), box[5], shown.span]) : [];
-    shown = Rig.compose(shown, options.model, options);
+  function film(paint, canvas, scene, sheet, file, options) {
+    const shown = Rig.compose(scene, options.model, options);
     if (sheet.effects.size) file = sheet.displayFile;
     if (!paint) return draw(canvas, shown, sheet, file, options);
-    paint(shown, sheet, file, { ...options, colors: SCENES[options.scenery], target, figure: options.body ? BODY : shown.markers });
+    Preview.paint(paint, scene, shown, sheet, file, options);
   }
   function draw(canvas, shown, sheet, file, { scenery = "dusk", body = false, zoom = 1 } = {}) {
     const { width, height } = canvas;
@@ -189,18 +162,6 @@
     const id = VALID.test(identifier) ? identifier : item.particle.particle_effect.description.identifier, [space, short] = id.split(":");
     tuned.particle_effect.description.identifier = id;
     tuned.particle_effect.description.basic_render_parameters.texture = `textures/particle/${space}/${short}`;
-  }
-  function simulation(file, preview, sheet, entry, options) {
-    if (sheet.effects.size) {
-      sheet.displayFile = structuredClone(file);
-      const uv = sheet.displayFile.particle_effect.components["minecraft:particle_appearance_billboard"].uv;
-      uv.texture_width = sheet.canvas.width;
-      uv.texture_height = sheet.canvas.height;
-    }
-    if (Rig.active(entry.technique, options.model)) {
-      return new Rig.Link(file, preview, entry.technique, options.model, options.span, { ...options, effects: sheet.effects });
-    }
-    return new Engine.Scene(file, preview, Math.random, sheet.effects);
   }
   function rebuild() {
     tuned = Engine.tune(item.particle, settings);
@@ -339,14 +300,6 @@
       if (/^[a-f0-9]{6}$/i.test(value)) colors.set(code, "#" + value);
     }
   }
-  function loadImages(entry) {
-    return entry.loading ??= Promise.all([entry, ...(entry.children || [])].map(layer => {
-      layer.image = new Image();
-      layer.image.src = layer.texture;
-      return layer.image.decode();
-    })).then(() => { entry.ready = true; });
-  }
-
   let requested;
   async function select(entry, params) {
     clearTimeout(pending);

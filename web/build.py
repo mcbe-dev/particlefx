@@ -125,6 +125,7 @@ def build(with_codecs=False, *, selection=None, public_dir=None):
         "/*STYLE*/": (WEB / "style.css").read_text(encoding="utf-8"),
         "/*RIG*/": (WEB / "rig.js").read_text(encoding="utf-8"),
         "/*ENGINE*/": (WEB / "engine.js").read_text(encoding="utf-8"),
+        "/*PREVIEW*/": (WEB / "preview.js").read_text(encoding="utf-8"),
         "/*STAGE*/": (WEB / "stage.js").read_text(encoding="utf-8"),
         "/*GIF*/": (WEB / "gif.js").read_text(encoding="utf-8"),
         "/*DATA*/": json.dumps(entries, separators=(",", ":")).replace("</", "<\\/"),
