@@ -175,6 +175,24 @@ class ReviewQueueTest(unittest.TestCase):
         self.assertTrue(show.call_args.args[0][-1].endswith("/metadata/demo_0.json"))
         self.assertNotIn(key, rounds.index()["active"])
 
+    def test_revision_feedback_stays_bound_to_the_old_content(self):
+        state = self.seed()
+        key = "mcfx:demo_0"
+        vote = dict(verdict="수정", revision="v1", reasons=["stiff"], note="private")
+        with self.assertRaisesRegex(ValueError, "reasons"):
+            rounds.finish({key: dict(vote, reasons=["original"])}, True)
+        self.assertEqual(rounds.index(), state)
+        with patch.object(rounds, "render", return_value="page"), \
+                patch.object(rounds, "snapshot", side_effect=lambda item, _: dict(item, revision="v2")):
+            rounds.finish({key: vote}, True)
+            rounds.revise(self.folder)
+            rounds.finish({key: vote}, True)
+        updated = rounds.index()
+        self.assertEqual(updated["active"][key]["revision"], "v2")
+        self.assertNotIn(key, updated["requests"])
+        self.assertEqual(updated["feedback"], [dict(item=state["active"][key], vote=vote)])
+        self.assertEqual(rounds.feedback.summarize(updated)["with_reasons"], 1)
+
     def test_report_uses_identifiers(self):
         names = ["watchful_gaze", "split_current"]
         batch = dict(id="test", title="검토", items=[

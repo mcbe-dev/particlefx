@@ -84,6 +84,8 @@ The capture uses local scripts and headless Chromium. Set `--model player` to in
 
 Samples use the center of each interval within one repeat or the specified `--seconds` window. The manifest distinguishes requested time from the simulated time in seconds. The renderer advances at `--fps` and keeps its internal fixed steps where required. Bounds are particle center ranges in blocks. Each view reports changed pixels against a frame without particles and an inclusive pixel box from the upper left. Empty views have a null box. Results are browser observations. Check gameplay and exact Bedrock behavior separately.
 
+The [private review](skills/minecraft-particle/docs/live-review.md#record-reasons-privately) supports optional reasons and notes for each vote. Use `python skills/minecraft-particle/tools/fx.py feedback slash --local out/rounds/index.json --match slash --json` to retrieve curated guidance and revision-matched local counts. Raw notes require an explicit `--show-notes`. Keep results and backups private.
+
 ## Check what the cameras see
 
 ~~~sh
@@ -164,7 +166,7 @@ To test list history and shared links in Chromium after building, run the option
 npm ci --prefix web --ignore-scripts
 node web/node_modules/playwright-core/cli.js install chromium
 python -X utf8 skills/minecraft-particle/tools/review.py --metadata
-node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js web/editor.browser.js
+node --test web/navigation.browser.js web/search.browser.js web/review.browser.js web/compare.browser.js web/studio.browser.js web/sdk.browser.js web/editor.browser.js web/bedrock.browser.js
 python -X utf8 skills/minecraft-particle/tools/test_preview.py
 ```
 

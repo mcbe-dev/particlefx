@@ -1,0 +1,92 @@
+{
+  "original": {
+    "label": "독창적인 표현",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Identify the distinctive silhouette or timing and preserve it through revisions."
+  },
+  "clear": {
+    "label": "명확한 용도",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Keep the cue tied to a specific gameplay event and placement."
+  },
+  "natural": {
+    "label": "자연스러운 움직임",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Compare the acceleration and decay with the intended material."
+  },
+  "detailed": {
+    "label": "섬세한 묘사",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Preserve the details that remain legible at gameplay distance."
+  },
+  "reusable": {
+    "label": "높은 활용도",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Check that the cue can be adapted to another cast or palette."
+  },
+  "readable": {
+    "label": "좋은 가시성",
+    "verdicts": [
+      "승인"
+    ],
+    "check": "Keep the main shape readable against both bright and dark backgrounds."
+  },
+  "similar": {
+    "label": "기존 작품과 유사",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Compare the closest approved example and change the silhouette or motion before recoloring."
+  },
+  "unclear": {
+    "label": "불분명한 용도",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Name the gameplay event and make its timing and origin apparent."
+  },
+  "stiff": {
+    "label": "어색한 움직임",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Inspect slow playback for jumps, abrupt stops and mismatched easing."
+  },
+  "sparse": {
+    "label": "묘사 부족",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Inspect the silhouette and the secondary details at the intended screen size."
+  },
+  "limited": {
+    "label": "제한적인 활용도",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Try a second placement or scale and identify any dependencies."
+  },
+  "obscured": {
+    "label": "가시성 문제",
+    "verdicts": [
+      "수정",
+      "거절"
+    ],
+    "check": "Inspect first-person obstruction and contrast at the peak and at a distance."
+  }
+}

@@ -116,6 +116,25 @@ small,
     display: none;
   }
 }
+#review #reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 7px 0 12px;
+}
+#review #reasons button {
+  min-height: 36px;
+  padding: 4px 6px;
+  font-size: 13px;
+}
+#review #reasons button[aria-pressed="true"] {
+  border-color: var(--spark);
+  background: #173637;
+  color: var(--spark);
+}
+#review #reasons button[aria-pressed="true"]::before {
+  content: "✓ ";
+}
 #review #votes button[aria-pressed="true"],
 .pop button[aria-pressed="true"],
 #report #copyall,

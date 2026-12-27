@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import feedback
 from review import ROOT, build, render, revision as content_revision
 import catalog
 from fx import problems
@@ -191,7 +192,8 @@ def finish(report, apply=False):
             verdict = vote["verdict"]
             if verdict not in ("승인", "수정", "거절"):
                 raise ValueError(verdict)
-            print(verdict, key, source(item), vote.get("note", ""))
+            codes = feedback.validate_reasons(vote)
+            print(verdict, key, source(item), *codes, vote.get("note", ""))
             if verdict == "수정":
                 state.setdefault("requests", {})[key] = vote
                 continue
@@ -227,8 +229,12 @@ def revise(folder):
             if old in state.get("requests", {}) or state["active"][key].get("group") == "수정안":
                 item["origin"] = item.get("group", "실전 효과")
                 item["group"] = "수정안"
-            state["active"][key] = snapshot(item, folder)
-            state.get("requests", {}).pop(old, None)
+            previous = state["active"][key]
+            updated = snapshot(item, folder)
+            if old in state.get("requests", {}) and updated["revision"] != previous["revision"]:
+                request = state["requests"].pop(old)
+                state.setdefault("feedback", []).append({"item": previous, "vote": request})
+            state["active"][key] = updated
         publish(state)
 
 

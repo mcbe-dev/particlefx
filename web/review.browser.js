@@ -25,6 +25,7 @@ test("offline classification feedback is revision-specific and separate from rec
   assert.equal(await page.textContent("#keyname"), id);
   assert.ok((await page.textContent("#annotationBody")).includes(data.learning.en));
   await page.locator("#votes button").nth(1).click();
+  assert.equal(await page.locator("#reasons button").count(), 0);
   await page.fill("#opinion", "색상 재확인");
   await page.reload();
   await page.waitForSelector("#opinion:visible");
@@ -45,6 +46,67 @@ test("offline classification feedback is revision-specific and separate from rec
   page.once("dialog", dialog => dialog.accept());
   await page.setInputFiles("#upload", await backup.path());
   await page.waitForFunction(() => document.getElementById("opinion").value === "색상 재확인");
+  assert.deepEqual(JSON.parse(await page.inputValue("#summary")), result);
+  assert.deepEqual(errors, []);
+});
+
+test("optional reasons and comments stay with the matching private recipe vote", async t => {
+  const fs = require("node:fs");
+  const { execFileSync } = require("node:child_process");
+  const temp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "particlefx-review-"));
+  t.after(() => fs.rmSync(temp, { recursive:true, force:true }));
+  const manifest = path.join(temp, "batch.json"), html = path.join(temp, "review.html");
+  fs.writeFileSync(manifest, JSON.stringify({
+    id:"reason-test", title:"검토", items:[
+      {number:1, name:"watchful_gaze", title:"은신 발각", desc:"눈이 열리고 좌우를 살핀 뒤 감깁니다."},
+      {number:2, name:"split_current", title:"물살 가르기", desc:"물결이 양쪽으로 갈라지며 앞으로 나갑니다."},
+    ],
+  }));
+  execFileSync("python", ["-X", "utf8", "skills/minecraft-particle/tools/review.py", manifest, "--out", html],
+               { cwd:path.resolve(__dirname, "..") });
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({viewport:{width:1280, height:840}});
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("https://**", route => route.abort());
+  await page.goto(pathToFileURL(html).href);
+  const vote = page.locator("#votes button");
+  await vote.nth(0).click();
+  assert.equal(await page.locator("#reasons button").count(), 6);
+  await page.click('[data-reason="original"]');
+  await page.click('[data-reason="clear"]');
+  await page.fill("#opinion", "눈의 움직임");
+  await page.reload();
+  await page.waitForSelector('[data-reason="original"][aria-pressed=true]');
+  assert.equal(await page.locator("#reasons [aria-pressed=true]").count(), 2);
+  await page.click("#forward");
+  await page.setViewportSize({width:390, height:844});
+  await vote.nth(0).click();
+  await page.click('[data-reason="clear"]');
+  await page.fill("#opinion", "not for rejection");
+  await vote.nth(2).click();
+  assert.equal(await page.inputValue("#opinion"), "");
+  assert.equal(await page.locator("#reasons [aria-pressed=true]").count(), 0);
+  await page.click('[data-reason="similar"]');
+  await page.click('[data-reason="stiff"]');
+  await page.click('[data-reason="stiff"]');
+  await page.click("#results");
+  const result = JSON.parse(await page.inputValue("#summary"));
+  assert.deepEqual(result["mcfx:watchful_gaze"].reasons, ["original", "clear"]);
+  assert.equal(result["mcfx:watchful_gaze"].note, "눈의 움직임");
+  const rejected = result["mcfx:split_current"];
+  assert.equal(rejected.verdict, "거절");
+  assert.deepEqual(rejected.reasons, ["similar"]);
+  assert.equal(rejected.note, undefined);
+  const [backup] = await Promise.all([page.waitForEvent("download"), page.click("#backup")]);
+  await page.click("#report .bar button");
+  await vote.nth(2).click();
+  assert.equal(await page.locator("#rationale").isVisible(), false);
+  await page.click("#results");
+  page.once("dialog", dialog => dialog.accept());
+  await page.setInputFiles("#upload", await backup.path());
+  await page.waitForSelector('[data-reason="similar"][aria-pressed=true]', { state:"attached" });
   assert.deepEqual(JSON.parse(await page.inputValue("#summary")), result);
   assert.deepEqual(errors, []);
 });

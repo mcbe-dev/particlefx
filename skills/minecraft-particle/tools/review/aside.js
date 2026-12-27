@@ -11,7 +11,11 @@ function matchingNotes(source) {
     const r = source?.[a.identifier] ?? source?.[a.name];
     if (!r || r.revision !== a.revision) continue;
     if (![0, 1, 2, 3].includes(r.v) || typeof r.text !== "string") throw Error();
-    found[a.identifier] = r;
+    const codes = r.reasons ?? [];
+    if (!Array.isArray(codes) || new Set(codes).size !== codes.length ||
+        codes.some(code => typeof code !== "string" || !batch.reasons[code]?.verdicts?.includes(options[r.v])))
+      throw Error();
+    found[a.identifier] = { ...r, reasons: codes };
   }
   return found;
 }
@@ -51,7 +55,23 @@ function save() {
 function mark() {
   const r = record(ix);
   votes.forEach((b, i) => b.setAttribute("aria-pressed", r.v === i + 1));
-  $("opinion").hidden = r.v < 2;
+  $("rationale").hidden = batch.annotations || !r.v;
+  $("reasons").replaceChildren();
+  for (const [code, reason] of Object.entries(batch.reasons)) {
+    if (!reason.verdicts.includes(options[r.v])) continue;
+    const button = document.createElement("button");
+    button.textContent = reason.label;
+    button.dataset.reason = code;
+    button.setAttribute("aria-pressed", r.reasons.includes(code));
+    button.onclick = () => {
+      if (r.reasons.includes(code)) r.reasons = r.reasons.filter(item => item !== code);
+      else r.reasons.push(code);
+      button.setAttribute("aria-pressed", r.reasons.includes(code));
+      save();
+    };
+    $("reasons").append(button);
+  }
+  $("opinion").hidden = r.v < (batch.annotations ? 2 : 1);
   $("opinion").value = r.text;
   save();
 }
@@ -59,10 +79,19 @@ votes.forEach(
   (b, i) =>
     (b.onclick = () => {
       const r = record(ix);
-      r.v = r.v === i + 1 ? 0 : i + 1;
+      const next = r.v === i + 1 ? 0 : i + 1;
+      if (!batch.annotations && (r.v === 1) !== (next === 1)) {
+        // Keep praise and change requests separate even after switching the vote.
+        const previous = r.otherText;
+        r.otherText = r.text;
+        r.text = typeof previous === "string" ? previous : "";
+      }
+      if (!next || next === 1 || r.v === 1) r.reasons = [];
+      r.reasons ??= [];
+      r.v = next;
       notes[atlas[ix].identifier] = r;
       mark();
-      if (r.v >= 2) $("opinion").scrollIntoView({ block: "nearest" });
+      if (!$("opinion").hidden) $("opinion").scrollIntoView({ block: "nearest" });
     }),
 );
 $("opinion").oninput = (e) => {
@@ -236,7 +265,8 @@ $("results").onclick = () => {
     const r = record(i);
     if (!r.v) return;
     const vote = { verdict: options[r.v], revision: a.revision };
-    if (r.v >= 2 && r.text.trim()) vote.note = r.text.trim();
+    if ((!batch.annotations || r.v >= 2) && r.text.trim()) vote.note = r.text.trim();
+    if (!batch.annotations && r.reasons?.length) vote.reasons = r.reasons;
     result[a.identifier] = vote;
   });
   $("summary").value = JSON.stringify(batch.annotations ? { annotations: result } : result, null, 2);

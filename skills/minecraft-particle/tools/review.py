@@ -12,6 +12,7 @@ ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "web"))
 import build
 import catalog
+import feedback
 
 
 def revision(recipe_bytes, metadata_bytes=None):
@@ -102,6 +103,7 @@ def render(batch, sources=None):
     replace('if (event.target.tagName === "INPUT") return;', 'if (event.target.closest("input,textarea,.pop")) return;')
     replace('      close();\n    });', '      $("close").click();\n    });')
     replace('item.technique === "shackle" ? 0 : 0.5', '0')
+    batch = dict(batch, reasons={} if batch.get('annotations') else feedback.reasons())
     code = 'const batch=' + json.dumps(batch).replace('<', r'\u003c') + ';\n' + part('js')
     replace('    follow();\n    requestAnimationFrame(frame);', code + '\nrequestAnimationFrame(frame);')
     return page
