@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Fan Mail by Air",
+    "ko": "날아온 팬레터"
+  },
+  "description": {
+    "en": "Three paper planes weave up from the audience. Their wings fold into envelopes with small red seals.",
+    "ko": "무대 아래서 종이비행기 세 대가 헤엄치듯 날아옵니다. 날개가 양옆으로 접혀 작은 붉은 봉인이 달린 편지가 됩니다."
+  },
+  "purpose": [
+    "interaction",
+    "transformation"
+  ],
+  "shape": [
+    "object"
+  ],
+  "motion": [
+    "rise",
+    "curve",
+    "converge"
+  ],
+  "element": [],
+  "placement": [
+    "front",
+    "hand"
+  ],
+  "color": [
+    "white",
+    "gray",
+    "red"
+  ],
+  "keywords": {
+    "en": [
+      "paper airplane",
+      "fan letter"
+    ],
+    "ko": [
+      "팬심",
+      "종이비행기"
+    ]
+  },
+  "learning": {
+    "en": "Vary the vertical phase of each approaching plane and fold its wings as the flight converges on the performer.",
+    "ko": "다가오는 비행기마다 높낮이의 위상을 달리하고 가수 앞에 모일 때 날개를 접습니다."
+  },
+  "origin": "feet"
+}

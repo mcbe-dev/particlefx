@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Heart Restart",
+    "ko": "심장 재점화"
+  },
+  "description": {
+    "en": "A gold pulse kicks against the chest and turns into blue current running out to the hands.",
+    "ko": "흉갑 앞에서 황금빛 맥박이 한 번 튀고 손끝까지 전류가 번져 나갑니다."
+  },
+  "purpose": [
+    "healing"
+  ],
+  "shape": [
+    "line",
+    "wave"
+  ],
+  "motion": [
+    "pulse",
+    "expand"
+  ],
+  "element": [
+    "lightning",
+    "light"
+  ],
+  "placement": [
+    "body",
+    "hand"
+  ],
+  "color": [
+    "gold",
+    "blue",
+    "cyan",
+    "yellow"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "revival",
+      "heartbeat"
+    ],
+    "ko": [
+      "소생",
+      "심장 박동"
+    ]
+  },
+  "learning": {
+    "en": "Dampen the vertical beat as the current spreads from the chest to the fingertips.",
+    "ko": "전류가 가슴에서 손끝으로 퍼질수록 상하 진폭을 줄여 첫 박동을 강조합니다."
+  }
+}

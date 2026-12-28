@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Runaway Mustache",
+    "ko": "콧수염 대탈출"
+  },
+  "description": {
+    "en": "The tips of a mustache curl up. One half peels off first, then the two flap like wings and fly away together.",
+    "ko": "양쪽으로 뻗은 콧수염 끝이 살짝 말립니다. 한쪽이 먼저 떨어진 뒤 수염 두 짝이 날개처럼 펄럭이며 한 쌍이 되어 달아납니다."
+  },
+  "purpose": [
+    "interaction",
+    "decoration"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "oscillate",
+    "rise"
+  ],
+  "element": [],
+  "placement": [
+    "head",
+    "air"
+  ],
+  "color": [
+    "black",
+    "gray"
+  ],
+  "keywords": {
+    "en": [
+      "facial hair",
+      "flyaway"
+    ],
+    "ko": [
+      "콧수염",
+      "도주"
+    ]
+  },
+  "learning": {
+    "en": "Offset the halves' starting times and shorten the later half's flight so the uneven takeoff ends in a paired escape.",
+    "ko": "양쪽 수염의 출발 시점을 달리하고 늦게 뜬 쪽의 비행을 줄여 마지막에는 한 쌍으로 맞춥니다."
+  },
+  "origin": "feet"
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Forked Sky Bolt",
+    "ko": "쌍갈래 뇌격"
+  },
+  "description": {
+    "en": "A rising bolt splits near head height and spreads across the air ahead.",
+    "ko": "하늘로 치솟는 전류가 머리 높이에서 양옆으로 갈라지며 공중의 적들을 덮칩니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "rise",
+    "expand"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "placement": [
+    "front",
+    "air"
+  ],
+  "color": [
+    "blue",
+    "cyan",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "anti-air",
+      "lightning fork"
+    ],
+    "ko": [
+      "대공",
+      "갈래 번개"
+    ]
+  },
+  "learning": {
+    "en": "Share the bottom of both bolt paths and mirror their offsets only above the fork.",
+    "ko": "번개 아래쪽 경로는 하나로 유지하고 갈라지는 높이 위에서만 좌우 편차를 반전합니다."
+  }
+}

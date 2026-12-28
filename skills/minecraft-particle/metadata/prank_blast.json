@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Sneaky Fart",
+    "ko": "방귀 뿡"
+  },
+  "description": {
+    "en": "A small green puff slips out behind the hips. After a pause a larger cloud shoves the smaller puffs to one side.",
+    "ko": "엉덩이 뒤에서 작은 연두 구름이 한 번 샙니다. 한 박자 쉬었다가 큰 구름이 옆으로 밀려나며 작은 구름들을 밀어냅니다."
+  },
+  "purpose": [
+    "interaction",
+    "decoration"
+  ],
+  "shape": [
+    "bubble"
+  ],
+  "motion": [
+    "expand",
+    "scatter",
+    "float"
+  ],
+  "element": [
+    "smoke"
+  ],
+  "placement": [
+    "body",
+    "air"
+  ],
+  "color": [
+    "green",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "gas cloud",
+      "toilet humor"
+    ],
+    "ko": [
+      "방귀",
+      "가스"
+    ]
+  },
+  "learning": {
+    "en": "Use the larger puff's start time to kick the first cloud sideways a second time, making the collision visible.",
+    "ko": "큰 구름이 퍼지는 시점에 첫 구름에 두 번째 가로 이동을 더해 밀려나는 충돌을 보여 줍니다."
+  },
+  "origin": "feet"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Molten Mantle",
+    "ko": "흐르는 용암 망토"
+  },
+  "description": {
+    "en": "Flames clinging to the back spread like a cloak on leaving lava. The hem cools into dark stone and drops in pieces.",
+    "ko": "용암 지대를 벗어날 때 등에 두껍게 붙은 불길이 옆으로 펼쳐집니다. 끝단이 검은 돌로 굳어 한 조각씩 떨어집니다."
+  },
+  "purpose": [
+    "status",
+    "environment"
+  ],
+  "shape": [
+    "arc",
+    "fragment"
+  ],
+  "motion": [
+    "expand",
+    "fall"
+  ],
+  "element": [
+    "fire",
+    "stone"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "orange",
+    "red",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "lava cloak",
+      "cooling"
+    ],
+    "ko": [
+      "용암 망토",
+      "냉각"
+    ]
+  },
+  "learning": {
+    "en": "Shorten the fall of each lower strip so the whole hem breaks away without sinking into the floor.",
+    "ko": "아래에 있는 조각일수록 낙하 거리를 줄여 바닥에 묻히지 않고 옷단이 떨어지게 합니다."
+  },
+  "origin": "feet"
+}

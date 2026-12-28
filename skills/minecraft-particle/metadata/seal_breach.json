@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Diving Seal",
+    "ko": "물범 잠영"
+  },
+  "description": {
+    "en": "Two gray flippers dip under a foaming crest. Twin wakes curl together behind the diving seal and break into bubbles.",
+    "ko": "회색 뒷지느러미가 포말 아래로 잠깁니다. 물범의 꼬리에서 번진 두 줄의 잔물결이 서로 꼬이며 길게 이어지다 물거품으로 흩어집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "wave",
+    "bubble"
+  ],
+  "motion": [
+    "curve",
+    "oscillate"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "surface",
+    "path"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white",
+    "gray"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "seal mount",
+      "hind flippers",
+      "tail wake"
+    ],
+    "ko": [
+      "수중 탈것",
+      "뒷지느러미",
+      "꼬리 물결"
+    ]
+  },
+  "learning": {
+    "en": "Show the flippers only on the first kick. Leave gaps between the pale crests and darken the lower strand at each crossing to keep the two wakes distinct.",
+    "ko": "첫 박자에만 뒷지느러미를 보입니다. 밝은 물마루 사이를 비우고 교차점마다 아래로 지나는 결을 어둡게 칠해 두 줄을 구분합니다."
+  }
+}

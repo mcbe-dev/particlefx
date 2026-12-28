@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Electric Skid",
+    "ko": "전류 활주"
+  },
+  "description": {
+    "en": "Two jagged lines of current spring outward from the path of a speeding mount.",
+    "ko": "질주한 자리에 지그재그로 전기가 흐르고 두 줄의 날카로운 불꽃이 바깥으로 튀어 오릅니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "line",
+    "spark"
+  ],
+  "motion": [
+    "forward",
+    "rise"
+  ],
+  "element": [
+    "lightning"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "color": [
+    "purple",
+    "cyan"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "electric mount",
+      "skid"
+    ],
+    "ko": [
+      "전기 탈것",
+      "질주"
+    ]
+  },
+  "learning": {
+    "en": "Vary the spacing along the track before lifting the sparks to preserve the initial zigzag.",
+    "ko": "불꽃이 튀기 전 자취의 좌우 간격부터 바꿔 지그재그 모양을 남깁니다."
+  }
+}

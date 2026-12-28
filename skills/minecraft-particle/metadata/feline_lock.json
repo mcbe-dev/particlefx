@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cat's Eye Lock",
+    "ko": "고양잇눈 포착"
+  },
+  "description": {
+    "en": "Green light closes around a narrow pupil and blinks shut from top and bottom.",
+    "ko": "양옆에서 모인 녹색 빛이 가느다란 눈동자를 가운데 두고 좁아졌다가 위아래로 감깁니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "shape": [
+    "symbol",
+    "silhouette"
+  ],
+  "motion": [
+    "converge",
+    "shrink"
+  ],
+  "element": [
+    "animal",
+    "light"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "green",
+    "black",
+    "yellow"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "hunter mark",
+      "pupil"
+    ],
+    "ko": [
+      "사냥 표식",
+      "눈동자"
+    ]
+  },
+  "learning": {
+    "en": "Reveal the eye from its outer edges and remove the central rows first to make it blink.",
+    "ko": "눈 양끝부터 드러내고 중앙 행부터 지워 눈을 감는 동작을 만듭니다."
+  }
+}
