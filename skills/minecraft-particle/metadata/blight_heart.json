@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Withering Heart",
+    "ko": "검게 시드는 심장"
+  },
+  "description": {
+    "en": "Black spots spread from one side of a red heart in time with its pulse. When the last red slit closes, the heart crumbles from the bottom into two falling streams of ash.",
+    "ko": "붉은 심장의 한쪽 끝에서 시작한 검은 반점이 맥박을 따라 번집니다. 마지막 붉은 틈이 닫히면 아래부터 잘게 부스러져 두 줄의 재가 떨어집니다."
+  },
+  "purpose": [
+    "impact",
+    "debuff"
+  ],
+  "shape": [
+    "symbol",
+    "fragment"
+  ],
+  "motion": [
+    "pulse",
+    "fall",
+    "shrink"
+  ],
+  "element": [
+    "darkness",
+    "dust"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "red",
+    "purple",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "wither damage",
+      "blight"
+    ],
+    "ko": [
+      "시듦 피해",
+      "검은 심장"
+    ]
+  },
+  "learning": {
+    "en": "Keep the heart outline intact through the darkening beats, then release ash from the same rows as the pixels disappear.",
+    "ko": "맥박에 맞춰 어두워지는 동안 심장의 윤곽을 남겨 두고 지워지는 줄과 같은 높이에서 재를 떼어 냅니다."
+  },
+  "origin": "target"
+}

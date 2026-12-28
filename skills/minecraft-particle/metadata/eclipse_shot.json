@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Eclipse Shot",
+    "ko": "일식탄"
+  },
+  "description": {
+    "ko": "짙은 달이 금빛 태양 위를 지나며 가려진 부분에 작은 분화구가 드러납니다. 바깥 불꽃이 반 바퀴 돌아 모이고 일식의 테두리가 한 번 빛납니다.",
+    "en": "A cratered violet moon crosses a golden sun in flight. Solar flares curl around the edge and the eclipsed rim flashes once."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "shape": [
+    "sphere"
+  ],
+  "motion": [
+    "forward",
+    "rotate"
+  ],
+  "element": [
+    "light",
+    "darkness"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "gold",
+    "purple",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "sun and moon",
+      "eclipse"
+    ],
+    "ko": [
+      "일식",
+      "해와 달"
+    ]
+  },
+  "learning": {
+    "ko": "달과 태양에 서로 다른 명암과 무늬를 주고 두 원이 만나는 경계에만 밝은 띠를 그려 일식의 진행을 보입니다.",
+    "en": "Shade the sun and moon separately, then trace the overlapping arcs with a highlight to make the eclipse readable."
+  }
+}

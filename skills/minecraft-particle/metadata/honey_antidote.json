@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "A Sip of Honey",
+    "ko": "꿀 한 모금의 해독"
+  },
+  "description": {
+    "en": "Golden honey runs down from the throat and encases violet poison on either side of the chest. The poison contracts and pale green crosses float out of the honeycomb rims.",
+    "ko": "목에서 내려온 금빛 꿀방울이 가슴 양쪽의 보랏빛 독을 감쌉니다. 갇힌 독이 작게 오그라들면 벌집 모양 테두리에서 연둣빛 십자가가 떠오릅니다."
+  },
+  "purpose": [
+    "cleanse",
+    "healing"
+  ],
+  "shape": [
+    "bubble",
+    "cross"
+  ],
+  "motion": [
+    "converge",
+    "shrink",
+    "rise"
+  ],
+  "element": [
+    "food",
+    "poison",
+    "light"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "gold",
+    "purple",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "honey cure",
+      "antidote"
+    ],
+    "ko": [
+      "꿀 해독",
+      "독 제거"
+    ]
+  },
+  "learning": {
+    "en": "Anchor the poison at the destination of each moving drop, then hollow out the gold rim before lifting a cross.",
+    "ko": "떨어질 꿀방울의 도착점에 독을 고정하고 금빛 테두리 안을 비운 뒤 십자가를 띄웁니다."
+  },
+  "origin": "feet"
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Flash Dry",
+    "ko": "젖은 장비 급속 건조"
+  },
+  "description": {
+    "en": "Heat makes beads of water boil off wet gear from the boots up to the shoulders. The collar sputters last and white steam curls away on both sides.",
+    "ko": "젖은 장비가 열기에 닿자 장화에서 어깨까지 차례로 물방울이 끓어오릅니다. 옷깃의 물기가 마지막으로 터지면 흰 김이 양옆으로 풀립니다."
+  },
+  "purpose": [
+    "cleanse",
+    "interaction"
+  ],
+  "shape": [
+    "droplet",
+    "bubble"
+  ],
+  "motion": [
+    "rise",
+    "expand"
+  ],
+  "element": [
+    "water",
+    "steam",
+    "fire"
+  ],
+  "placement": [
+    "body",
+    "feet"
+  ],
+  "color": [
+    "blue",
+    "white",
+    "gray",
+    "orange"
+  ],
+  "keywords": {
+    "en": [
+      "wet gear",
+      "evaporation"
+    ],
+    "ko": [
+      "젖음 해제",
+      "증발"
+    ]
+  },
+  "learning": {
+    "en": "Keep the bubbling droplets close to each garment, then accelerate them outward only as the frames turn to steam.",
+    "ko": "끓는 물방울은 옷 표면에 두고 김으로 바뀌는 프레임부터 바깥으로 가속합니다."
+  },
+  "origin": "feet"
+}

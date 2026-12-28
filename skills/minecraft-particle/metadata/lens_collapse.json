@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gravity Lens Collapse",
+    "ko": "중력렌즈 붕괴"
+  },
+  "description": {
+    "ko": "손끝의 검은 핵을 감싼 보랏빛 띠가 비틀리며 안으로 휘감깁니다. 가까이 지나던 별빛이 빨려 들어가고 마지막 흰 점이 꺼집니다.",
+    "en": "Violet bands curl around a black core traveling from the hand. Light bends inward, drawing in nearby stars until a single white point goes dark."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "shape": [
+    "sphere",
+    "disc"
+  ],
+  "motion": [
+    "forward",
+    "shrink",
+    "rotate"
+  ],
+  "element": [
+    "space",
+    "void"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "black",
+    "purple",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "gravitational lens",
+      "singularity"
+    ],
+    "ko": [
+      "중력 렌즈",
+      "특이점"
+    ]
+  },
+  "learning": {
+    "ko": "빛의 고리를 앞뒤로 나눠 그립니다. 뒷부분은 검은 핵에 가리고 앞부분만 핵을 가로지르게 두어 깊이를 만듭니다.",
+    "en": "Draw the far half of the disc first, cover it with the dark core, then pass the near edge across the core to show depth."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Cherry Blossom Lantern Parade",
+    "ko": "벚꽃 등불 행렬"
+  },
+  "description": {
+    "en": "Cherry lanterns rise from both hands, curve around the shoulders and glow above the head. Their knots come loose and the lanterns open into windblown blossoms.",
+    "ko": "양손에서 오른 벚꽃등이 어깨 옆을 돌아 머리 위에서 환해집니다. 가운데 매듭이 풀리자 활짝 핀 꽃송이가 바람을 타고 흩어집니다."
+  },
+  "purpose": [
+    "decoration"
+  ],
+  "shape": [
+    "object",
+    "fragment"
+  ],
+  "motion": [
+    "rise",
+    "curve",
+    "float",
+    "scatter"
+  ],
+  "element": [
+    "plant",
+    "light"
+  ],
+  "placement": [
+    "hand",
+    "overhead",
+    "air"
+  ],
+  "color": [
+    "pink",
+    "yellow"
+  ],
+  "keywords": {
+    "en": [
+      "cherry blossom festival",
+      "spring lights"
+    ],
+    "ko": [
+      "꽃놀이",
+      "등불 축제"
+    ]
+  },
+  "learning": {
+    "en": "Keep the dark caps on the lanterns until the bright centers bloom, then let the petals travel on their own slower paths.",
+    "ko": "등이 활짝 피기 직전까지 위아래의 어두운 테두리를 남기고 꽃잎만 느리게 날려 보냅니다."
+  },
+  "origin": "feet"
+}
