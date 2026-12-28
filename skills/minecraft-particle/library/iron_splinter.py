@@ -1,8 +1,9 @@
 """박힌 파편 · 살에 박힌 쇠 파편이 붉게 물들었다가 하나씩 빠져나오며 피 한 방울을 떨굽니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite, strip
 
 TAGS = ['drift', 'burst']
-PREVIEW = {'width': 4.14, 'height': 3.85, 'focus_z': 0.96, 'body': True, 'floor': 0, 'every': 2.01}
+PREVIEW = {'width': 4.14, 'height': 3.85, 'focus_z': 0.0, 'body': False, 'floor': 1.19, 'every': 2.01}
 SECONDS = 4.02
 COLORS = {'k': '212537', 'a': '424361', 'b': '657191', 'c': '92aed1', 'd': 'b8e3e4', 'e': 'e6fffa', 'f': 'ffffff', 'g': 'c72a3f', 'x': 'ff654d'}
 TILES = [
@@ -56,8 +57,8 @@ UPDATE = (
     "v.u=Math.clamp(v.time/v.d,0,1);"
     "v.pop=Math.max(0,1.87*v.u-.87);"
     "v.x=.29*v.ca+.41*v.sa*v.pop;"
-    "v.y=1.19+.26*v.sa-.81*v.pop*v.pop;"
-    "v.z=1.84-.56*v.pop;"
+    "v.y=.26*v.sa-.81*v.pop*v.pop;"
+    "v.z=-.56*v.pop;"
     "v.turn=v.u<.68?v.a:0;"
     "v.frame=(v.u<0.25?0:(v.u<0.47?1:(v.u<0.68?2:(v.u<0.89?3:4))));"
     "v.flip=1;"

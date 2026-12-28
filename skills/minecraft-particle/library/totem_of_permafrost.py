@@ -4,7 +4,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['structure', 'orbit']
-PREVIEW = {'width': 6.04, 'height': 4.45, 'focus_z': 1.833, 'body': True, 'floor': 0, 'every': 4.46}
+PREVIEW = {'width': 6.04, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 4.46}
 SECONDS = 8.92
 LAYERS = [
     # seal
@@ -243,7 +243,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(.45*Math.sin(17)):(v.role==2?(.45*Math.sin(107)):(v.role==3?(.45*Math.sin(197)):(v.role==4?(.45*Math.sin(287)):(v.role==5?(0):(v.role==6?(0):((0.41+v.u)*Math.cos(v.a+110*v.u))))))));"
     "v.y=v.role==0?0.035:(v.role==7?0.43+0.71*v.s:(v.role==5?0.04+0.18*(1+v.tier):(v.role==6?0.04:0.76)));"
-    "v.z=v.role==0?(3.27):(v.role==1?(3.27+.45*Math.cos(17)):(v.role==2?(3.27+.45*Math.cos(107)):(v.role==3?(3.27+.45*Math.cos(197)):(v.role==4?(3.27+.45*Math.cos(287)):(v.role==5?(3.27):(v.role==6?(3.27):(3.27+(0.41+v.u)*Math.sin(v.a+110*v.u))))))));"
+    "v.z=v.role==0?(0):(v.role==1?(.45*Math.cos(17)):(v.role==2?(.45*Math.cos(107)):(v.role==3?(.45*Math.cos(197)):(v.role==4?(.45*Math.cos(287)):(v.role==5?(0):(v.role==6?(0):((0.41+v.u)*Math.sin(v.a+110*v.u))))))));"
     "v.turn=v.role==0?(100*v.u):(v.role==1?(0):(v.role==2?(0):(v.role==3?(0):(v.role==4?(0):(v.role==5?(-17-(v.yaw??0)):(v.role==6?(17+(v.yaw??0)):(146*v.u)))))));"
     "v.size=v.show*(v.role==0?(1.24):(v.role==1?(1.44):(v.role==2?(1.44):(v.role==3?(1.44):(v.role==4?(1.44):(v.role==5?(1.44):(v.role==6?(1.44):(1))))))));"
     "v.flip=1;"

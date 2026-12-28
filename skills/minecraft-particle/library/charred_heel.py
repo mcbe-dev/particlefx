@@ -1,8 +1,8 @@
-"""발뒤축 점화 · 앞쪽 바닥을 짧게 긁는 불길이 멈추면서 탄 흙이 시전자 양옆으로 튑니다."""
+"""발뒤축 점화 · 발뒤꿈치에서 시작한 불길이 바닥을 짧게 긁고 탄 흙이 양옆으로 튑니다."""
 from pixels import sprite, strip
 
 TAGS = ['trail', 'burst']
-PREVIEW = {'width': 5.06, 'height': 3.85, 'focus_z': 1.4, 'body': True, 'floor': 0, 'every': 1.71}
+PREVIEW = {'width': 4.25, 'height': 3.85, 'body': True, 'floor': 0, 'every': 1.71}
 SECONDS = 3.42
 COLORS = {'k': '34243c', 'a': '77304a', 'b': 'c14040', 'c': 'ff7337', 'd': 'ffb833', 'e': 'fff195', 'f': 'fffff7', 'g': '452d37', 'x': '956041'}
 TILES = [
@@ -55,7 +55,7 @@ UPDATE = (
     "v.spray=Math.max(0,(v.u-.39)/.61);"
     "v.x=v.hand*(.17+.63*v.spray)+.13*v.sa;"
     "v.y=.13+(.31+.33*v.q)*Math.sin(180*v.spray);"
-    "v.z=2.23+.64*v.scrape-.75*v.spray;"
+    "v.z=.64*v.scrape-.75*v.spray;"
     "v.turn=v.hand*(16+153*v.spray);"
     "v.frame=(v.u<0.15?0:(v.u<0.4?1:(v.u<0.57?2:(v.u<0.84?3:4))));"
     "v.flip=v.hand;"

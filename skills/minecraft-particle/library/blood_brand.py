@@ -1,9 +1,10 @@
 """핏빛 낙인 · 붉은 낙인 문양만 남겼습니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic']
-PREVIEW = {'width': 7.3, 'height': 4.45, 'focus_z': 2.45, 'body': True, 'floor': 0, 'every': 1.6}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 1.24, 'every': 1.6}
 SECONDS = 3.2
 LAYERS = [
     # trap
@@ -92,8 +93,8 @@ UPDATE = (
     "v.show=v.time>=0&&v.time<v.duration;"
     "v.h=90+(v.yaw??0);"
     "v.x=0;"
-    "v.y=1.24;"
-    "v.z=5;"
+    "v.y=0;"
+    "v.z=0;"
     "v.turn=45*(1-v.e);"
     "v.size=v.show*(0.62);"
     "v.flip=1;"

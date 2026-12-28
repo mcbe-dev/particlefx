@@ -55,6 +55,10 @@ UPDATE = (
     "v.z = v.stroke ? (v.second ? -1 : 1)*(0.18 - 0.23*v.p) : v.u*Math.cos(v.ray);"
     "v.y = v.stroke ? 1.47 - 0.11*v.p : 1.4 + 0.84*v.u*Math.sin(v.ray) - 0.49*v.u*v.u;"
     "v.s = v.stroke ? (v.age > 0 && v.age < 0.56 ? 1.08 : 0) : 0.94*Math.sin(v.u*180);"
+    "v.x = v.x * .59;"
+    "v.y = 1.68 + (v.y - 1.68) * .59;"
+    "v.z = v.z * .59;"
+    "v.s = v.s * .59;"
     "v.tile = v.stroke ? (v.second ? 22 : 0) + 2*Math.clamp(Math.floor(v.age*20),0,10) + v.back : 44;"
 )
 
@@ -80,7 +84,7 @@ PARTICLE = {
                 "facing_camera_mode": "direction_z",
                 "direction": {
                     "mode": "custom",
-                    "custom_direction": ["v.stroke ? v.sign*Math.cos(v.a) : Math.cos(v.ray)", "v.stroke ? 0.36*v.sign : 0.4", "v.stroke ? v.sign*Math.sin(v.a) : Math.sin(v.ray)"],
+                    "custom_direction": ["v.stroke ? v.sign*Math.cos(v.a) : Math.cos(v.ray+v.a-90)", "v.stroke ? 0.36*v.sign : 0.4", "v.stroke ? v.sign*Math.sin(v.a) : Math.sin(v.ray+v.a-90)"],
                 },
                 "uv": {
                     "texture_width": SIDE, "texture_height": SIDE * 45,

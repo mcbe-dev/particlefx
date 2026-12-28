@@ -12,7 +12,8 @@
     "impact"
   ],
   "placement": [
-    "target"
+    "target",
+    "ground"
   ],
   "element": [
     "arcane"
@@ -41,5 +42,6 @@
   "learning": {
     "en": "Compare the falling edge with the intended contact height. Compare the first frame with the preview near 0.13 s.",
     "ko": "낙하하는 끝부분과 목표 높이를 비교합니다. 첫 화면과 미리보기 0.13초 부근을 비교합니다."
-  }
+  },
+  "origin": "ground"
 }

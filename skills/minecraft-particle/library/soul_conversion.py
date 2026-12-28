@@ -1,9 +1,10 @@
 """영혼 변환 · 마력 입자가 모인 자리에서 영혼 불꽃이 피어납니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic', 'glow']
-PREVIEW = {'width': 5.56, 'height': 4.45, 'focus_z': 1.597, 'body': True, 'floor': 0, 'every': 2.3}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 1.09, 'every': 2.3}
 SECONDS = 4.6
 LAYERS = [
     # dot
@@ -76,8 +77,8 @@ UPDATE = (
     "v.show=v.time>=0&&v.time<v.duration;"
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(1.24*(1-v.u)*Math.cos(v.a+90*v.u)):(v.role==1?(0):(0.63*Math.cos(v.a+380*v.u)));"
-    "v.y=v.role==0?(1.1+1.24*(1-v.u)*Math.sin(v.a+90*v.u)):(v.role==1?(1.09+0.48*v.u):(1+0.94*v.u));"
-    "v.z=v.role==0?((1.81+1.7*(1-v.u))-0.65):(v.role==1?((1.79)-0.65):((1.84+0.63*Math.sin(v.a+380*v.u))-0.65));"
+    "v.y=v.role==0?.01+1.24*(1-v.u)*Math.sin(v.a+90*v.u):(v.role==1?.48*v.u:-.09+.94*v.u);"
+    "v.z=v.role==0?.02+1.7*(1-v.u):(v.role==1?0:.05+.63*Math.sin(v.a+380*v.u));"
     "v.turn=v.role==0?(v.a+200*v.u):(v.role==1?(0):(v.a+360*v.u));"
     "v.size=v.show*(v.role==0?(1):(v.role==1?(1.41):(1)));"
     "v.flip=1;"

@@ -1,9 +1,10 @@
 """이계 렌즈 · 수정 렌즈 위에 시야 표식이 겹치고 작은 파편이 바깥으로 흐릅니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite
 from PIL import Image
 
 TAGS = ['icon', 'magic']
-PREVIEW = {'width': 5.49, 'height': 4.45, 'focus_z': 1.563, 'body': True, 'floor': 0, 'every': 2.22}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 1.37, 'every': 2.22}
 SECONDS = 4.44
 LAYERS = [
     # gate
@@ -114,8 +115,8 @@ UPDATE = (
     "v.show=v.time>=0&&v.time<v.duration;"
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(1.24*v.e*Math.cos(v.a)));"
-    "v.y=v.role==0?(1.37):(v.role==1?(1.36):(1.19+1.24*v.e*Math.sin(v.a)+0.45*v.s));"
-    "v.z=v.role==0?(2.96):(v.role==1?(2.88):(2.99-0.42*v.u));"
+    "v.y=v.role==0?0:(v.role==1?-.01:-.18+1.24*v.e*Math.sin(v.a)+.45*v.s);"
+    "v.z=v.role==0?0:(v.role==1?-.08:.03-.42*v.u);"
     "v.turn=v.role==0?(-102*v.u):(v.role==1?(8*Math.sin(440*v.u)):(v.a+180*v.u));"
     "v.size=v.show*(v.role==0?(0.88):(v.role==1?(1.55):(1)));"
     "v.flip=1;"

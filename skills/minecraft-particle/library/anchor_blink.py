@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['trail', 'glow']
-PREVIEW = {'width': 7.3, 'height': 4.45, 'focus_z': 2.45, 'body': True, 'floor': 0, 'every': 1.37}
+PREVIEW = {'width': 7.3, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 1.37}
 SECONDS = 2.74
 LAYERS = [
     # trap
@@ -149,7 +149,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=0;"
     "v.y=v.role==0?(0.035):(v.role==1?(1.1):(1.08));"
-    "v.z=v.role==0?(4.88):(v.role==1?(4.84):(.68+4.14*v.u));"
+    "v.z=v.role==0?0:(v.role==1?-.04:-4.2+4.14*v.u);"
     "v.turn=v.role==0?(100*v.u):(v.role==1?(v.u*47):(50*v.u));"
     "v.size=v.show*(v.role==0?(0.75):(v.role==1?(1):(1)));"
     "v.flip=1;"

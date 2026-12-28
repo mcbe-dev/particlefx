@@ -6,13 +6,13 @@
   },
   "description": {
     "en": "Acid bubbles through metal and drips from the rim.",
-    "ko": "정면의 쇠붙이 위에 연둣빛 산이 끓어오르고 구멍 뚫린 가장자리가 흘러내립니다."
+    "ko": "쇠붙이 위에 연둣빛 산이 끓어오르고 구멍 뚫린 가장자리가 흘러내립니다."
   },
   "purpose": [
     "interaction"
   ],
   "placement": [
-    "front"
+    "surface"
   ],
   "element": [
     "metal",
@@ -42,5 +42,6 @@
   "learning": {
     "en": "Start at 0.09 s and shift the local clock by 0.068 s per index. Each motion takes 1.13 s regardless of its start time.",
     "ko": "0.09초부터 번호마다 시작을 0.068초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.13초에 걸쳐 진행됩니다."
-  }
+  },
+  "origin": "surface"
 }

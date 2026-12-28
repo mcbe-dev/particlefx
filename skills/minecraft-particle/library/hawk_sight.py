@@ -1,8 +1,9 @@
 """매의 낙인 · 가슴 높이에서 황금빛 눈꼬리가 펼쳐지고 가느다란 동공이 한 점을 조이며 감깁니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite, strip
 
 TAGS = ['icon', 'magic']
-PREVIEW = {'width': 4.6, 'height': 3.85, 'focus_z': 1.18, 'body': True, 'floor': 0, 'every': 1.77}
+PREVIEW = {'width': 4.24, 'height': 3.85, 'focus_z': 0.0, 'body': False, 'floor': 1.23, 'every': 1.77}
 SECONDS = 3.54
 COLORS = {'k': '3e2427', 'a': '754132', 'b': 'ae6231', 'c': 'de933c', 'd': 'fac855', 'e': 'fff3a0', 'f': 'ffffff', 'g': '5a3729', 'x': 'ef6a40'}
 TILES = [
@@ -56,8 +57,8 @@ UPDATE = (
     "v.u=Math.clamp(v.time/v.d,0,1);"
     "v.s=Math.sin(180*v.u);"
     "v.x=0;"
-    "v.y=1.23+.034*v.s;"
-    "v.z=2.41;"
+    "v.y=.034*v.s;"
+    "v.z=0;"
     "v.turn=0;"
     "v.frame=(v.u<0.09?0:(v.u<0.18?1:(v.u<0.7?2:(v.u<0.84?3:4))));"
     "v.flip=1;"

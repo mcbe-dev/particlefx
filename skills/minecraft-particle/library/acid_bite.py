@@ -1,8 +1,8 @@
-"""산성 침식 · 정면의 쇠붙이 위에 연둣빛 산이 끓어오르고 구멍 뚫린 가장자리가 흘러내립니다."""
+"""산성 침식 · 쇠붙이 위에 연둣빛 산이 끓어오르고 구멍 뚫린 가장자리가 흘러내립니다."""
 from pixels import sprite, strip
 
 TAGS = ['magic', 'drift']
-PREVIEW = {'width': 3.95, 'height': 3.85, 'focus_z': 0.77, 'body': True, 'floor': 0, 'every': 1.98}
+PREVIEW = {'width': 3.95, 'height': 3.85, 'body': False, 'floor': 1.08, 'every': 1.98}
 SECONDS = 3.96
 COLORS = {'k': '212537', 'a': '424361', 'b': '657191', 'c': '92aed1', 'd': 'b8e3e4', 'e': 'e6fffa', 'f': 'ffffff', 'g': '689234', 'x': 'c4fb43', 'y': 'f6ffd5'}
 TILES = [
@@ -66,8 +66,8 @@ UPDATE = (
     "v.d=1.13;"
     "v.u=Math.clamp(v.time/v.d,0,1);"
     "v.x=.47*v.ca;"
-    "v.y=1.08+.26*v.sa-.55*v.u*v.u*v.u;"
-    "v.z=1.34+.16*v.ca;"
+    "v.y=.26*v.sa-.55*v.u*v.u*v.u;"
+    "v.z=.16*v.ca;"
     "v.turn=v.sa*23;"
     "v.frame=(v.u<0.11?0:(v.u<0.29?1:(v.u<0.55?2:(v.u<0.77?3:(v.u<0.91?4:5)))));"
     "v.flip=1;"

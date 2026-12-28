@@ -50,6 +50,10 @@ UPDATE = (
     "v.y = v.slash ? 1.51 - 0.19*v.swing : Math.max(0.04, 2.17 - 1.58*v.j + v.u*(v.particle_random_3 - 0.25) - v.u*v.u);"
     "v.z = v.slash ? v.forward : 1.12 + 0.68*v.j + 0.78*v.u*v.particle_random_4;"
     "v.s = v.slash ? (v.t < 0.72 ? 0.96 : 0) : 0.81 * Math.sin(v.u * 180);"
+    "v.x = v.x * .61;"
+    "v.y = 1.68 + (v.y - 1.68) * .61;"
+    "v.z = v.z * .61;"
+    "v.s = v.s * .61;"
     "v.tile = v.slash ? 2 * Math.clamp(Math.floor((v.t - 0.075) * 18), 0, 11) + v.i : 24;"
 )
 

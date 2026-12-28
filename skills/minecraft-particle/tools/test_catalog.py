@@ -24,6 +24,27 @@ class CatalogTests(unittest.TestCase):
         cls.entries = {e["id"]: e for e in index["entries"]}
         cls.pilot = catalog.read(catalog.SKILL / "docs/pilot-cases.json")
 
+    def test_preview_anchors(self):
+        for recipe, _ in self.rows:
+            if recipe.preview.front:
+                self.assertTrue(recipe.preview.body, recipe.name + ": frame the trail with focus_z")
+
+    def test_body_and_contact_positions(self):
+        # Sample visible sprites through the cast, excluding parked atlas slots.
+        recipes = {r.name: r for r, _ in self.rows}
+        for name, reach in (("blood_brand", .001), ("chill_shroud", .5), ("endless_nock", .4),
+                            ("staff_butt", 1.4), ("coil_punch", 1.25), ("cross_fang", 1.5)):
+            with self.subTest(name=name):
+                recipe = recipes[name]
+                scene = fx.Scene(recipe.module.PARTICLE, recipe.preview, seed=42)
+                depths = []
+                for _ in range(round(recipe.preview.every / fx.TICK)):
+                    scene.step()
+                    depths.extend(abs(p.position[2]) for p in scene.particles
+                                  if abs(p.size[0] * p.size[1]) > 1e-7 and p.color[3] > .01)
+                self.assertTrue(depths)
+                self.assertLessEqual(max(depths), reach)
+
     def test_technique_guides(self):
         import techniques
         guides = self.terms["guides"]

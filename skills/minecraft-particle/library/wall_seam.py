@@ -1,8 +1,8 @@
-"""벽 타는 냉기 · 정면 바닥에서 번진 흰 서리가 위로 두 갈래씩 뻗어 바깥쪽까지 차례로 얼립니다."""
+"""벽 타는 냉기 · 벽 아래에서 번진 흰 서리가 두 갈래로 뻗어 올라가며 바깥쪽까지 차례로 얼립니다."""
 from pixels import sprite, strip
 
 TAGS = ['glow', 'trail']
-PREVIEW = {'width': 4.9, 'height': 3.85, 'focus_z': 1.32, 'body': True, 'floor': 0, 'every': 2.06}
+PREVIEW = {'width': 4.25, 'height': 3.85, 'body': False, 'floor': 0, 'every': 2.06}
 SECONDS = 4.12
 COLORS = {'k': '152645', 'a': '283978', 'b': '3960b2', 'c': '448fea', 'd': '6adffd', 'e': 'c5fbff', 'f': 'ffffff'}
 TILES = [
@@ -62,7 +62,7 @@ UPDATE = (
     "v.s=Math.sin(180*v.u);"
     "v.x=v.hand*(.071+.176*v.i+.069*v.s);"
     "v.y= .154+(.86+.75*v.q)*v.e-.23*v.u*v.u;"
-    "v.z=2.39+.22*v.ca;"
+    "v.z=.22*v.ca;"
     "v.turn=v.hand*(18-37*v.u);"
     "v.frame=(v.u<0.09?0:(v.u<0.24?1:(v.u<0.54?2:(v.u<0.69?3:(v.u<0.86?4:5)))));"
     "v.flip=v.hand;"

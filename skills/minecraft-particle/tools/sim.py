@@ -72,7 +72,8 @@ class Preview:
     """How a host would trigger the particle: `burst` emitters every `every` seconds, with `variables` set on each.
 
     `floor` is how far the emitter is above the ground. `body` stands a player at the emitter.
-    `front` moves the emitter that many blocks toward the viewer in the playground's 3D view, for a hit on the body's surface."""
+    `front` moves a hit onto the model's surface. Keep other emitters at their authored origin.
+    Use `focus_z` to frame a long trail in exterior views. The first-person eye stays on the player."""
 
     every: float = 0.0
     burst: int = 1

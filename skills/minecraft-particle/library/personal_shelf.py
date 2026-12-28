@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic', 'orbit']
-PREVIEW = {'width': 5.0, 'height': 4.45, 'focus_z': 1.323, 'body': True, 'floor': 0, 'every': 2.11}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.11}
 SECONDS = 4.22
 LAYERS = [
     # dial
@@ -141,7 +141,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(1.14*Math.cos(v.a+180*v.u)));"
     "v.y=v.role==0?(0.035):(v.role==1?(0.58+0.74*v.s):(0.6+0.55*v.u+0.18*Math.sin(v.a+360*v.u)));"
-    "v.z=v.role==0?(2.55):(v.role==1?(2.55):(2.55+1.14*Math.sin(v.a+180*v.u)));"
+    "v.z=v.role<2?0:1.14*Math.sin(v.a+180*v.u);"
     "v.turn=v.role==0?(100*v.u):(v.role==1?(-198*v.u):(v.hand*60*v.u));"
     "v.size=v.show*(1);"
     "v.flip=1;"

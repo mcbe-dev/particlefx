@@ -1,8 +1,8 @@
-"""가시탄 파열 · 앞쪽 탄착점에서 독초 씨앗이 튀어 가시를 펼쳤다가 각자 다른 궤적으로 곤두박질칩니다."""
+"""가시탄 파열 · 탄착점에서 독초 씨앗이 튀어 가시를 펼쳤다가 각자 다른 궤적으로 곤두박질칩니다."""
 from pixels import sprite, strip
 
 TAGS = ['burst', 'creature']
-PREVIEW = {'width': 5.35, 'height': 3.85, 'focus_z': 1.54, 'body': True, 'floor': 0, 'every': 1.32}
+PREVIEW = {'width': 4.25, 'height': 3.85, 'body': False, 'floor': 1.05, 'every': 1.32}
 SECONDS = 2.64
 COLORS = {'k': '202435', 'a': '41502b', 'b': '54873a', 'c': '8cbf40', 'd': 'dce860', 'e': 'fff1a8', 'f': 'fffff5', 'g': 'ffa1b1', 'x': 'b6336b'}
 TILES = [
@@ -68,8 +68,8 @@ UPDATE = (
     "v.e=1-(1-v.u)*(1-v.u);"
     "v.s=Math.sin(180*v.u);"
     "v.x=(.36+.88*v.q)*v.e*v.sa;"
-    "v.y=1.05+.65*v.s*v.r-.92*v.u*v.u;"
-    "v.z=2.37+.87*v.ca*v.e;"
+    "v.y=.65*v.s*v.r-.92*v.u*v.u;"
+    "v.z=.87*v.ca*v.e;"
     "v.turn=v.sa*(42+210*v.u);"
     "v.frame=(v.u<0.06?0:(v.u<0.19?1:(v.u<0.63?2:(v.u<0.77?3:(v.u<0.9?4:5)))));"
     "v.flip=1;"

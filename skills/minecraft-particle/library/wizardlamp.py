@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['icon', 'glow']
-PREVIEW = {'width': 5.01, 'height': 4.45, 'focus_z': 1.328, 'body': True, 'floor': 0, 'every': 2.71}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.71}
 SECONDS = 5.42
 LAYERS = [
     # lantern
@@ -102,7 +102,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(0.73*Math.cos(v.a+216*v.u)));"
     "v.y=v.role==0?(1.24+0.1*Math.sin(360*v.u)):(v.role==1?(1.35):(1.07+0.93*v.u+0.18*Math.sin(v.a+360*v.u)));"
-    "v.z=v.role==0?(2.54):(v.role==1?(2.61):(2.52+0.73*Math.sin(v.a+216*v.u)));"
+    "v.z=v.role==0?0:(v.role==1?.07:-.02+.73*Math.sin(v.a+216*v.u));"
     "v.turn=v.role==0?(8*Math.sin(450*v.u)):(v.role==1?(85*v.u):(v.hand*60*v.u));"
     "v.size=v.show*(v.role==0?(1.19):(v.role==1?(1.23):(1)));"
     "v.flip=1;"

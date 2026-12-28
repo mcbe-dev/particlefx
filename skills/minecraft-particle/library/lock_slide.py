@@ -2,7 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ['structure', 'trail']
-PREVIEW = {'width': 4.97, 'height': 3.85, 'focus_z': 1.35, 'body': True, 'floor': 0, 'every': 1.89}
+PREVIEW = {'width': 4.24, 'height': 3.85, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 1.89}
 SECONDS = 3.78
 COLORS = {'k': '223136', 'a': '1b5959', 'b': '168e79', 'c': '31d5a2', 'd': '95fba9', 'e': 'e7ffbd', 'f': 'fffff6'}
 TILES = [
@@ -337,7 +337,7 @@ UPDATE = (
     "v.s=Math.sin(180*v.u);"
     "v.x=v.hand*.65*Math.cos(180*v.u);"
     "v.y=.043+.008*v.hand;"
-    "v.z=1.98+.74*v.hand*v.s;"
+    "v.z=.74*v.hand*v.s;"
     "v.turn=(v.hand*180*v.u)-(v.yaw??0);"
     "v.frame=0+Math.min(10,Math.floor(11*v.u));"
     "v.flip=1;"

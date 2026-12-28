@@ -1,9 +1,10 @@
 """정교한 절개 · 붉은 타게팅 표식만 남겼습니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic', 'icon']
-PREVIEW = {'width': 5.65, 'height': 4.45, 'focus_z': 1.641, 'body': True, 'floor': 0, 'every': 1.29}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 1.12, 'every': 1.29}
 SECONDS = 2.58
 LAYERS = [
     # reticle
@@ -80,8 +81,8 @@ UPDATE = (
     "v.show=v.time>=0&&v.time<v.duration;"
     "v.h=90+(v.yaw??0);"
     "v.x=0;"
-    "v.y=1.12+0.1*Math.sin(360*v.u);"
-    "v.z=3.27;"
+    "v.y=0.1*Math.sin(360*v.u);"
+    "v.z=0;"
     "v.turn=48*v.u;"
     "v.size=v.show*(0.72);"
     "v.flip=1;"

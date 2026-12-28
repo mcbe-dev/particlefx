@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['cloud', 'drift']
-PREVIEW = {'width': 5.2, 'height': 4.45, 'focus_z': 1.421, 'body': True, 'floor': 0, 'every': 2.27}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.27}
 SECONDS = 4.54
 LAYERS = [
     # puff
@@ -73,7 +73,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?((1.32*v.e)*Math.cos(v.a)):((0.89)*Math.cos(v.a+31*v.u));"
     "v.y=v.role==0?(.23+.47*v.s):((0.27)+(0.94)*v.e+.12*Math.sin(v.a+240*v.u));"
-    "v.z=v.role==0?(2.87+1.05*v.e*Math.sin(v.a)):((2.87)+(0.89)*Math.sin(v.a+31*v.u));"
+    "v.z=v.role==0?1.05*v.e*Math.sin(v.a):.89*Math.sin(v.a+31*v.u);"
     "v.turn=v.role==0?(v.hand*25):(v.hand*27*v.s);"
     "v.size=v.show*(v.role==0?(1.22):(0.48));"
     "v.flip=1;"

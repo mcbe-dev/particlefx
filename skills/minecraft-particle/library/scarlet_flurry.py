@@ -62,6 +62,10 @@ UPDATE = (
     "v.z=1.53+0.085*v.j;"
     "v.y=1.28+0.1*Math.mod(v.j,3);"
     "v.factor=v.show*(v.heavy?1:0.73);"
+    "v.x=v.x*.55;"
+    "v.y=1.68+(v.y-1.68)*.55;"
+    "v.z=v.z*.55;"
+    "v.factor=v.factor*.55;"
 )
 
 PARTICLE = {

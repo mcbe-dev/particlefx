@@ -2,7 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ['structure', 'glow']
-PREVIEW = {'width': 5.33, 'height': 3.85, 'focus_z': 1.53, 'body': True, 'floor': 0, 'every': 1.89}
+PREVIEW = {'width': 4.24, 'height': 3.85, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 1.89}
 SECONDS = 3.78
 COLORS = {'k': '3e2427', 'a': '754132', 'b': 'ae6231', 'c': 'de933c', 'd': 'fac855', 'e': 'fff3a0', 'f': 'ffffff', 'g': 'e3423f'}
 TILES = [
@@ -344,7 +344,7 @@ UPDATE = (
     "v.u=Math.clamp(v.time/v.d,0,1);"
     "v.x=0;"
     "v.y=0.026;"
-    "v.z=2.11;"
+    "v.z=0;"
     "v.turn=(0)-(v.yaw??0);"
     "v.frame=0+Math.min(10,Math.floor(11*v.u));"
     "v.flip=1;"

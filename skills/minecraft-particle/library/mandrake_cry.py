@@ -72,7 +72,7 @@ UPDATE = (
     "v.lift=Math.clamp((v.t-.441)/.416,0,1);"
     "v.x=v.j==0?.042*Math.sin(1176*v.t):v.hand*(.52+1.01*v.e);"
     "v.y=.233+.879*v.lift+.156*v.arc;"
-    "v.z=-0.306;"
+    "v.z=0;"
     "v.turn=0;"
     "v.frame=v.j==0?(v.u<.181?0:(v.u<.33||v.u>.72?1:2)):(v.u<.58?3:(v.u<.85?4:5));"
     "v.flip=v.j==0?1:v.hand;"

@@ -135,6 +135,10 @@ UPDATE = (
     "v.frame=v.u<0.09?0:(v.u<0.18?1:(v.u<0.71?2:(v.u<0.82?3:(v.u<0.92?4:5))));"
     "v.axis=v.h-90+(v.role==0?(0):(v.role==1?(v.hand*28):(0)));"
     "v.pitch=v.role==0?(0):(v.role==1?(v.hand*23):(0));"
+    "v.x=v.x*.63;"
+    "v.y=1.68+(v.y-1.68)*.63;"
+    "v.z=v.z*.63;"
+    "v.size=v.size*.63;"
 )
 
 PARTICLE = {

@@ -1,8 +1,8 @@
-"""엉킨 실타래 · 긴 녹색 실가닥들이 전방 한 점을 빠르게 감아 묶고 매듭이 점점 아래로 풀립니다."""
+"""엉킨 실타래 · 긴 녹색 실가닥들이 한 점을 빠르게 감아 묶고 매듭이 점점 아래로 풀립니다."""
 from pixels import sprite, strip
 
 TAGS = ['orbit', 'structure']
-PREVIEW = {'width': 4.22, 'height': 3.85, 'focus_z': 0.99, 'body': True, 'floor': 0, 'every': 2.22}
+PREVIEW = {'width': 4.22, 'height': 3.85, 'body': False, 'floor': 1.13, 'every': 2.22}
 SECONDS = 4.44
 COLORS = {'k': '202435', 'a': '41502b', 'b': '54873a', 'c': '8cbf40', 'd': 'dce860', 'e': 'fff1a8', 'f': 'fffff5'}
 TILES = [
@@ -58,8 +58,8 @@ UPDATE = (
     "v.end=Math.max(0,2.49*v.u-1.49);"
     "v.radius=.84*v.l*v.l+.15+.37*v.end;"
     "v.x=v.radius*Math.sin(v.theta);"
-    "v.y=1.13+v.radius*Math.cos(v.theta)-.67*v.end*v.end;"
-    "v.z=1.77+.23*v.sa*v.l;"
+    "v.y=v.radius*Math.cos(v.theta)-.67*v.end*v.end;"
+    "v.z=.23*v.sa*v.l;"
     "v.turn=v.theta+26;"
     "v.frame=(v.u<0.17?0:(v.u<0.43?1:(v.u<0.68?2:(v.u<0.81?3:4))));"
     "v.flip=1;"

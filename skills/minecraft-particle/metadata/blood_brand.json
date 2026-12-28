@@ -5,8 +5,8 @@
     "ko": "핏빛 낙인"
   },
   "description": {
-    "en": "A red blood sigil marks the target.",
-    "ko": "붉은 낙인 문양만 남겼습니다."
+    "ko": "지정한 대상에 핏빛 낙인이 떠오르며 붉은 윤곽이 한 차례 맥동합니다.",
+    "en": "A blood-red sigil pulses directly at the marked point."
   },
   "purpose": [
     "debuff"
@@ -40,5 +40,6 @@
   "learning": {
     "en": "Give each layer its own duration through v.role. Keep the shared clock when changing a single layer’s timing. Keep the outline readable as the texture changes.",
     "ko": "v.role로 층마다 재생 시간을 따로 정합니다. 한 층의 타이밍만 바꿀 때는 공통 시간을 유지합니다. 텍스처가 바뀌어도 윤곽이 읽히는지 확인합니다."
-  }
+  },
+  "origin": "target"
 }

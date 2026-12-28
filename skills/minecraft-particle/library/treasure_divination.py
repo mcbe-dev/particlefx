@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['icon', 'glow']
-PREVIEW = {'width': 7.24, 'height': 4.45, 'focus_z': 2.421, 'body': True, 'floor': 0, 'every': 2.35}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.35}
 SECONDS = 4.7
 LAYERS = [
     # dial
@@ -147,7 +147,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(v.role==2?(1.03):(1.04)));"
     "v.y=v.role==0?(0.035):(v.role==1?(0.18):(v.role==2?(0.36+v.e):(1.43)));"
-    "v.z=v.role==0?(2.93):(v.role==1?(2.93):(v.role==2?(4.31):(4.31)));"
+    "v.z=v.role<2?0:1.38;"
     "v.turn=v.role==0?(19*v.u):(v.role==1?(365*Math.clamp(v.u*1.68,0,1)+27):(v.role==2?(13*v.s):(v.u*47)));"
     "v.size=v.show*(v.role==0?(1):(v.role==1?(1):(v.role==2?(1.23):(0.78))));"
     "v.flip=1;"

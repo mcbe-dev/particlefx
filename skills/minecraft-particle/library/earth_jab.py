@@ -68,11 +68,17 @@ UPDATE = (
     "v.radius=.17+.49*v.l*v.l+(.69+.26*v.q)*v.drop;"
     "v.x=v.ca*v.radius+.37*v.l;"
     "v.y=.99+v.sa*v.radius-.49*v.drop*v.drop;"
-    "v.z=.7+1.63*Math.min(1,3.7*v.u*v.u)+.2*v.q;"
+    "v.drive=Math.min(1,3.7*v.u*v.u);"
+    "v.z=.7+1.63*v.drive+.2*v.q;"
     "v.turn=v.ca*(34+147*v.drop);"
     "v.frame=(v.u<0.18?0:(v.u<0.5?1:(v.u<0.6?2:(v.u<0.76?3:(v.u<0.91?4:5)))));"
     "v.flip=1;"
     "v.size=(v.time>=0&&v.time<v.d)?(.92+.26*v.q):0;"
+    "v.reach=(.68-.23*v.drive);"
+    "v.x=v.x*v.reach;"
+    "v.y=1.68+(v.y-1.68)*v.reach;"
+    "v.z=v.z*v.reach;"
+    "v.size=v.size*v.reach;"
 )
 
 PARTICLE = {

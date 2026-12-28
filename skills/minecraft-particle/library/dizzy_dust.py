@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['burst', 'orbit']
-PREVIEW = {'width': 4.7, 'height': 4.45, 'focus_z': 1.147, 'body': True, 'floor': 0, 'every': 2.27}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': True, 'floor': 0, 'every': 2.27}
 SECONDS = 4.54
 LAYERS = [
     # sparkle
@@ -69,7 +69,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(1.11*v.e*Math.cos(v.a)):((0.55)*Math.cos(v.a+540*v.u));"
     "v.y=v.role==0?(1.04+(.46+.21*Math.mod(v.j,4))*v.s-.24*v.u):((1.95)+(0.11)*v.e+.12*Math.sin(v.a+240*v.u));"
-    "v.z=v.role==0?(1.2+1.11*v.e*Math.sin(v.a)):((2.31)+(0.55)*Math.sin(v.a+540*v.u));"
+    "v.z=v.role==0?1.11*v.e*Math.sin(v.a):.55*Math.sin(v.a+540*v.u);"
     "v.turn=v.role==0?(v.hand*(14+105*v.u)):(v.hand*27*v.s);"
     "v.size=v.show*(v.role==0?(0.78):(1.04));"
     "v.flip=1;"

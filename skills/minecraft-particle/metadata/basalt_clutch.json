@@ -6,7 +6,7 @@
   },
   "description": {
     "en": "Rock fingers curl inward around the target.",
-    "ko": "양옆에서 솟아오른 암석 기둥이 손가락처럼 안으로 굽으며 앞쪽 한 지점을 죄고 아래로 주저앉습니다."
+    "ko": "양옆에서 솟아오른 암석 기둥이 손가락처럼 안으로 굽으며 목표를 죄고 아래로 주저앉습니다."
   },
   "purpose": [
     "attack",
@@ -44,5 +44,6 @@
   "learning": {
     "en": "Group consecutive particles in pairs with floor(j/2). Start the first pair at 0.21 s and stagger the others by 0.219 s.",
     "ko": "floor(j/2)로 연속된 두 입자를 한 쌍으로 묶습니다. 0.21초부터 0.219초 간격으로 각 쌍의 동작을 시작합니다."
-  }
+  },
+  "origin": "ground"
 }

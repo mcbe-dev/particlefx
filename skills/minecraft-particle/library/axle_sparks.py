@@ -2,7 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ['burst', 'glow', 'trail']
-PREVIEW = dict(every=0.55, width=2.3, height=1.66, floor=0.02, front=0.55, body=False)
+PREVIEW = dict(every=0.55, width=2.3, height=1.66, floor=0.02, focus_z=-0.55, body=False)
 SECONDS = 1.65
 PALETTE = {'a': 'fffed4', 'b': 'ffd04d', 'c': 'ff8b2a', 'd': 'c64423'}
 FRAMES = [

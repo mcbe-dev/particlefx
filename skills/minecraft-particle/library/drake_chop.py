@@ -455,6 +455,10 @@ UPDATE = (
     "v.size=(v.time>=0&&v.time<v.d)?(1.03):0;"
     "v.axis=v.h-90+(-12);"
     "v.pitch=25;"
+    "v.x=v.x*.71;"
+    "v.y=1.68+(v.y-1.68)*.71;"
+    "v.z=v.z*.71;"
+    "v.size=v.size*.71;"
 )
 
 PARTICLE = {

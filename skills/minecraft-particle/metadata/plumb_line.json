@@ -12,7 +12,8 @@
     "warning"
   ],
   "placement": [
-    "air"
+    "ground",
+    "overhead"
   ],
   "element": [
     "light"
@@ -42,5 +43,6 @@
   "learning": {
     "en": "Start at 0.09 s and shift the local clock by 0.109 s per index. Each motion takes 0.69 s regardless of its start time.",
     "ko": "0.09초부터 번호마다 시작을 0.109초씩 늦춥니다. 시작 시점이 달라도 각 동작은 0.69초에 걸쳐 진행됩니다."
-  }
+  },
+  "origin": "ground"
 }

@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic', 'burst']
-PREVIEW = {'width': 7.2, 'height': 4.45, 'focus_z': 2.401, 'body': True, 'floor': 0, 'every': 2.23}
+PREVIEW = {'width': 7.2, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.23}
 SECONDS = 4.46
 LAYERS = [
     # radar
@@ -135,7 +135,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(v.hand*1.21):(v.hand*1.21));"
     "v.y=v.role==0?(0.035):(v.role==1?(1.65):(0.43));"
-    "v.z=v.role==0?(3.37):(v.role==1?(3.83):(3.83));"
+    "v.z=v.role==0?0:.46;"
     "v.turn=v.role==0?(310*v.u):(v.role==1?(-87):(40));"
     "v.size=v.show*(v.role==0?(1.18):(v.role==1?(1.29):(1)));"
     "v.flip=1;"

@@ -2,7 +2,7 @@
 from pixels import sprite, strip
 
 TAGS = ['trail', 'glow']
-PREVIEW = {'width': 4.57, 'height': 3.85, 'focus_z': 1.16, 'body': True, 'floor': 0, 'every': 1.82}
+PREVIEW = {'width': 4.24, 'height': 3.85, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 1.82}
 SECONDS = 3.64
 COLORS = {'k': '351b36', 'a': '7c193a', 'b': 'c52a4a', 'c': 'fa4857', 'd': 'ff936c', 'e': 'ffd79b', 'f': 'fffbed'}
 TILES = [
@@ -50,7 +50,7 @@ UPDATE = (
     "v.u=Math.clamp(v.time/v.d,0,1);"
     "v.x=0;"
     "v.y=2.51-.175*v.j-(2.38-.175*v.j)*v.u*v.u;"
-    "v.z=2.3;"
+    "v.z=0;"
     "v.turn=0;"
     "v.frame=(v.u<0.12?0:(v.u<0.39?1:(v.u<0.72?2:(v.u<0.84?3:4))));"
     "v.flip=v.side;"

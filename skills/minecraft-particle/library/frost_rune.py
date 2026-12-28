@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['magic', 'burst']
-PREVIEW = {'width': 6.04, 'height': 4.45, 'focus_z': 1.833, 'body': True, 'floor': 0, 'every': 2.16}
+PREVIEW = {'width': 6.04, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 0, 'every': 2.16}
 SECONDS = 4.32
 LAYERS = [
     # trap
@@ -161,7 +161,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(v.role==2?((1.18+.48*Math.mod(v.j,2))*Math.cos(v.a)*v.e):(0)));"
     "v.y=v.role==0?(0.035):(v.role==1?(0.53):(v.role==2?(.21+(.67+.35*Math.mod(v.j,3))*v.s+.14*v.e):(0.75)));"
-    "v.z=v.role==0?(3.31):(v.role==1?(3.31):(v.role==2?(3.31+(1.18+.48*Math.mod(v.j,2))*Math.sin(v.a)*v.e):(3.32)));"
+    "v.z=v.role==2?(1.18+.48*Math.mod(v.j,2))*Math.sin(v.a)*v.e:(v.role==3?.01:0);"
     "v.turn=v.role==0?(-32*v.u):(v.role==1?(98*v.u):(v.role==2?(v.a+v.hand*120*v.u):(v.u*47)));"
     "v.size=v.show*(v.role==0?(1.11):(v.role==1?(1.25):(v.role==2?(.64+.19*Math.mod(v.j,3)):(0.75))));"
     "v.flip=1;"

@@ -6,13 +6,13 @@
   },
   "description": {
     "en": "Green threads knot around a point and unravel downward.",
-    "ko": "긴 녹색 실가닥들이 전방 한 점을 빠르게 감아 묶고 매듭이 점점 아래로 풀립니다."
+    "ko": "긴 녹색 실가닥들이 한 점을 빠르게 감아 묶고 매듭이 점점 아래로 풀립니다."
   },
   "purpose": [
     "debuff"
   ],
   "placement": [
-    "front"
+    "target"
   ],
   "element": [
     "thread"
@@ -40,5 +40,6 @@
   "learning": {
     "en": "Start at 0.09 s and shift the local clock by 0.079 s per index. Each motion takes 1.07 s regardless of its start time.",
     "ko": "0.09초부터 번호마다 시작을 0.079초씩 늦춥니다. 시작 시점이 달라도 각 동작은 1.07초에 걸쳐 진행됩니다."
-  }
+  },
+  "origin": "target"
 }

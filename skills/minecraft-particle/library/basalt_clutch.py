@@ -1,8 +1,8 @@
-"""바위 손아귀 · 양옆에서 솟아오른 암석 기둥이 손가락처럼 안으로 굽으며 앞쪽 한 지점을 죄고 아래로 주저앉습니다."""
+"""바위 손아귀 · 양옆에서 솟아오른 암석 기둥이 손가락처럼 안으로 굽으며 목표를 죄고 아래로 주저앉습니다."""
 from pixels import sprite, strip
 
 TAGS = ['structure', 'burst']
-PREVIEW = {'width': 4.74, 'height': 3.85, 'focus_z': 1.24, 'body': True, 'floor': 0, 'every': 2.37}
+PREVIEW = {'width': 4.25, 'height': 3.85, 'body': False, 'floor': 0, 'every': 2.37}
 SECONDS = 4.74
 COLORS = {'k': '352437', 'a': '6e4942', 'b': '976a4f', 'c': 'bc956e', 'd': 'dfbb84', 'e': 'f3dbb4', 'f': 'fff5ea'}
 TILES = [
@@ -105,7 +105,7 @@ UPDATE = (
     "v.drop=Math.max(0,2.6*v.u-1.6);"
     "v.x=v.hand*(.76-.32*v.grip);"
     "v.y=.37+.39*v.grip-.15*v.drop;"
-    "v.z=1.56+.46*v.i;"
+    "v.z=.46*(v.i-1);"
     "v.turn=v.hand*(23*v.grip-13);"
     "v.frame=(v.u<0.11?0:(v.u<0.27?1:(v.u<0.62?2:(v.u<0.8?3:(v.u<0.92?4:5)))));"
     "v.flip=(v.hand)*v.side;"

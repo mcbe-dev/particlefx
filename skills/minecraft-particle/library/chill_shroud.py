@@ -1,8 +1,8 @@
-"""한기 휘감기 · 앞쪽 발 밑에서 회색 서리가 피어오르고 날카로운 눈꽃이 되며 허리 높이를 감쌉니다."""
+"""한기 휘감기 · 발밑에서 회색 서리가 피어오르고 날카로운 눈꽃이 되며 허리를 감쌉니다."""
 from pixels import sprite, strip
 
 TAGS = ['orbit', 'cloud']
-PREVIEW = {'width': 4.86, 'height': 3.85, 'focus_z': 1.3, 'body': True, 'floor': 0, 'every': 2.36}
+PREVIEW = {'width': 4.25, 'height': 3.85, 'body': True, 'floor': 0, 'every': 2.36}
 SECONDS = 4.72
 COLORS = {'k': '152645', 'a': '283978', 'b': '3960b2', 'c': '448fea', 'd': '6adffd', 'e': 'c5fbff', 'f': 'ffffff'}
 TILES = [
@@ -64,7 +64,7 @@ UPDATE = (
     "v.theta=v.a+182*v.e;"
     "v.x=.63*Math.cos(v.theta);"
     "v.y=.16+1.09*v.e+.17*v.sa*v.u;"
-    "v.z=2.19+.46*Math.sin(v.theta);"
+    "v.z=.46*Math.sin(v.theta);"
     "v.turn=v.a+138*v.e;"
     "v.frame=(v.u<0.13?0:(v.u<0.39?1:(v.u<0.54?2:(v.u<0.83?3:(v.u<0.94?4:5)))));"
     "v.flip=1;"

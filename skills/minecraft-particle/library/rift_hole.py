@@ -1,9 +1,10 @@
 """차원 굴착 · 겹친 검은 원이 벽 너머로 파고들며 안쪽에 작은 문이 남습니다."""
+# Spawn at the hit. PREVIEW.floor only raises the example above the grid.
 from pixels import sprite
 from PIL import Image
 
 TAGS = ['structure', 'magic']
-PREVIEW = {'width': 6.6, 'height': 4.45, 'focus_z': 2.107, 'body': True, 'floor': 0, 'every': 2.24}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': False, 'floor': 1.33, 'every': 2.24}
 SECONDS = 4.48
 LAYERS = [
     # hole
@@ -220,8 +221,8 @@ UPDATE = (
     "v.show=v.time>=0&&v.time<v.duration;"
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(0):(v.role==1?(0):(v.role==2?(0):(v.role==3?(0):(1.42*Math.cos(v.a+210*v.u)))));"
-    "v.y=v.role==0?(1.33):(v.role==1?(1.33):(v.role==2?(1.33):(v.role==3?(1.33):(1.36+0.3*v.u+0.18*Math.sin(v.a+360*v.u)))));"
-    "v.z=v.role==0?(3.2):(v.role==1?(3.82):(v.role==2?(4.44):(v.role==3?(3.1):(3.1+1.42*Math.sin(v.a+210*v.u)))));"
+    "v.y=v.role<4?0:.03+.3*v.u+.18*Math.sin(v.a+360*v.u);"
+    "v.z=v.role<3?.1+.62*v.role:(v.role==3?0:1.42*Math.sin(v.a+210*v.u));"
     "v.turn=v.role==0?(25):(v.role==1?(-25):(v.role==2?(25):(v.role==3?(154*v.u):(v.hand*60*v.u))));"
     "v.size=v.show*(v.role==0?(0.49):(v.role==1?(0.7):(v.role==2?(0.91):(v.role==3?(1):(1)))));"
     "v.flip=1;"

@@ -67,6 +67,11 @@ UPDATE = (
     "v.frame=(v.u<0.14?0:(v.u<0.31?1:(v.u<0.54?2:(v.u<0.76?3:(v.u<0.91?4:5)))));"
     "v.flip=1;"
     "v.size=(v.time>=0&&v.time<v.d)?(.63+.41*v.r):0;"
+    "v.reach=(.72+.28*v.l*v.l);"
+    "v.x=v.x*v.reach;"
+    "v.y=1.68+(v.y-1.68)*v.reach;"
+    "v.z=v.z*v.reach;"
+    "v.size=v.size*v.reach;"
 )
 
 PARTICLE = {

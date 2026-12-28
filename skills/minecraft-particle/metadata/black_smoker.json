@@ -41,5 +41,6 @@
   "learning": {
     "en": "Start at 0.11 s and offset each motion by 0.086 s. Alternate the sign of the UV width to mirror the sprite.",
     "ko": "0.11초부터 0.086초 간격으로 움직입니다. UV 너비의 부호를 번갈아 바꿔 스프라이트를 좌우로 뒤집습니다."
-  }
+  },
+  "origin": "ground"
 }

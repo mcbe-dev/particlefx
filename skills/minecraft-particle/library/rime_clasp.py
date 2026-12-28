@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['structure', 'drift']
-PREVIEW = {'width': 5.01, 'height': 4.45, 'focus_z': 1.328, 'body': True, 'floor': 0, 'every': 2.29}
+PREVIEW = {'width': 4.24, 'height': 4.45, 'focus_z': 0.0, 'body': True, 'floor': 0, 'every': 2.29}
 SECONDS = 4.58
 LAYERS = [
     # reed
@@ -72,7 +72,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=v.role==0?(.54*Math.sin(v.a)):((0.63)*Math.cos(v.a+98*v.u));"
     "v.y=v.role==0?(0.37):((0.31)+(1.04)*v.e+.12*Math.sin(v.a+240*v.u));"
-    "v.z=v.role==0?(2.63+.54*Math.cos(v.a)):((2.63)+(0.63)*Math.sin(v.a+98*v.u));"
+    "v.z=v.role==0?.54*Math.cos(v.a):.63*Math.sin(v.a+98*v.u);"
     "v.turn=v.role==0?(0):(v.hand*27*v.s);"
     "v.size=v.show*(v.role==0?(0.98):(0.71));"
     "v.flip=1;"

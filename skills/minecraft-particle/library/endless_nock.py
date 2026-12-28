@@ -3,7 +3,7 @@ from pixels import sprite
 from PIL import Image
 
 TAGS = ['trail', 'magic']
-PREVIEW = {'width': 4.7, 'height': 4.45, 'focus_z': 0.691, 'body': True, 'floor': 0, 'every': 1.39}
+PREVIEW = {'width': 4.25, 'height': 4.45, 'body': True, 'floor': 0, 'every': 1.39}
 SECONDS = 2.78
 LAYERS = [
     # spark
@@ -59,7 +59,7 @@ UPDATE = (
     "v.h=90+(v.yaw??0);"
     "v.x=.71*Math.sin(v.a+330*v.u);"
     "v.y=1.24+.25*Math.sin(2*v.a+660*v.u);"
-    "v.z=1.41;"
+    "v.z=.34;"
     "v.turn=0;"
     "v.size=v.show*(0.51);"
     "v.flip=1;"
