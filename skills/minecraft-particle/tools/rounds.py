@@ -109,7 +109,9 @@ def publish(state):
         _builder_source = source_bytes
     active = state["active"]
     items = [dict(item, number=i) for i, item in enumerate(active.values(), 1)]
-    version = digest(json.dumps(items, sort_keys=True).encode())
+    # Refresh open reviews on simulation changes without invalidating votes.
+    engine = (ROOT / "web" / "engine.js").read_bytes().replace(b"\r\n", b"\n")
+    version = digest(json.dumps(items, sort_keys=True).encode() + engine)
     if items:
         batch = dict(id="Field-Live", version=version, title="실전 효과 · 상시 검토", items=items)
         page = render(batch, {item["name"]: source(item) for item in items})

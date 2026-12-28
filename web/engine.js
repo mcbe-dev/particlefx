@@ -221,6 +221,10 @@ const Engine = (() => {
       this.origin = [0, 0, 0];
       this.depth = 0;
       this.parts = Object.fromEntries(Object.entries(effect.components).map(([key, value]) => [key.replace("minecraft:", ""), value]));
+      // Some effects encode the birth time in the remaining lifetime, then
+      // recover it to select a stroke, sprite or side of a pair.
+      this.indexedBirths = /\b(?:v|variable)\.emitter_age\b/i.test(this.parts.particle_lifetime_expression?.max_lifetime)
+        && /\b(?:v|variable)\.particle_lifetime\b/i.test(this.parts.particle_initialization?.per_update_expression);
       this.curves = Object.fromEntries(Object.entries(effect.curves || {}).map(([key, spec]) =>
         [`variable.${key.split(".").slice(1).join(".").toLowerCase()}`, curve(spec)]));
       Object.assign(this, { preview, random, owed: 0, time: 0, next: 0, particles: [], emitters: [] });
@@ -378,12 +382,12 @@ const Engine = (() => {
       }
     }
 
-    // Directed meshes assign faces by birth time. A slow browser frame can
-    // otherwise collapse multiple faces into one, especially on first paint.
+    // Keep indexed births on the same clock as directed meshes. A slow
+    // display frame can otherwise skip whole slots in a camera-facing effect.
     get previewStep() {
       if (this.parts.particle_lifetime_events || this.parts.emitter_lifetime_events) return 1 / 60;
       if (!this.parts.emitter_rate_steady) return TICK;
-      return this.parts.particle_appearance_billboard?.facing_camera_mode === "direction_z" ? 1 / 60 : 0;
+      return this.indexedBirths || this.parts.particle_appearance_billboard?.facing_camera_mode === "direction_z" ? 1 / 60 : 0;
     }
 
     advance(elapsed) {

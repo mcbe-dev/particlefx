@@ -51,6 +51,27 @@ test("a directed link is only visible from its front", () => {
   assert.equal(facesViewer(undefined), true);
 });
 
+test("camera-facing parts indexed by birth keep every slot across slow frames and repeats", () => {
+  for (const fps of [10, 14, 20, 60]) {
+    const scene = makeScene({
+      emitter_rate_steady: { spawn_rate: 60, max_particles: 24 },
+      emitter_lifetime_once: { active_time: 0.423 },
+      particle_lifetime_expression: { max_lifetime: "1.55-v.emitter_age" },
+      particle_initialization: { per_update_expression: "v.birth=1.55-v.particle_lifetime;v.j=Math.floor(v.birth*20-0.001);" },
+      particle_motion_parametric: { relative_position: ["v.j", 0, 0] },
+      particle_appearance_billboard: { facing_camera_mode: "lookat_xyz", size: [0.1, 0.1] },
+    });
+    scene.preview.every = 2;
+    for (let frame = 1; frame <= 3 * fps; frame++) {
+      scene.advance(1 / fps);
+      if (frame === fps || frame === 3 * fps) {
+        const slots = new Set(scene.particles.map(p => p.position[0]));
+        assert.deepEqual([...slots], [0, 1, 2, 3, 4, 5, 6, 7], fps + " fps at frame " + frame);
+      }
+    }
+  }
+});
+
 test("steady links share the emitter age when two births fall in one frame", () => {
   const scene = makeScene({
     emitter_rate_steady: { spawn_rate: 30, max_particles: 34 },
