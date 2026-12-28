@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Frost Silence",
+    "ko": "서리 침묵"
+  },
+  "description": {
+    "en": "Tiny frost crystals spread across the mouth, seal the lips and tumble away.",
+    "ko": "말을 꺼내려는 순간 입가의 서리가 양옆으로 갈라지며 입을 덮는 작은 결정이 자랍니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "grow",
+    "fall"
+  ],
+  "element": [
+    "ice"
+  ],
+  "placement": [
+    "head"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "spell interruption",
+      "muzzle"
+    ],
+    "ko": [
+      "주문 차단",
+      "입막음"
+    ]
+  },
+  "learning": {
+    "en": "Keep the first pair close to the lips and delay the downward spread until the thaw.",
+    "ko": "첫 결정 쌍은 입술 가까이에 붙이고 녹기 시작할 때만 아래로 벌어지게 합니다."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Burrowing Charge",
+    "ko": "땅속 돌진"
+  },
+  "description": {
+    "en": "Uneven mounds race forward. Clods roll outward to expose a narrow strip of earth down the middle.",
+    "ko": "들쑥날쑥한 흙더미가 앞쪽으로 빠르게 움직입니다. 솟구친 흙덩이가 길 양옆으로 뒤집히고 가운데 좁은 흙길이 드러납니다."
+  },
+  "purpose": [
+    "attack",
+    "movement"
+  ],
+  "shape": [
+    "wave",
+    "fragment"
+  ],
+  "motion": [
+    "forward",
+    "rise",
+    "scatter"
+  ],
+  "element": [
+    "earth",
+    "plant"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "color": [
+    "brown",
+    "green"
+  ],
+  "keywords": {
+    "en": [
+      "underground ambush",
+      "soil"
+    ],
+    "ko": [
+      "잠복 습격",
+      "흙더미"
+    ]
+  },
+  "learning": {
+    "en": "Offset each pair of clods from the centerline before flipping the two halves outward.",
+    "ko": "흙덩이 쌍마다 중심선을 조금 옮긴 뒤 좌우로 뒤집어 냅니다."
+  }
+}

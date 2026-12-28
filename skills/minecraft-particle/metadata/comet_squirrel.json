@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Flying Squirrel Glide",
+    "ko": "하늘다람쥐 활강"
+  },
+  "description": {
+    "en": "Green currents stream back from both sides and fan out just before landing.",
+    "ko": "양옆에 펼친 비막을 따라 푸른 바람이 뒤로 흐르다가 착지 직전에 부채처럼 퍼집니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "fall",
+    "expand"
+  ],
+  "element": [
+    "wind"
+  ],
+  "placement": [
+    "air",
+    "path"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "gliding membrane",
+      "forest mount"
+    ],
+    "ko": [
+      "비막",
+      "숲 탈것"
+    ]
+  },
+  "learning": {
+    "en": "Delay the extra spread and tilt until the glide levels off near the ground.",
+    "ko": "활강 궤도가 지면 가까이에서 완만해질 때 폭과 기울기를 함께 키웁니다."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Conch Call",
+    "ko": "소라고둥의 부름"
+  },
+  "description": {
+    "en": "A spiral of bubbles unwinds from the hand and carries a call forward underwater.",
+    "ko": "손앞의 물방울이 소라처럼 안쪽부터 말려 나가며 멀리 퍼지는 소리의 방향을 드러냅니다."
+  },
+  "purpose": [
+    "notification"
+  ],
+  "shape": [
+    "spiral",
+    "bubble"
+  ],
+  "motion": [
+    "spiral",
+    "expand",
+    "forward"
+  ],
+  "element": [
+    "water"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "cyan",
+    "blue"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "rally",
+      "conch shell"
+    ],
+    "ko": [
+      "집결",
+      "소라"
+    ]
+  },
+  "learning": {
+    "en": "Offset each bubble by 37 degrees and increase its radius as it travels to draw a widening shell.",
+    "ko": "기포마다 각도를 37도씩 벌리고 진행할수록 반경을 키워 소라 모양을 펼칩니다."
+  }
+}

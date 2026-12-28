@@ -2,7 +2,7 @@
 
 **[Open the 3D playground](https://mcbe-dev.github.io/particlefx/)** · [For creators](#quick-start-for-creators) · [For AI agents](#quick-start-for-ai-agents) · [License](#license)
 
-Explore **1,013 human-approved Minecraft Bedrock particle effects**. People select AI-generated effects for their value as references. Preview and customize them in a browser without launching Minecraft, or have an AI agent work from the same recipes.
+Explore **1,044 human-approved Minecraft Bedrock particle effects**. People select AI-generated effects for their value as references. Preview and customize them in a browser without launching Minecraft, or have an AI agent work from the same recipes.
 
 [Textures and particle behavior are CC0](skills/minecraft-particle/library/LICENSE). Use them commercially without credit. The [site and renderer use MIT](LICENSE).
 

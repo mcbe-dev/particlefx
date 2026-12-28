@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Dark Circles",
+    "ko": "짙어지는 다크서클"
+  },
+  "description": {
+    "en": "Thin bluish shadows thicken under the eyes. As heavy lids struggle open, two layers of shadow sag toward the cheeks.",
+    "ko": "눈 아래 가늘고 푸르스름한 그늘이 점차 두꺼워집니다. 살짝 감긴 눈꺼풀이 억지로 열리는 순간 그늘 두 겹이 볼 쪽까지 축 처집니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "shape": [
+    "arc",
+    "silhouette"
+  ],
+  "motion": [
+    "grow",
+    "fall"
+  ],
+  "element": [],
+  "placement": [
+    "head"
+  ],
+  "color": [
+    "gray",
+    "purple",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "sleeplessness",
+      "fatigue"
+    ],
+    "ko": [
+      "피로",
+      "수면 부족"
+    ]
+  },
+  "learning": {
+    "en": "Wait until the lower lids thicken before dropping and tilting both shadows toward the cheeks.",
+    "ko": "아래 눈꺼풀의 두께가 충분히 생긴 뒤 양쪽 그늘을 볼 쪽으로 내리며 기울입니다."
+  },
+  "origin": "feet"
+}

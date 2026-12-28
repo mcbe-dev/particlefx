@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Silk Blindfold",
+    "ko": "거미줄 눈가리개"
+  },
+  "description": {
+    "en": "Fine web strands close over the eyes from both temples and peel off in layers.",
+    "ko": "양 관자놀이에서 얇은 거미줄이 겹치며 시야를 감싸고 아래부터 한 겹씩 끊어집니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge",
+    "fall"
+  ],
+  "element": [
+    "thread"
+  ],
+  "placement": [
+    "head"
+  ],
+  "color": [
+    "white",
+    "silver"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "spider silk",
+      "blindness"
+    ],
+    "ko": [
+      "거미줄",
+      "시야 봉쇄"
+    ]
+  },
+  "learning": {
+    "en": "Give each strand a slightly higher starting point and a different tilt to weave the band across the eyes.",
+    "ko": "가닥마다 시작 높이를 조금씩 올리고 기울기를 바꿔 눈앞에 띠를 엮습니다."
+  }
+}

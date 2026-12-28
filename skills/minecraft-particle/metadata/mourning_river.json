@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Farewell Lights",
+    "ko": "망자 보내기"
+  },
+  "description": {
+    "en": "Two blue streams fall from the eyes and scatter into gold firefly sparks near the knees.",
+    "ko": "두 눈 앞에 맺힌 빛이 양옆으로 길게 흘러내리고 무릎 높이에서 작은 반딧불처럼 흩어집니다."
+  },
+  "purpose": [
+    "death"
+  ],
+  "shape": [
+    "line",
+    "spark"
+  ],
+  "motion": [
+    "fall",
+    "scatter"
+  ],
+  "element": [
+    "soul",
+    "light"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "cyan",
+    "gold"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "death",
+      "memorial"
+    ],
+    "ko": [
+      "사망",
+      "반딧불"
+    ]
+  },
+  "learning": {
+    "en": "Switch to gold as the paired streams start to spread, then vary the height of the escaping sparks.",
+    "ko": "두 줄기가 벌어지기 시작할 때 금색으로 바꾸고 빠져나가는 불빛의 높이에 차이를 줍니다."
+  }
+}

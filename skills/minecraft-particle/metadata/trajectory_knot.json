@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ballistic Knot",
+    "ko": "탄도 뒤틀기"
+  },
+  "description": {
+    "en": "Parallel violet trails twist together at the hit and turn sharply upward.",
+    "ko": "나란히 달리던 빛줄기가 충돌점에서 매듭처럼 엉켰다가 직각으로 튀어 오릅니다."
+  },
+  "purpose": [
+    "impact"
+  ],
+  "shape": [
+    "line",
+    "spiral"
+  ],
+  "motion": [
+    "spiral",
+    "rise"
+  ],
+  "element": [
+    "energy"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "deflection",
+      "trajectory"
+    ],
+    "ko": [
+      "탄도 굴절",
+      "매듭"
+    ]
+  },
+  "learning": {
+    "en": "Fade out lateral travel before lifting the intertwined strands to make the right angle readable.",
+    "ko": "옆으로 가는 속도를 먼저 줄인 뒤 꼬인 두 줄을 들어 올려 직각으로 꺾이게 합니다."
+  }
+}

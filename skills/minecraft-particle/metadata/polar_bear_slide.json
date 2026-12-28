@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Polar Bear Belly Slide",
+    "ko": "북극곰의 배밀기"
+  },
+  "description": {
+    "en": "Snow packed beneath a sliding bear rolls outward in two long wakes.",
+    "ko": "무게에 눌린 눈덩이가 배 양옆에서 굴러 나오며 긴 물결처럼 뒤로 밀립니다."
+  },
+  "purpose": [
+    "movement"
+  ],
+  "shape": [
+    "sphere",
+    "wave"
+  ],
+  "motion": [
+    "bounce",
+    "rotate",
+    "expand"
+  ],
+  "element": [
+    "snow"
+  ],
+  "placement": [
+    "ground",
+    "path"
+  ],
+  "color": [
+    "white",
+    "silver"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "polar bear mount",
+      "snow roll"
+    ],
+    "ko": [
+      "북극곰",
+      "눈덩이"
+    ]
+  },
+  "learning": {
+    "en": "Couple shallow repeated hops with opposite spins so the two rows look like rolling snow.",
+    "ko": "낮은 도약에 좌우 반대 회전을 더해 눈덩이가 두 줄로 굴러가는 모습을 만듭니다."
+  }
+}

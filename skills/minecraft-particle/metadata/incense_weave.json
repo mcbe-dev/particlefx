@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Braided Incense",
+    "ko": "향 연기 엮기"
+  },
+  "description": {
+    "en": "Smoke rises from four points, winds into a narrow braid and ignites blue at the top.",
+    "ko": "네 모퉁이에서 피어난 향 연기가 안쪽으로 비틀리며 한 줄로 꼬이고 꼭대기에서 푸른 불이 붙습니다."
+  },
+  "purpose": [
+    "status"
+  ],
+  "shape": [
+    "spiral"
+  ],
+  "motion": [
+    "spiral",
+    "rise"
+  ],
+  "element": [
+    "smoke",
+    "fire"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "gray",
+    "blue",
+    "cyan"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "seal ritual",
+      "incense"
+    ],
+    "ko": [
+      "봉인 의식",
+      "향 연기"
+    ]
+  },
+  "learning": {
+    "en": "Set four starting angles a quarter turn apart and tighten the radius faster than the smoke rises.",
+    "ko": "네 줄기를 90도 간격으로 두고 연기가 오르는 속도보다 초반 반경이 더 빠르게 줄게 합니다."
+  }
+}

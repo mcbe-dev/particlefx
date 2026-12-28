@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Stolen Footsteps",
+    "ko": "소리 훔치기"
+  },
+  "description": {
+    "en": "Silver ripples rise from the ankles, curve toward the hands and vanish between the fingers.",
+    "ko": "발목에서 일던 희미한 진동이 양손으로 빨려 들어가며 손가락 사이에서 사라집니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "shape": [
+    "arc"
+  ],
+  "motion": [
+    "rise",
+    "converge"
+  ],
+  "element": [],
+  "placement": [
+    "body",
+    "feet",
+    "hand"
+  ],
+  "color": [
+    "silver",
+    "blue",
+    "gray"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "silent step",
+      "stealth"
+    ],
+    "ko": [
+      "발소리 억제",
+      "은신"
+    ]
+  },
+  "learning": {
+    "en": "Widen each arc halfway up and return it to hand width as the remaining pixels disappear.",
+    "ko": "중간 높이에서 호를 넓혔다가 마지막 픽셀이 사라질 때 손 너비로 되돌립니다."
+  }
+}

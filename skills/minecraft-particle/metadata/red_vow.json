@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Crimson Vow",
+    "ko": "붉은 맹세"
+  },
+  "description": {
+    "en": "Red threads curl around the wrists and join in a pulsing light over the chest.",
+    "ko": "두 손목을 각각 감은 붉은 실이 한 줄로 이어지고 가운데서 뛰는 불빛이 몸 안으로 스며듭니다."
+  },
+  "purpose": [
+    "connection",
+    "buff"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "converge",
+    "pulse"
+  ],
+  "element": [
+    "thread",
+    "blood"
+  ],
+  "placement": [
+    "body",
+    "hand"
+  ],
+  "color": [
+    "red"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "shared health",
+      "oath"
+    ],
+    "ko": [
+      "체력 공유",
+      "맹세"
+    ]
+  },
+  "learning": {
+    "en": "Reduce the wrist oscillation as the threads close and transfer the pulse to sprite size.",
+    "ko": "실이 모일수록 손목의 흔들림은 줄이고 불빛 크기에 박동을 옮깁니다."
+  }
+}

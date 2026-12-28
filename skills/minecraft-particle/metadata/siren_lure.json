@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Siren's Lure",
+    "ko": "세이렌의 유혹"
+  },
+  "description": {
+    "en": "Glowing violet notes catch beside the ears and drift ahead as if pulling the listener along.",
+    "ko": "귓가에 걸린 반짝이는 음표가 몸을 끌어당기듯 앞을 향해 차례로 빠져나갑니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "forward",
+    "oscillate"
+  ],
+  "element": [
+    "music",
+    "arcane"
+  ],
+  "placement": [
+    "head",
+    "body"
+  ],
+  "color": [
+    "purple",
+    "pink"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "charm",
+      "forced movement"
+    ],
+    "ko": [
+      "유혹",
+      "강제 이동"
+    ]
+  },
+  "learning": {
+    "en": "Stagger the vertical bob by note while giving every note the same forward pull.",
+    "ko": "음표가 앞쪽으로 끌리는 거리는 같게 두고 높낮이가 바뀌는 시점만 어긋나게 합니다."
+  }
+}

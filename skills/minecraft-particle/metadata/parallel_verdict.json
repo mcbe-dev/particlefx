@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Twin Verdict",
+    "ko": "두 갈래 판결"
+  },
+  "description": {
+    "en": "Two colors orbit ahead of the hands before one shoots up and the other plunges down.",
+    "ko": "두 손에서 나간 서로 다른 빛이 앞에서 크게 한 바퀴 돈 뒤 한쪽은 위로 다른 쪽은 아래로 내리꽂힙니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "shape": [
+    "arc",
+    "line"
+  ],
+  "motion": [
+    "orbit",
+    "forward",
+    "rise",
+    "fall"
+  ],
+  "element": [
+    "light",
+    "darkness"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "purple",
+    "gold"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "dual cast",
+      "judgment"
+    ],
+    "ko": [
+      "양손 시전",
+      "판결"
+    ]
+  },
+  "learning": {
+    "en": "Finish one orbit before collapsing its width and sending the two tips to opposite heights.",
+    "ko": "한 바퀴를 마친 뒤 궤도 폭을 좁히면서 양 끝을 위아래로 갈라 보냅니다."
+  }
+}

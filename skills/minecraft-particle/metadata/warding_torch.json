@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Torchlit Passage",
+    "ko": "길 여는 횃불"
+  },
+  "description": {
+    "en": "Fire leaps from the right hand and lights both sides of the path in sequence.",
+    "ko": "오른손에서 옮겨붙은 횃불이 앞을 밝히고 불씨가 길목 양옆으로 차례차례 옮겨붙습니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "shape": [
+    "spark"
+  ],
+  "motion": [
+    "forward"
+  ],
+  "element": [
+    "fire"
+  ],
+  "placement": [
+    "front",
+    "path"
+  ],
+  "color": [
+    "red",
+    "orange",
+    "yellow"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "exorcism",
+      "torchlight"
+    ],
+    "ko": [
+      "퇴마",
+      "횃불"
+    ]
+  },
+  "learning": {
+    "en": "Move successive pairs farther ahead while widening them from a single hand into two roadside flames.",
+    "ko": "한 쌍씩 앞으로 옮기면서 한 손에 모였던 불씨를 길 양옆으로 점차 벌립니다."
+  }
+}

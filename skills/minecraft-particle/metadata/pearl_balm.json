@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Healing Pearl",
+    "ko": "진주 치유탄"
+  },
+  "description": {
+    "en": "A pearl bursts into jade drops that cup the hit as a white light rises through the center.",
+    "ko": "진줏빛 탄환이 깨지며 옥빛 물방울이 맞은 곳을 떠받치고 중앙에 하얀 빛이 돋습니다."
+  },
+  "purpose": [
+    "healing",
+    "impact"
+  ],
+  "shape": [
+    "droplet",
+    "sphere"
+  ],
+  "motion": [
+    "rise",
+    "expand",
+    "converge"
+  ],
+  "element": [
+    "water",
+    "light"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "green",
+    "pink",
+    "white"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "pearl",
+      "restoration"
+    ],
+    "ko": [
+      "진주",
+      "치유탄"
+    ]
+  },
+  "learning": {
+    "en": "Synchronize the widening and dipping of the outer drops to form a bowl beneath the pearl.",
+    "ko": "바깥 물방울이 좌우로 벌어지면서 동시에 낮아지게 해 진주를 받치는 오목한 모양을 만듭니다."
+  }
+}

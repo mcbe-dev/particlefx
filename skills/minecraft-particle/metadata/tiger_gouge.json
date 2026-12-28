@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Tiger Rake",
+    "ko": "호랑이 할퀴기"
+  },
+  "description": {
+    "en": "Three golden claws sweep from the right hand down to the left, reaching forward in the middle of the stroke.",
+    "ko": "오른손 가까이에서 시작한 세 줄의 금빛 발톱이 팔을 뻗는 궤적을 따라 왼쪽 아래로 긁고 사라집니다."
+  },
+  "purpose": [
+    "attack"
+  ],
+  "shape": [
+    "slash"
+  ],
+  "motion": [
+    "sweep"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "gold",
+    "yellow",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "tiger",
+      "claw swipe"
+    ],
+    "ko": [
+      "호랑이",
+      "발톱"
+    ]
+  },
+  "learning": {
+    "en": "Give the swipe its greatest reach at mid-stroke. Keep the first glint inside the right edge of the first-person view and check the distance from the hand from above.",
+    "ko": "할퀴는 동작 중간에 팔이 가장 멀리 뻗도록 합니다. 1인칭에서 첫 불빛이 오른쪽 화면 안에 들어오는지, 위에서 손과 발톱 사이가 너무 멀지 않은지 확인합니다."
+  }
+}

@@ -1,6 +1,6 @@
 # Reference catalog v1
 
-The public catalog contains one record per visible library recipe. The same build produces a standalone playground and two UTF-8 files, `catalog.json` and `taxonomy.json`. Both work offline. All 1,013 visible effects have English and Korean annotations. The public UI uses English. Search and the CLI can use both languages. The particle approval and historical game evidence are independent of the AI-written annotations.
+The public catalog contains one record per visible library recipe. The same build produces a standalone playground and two UTF-8 files, `catalog.json` and `taxonomy.json`. Both work offline. All 1,044 visible effects have English and Korean annotations. The public UI uses English. Search and the CLI can use both languages. The particle approval and historical game evidence are independent of the AI-written annotations.
 
 ## Build and verify
 

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Plague Footprints",
+    "ko": "역병을 옮기는 발걸음"
+  },
+  "description": {
+    "en": "Green pustules swell inside dark footprints and burst into three spreading stains with every step.",
+    "ko": "발이 닿을 때마다 검은 발자국 안에 초록 농포가 자랍니다. 부풀어 터진 농포에서 세 갈래 얼룩이 바깥으로 번집니다."
+  },
+  "purpose": [
+    "debuff",
+    "status"
+  ],
+  "shape": [
+    "fragment",
+    "symbol"
+  ],
+  "motion": [
+    "grow",
+    "expand"
+  ],
+  "element": [
+    "poison"
+  ],
+  "placement": [
+    "feet",
+    "ground",
+    "path"
+  ],
+  "color": [
+    "green",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "contagion",
+      "pustules"
+    ],
+    "ko": [
+      "전염",
+      "농포"
+    ]
+  },
+  "learning": {
+    "en": "Stack three stains per footprint until rupture, then spread them at 120-degree intervals.",
+    "ko": "발자국마다 얼룩 셋을 포개 두었다가 터질 때 120도 간격으로 펼칩니다."
+  },
+  "origin": "feet"
+}

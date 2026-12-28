@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Double Fan Volley",
+    "ko": "활시위 확산"
+  },
+  "description": {
+    "en": "Five green shots spread from the bowstring and a second volley follows at the same angles.",
+    "ko": "당긴 활시위 앞에서 다섯 갈래 빛살이 부채꼴로 흩어지고 한 박자 뒤 같은 각도로 또 한 번 쏟아집니다."
+  },
+  "purpose": [
+    "attack",
+    "projectile"
+  ],
+  "shape": [
+    "line",
+    "spike"
+  ],
+  "motion": [
+    "forward",
+    "expand"
+  ],
+  "element": [
+    "energy"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "green",
+    "cyan"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "multishot",
+      "bowstring"
+    ],
+    "ko": [
+      "다발 사격",
+      "활시위"
+    ]
+  },
+  "learning": {
+    "en": "Reuse five lane indices for the second volley and shift its start by 0.39 seconds.",
+    "ko": "두 번째 사격에도 같은 다섯 경로 번호를 쓰고 시작만 0.39초 늦춥니다."
+  }
+}

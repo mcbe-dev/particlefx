@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Ancestral Gatekeepers",
+    "ko": "조상령의 문지기"
+  },
+  "description": {
+    "en": "Two tall spirit flames rise on either side of a low violet shimmer.",
+    "ko": "낮은 불씨를 따라 양쪽의 커다란 혼불이 일어서고 그 사이가 보랏빛으로 일렁입니다."
+  },
+  "purpose": [
+    "defense",
+    "summon"
+  ],
+  "shape": [
+    "column"
+  ],
+  "motion": [
+    "rise",
+    "oscillate"
+  ],
+  "element": [
+    "soul",
+    "fire"
+  ],
+  "placement": [
+    "ground",
+    "area"
+  ],
+  "color": [
+    "cyan",
+    "purple"
+  ],
+  "origin": "surface",
+  "keywords": {
+    "en": [
+      "passage",
+      "guardian flames"
+    ],
+    "ko": [
+      "통로",
+      "혼불"
+    ]
+  },
+  "learning": {
+    "en": "Link each pair's height to its distance from the center so the outer flames frame the opening.",
+    "ko": "중앙에서 먼 쌍일수록 높이 솟게 해 바깥 불꽃이 통로의 양옆을 이루게 합니다."
+  }
+}

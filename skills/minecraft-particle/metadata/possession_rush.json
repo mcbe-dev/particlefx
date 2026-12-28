@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Spirit Possession",
+    "ko": "악령 빙의"
+  },
+  "description": {
+    "en": "Dark red smoke pours down into the chest before crimson flames spread along both arms.",
+    "ko": "검붉은 연기가 머리 위에서 몸을 타고 흘러내려 명치로 모이고 양팔에 붉은 불이 붙습니다."
+  },
+  "purpose": [
+    "transformation",
+    "status"
+  ],
+  "shape": [
+    "droplet",
+    "fragment"
+  ],
+  "motion": [
+    "fall",
+    "converge",
+    "expand"
+  ],
+  "element": [
+    "soul",
+    "smoke",
+    "fire"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "red",
+    "black"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "evil spirit",
+      "possession"
+    ],
+    "ko": [
+      "악령",
+      "빙의"
+    ]
+  },
+  "learning": {
+    "en": "Finish pulling the smoke inward just as the outward arm flare starts to keep the chest as the pivot.",
+    "ko": "연기가 안으로 모이는 시점에 팔 쪽으로 퍼지는 불길을 시작해 가슴에서 방향이 바뀌게 합니다."
+  }
+}

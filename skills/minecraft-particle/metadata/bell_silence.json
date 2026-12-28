@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Requiem Bell",
+    "ko": "진혼의 종소리"
+  },
+  "description": {
+    "en": "Nested gold sound waves descend from above the head and widen across the chest.",
+    "ko": "머리 위에서 맑은 소리가 내려와 몸을 감싸고 가슴 높이에서 바깥쪽으로 울려 퍼집니다."
+  },
+  "purpose": [
+    "cleanse"
+  ],
+  "shape": [
+    "arc",
+    "wave"
+  ],
+  "motion": [
+    "fall",
+    "expand"
+  ],
+  "element": [
+    "music",
+    "light"
+  ],
+  "placement": [
+    "body",
+    "overhead"
+  ],
+  "color": [
+    "gold",
+    "yellow"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "fear removal",
+      "chime"
+    ],
+    "ko": [
+      "공포 해제",
+      "종소리"
+    ]
+  },
+  "learning": {
+    "en": "Expand the curved bands as their center descends so the last echo frames the chest.",
+    "ko": "중심을 낮추면서 굽은 띠의 폭을 늘려 마지막 울림이 가슴 양옆을 감싸게 합니다."
+  }
+}

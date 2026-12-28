@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Gravity Reversal",
+    "ko": "중력 반전"
+  },
+  "description": {
+    "en": "Stones at the feet rush above the head and break into rising gold dust.",
+    "ko": "발치의 돌조각이 갑자기 머리 위로 쏠리고 하늘을 향해 금빛 먼지가 일어납니다."
+  },
+  "purpose": [
+    "debuff"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "rise"
+  ],
+  "element": [
+    "stone",
+    "dust"
+  ],
+  "placement": [
+    "feet",
+    "overhead"
+  ],
+  "color": [
+    "brown",
+    "gold"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "levitation",
+      "falling upward"
+    ],
+    "ko": [
+      "중력 반전",
+      "띄우기"
+    ]
+  },
+  "learning": {
+    "en": "Stagger the start of each stone's ascent while preserving the same vertical travel distance.",
+    "ko": "돌마다 상승 거리를 같게 두고 출발 시각만 어긋나게 해 중력이 뒤집히는 차례를 보입니다."
+  }
+}

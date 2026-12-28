@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Owl Swoop",
+    "ko": "올빼미의 급습"
+  },
+  "description": {
+    "en": "Gray feathers dive from above on both sides and cross like scissors near the target.",
+    "ko": "두 날개 끝에서 뜯긴 잿빛 깃털이 머리 위에서 표적을 향해 가위처럼 맞물립니다."
+  },
+  "purpose": [
+    "movement",
+    "attack"
+  ],
+  "shape": [
+    "fragment"
+  ],
+  "motion": [
+    "fall",
+    "forward",
+    "converge"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "front",
+    "air"
+  ],
+  "color": [
+    "silver",
+    "gray",
+    "white"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "owl mount",
+      "dive"
+    ],
+    "ko": [
+      "올빼미",
+      "급강하"
+    ]
+  },
+  "learning": {
+    "en": "Let each side travel slightly past the center so the two descending paths visibly cross.",
+    "ko": "좌우 이동을 중앙선 너머까지 조금 더 이어서 내려오는 두 경로가 교차하게 합니다."
+  }
+}

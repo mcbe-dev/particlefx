@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Venom Stitches",
+    "ko": "독기 봉합"
+  },
+  "description": {
+    "en": "Two violet threads zigzag across a wound and leave green beads of venom in the stitches.",
+    "ko": "두 갈래 독실이 상처 양옆을 지그재그로 오가며 꿰맨 자리에 독이 맺힙니다."
+  },
+  "purpose": [
+    "impact",
+    "debuff"
+  ],
+  "shape": [
+    "line",
+    "droplet"
+  ],
+  "motion": [
+    "oscillate",
+    "fall"
+  ],
+  "element": [
+    "poison",
+    "thread"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "purple",
+    "green"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "wound",
+      "poison thread"
+    ],
+    "ko": [
+      "상처",
+      "독실"
+    ]
+  },
+  "learning": {
+    "en": "Move each mirrored pair one stitch higher and stop its side swing before the venom drips.",
+    "ko": "좌우 한 쌍마다 한 땀씩 높이를 올리고 독이 떨어지기 전에 가로 진동을 멈춥니다."
+  }
+}

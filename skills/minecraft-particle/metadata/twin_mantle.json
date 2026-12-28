@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Mantle of Day and Night",
+    "ko": "낮과 밤의 망토"
+  },
+  "description": {
+    "en": "Violet light descends from the left shoulder and crosses a gold streak rising from the right hip.",
+    "ko": "밤빛이 왼쪽 어깨에서 내려오고 황금빛이 오른쪽 허리에서 올라와 가슴 앞에서 엇갈립니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "shape": [
+    "line"
+  ],
+  "motion": [
+    "sweep",
+    "rise"
+  ],
+  "element": [
+    "light",
+    "darkness"
+  ],
+  "placement": [
+    "body"
+  ],
+  "color": [
+    "purple",
+    "gold"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "stance switch",
+      "cloak"
+    ],
+    "ko": [
+      "태세 전환",
+      "망토"
+    ]
+  },
+  "learning": {
+    "en": "Reverse both horizontal and vertical offsets for the paired lights to make their paths cross at the chest.",
+    "ko": "두 빛의 가로와 세로 편차를 모두 반대로 주어 가슴에서 서로 교차하게 합니다."
+  }
+}

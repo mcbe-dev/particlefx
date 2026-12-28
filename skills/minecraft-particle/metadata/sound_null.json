@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Echo Cancellation",
+    "ko": "반향 상쇄"
+  },
+  "description": {
+    "en": "Two curved waves flatten together at the impact and scatter into blue sparks.",
+    "ko": "양옆에서 휘어진 음파가 맞부딪친 지점에서 납작해지며 푸른 불꽃으로 흩어집니다."
+  },
+  "purpose": [
+    "counter"
+  ],
+  "shape": [
+    "arc",
+    "spark"
+  ],
+  "motion": [
+    "converge",
+    "scatter"
+  ],
+  "element": [
+    "music",
+    "energy"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "purple",
+    "cyan"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "sound dampening",
+      "interference"
+    ],
+    "ko": [
+      "음파 무효",
+      "상쇄"
+    ]
+  },
+  "learning": {
+    "en": "Close the horizontal gap before scattering the sparks so the collision briefly reads as one line.",
+    "ko": "불티가 흩어지기 전에 좌우 간격을 좁혀 충돌 순간 하나의 선으로 보이게 합니다."
+  }
+}

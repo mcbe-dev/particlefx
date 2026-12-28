@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Range Compensation",
+    "ko": "거리 보정"
+  },
+  "description": {
+    "en": "Blue sight brackets rise and close around the aim point before a higher gold guide appears.",
+    "ko": "아래에서 떠오른 양쪽 가늠자가 한 점에 멈춥니다. 먼 거리에 맞게 조준점을 올리자 금빛으로 바뀝니다."
+  },
+  "purpose": [
+    "buff"
+  ],
+  "shape": [
+    "symbol"
+  ],
+  "motion": [
+    "rise",
+    "converge"
+  ],
+  "element": [
+    "light"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "cyan",
+    "blue",
+    "gold"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "archery",
+      "rangefinder"
+    ],
+    "ko": [
+      "활 조준",
+      "가늠자"
+    ]
+  },
+  "learning": {
+    "en": "Anchor the center dot while moving the brackets inward so the raised range mark stays distinct.",
+    "ko": "조준점을 고정한 채 양쪽 가늠자만 안으로 옮겨 위쪽 보정 눈금을 구별합니다."
+  }
+}

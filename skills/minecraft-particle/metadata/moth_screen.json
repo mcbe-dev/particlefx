@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Moth Veil",
+    "ko": "밤나방 장막"
+  },
+  "description": {
+    "en": "Dark moths flutter up between the hands and peel apart into two fans.",
+    "ko": "두 손 사이에서 나방 떼가 부채꼴로 날아오르다가 양옆으로 길을 엽니다."
+  },
+  "purpose": [
+    "debuff",
+    "summon"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "rise",
+    "expand",
+    "forward"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "front"
+  ],
+  "color": [
+    "black",
+    "purple"
+  ],
+  "origin": "feet",
+  "keywords": {
+    "en": [
+      "swarm",
+      "blindness"
+    ],
+    "ko": [
+      "나방 떼",
+      "시야 방해"
+    ]
+  },
+  "learning": {
+    "en": "Loop three wing poses but vary each moth's bobbing phase to separate neighboring silhouettes.",
+    "ko": "날개 세 자세를 반복하면서 나방마다 위아래 움직임의 위상을 달리해 겹친 윤곽을 분리합니다."
+  }
+}

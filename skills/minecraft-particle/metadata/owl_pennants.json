@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Owl Night Eyes",
+    "ko": "올빼미의 밤눈"
+  },
+  "description": {
+    "en": "Dark brown feathers curl around the eyes from the temples. Large amber eyes open together as a small beak drops between them.",
+    "ko": "짙은 갈색 깃이 관자놀이에서 눈을 둥글게 감쌉니다. 커다란 호박색 눈이 한꺼번에 열리고 작은 부리가 그 사이로 내려옵니다."
+  },
+  "purpose": [
+    "transformation"
+  ],
+  "shape": [
+    "silhouette"
+  ],
+  "motion": [
+    "grow",
+    "fall"
+  ],
+  "element": [
+    "animal"
+  ],
+  "placement": [
+    "head"
+  ],
+  "color": [
+    "brown",
+    "gold",
+    "black"
+  ],
+  "keywords": {
+    "en": [
+      "owl mask",
+      "nocturnal"
+    ],
+    "ko": [
+      "부엉이",
+      "야행성"
+    ]
+  },
+  "learning": {
+    "en": "Mirror the feathered eyes around a fixed centerline so a separately descending beak stays aligned between them.",
+    "ko": "깃털로 감싼 눈을 중앙선 기준으로 반전해 따로 내려오는 부리가 두 눈 사이에 맞도록 합니다."
+  },
+  "origin": "feet"
+}

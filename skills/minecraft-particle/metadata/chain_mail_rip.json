@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "name": {
+    "en": "Chainmail Rupture",
+    "ko": "사슬갑옷 파열"
+  },
+  "description": {
+    "en": "Raised metal links tear apart in pairs and tumble from the impact.",
+    "ko": "맞은 자리에 들뜬 쇠고리가 양옆으로 하나씩 찢기며 쏟아집니다."
+  },
+  "purpose": [
+    "impact",
+    "debuff"
+  ],
+  "shape": [
+    "ring",
+    "fragment"
+  ],
+  "motion": [
+    "scatter",
+    "fall"
+  ],
+  "element": [
+    "metal"
+  ],
+  "placement": [
+    "target"
+  ],
+  "color": [
+    "gray",
+    "silver"
+  ],
+  "origin": "target",
+  "keywords": {
+    "en": [
+      "armor damage",
+      "broken links"
+    ],
+    "ko": [
+      "갑옷 손상",
+      "쇠고리"
+    ]
+  },
+  "learning": {
+    "en": "Open a gap in each ring sprite just as its paired links spin away from one another.",
+    "ko": "고리 쌍이 서로 반대로 돌며 멀어질 때 그림에서도 연결부 한쪽을 끊습니다."
+  }
+}
